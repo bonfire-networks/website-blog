@@ -12,13 +12,13 @@ description: "How Bonfire compares to community SaaS (Circle, Mighty Networks, S
    projects are treated fairly in the notes below. Cell detail is on hover.
    ============================================================ #}
 {% set eyebrow = "flex items-center gap-3 font-smono text-[.75rem] font-bold tracking-normal uppercase text-[var(--acc)]" %}
-{% set display = "mt-[22px] font-disp font-[560] text-[clamp(1.9rem,4vw,3rem)] leading-[1.06] text-balance [font-variation-settings:'opsz'_96]" %}
+{% set display = "mt-[22px] font-disp font-bold text-[clamp(1.9rem,4vw,3rem)] leading-[1.06] text-balance [font-variation-settings:'opsz'_96]" %}
 {% set cell = "card rounded-xl border border-ink/15 bg-night-2 px-[26px] py-7" %}
-{% set cellh = "font-disp font-[620] text-[1.14rem] mt-1 mb-[7px]" %}
+{% set cellh = "font-disp font-bold text-[1.14rem] mt-1 mb-[7px]" %}
 {% set cellp = "text-ink-2 text-[.94rem]" %}
 {% set btnfire = "btn h-auto min-h-0 rounded-full border-0 px-6 py-[.9rem] font-smono text-[.82rem] font-bold tracking-[.05em] text-[#221302] bg-gradient-to-br from-spark via-flame to-ember hover:from-spark hover:via-flame hover:to-ember" %}
 {% set btnline = "btn btn-ghost h-auto min-h-0 rounded-full px-6 py-[.9rem] font-smono text-[.82rem] font-bold tracking-[.05em] text-ink border border-ink/15 bg-ink/[0.03] hover:border-flame hover:text-spark hover:bg-ink/[0.03]" %}
-{% set rowlabel = "sticky left-0 z-[2] bg-night w-[150px] min-w-[150px] px-4 py-2.5 text-left font-smono text-[.75rem] font-medium text-ink-2 border-r border-ink/[0.07]" %}
+{% set rowlabel = "sticky left-0 z-[2] bg-night w-[150px] min-w-[150px] px-4 py-2.5 text-left font-smono text-[.75rem] font-normal text-ink-2 border-r border-ink/[0.07]" %}
 {% set stickyBonfire = "sticky left-[150px] z-[3] bg-[color-mix(in_srgb,var(--color-flame)_12%,var(--color-night))]" %}
 {% set stickyBonfireCell = "sticky left-[150px] z-[1] bg-[color-mix(in_srgb,var(--color-flame)_9%,var(--color-night))]" %}
 {# Switch to "logos" to restore the original platform-logo headers. #}
@@ -136,8 +136,8 @@ description: "How Bonfire compares to community SaaS (Circle, Mighty Networks, S
     <div class="max-w-[1140px] mx-auto px-7">
       <p class="mb-[26px] font-smono text-[.75rem] tracking-[.08em] text-ink-3"><a class="hover:text-spark" href="/">Bonfire</a><span class="mx-2">/</span>Compare</p>
       <p class="{{ eyebrow }}"><i class="w-[9px] h-[9px] flex-none bg-[var(--acc)] [clip-path:polygon(50%_0,100%_50%,50%_100%,0_50%)]" aria-hidden="true"></i>How Bonfire compares</p>
-      <h1 class="mt-[22px] font-disp font-semibold text-[clamp(2.1rem,5vw,3.7rem)] leading-[1.05] tracking-[-.02em] text-balance max-w-[20ch] [font-variation-settings:'opsz'_96]">Give your community <span class="fire-text">a world of its own.</span></h1>
-      <p class="mt-[42px] text-[1.08rem] text-ink-2 max-w-[58ch] [&_b]:text-ink [&_b]:font-semibold">Most community tools are a room you rent inside someone else's building: you pay per member, live on their domain, and leave with only what they let you export. Bonfire is <b>open source, self-hostable and federated</b>: a space that's yours, connected to the whole open social web. Here's how they compare.</p>
+      <h1 class="mt-[22px] font-disp font-bold text-[clamp(2.1rem,5vw,3.7rem)] leading-[1.05] tracking-[-.02em] text-balance max-w-[20ch] [font-variation-settings:'opsz'_96]">Give your community <span class="fire-text">a world of its own.</span></h1>
+      <p class="mt-[42px] text-[1.08rem] text-ink-2 max-w-[58ch] [&_b]:text-ink [&_b]:font-bold">Most community tools are a room you rent inside someone else's building: you pay per member, live on their domain, and leave with only what they let you export. Bonfire is <b>open source, self-hostable and federated</b>: a space that's yours, connected to the whole open social web. Here's how they compare.</p>
     </div>
     </header>
 
@@ -171,12 +171,12 @@ description: "How Bonfire compares to community SaaS (Circle, Mighty Networks, S
                 {%- if platformHeaderStyle == "names" and r.bonfire -%}
                   <img src="{{ r.logoImg }}" alt="{{ r.name }}" class="h-6 mx-auto object-contain" loading="lazy">
                 {%- elif platformHeaderStyle == "names" -%}
-                  <span class="block max-w-[15ch] mx-auto font-disp font-[620] text-[.75rem] leading-[1.15] text-balance {{ 'text-flame' if r.bonfire else 'text-ink' }}">{{ r.name }}</span>
+                  <span class="block max-w-[15ch] mx-auto font-disp font-bold text-[.75rem] leading-[1.15] text-balance {{ 'text-flame' if r.bonfire else 'text-ink' }}">{{ r.name }}</span>
                 {%- elif r.logoImg %}<img src="{{ r.logoImg }}" alt="{{ r.name }}" class="h-6 mx-auto object-contain" loading="lazy">
                 {%- elif r.logo %}<span class="{{ r.logo }} text-[20px] {{ 'text-flame' if r.bonfire else 'text-ink-2' }}" aria-hidden="true"></span><span class="sr-only">{{ r.name }}</span>
                 {%- elif r.logoChip %}<span class="inline-flex items-center justify-center bg-[#e9e4d6] rounded-[4px] p-[3px] mx-auto"><img src="{{ r.logoChip }}" alt="{{ r.name }}" class="h-[22px] w-[22px] object-contain grayscale" loading="lazy"></span><span class="sr-only">{{ r.name }}</span>
                 {%- elif r.dom %}<span class="inline-flex items-center justify-center bg-[#e9e4d6] rounded-[4px] p-[3px] mx-auto"><img src="{{ r.dom | logo }}" alt="{{ r.name }}" class="h-[22px] w-[22px] object-contain" loading="lazy"></span><span class="sr-only">{{ r.name }}</span>
-                {%- else %}<span class="font-disp font-[620] text-[.76rem] leading-[1.12] block {{ 'text-flame' if r.bonfire else 'text-ink' }}">{{ r.name }}</span>{% endif -%}
+                {%- else %}<span class="font-disp font-bold text-[.76rem] leading-[1.12] block {{ 'text-flame' if r.bonfire else 'text-ink' }}">{{ r.name }}</span>{% endif -%}
               </th>
               {%- endfor %}{%- endfor %}
             </tr>
@@ -229,11 +229,11 @@ description: "How Bonfire compares to community SaaS (Circle, Mighty Networks, S
       <div class="grid grid-cols-1 min-[821px]:grid-cols-3 gap-4 mt-9">
         <div class="{{ cell }}">
           <h3 class="{{ cellh }}">Open-source forums come closest</h3>
-          <p class="{{ cellp }}">Discourse (with an ActivityPub plugin) and NodeBB (natively) even federate, and they're self-hostable and truly yours. A forum is a wonderful thing, but it's built around threads and categories. Bonfire brings that same ownership to a fuller shape: <b class="text-ink font-semibold">groups, circles, events, and decisions your community makes together</b>.</p>
+          <p class="{{ cellp }}">Discourse (with an ActivityPub plugin) and NodeBB (natively) even federate, and they're self-hostable and truly yours. A forum is a wonderful thing, but it's built around threads and categories. Bonfire brings that same ownership to a fuller shape: <b class="text-ink font-bold">groups, circles, events, and decisions your community makes together</b>.</p>
         </div>
         <div class="{{ cell }}">
           <h3 class="{{ cellh }}">Federation is a work in progress, ours included</h3>
-          <p class="{{ cellp }}">Bonfire's social layer federates across the fediverse today; <b class="text-ink font-semibold">group federation is still being built</b>, in the open with the <a href="https://github.com/swicg/groups/issues" target="_blank" rel="noopener noreferrer">W3C task force</a>. ATmosphere tools like Acorn and Roundabout hit the same wall, as ATproto has no cross-server group primitive yet.</p>
+          <p class="{{ cellp }}">Bonfire's social layer federates across the fediverse today; <b class="text-ink font-bold">group federation is still being built</b>, in the open with the <a href="https://github.com/swicg/groups/issues" target="_blank" rel="noopener noreferrer">W3C task force</a>. ATmosphere tools like Acorn and Roundabout hit the same wall, as ATproto has no cross-server group primitive yet.</p>
         </div>
         <div class="{{ cell }}">
           <h3 class="{{ cellh }}">The SaaS trade is convenience for control</h3>
@@ -246,7 +246,7 @@ description: "How Bonfire compares to community SaaS (Circle, Mighty Networks, S
     {# ---------- cta ---------- #}
     <section class="text-center py-[clamp(56px,7vw,90px)] border-t border-ink/[0.07]" style="--acc:var(--color-flame)">
     <div class="max-w-[1140px] mx-auto px-7">
-      <h2 class="mx-auto max-w-[20ch] font-disp font-[560] text-[clamp(2rem,4.6vw,3.4rem)] leading-[1.05] text-balance [font-variation-settings:'opsz'_96]">A community that's <span class="fire-text">actually yours.</span></h2>
+      <h2 class="mx-auto max-w-[20ch] font-disp font-bold text-[clamp(2rem,4.6vw,3.4rem)] leading-[1.05] text-balance [font-variation-settings:'opsz'_96]">A community that's <span class="fire-text">actually yours.</span></h2>
       <div class="flex flex-wrap justify-center gap-3.5 mt-9">
         <a class="{{ btnfire }}" href="/start">Get started</a>
         <a class="{{ btnline }}" href="https://campground.bonfire.cafe" target="_blank" rel="noopener noreferrer">Wander the demo</a>

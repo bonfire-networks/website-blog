@@ -32,18 +32,18 @@ permalink: "app/{{apps.flavour}}/"
     <div class="rounded-lg bg-base-content/10 p-4 gap-3 flex flex-col ">
 
       <div class="gap-2 flex flex-col divide divide-y divide-base-300">
-        <div style="padding-bottom: 16px" class="flex justify-between items-center text-sm"><span class="font-light">Version</span> <span class="badge badge-info">{{apps.status}}</span></div>
+        <div style="padding-bottom: 16px" class="flex justify-between items-center text-sm"><span class="font-normal">Version</span> <span class="badge badge-info">{{apps.status}}</span></div>
          {% if apps.website != "" %}
-          <div style="padding-bottom: 16px" class="pt-2 flex justify-between items-center text-sm"><span class="font-light">Website</span>  <a class="font-bold underline" href="{{apps.website}}">{{apps.website}}</a></div>
+          <div style="padding-bottom: 16px" class="pt-2 flex justify-between items-center text-sm"><span class="font-normal">Website</span>  <a class="font-bold underline" href="{{apps.website}}">{{apps.website}}</a></div>
         {% endif %}
          {% if apps.sandbox != "" %}
-          <div style="padding-bottom: 16px" class="pt-2 flex justify-between items-center text-sm"><span class="font-light">Demo</span>  <a class="font-bold underline" href="{{apps.sandbox}}">{{apps.sandbox}}</a></div>
+          <div style="padding-bottom: 16px" class="pt-2 flex justify-between items-center text-sm"><span class="font-normal">Demo</span>  <a class="font-bold underline" href="{{apps.sandbox}}">{{apps.sandbox}}</a></div>
         {% endif %}
         
-        <div style="padding-bottom: 16px" class="pt-2 flex justify-between items-center text-sm"><span class="font-light">License</span> <span class="font-bold">{{apps.license}}</span></div>
-        <div style="padding-bottom: 16px" class="pt-2 flex justify-between items-center text-sm"><span class="font-light">Code Repository</span> <a class="font-bold underline" href="{{apps.repository}}">{{apps.repo_name}}</a></div>
+        <div style="padding-bottom: 16px" class="pt-2 flex justify-between items-center text-sm"><span class="font-normal">License</span> <span class="font-bold">{{apps.license}}</span></div>
+        <div style="padding-bottom: 16px" class="pt-2 flex justify-between items-center text-sm"><span class="font-normal">Code Repository</span> <a class="font-bold underline" href="{{apps.repository}}">{{apps.repo_name}}</a></div>
         {% if apps.release != null %}
-        <div class="pt-2 flex justify-between items-center text-sm"><span class="font-light">Latest Release</span> <a class="font-bold underline" href="{{apps.release}}">{{apps.name}}</a></div>
+        <div class="pt-2 flex justify-between items-center text-sm"><span class="font-normal">Latest Release</span> <a class="font-bold underline" href="{{apps.release}}">{{apps.name}}</a></div>
         {% endif %}
       </div>
     </div>
@@ -51,11 +51,11 @@ permalink: "app/{{apps.flavour}}/"
     <div class="rounded-lg bg-base-content/10 p-4 gap-3 flex flex-col">
       <div class="gap-2 flex flex-col divide divide-y divide-base-200">
         <div style="padding-bottom: 16px" class="flex justify-between items-center text-sm">
-          <span class="font-light">Maintaned by</span>  
+          <span class="font-normal">Maintaned by</span>  
           <div class="flex items-center gap-3">
             {% for item in apps.developed_by %}
               <a href="{{item.link}}" target="_blank">
-                <span class="font-semibold link">
+                <span class="font-bold link">
                   {{item.name}}
                 </span>
               </a>
@@ -70,11 +70,11 @@ permalink: "app/{{apps.flavour}}/"
 
         {% if apps.communities.length > 0 %}
         <div style="padding-bottom: 16px" class="pt-2 flex flex-col text-sm">
-          <span class="font-light">Communities involved</span>  
+          <span class="font-normal">Communities involved</span>  
           <div class="flex items-center mt-2 flex-wrap gap-2">
              {% for item in apps.communities %}
               <a href="{{item.link}}" class="btn btn-sm btn-outline rounded-full border-base-content/30" target="_blank">
-                <span class="font-medium">
+                <span class="font-normal">
                   {{item.name}}
                 </span>
               </a>
@@ -89,11 +89,11 @@ permalink: "app/{{apps.flavour}}/"
         {% endif %}
 
         <div class="pt-2 flex justify-between items-center text-sm">
-          <span class="font-light">Supported by</span>  
+          <span class="font-normal">Supported by</span>  
           <div class="flex items-center gap-3">
              {% for item in apps.supported_by %}
               <a href="{{item.link}}" target="_blank">
-                <span class="font-semibold link">
+                <span class="font-bold link">
                 {{item.name}}
               </span></a>
               {% endfor %}
@@ -109,7 +109,7 @@ permalink: "app/{{apps.flavour}}/"
 
 
         <div class="rounded-lg bg-base-content/10 p-4 gap-3 flex flex-col">
-          <span class="font-semibold text-lg">Extensions included</span>  
+          <span class="font-bold text-lg">Extensions included</span>  
           <div class="flex flex-wrap items-center gap-2 ">
 
              {% for item in apps.extensions %}
@@ -124,7 +124,7 @@ permalink: "app/{{apps.flavour}}/"
 
 {% if apps.translations %}
         <div class="rounded-lg bg-base-content/10 p-4 gap-3 flex flex-col">
-          <span class="font-semibold text-lg">Translations</span>  
+          <span class="font-bold text-lg">Translations</span>  
         
           <div class="flex flex-wrap items-center gap-2">
              {% for item in apps.translations %}

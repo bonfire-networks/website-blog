@@ -42,7 +42,7 @@ eleventyComputed:
 <div class="my-12 max-w-screen-lg mx-auto grid grid-cols-12 gap-8 px-4 lg:px-0">
 
   <div class="lg:col-span-8 order-last lg:order-first col-span-12"
-    <h2 class="font-semibold text-xl h-8 flex items-center">Overview</h2>
+    <h2 class="font-bold text-xl h-8 flex items-center">Overview</h2>
 
     <div class="border-base-content/30 rounded-lg border p-4 mt-8  prose max-w-full">
       <div class="uppercase tracking-widest mb-6">Readme</div>
@@ -65,11 +65,11 @@ eleventyComputed:
     <div class="bg-base-content/5 mt-4 rounded-lg p-3">
       <div class="uppercase text-xs tracking-widest mb-6">Details</div>
         <div class="gap-2 flex flex-col divide divide-y divide-base-content/30">
-          {# <div class="pt-2 flex justify-between items-center text-sm"><span class="font-light">Version</span> <span class="badge badge-info">Beta</span></div> #}
-          <div class="pt-2 flex justify-between items-center text-sm"><span class="font-light">Updated</span> <span class="font-bold">{{extension.updated_at | readableDate}}</span></div>
-          <div class="pt-2 flex justify-between items-center text-sm"><span class="font-light">License</span> <span class="font-bold">{{extension.license.key}}</span></div>
-            {# <div class="pt-2 flex justify-between items-center text-sm"><span class="font-light">Code Repository</span> <a class="font-bold underline" href="https://github.com/bonfire-networks/bonfire-app/tree/main/flavours/classic">bonfire-app/flavours/classic</a></div> #}
-          {# <div class="pt-2 flex justify-between items-center text-sm"><span class="font-light">Maintainer</span> <a class="font-semibold flex gap-2 items-center" href="{{extension.owner.html_url}}"><img class="w-7 h-7 rounded-full" src="{{extension.owner.avatar_url}}" />{{extension.owner.login}}</a></div> #}
+          {# <div class="pt-2 flex justify-between items-center text-sm"><span class="font-normal">Version</span> <span class="badge badge-info">Beta</span></div> #}
+          <div class="pt-2 flex justify-between items-center text-sm"><span class="font-normal">Updated</span> <span class="font-bold">{{extension.updated_at | readableDate}}</span></div>
+          <div class="pt-2 flex justify-between items-center text-sm"><span class="font-normal">License</span> <span class="font-bold">{{extension.license.key}}</span></div>
+            {# <div class="pt-2 flex justify-between items-center text-sm"><span class="font-normal">Code Repository</span> <a class="font-bold underline" href="https://github.com/bonfire-networks/bonfire-app/tree/main/flavours/classic">bonfire-app/flavours/classic</a></div> #}
+          {# <div class="pt-2 flex justify-between items-center text-sm"><span class="font-normal">Maintainer</span> <a class="font-bold flex gap-2 items-center" href="{{extension.owner.html_url}}"><img class="w-7 h-7 rounded-full" src="{{extension.owner.avatar_url}}" />{{extension.owner.login}}</a></div> #}
         </div>
     </div>
     {# <div class="bg-base-content/5 rounded-lg p-3">
@@ -95,17 +95,17 @@ eleventyComputed:
 {# <div class="border-t border-blueGray-600 mt-12 py-5 sm:p-0">
   <dl class="sm:divide-y sm:divide-blueGray-600">
     <div class="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4">
-      <dt class="text-sm font-medium text-blueGray-400">
+      <dt class="text-sm font-normal text-blueGray-400">
         License
       </dt>
       <dd class="mt-1 text-sm text-blueGray-200 sm:mt-0 sm:col-span-2">
-        <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-sm font-medium bg-green-100 text-green-800">
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-sm font-normal bg-green-100 text-green-800">
           {{extensions.license}}
         </span>
       </dd>
     </div>
     <div class="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4">
-      <dt class="text-sm font-medium text-blueGray-400">
+      <dt class="text-sm font-normal text-blueGray-400">
         Documentation
       </dt>
       <dd class="mt-1 text-sm text-blueGray-200 sm:mt-0 sm:col-span-2">
@@ -114,7 +114,7 @@ eleventyComputed:
       </dd>
     </div>
     <div class="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4">
-      <dt class="text-sm font-medium text-blueGray-400">
+      <dt class="text-sm font-normal text-blueGray-400">
         Repository
       </dt>
       <dd class="mt-1 text-sm text-blueGray-200 sm:mt-0 sm:col-span-2">
@@ -122,7 +122,7 @@ eleventyComputed:
       </dd>
     </div>
     <div class="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4">
-      <dt class="text-sm font-medium text-blueGray-400">
+      <dt class="text-sm font-normal text-blueGray-400">
         Used in
       </dt>
       <dd class="mt-1 text-sm text-blueGray-200 sm:mt-0 sm:col-span-2">
@@ -133,13 +133,13 @@ eleventyComputed:
     </div>
     
     <div class="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4">
-      <dt class="text-sm font-medium text-blueGray-400">
+      <dt class="text-sm font-normal text-blueGray-400">
         Developed by
       </dt>
       <dd class="mt-1 text-sm text-blueGray-200 sm:mt-0 sm:col-span-2 space-x-2">
         {% for item in extensions.developed_by %}
           <a href="{{item.link}}" target="_blank">
-            <span class="inline-flex items-center px-3 py-0.5 rounded-full text-sm font-medium bg-blue-100 text-blue-800">
+            <span class="inline-flex items-center px-3 py-0.5 rounded-full text-sm font-normal bg-blue-100 text-blue-800">
               {{item.name}}
             </span>
           </a>

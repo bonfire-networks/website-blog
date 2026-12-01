@@ -14,7 +14,7 @@ robots: noindex, nofollow
     <header class="mx-auto max-w-[700px] text-center">
       <span class="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-leaf/30 bg-leaf/10 text-2xl text-leaf shadow-[0_0_32px_-12px_rgba(129,184,120,.8)]" aria-hidden="true">✓</span>
       <p class="mt-6 font-smono text-[.75rem] font-bold tracking-[.04em] text-leaf">PAYMENT RECEIVED</p>
-      <h1 id="thanks-title" class="mt-4 text-balance font-disp text-[clamp(2.8rem,8vw,5.6rem)] font-semibold leading-[.92] tracking-[-.055em]">Thank you for supporting Rocco’s art.</h1>
+      <h1 id="thanks-title" class="mt-4 text-balance font-disp text-[clamp(2.8rem,8vw,5.6rem)] font-bold leading-[.92] tracking-[-.055em]">Thank you for supporting Rocco’s art.</h1>
       {% if shop.testMode %}
         <p class="mx-auto mt-6 max-w-[54ch] text-[1.02rem] leading-7 text-corn-2">This was a Stripe test payment. No card was charged, no order will be shipped, and no real receipt will be sent.</p>
       {% else %}
@@ -37,10 +37,10 @@ robots: noindex, nofollow
         </div>
         <div class="mt-5 flex items-start justify-between gap-5">
           <div>
-            <p class="font-disp text-xl font-semibold leading-tight">{{ shop.product.name }}</p>
+            <p class="font-disp text-xl font-bold leading-tight">{{ shop.product.name }}</p>
             <p class="mt-1 text-sm leading-6 text-ink-3">By <a href="{{ shop.product.artistUrl }}" target="_blank" rel="noopener noreferrer" class="text-ink underline decoration-ink/30 underline-offset-4 transition-colors hover:text-spark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-spark">{{ shop.product.artist }}</a><br>{{ shop.product.dimensions }} · signed and numbered · edition of {{ shop.product.editionSize }}</p>
           </div>
-          <p class="font-disp text-2xl font-semibold tabular-nums">€{{ shop.product.price }}</p>
+          <p class="font-disp text-2xl font-bold tabular-nums">€{{ shop.product.price }}</p>
         </div>
         <div class="mt-5 flex items-center justify-between border-t border-ink/[0.08] pt-4 text-sm">
           <span class="text-ink-3">Payment</span>
@@ -50,26 +50,26 @@ robots: noindex, nofollow
 
       <section class="rounded-2xl border border-ink/10 bg-night-2/45 p-6 sm:p-8" aria-labelledby="next-title">
         <p class="font-smono text-[.75rem] font-bold tracking-[.04em] text-spark">WHAT HAPPENS NEXT</p>
-        <h2 id="next-title" class="mt-3 text-balance font-disp text-[clamp(2rem,5vw,3rem)] font-semibold leading-none tracking-[-.04em]">From checkout to your wall.</h2>
+        <h2 id="next-title" class="mt-3 text-balance font-disp text-[clamp(2rem,5vw,3rem)] font-bold leading-none tracking-[-.04em]">From checkout to your wall.</h2>
         <ol class="mt-8 space-y-6">
           <li class="grid grid-cols-[2rem_1fr] gap-4">
             <span class="flex h-8 w-8 items-center justify-center rounded-full border border-leaf/30 bg-leaf/10 font-smono text-[.75rem] font-bold text-leaf">1</span>
             <div>
-              <h3 class="font-disp text-lg font-semibold">Confirmation</h3>
+              <h3 class="font-disp text-lg font-bold">Confirmation</h3>
               <p class="mt-1 max-w-[48ch] text-sm leading-6 text-ink-3">{{ 'The sandbox payment is recorded in Stripe test mode.' if shop.testMode else 'Stripe emails your payment receipt to the checkout address.' }}</p>
             </div>
           </li>
           <li class="grid grid-cols-[2rem_1fr] gap-4">
             <span class="flex h-8 w-8 items-center justify-center rounded-full border border-corn/30 bg-corn/10 font-smono text-[.75rem] font-bold text-corn-2">2</span>
             <div>
-              <h3 class="font-disp text-lg font-semibold">Packing</h3>
+              <h3 class="font-disp text-lg font-bold">Packing</h3>
               <p class="mt-1 max-w-[48ch] text-sm leading-6 text-ink-3">{{ 'No print is packed for test orders.' if shop.testMode else 'We pack the signed and numbered print in a protective tube using the delivery address supplied at checkout.' }}</p>
             </div>
           </li>
           <li class="grid grid-cols-[2rem_1fr] gap-4">
             <span class="flex h-8 w-8 items-center justify-center rounded-full border border-flame/30 bg-flame/10 font-smono text-[.75rem] font-bold text-spark">3</span>
             <div>
-              <h3 class="font-disp text-lg font-semibold">Shipping update</h3>
+              <h3 class="font-disp text-lg font-bold">Shipping update</h3>
               <p class="mt-1 max-w-[48ch] text-sm leading-6 text-ink-3">{{ 'Run a live-mode order when you are ready to test fulfilment.' if shop.testMode else 'We’ll contact you at the same email address when your screen print is ready to travel within the continental EU or the UK.' }}</p>
             </div>
           </li>

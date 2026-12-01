@@ -145,10 +145,10 @@ image: /img/osn22.png
 
 {# shared class strings, from features.njk / vs-mastodon.njk #}
 {% set eyebrow = "flex items-center gap-3 font-smono text-[.75rem] font-bold tracking-normal text-[var(--acc)]" %}
-{% set display = "mt-[22px] font-disp font-[560] text-[clamp(1.9rem,4vw,3rem)] leading-[1.06] text-balance [font-variation-settings:'opsz'_96]" %}
+{% set display = "mt-[22px] font-disp font-bold text-[clamp(1.9rem,4vw,3rem)] leading-[1.06] text-balance [font-variation-settings:'opsz'_96]" %}
 {% set cell = "group card rounded-xl border border-ink/15 bg-night-2 px-[26px] py-7 hover:border-[color-mix(in_srgb,var(--acc)_40%,transparent)]" %}
 {% set ic = "w-[42px] h-[42px] rounded-[11px] flex items-center justify-center text-[22px] text-[var(--acc)] bg-[color-mix(in_srgb,var(--acc)_7%,transparent)] border border-[color-mix(in_srgb,var(--acc)_24%,transparent)] transition-[translate,background-color] duration-200 ease-[cubic-bezier(.23,1,.32,1)] group-hover:-translate-y-0.5 group-hover:bg-[color-mix(in_srgb,var(--acc)_13%,transparent)]" %}
-{% set cellh = "font-disp font-[620] text-[1.16rem] mt-[15px] mb-[7px]" %}
+{% set cellh = "font-disp font-bold text-[1.16rem] mt-[15px] mb-[7px]" %}
 {% set cellp = "text-ink-2 text-[.94rem]" %}
 {% set soon = "badge h-auto shrink-0 rounded-full bg-transparent border-ink/15 px-2.5 py-[3px] font-smono text-[.75rem] tracking-[.04em] uppercase text-ink-3" %}
 {% set more = "inline-flex items-center gap-[9px] mt-[30px] pb-[3px] font-smono text-[.8rem] tracking-[.05em] text-spark border-b border-spark/35 hover:border-spark" %}
@@ -205,9 +205,9 @@ image: /img/osn22.png
     {# ---------- hero ---------- #}
     <header class="pt-10 pb-[clamp(40px,5vw,60px)]">
     <div class="max-w-[1140px] mx-auto px-7">
-      <h1 class="mt-[22px] font-disp font-semibold text-[clamp(2.1rem,5vw,3.7rem)] leading-[1.05] tracking-[-.02em] text-balance max-w-[20ch] [font-variation-settings:'opsz'_96]">Open science infrastructure, shaped by the communities who rely on it.</h1>
+      <h1 class="mt-[22px] font-disp font-bold text-[clamp(2.1rem,5vw,3.7rem)] leading-[1.05] tracking-[-.02em] text-balance max-w-[20ch] [font-variation-settings:'opsz'_96]">Open science infrastructure, shaped by the communities who rely on it.</h1>
 
-      <p class="mt-[36px] text-[1.08rem] text-ink-2 max-w-[62ch] [&_b]:text-ink [&_b]:font-semibold">Bonfire partners with universities, scholarly networks and science communicators who <b>run spaces</b> of their own, <b>co-design around real practice</b>, and <b>research how communities actually work</b>, such as experimenting with new forms of governance and open knowledge exchange.</p>
+      <p class="mt-[36px] text-[1.08rem] text-ink-2 max-w-[62ch] [&_b]:text-ink [&_b]:font-bold">Bonfire partners with universities, scholarly networks and science communicators who <b>run spaces</b> of their own, <b>co-design around real practice</b>, and <b>research how communities actually work</b>, such as experimenting with new forms of governance and open knowledge exchange.</p>
 
       <p class="mt-5 text-[1.08rem] text-ink-2 max-w-[62ch]">Our collaborations span living labs at Warwick, governance research with Princeton HCI and design experiments with the Prosocial Design Network, and together they shape the <a class="text-spark hover:underline" href="https://openscience.network" target="_blank" rel="noopener noreferrer">Open Science Network</a>, a scholarly edition of Bonfire. The code, design patterns and methods we develop return to the commons, openly licensed.</p>
 
@@ -226,14 +226,14 @@ image: /img/osn22.png
          falls back to its name set in type. ---------- #}
     <section id="who" class="py-[clamp(30px,4vw,44px)] border-t border-ink/[0.07] scroll-mt-[70px]">
     <div class="max-w-[1140px] mx-auto px-7">
-      <h2 class="font-disp font-[560] text-[clamp(1.55rem,2.5vw,2.15rem)] leading-[1.1] tracking-[-.02em] text-ink text-balance [font-variation-settings:'opsz'_72]">Who is running, building, or studying it</h2>
+      <h2 class="font-disp font-bold text-[clamp(1.55rem,2.5vw,2.15rem)] leading-[1.1] tracking-[-.02em] text-ink text-balance [font-variation-settings:'opsz'_72]">Who is running, building, or studying it</h2>
       {# <ul class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px mt-8 overflow-hidden rounded-xl border border-ink/[0.09] bg-ink/[0.09]">
         {%- for p in partners %}
         <li class="flex bg-night-2">
           {% set src = p.img or (p.remoteImg | inlineImage) or (p.dom | logo) %}
           <a class="group/logo flex min-h-[96px] w-full items-center justify-start gap-4 px-6 py-5 transition-colors duration-200 hover:bg-ink/[0.035] focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-spark min-[521px]:min-h-[132px] min-[521px]:justify-center min-[521px]:px-7 lg:min-h-[150px]" href="{{ p.url or '#who' }}"{% if p.url %} target="_blank" rel="noopener noreferrer"{% endif %}>
             {%- if src %}<img class="h-12 w-12 shrink-0 object-contain opacity-65 grayscale transition-[opacity,filter] duration-200 group-hover/logo:opacity-100 group-hover/logo:grayscale-0" src="{{ src }}" alt="" loading="lazy">{% endif -%}
-            <span class="font-disp font-[620] text-[1.02rem] leading-[1.2] text-ink-2 transition-colors duration-200 group-hover/logo:text-ink">{{ p.name }}</span>
+            <span class="font-disp font-bold text-[1.02rem] leading-[1.2] text-ink-2 transition-colors duration-200 group-hover/logo:text-ink">{{ p.name }}</span>
           </a>
         </li>
         {%- endfor %}
@@ -250,7 +250,7 @@ image: /img/osn22.png
               {% if src %}
               <img class="object-contain opacity-75 grayscale transition-[opacity,filter] duration-200 group-hover:opacity-100 group-hover:grayscale-0" src="{{ src }}" alt="" loading="lazy">
               {% else %}
-              <span class="participant-card__fallback flex items-center justify-center bg-ink/[0.06] font-disp text-4xl font-semibold text-ink-2">{{ p.name | first }}</span>
+              <span class="participant-card__fallback flex items-center justify-center bg-ink/[0.06] font-disp text-4xl font-bold text-ink-2">{{ p.name | first }}</span>
               {% endif %}
             </a>
             <div class="flex min-w-0 flex-1 flex-col justify-center px-6 py-7 md:px-9 md:py-6">
@@ -327,13 +327,13 @@ image: /img/osn22.png
         </div>
 
         <nav class="border-y border-ink/15 divide-y divide-ink/15" aria-label="Explore the Open Science Network">
-          <a class="group flex min-h-16 items-center justify-between gap-5 py-5 font-disp font-[620] text-[1.08rem] text-ink-2 transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-spark" href="https://openscience.network" target="_blank" rel="noopener noreferrer">
+          <a class="group flex min-h-16 items-center justify-between gap-5 py-5 font-disp font-bold text-[1.08rem] text-ink-2 transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-spark" href="https://openscience.network" target="_blank" rel="noopener noreferrer">
             <span>Visit openscience.network</span><span class="text-spark transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">↗</span>
           </a>
-          <a class="group flex min-h-16 items-center justify-between gap-5 py-5 font-disp font-[620] text-[1.08rem] text-ink-2 transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-spark" href="https://sandbox.openscience.network" target="_blank" rel="noopener noreferrer">
+          <a class="group flex min-h-16 items-center justify-between gap-5 py-5 font-disp font-bold text-[1.08rem] text-ink-2 transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-spark" href="https://sandbox.openscience.network" target="_blank" rel="noopener noreferrer">
             <span>Try the sandbox</span><span class="text-spark transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">↗</span>
           </a>
-          {# <a class="group flex min-h-16 items-center justify-between gap-5 py-5 font-disp font-[620] text-[1.08rem] text-ink-2 transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-spark" href="/oscars">
+          {# <a class="group flex min-h-16 items-center justify-between gap-5 py-5 font-disp font-bold text-[1.08rem] text-ink-2 transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-spark" href="/oscars">
             <span>Read the OSCARS proposal</span><span class="text-spark transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
           </a>#}
         </nav>
@@ -392,7 +392,7 @@ image: /img/osn22.png
             {%- set face = v.avatar | inlineImage %}
             {% if face %}<a class="shrink-0" href="{{ v.url }}"{% if '//' in v.url %} target="_blank" rel="noopener noreferrer"{% endif %} tabindex="-1" aria-hidden="true"><img class="h-11 w-11 rounded-full object-cover border border-ink/15 transition-opacity duration-200 hover:opacity-80" src="{{ face }}" alt="" loading="lazy"></a>{% endif %}
             <span class="min-w-0">
-              <a class="font-disp font-[620] text-[1.02rem] text-ink hover:text-spark" href="{{ v.url }}"{% if '//' in v.url %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ v.who }} <span class="text-ink-2 text-[.8em]" aria-hidden="true">↗</span></a>
+              <a class="font-disp font-bold text-[1.02rem] text-ink hover:text-spark" href="{{ v.url }}"{% if '//' in v.url %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ v.who }} <span class="text-ink-2 text-[.8em]" aria-hidden="true">↗</span></a>
               <span class="block mt-0.5 text-[.86rem] leading-snug text-ink-2">{{ v.where }}</span>
             </span>
           </figcaption>
@@ -414,7 +414,7 @@ image: /img/osn22.png
         {%- for w in writing %}
         <div class="{{ cell }}">
           <h3 class="{{ cellh }} !mt-0 !mb-2"><a class="hover:text-spark" href="{{ w.url }}"{% if '//' in w.url %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ w.title }}</a></h3>
-          <p class="text-[.86rem] text-ink-2"><b class="font-semibold text-ink">{{ w.who }}</b> · {{ w.venue }} · {{ w.year }}</p>
+          <p class="text-[.86rem] text-ink-2"><b class="font-bold text-ink">{{ w.who }}</b> · {{ w.venue }} · {{ w.year }}</p>
           {% if w.quotes %}<blockquote class="mt-3 border-l-2 border-[var(--acc)] pl-4 flex flex-col gap-2.5">
             {%- for q in w.quotes %}<p class="font-disp text-[1.06rem] leading-[1.4] {{ 'text-ink' if loop.last else 'text-ink-2' }}">“{{ q }}”</p>{%- endfor %}
           </blockquote>{% endif %}
@@ -431,7 +431,7 @@ image: /img/osn22.png
     {# ---------- CTA ---------- #}
     <section class="text-center pt-[clamp(60px,8vw,110px)] pb-[clamp(80px,9vw,140px)] border-t border-ink/[0.07]">
     <div class="max-w-[1140px] mx-auto px-7">
-      <h2 class="mx-auto max-w-[44ch] font-disp font-[560] text-[clamp(2rem,4.6vw,3.4rem)] leading-[1.05] text-balance [font-variation-settings:'opsz'_96]">Every research community deserves <span class="italic font-medium text-flame">a digital lab of its own.</span></h2>
+      <h2 class="mx-auto max-w-[44ch] font-disp font-bold text-[clamp(2rem,4.6vw,3.4rem)] leading-[1.05] text-balance [font-variation-settings:'opsz'_96]">Every research community deserves <span class="italic font-normal text-flame">a digital lab of its own.</span></h2>
       <div class="flex flex-wrap justify-center gap-3.5 mt-[34px]">
         <a class="{{ btnfire }}" href="https://openscience.network" target="_blank" rel="noopener noreferrer">Learn more about the Open Science Network</a>
         <a class="{{ btnline }}" href="https://sandbox.openscience.network" target="_blank" rel="noopener noreferrer">Try the sandbox</a>
