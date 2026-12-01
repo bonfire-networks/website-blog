@@ -24,6 +24,8 @@ We've also added an API for groups, and invite app developers to try it and brin
 
 ## Customise your dashboard
 
+<iframe title="Customize your dashboard - Bonfire 1.1.1" src="https://tube.tchncs.de/videos/embed/8ufXhmhZG3cnJ1yLxeRTmV" allow="fullscreen" sandbox="allow-same-origin allow-scripts allow-popups allow-forms" class="w-full rounded-xl border border-ink/15" style="display: block; aspect-ratio: 16 / 9;"></iframe>
+
 The Bonfire dashboard is now yours to arrange. Click **Customize**, under the sidebar widgets, and the dashboard switches to edit mode: drag widgets to reorder them or move them between the main area and the sidebar, remove the ones you don't need, add others, and adjust each widget's own options. Some widgets, like Spotlight, Groups and Top discussions, can show as a carousel or a list, and you pick which feed the feed widget shows.
 
 **Customize** also has tabs for your theme, font and accent colour (**Look**) and more (in **Habits**), and you see each change on the dashboard as you make it.
