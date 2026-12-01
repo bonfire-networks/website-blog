@@ -40,6 +40,7 @@
     <link rel="preload" as="image" href="{{ preloadImage }}" fetchpriority="high">
     {% endif %}
     
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
     <link
     rel="stylesheet" href="{{ '/css/style_v2.css?v3.6' | url }}">
     {% if '/shop' not in page.url %}<script async defer src="https://buttons.github.io/buttons.js"></script>{% endif %}
@@ -53,12 +54,15 @@
     <script defer data-domain="bonfirenetworks.org" src="https://plausible.bonfire.cafe/js/script.js"></script>
   </head>
   <body data-theme="dark" class="body-theme w-full bg-base-100 antialiased">
+  <a class="skip-link" href="#content">Skip to content</a>
   <div class="drawer">
     <input id="my-drawer-2" type="checkbox" class="drawer-toggle" />
     <div class="drawer-content flex flex-col">
       <!-- Navbar -->
       {% include "v2/header.njk" %}
+      <main id="content">
       {{ content | safe }}
+      </main>
       {% include "footer.njk" %}
     </div>
   </div>

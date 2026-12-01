@@ -7,18 +7,18 @@
    current: '' | 'selfhost' | 'managed' | 'mosaic'
    ============================================================ #}
 {% macro routes(current='', compact=false) %}
-{% set route = "card group rounded-xl border border-ink/15 bg-gradient-to-b from-night-2 to-night px-[26px] py-[26px] gap-2.5 hover:border-[color-mix(in_srgb,var(--acc)_40%,transparent)]" %}
+{% set route = "card group rounded-xl border border-ink/15 bg-night-2 px-[26px] py-[26px] gap-2.5 hover:border-[color-mix(in_srgb,var(--acc)_40%,transparent)]" %}
 {% set cur = "!border-[color-mix(in_srgb,var(--acc)_55%,transparent)] bg-[color-mix(in_srgb,var(--acc)_5%,transparent)]" %}
 {# in full mode the current route is the page you're on — de-emphasise it (this section reads "pick another"); compact keeps the "you're here" highlight #}
 {% set faded = "opacity-45 saturate-[.55] hover:!border-ink/15" %}
-{% set who = "flex items-center gap-[9px] font-smono text-[.66rem] tracking-[.13em] text-[var(--acc)]" %}
+{% set who = "flex items-center gap-[9px] font-smono text-[.75rem] tracking-[.04em] text-[var(--acc)]" %}
 {% set dot = "w-2 h-2 flex-none bg-[var(--acc)] [clip-path:polygon(50%_0,100%_50%,50%_100%,0_50%)]" %}
 {% set head = "font-disp font-[560] text-[1.4rem] leading-[1.12] mt-0.5" %}
 {% set lead = "text-ink-2 text-[.97rem]" %}
-{% set fit = "font-smono text-[.7rem] text-ink-3 tracking-[.03em] border-t border-ink/[0.07] pt-3.5 mt-1.5" %}
-{% set btnfire = "btn h-auto min-h-0 rounded-full border-0 px-5 py-[.8rem] font-smono text-[.78rem] font-bold tracking-[.05em] text-[#221302] bg-gradient-to-br from-spark via-flame to-ember hover:from-spark hover:via-flame hover:to-ember shadow-[0_6px_26px_-8px_rgba(232,145,43,.55)]" %}
+{% set fit = "font-smono text-[.75rem] text-ink-3 tracking-[.03em] border-t border-ink/[0.07] pt-3.5 mt-1.5" %}
+{% set btnfire = "btn h-auto min-h-0 rounded-full border-0 px-5 py-[.8rem] font-smono text-[.78rem] font-bold tracking-[.05em] text-[#221302] bg-gradient-to-br from-spark via-flame to-ember hover:from-spark hover:via-flame hover:to-ember" %}
 {% set btnline = "btn btn-ghost h-auto min-h-0 rounded-full px-5 py-[.8rem] font-smono text-[.78rem] font-bold tracking-[.05em] text-ink border border-ink/15 bg-ink/[0.03] hover:border-flame hover:text-spark hover:bg-ink/[0.03]" %}
-{% set morelink = "mt-auto pt-3.5 font-smono text-[.72rem] tracking-[.05em] text-spark hover:underline" %}
+{% set morelink = "mt-auto pt-3.5 font-smono text-[.75rem] tracking-[.05em] text-spark hover:underline" %}
 
 <style>
   #routes:has(> article:target) > article:not(:target){opacity:.4;filter:saturate(.55);transition:opacity .35s,filter .35s}
@@ -40,7 +40,7 @@
       <li>Docker-based deployment</li>
     </ul>
     <span class="{{ fit }}">◼ good if: you have a server &amp; some sysadmin comfort</span>
-    <p class="mt-2 font-smono text-[.68rem] text-ink-3 leading-[1.5]">New to servers? We run guided <a class="text-spark hover:underline" href="/self-hosting#guided">install parties &amp; 1-on-1 setup</a>.</p>
+    <p class="mt-2 font-smono text-[.75rem] text-ink-3 leading-[1.5]">New to servers? We run guided <a class="text-spark hover:underline" href="/self-hosting#guided">install parties &amp; 1-on-1 setup</a>.</p>
     <div class="flex flex-wrap gap-2.5 mt-auto pt-[18px]">
       {% if current == 'selfhost' %}
       <a class="{{ btnfire }}" href="https://docs.bonfirenetworks.org/setup.html">Hosting guide</a>

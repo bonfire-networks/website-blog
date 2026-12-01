@@ -144,18 +144,18 @@ image: /img/osn22.png
 ] %}
 
 {# shared class strings, from features.njk / vs-mastodon.njk #}
-{% set eyebrow = "flex items-center gap-3 font-smono text-[.72rem] font-bold tracking-[.18em] text-[var(--acc)]" %}
+{% set eyebrow = "flex items-center gap-3 font-smono text-[.75rem] font-bold tracking-normal text-[var(--acc)]" %}
 {% set display = "mt-[22px] font-disp font-[560] text-[clamp(1.9rem,4vw,3rem)] leading-[1.06] text-balance [font-variation-settings:'opsz'_96]" %}
-{% set cell = "group card rounded-xl border border-ink/15 bg-gradient-to-b from-night-2 to-night px-[26px] py-7 hover:border-[color-mix(in_srgb,var(--acc)_40%,transparent)]" %}
-{% set ic = "w-[42px] h-[42px] rounded-[11px] flex items-center justify-center text-[22px] text-[var(--acc)] bg-[color-mix(in_srgb,var(--acc)_7%,transparent)] border border-[color-mix(in_srgb,var(--acc)_24%,transparent)] transition-all duration-[250ms] ease-[cubic-bezier(.22,.8,.3,1)] group-hover:-translate-y-0.5 group-hover:bg-[color-mix(in_srgb,var(--acc)_13%,transparent)]" %}
+{% set cell = "group card rounded-xl border border-ink/15 bg-night-2 px-[26px] py-7 hover:border-[color-mix(in_srgb,var(--acc)_40%,transparent)]" %}
+{% set ic = "w-[42px] h-[42px] rounded-[11px] flex items-center justify-center text-[22px] text-[var(--acc)] bg-[color-mix(in_srgb,var(--acc)_7%,transparent)] border border-[color-mix(in_srgb,var(--acc)_24%,transparent)] transition-[translate,background-color] duration-200 ease-[cubic-bezier(.23,1,.32,1)] group-hover:-translate-y-0.5 group-hover:bg-[color-mix(in_srgb,var(--acc)_13%,transparent)]" %}
 {% set cellh = "font-disp font-[620] text-[1.16rem] mt-[15px] mb-[7px]" %}
 {% set cellp = "text-ink-2 text-[.94rem]" %}
-{% set soon = "badge h-auto shrink-0 rounded-full bg-transparent border-ink/15 px-2.5 py-[3px] font-smono text-[.58rem] tracking-[.1em] uppercase text-ink-3" %}
+{% set soon = "badge h-auto shrink-0 rounded-full bg-transparent border-ink/15 px-2.5 py-[3px] font-smono text-[.75rem] tracking-[.04em] uppercase text-ink-3" %}
 {% set more = "inline-flex items-center gap-[9px] mt-[30px] pb-[3px] font-smono text-[.8rem] tracking-[.05em] text-spark border-b border-spark/35 hover:border-spark" %}
-{% set jump = "font-smono text-[.72rem] tracking-[.06em] text-ink-2 border border-ink/15 rounded-full px-3.5 py-[7px] hover:text-spark hover:border-flame" %}
-{% set cardlink = "inline-flex items-center gap-1.5 pb-[2px] font-smono text-[.72rem] tracking-[.05em] text-spark border-b border-spark/35 hover:border-spark" %}
-{% set sector = "font-smono text-[.64rem] tracking-[.11em] text-ink-3" %}
-{% set btnfire = "btn h-auto min-h-0 rounded-full border-0 px-6 py-[.9rem] font-smono text-[.82rem] font-bold tracking-[.05em] text-[#221302] bg-gradient-to-br from-spark via-flame to-ember hover:from-spark hover:via-flame hover:to-ember shadow-[0_6px_26px_-8px_rgba(232,145,43,.55)]" %}
+{% set jump = "font-smono text-[.75rem] tracking-[.06em] text-ink-2 border border-ink/15 rounded-full px-3.5 py-[7px] hover:text-spark hover:border-flame" %}
+{% set cardlink = "inline-flex items-center gap-1.5 pb-[2px] font-smono text-[.75rem] tracking-[.05em] text-spark border-b border-spark/35 hover:border-spark" %}
+{% set sector = "font-smono text-[.75rem] tracking-[.04em] text-ink-3" %}
+{% set btnfire = "btn h-auto min-h-0 rounded-full border-0 px-6 py-[.9rem] font-smono text-[.82rem] font-bold tracking-[.05em] text-[#221302] bg-gradient-to-br from-spark via-flame to-ember hover:from-spark hover:via-flame hover:to-ember" %}
 {% set btnline = "btn btn-ghost h-auto min-h-0 rounded-full px-6 py-[.9rem] font-smono text-[.82rem] font-bold tracking-[.05em] text-ink border border-ink/15 bg-ink/[0.03] hover:border-flame hover:text-spark hover:bg-ink/[0.03]" %}
 
 <style>
@@ -232,7 +232,7 @@ image: /img/osn22.png
         <li class="flex bg-night-2">
           {% set src = p.img or (p.remoteImg | inlineImage) or (p.dom | logo) %}
           <a class="group/logo flex min-h-[96px] w-full items-center justify-start gap-4 px-6 py-5 transition-colors duration-200 hover:bg-ink/[0.035] focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-spark min-[521px]:min-h-[132px] min-[521px]:justify-center min-[521px]:px-7 lg:min-h-[150px]" href="{{ p.url or '#who' }}"{% if p.url %} target="_blank" rel="noopener noreferrer"{% endif %}>
-            {%- if src %}<img class="h-12 w-12 shrink-0 object-contain opacity-65 grayscale transition-all duration-200 group-hover/logo:opacity-100 group-hover/logo:grayscale-0" src="{{ src }}" alt="" loading="lazy">{% endif -%}
+            {%- if src %}<img class="h-12 w-12 shrink-0 object-contain opacity-65 grayscale transition-[opacity,filter] duration-200 group-hover/logo:opacity-100 group-hover/logo:grayscale-0" src="{{ src }}" alt="" loading="lazy">{% endif -%}
             <span class="font-disp font-[620] text-[1.02rem] leading-[1.2] text-ink-2 transition-colors duration-200 group-hover/logo:text-ink">{{ p.name }}</span>
           </a>
         </li>
@@ -241,14 +241,14 @@ image: /img/osn22.png
       <div class="mt-12">
         <div class="grid grid-cols-1 gap-3.5 mt-5">
       {%- for p in partners %}
-          <article class="participant-card group overflow-hidden rounded-xl border border-ink/15 bg-gradient-to-b from-night-2 to-night transition-colors hover:border-[color-mix(in_srgb,var(--acc)_40%,transparent)]">
+          <article class="participant-card group overflow-hidden rounded-xl border border-ink/15 bg-night-2 transition-colors hover:border-[color-mix(in_srgb,var(--acc)_40%,transparent)]">
             {% set src = p.img or (p.remoteImg | inlineImage) or (p.dom | logo) %}
             {# The logo links to the same place as the card's title. aria-hidden
                plus tabindex=-1 keeps it out of the tab order and off screen
                readers, so the name link above isn't announced twice. #}
             <a class="participant-card__logo block border-b border-ink/10 bg-ink/[0.035] p-6 md:border-b-0 md:border-r" href="{{ p.url or p.link }}"{% if '//' in (p.url or p.link) %} target="_blank" rel="noopener noreferrer"{% endif %} tabindex="-1" aria-hidden="true">
               {% if src %}
-              <img class="object-contain opacity-75 grayscale transition-all duration-200 group-hover:opacity-100 group-hover:grayscale-0" src="{{ src }}" alt="" loading="lazy">
+              <img class="object-contain opacity-75 grayscale transition-[opacity,filter] duration-200 group-hover:opacity-100 group-hover:grayscale-0" src="{{ src }}" alt="" loading="lazy">
               {% else %}
               <span class="participant-card__fallback flex items-center justify-center bg-ink/[0.06] font-disp text-4xl font-semibold text-ink-2">{{ p.name | first }}</span>
               {% endif %}
@@ -348,7 +348,7 @@ image: /img/osn22.png
 
       <blockquote class="mt-9 border-l-2 border-[var(--acc)] pl-[22px] max-w-[52rem]">
         <p class="font-disp font-normal text-[clamp(1.15rem,2.2vw,1.6rem)] leading-[1.28] text-ink">“We're not just piloting a platform, we're piloting the process.”</p>
-        <footer class="mt-3 font-smono text-[.7rem] tracking-[.06em] text-ink-3">Warwick Methods Fellowship · <span class="text-corn-2">A Living Lab for the Federated Research Commons</span></footer>
+        <footer class="mt-3 font-smono text-[.75rem] tracking-[.06em] text-ink-3">Warwick Methods Fellowship · <span class="text-corn-2">A Living Lab for the Federated Research Commons</span></footer>
       </blockquote>
 
       <div class="grid grid-cols-1 min-[821px]:grid-cols-3 gap-3.5 mt-9">
@@ -400,7 +400,7 @@ image: /img/osn22.png
         {%- endfor %}
       </div>
 
-      <p class="mt-8 font-smono text-[.7rem] text-ink-3 max-w-[62ch] leading-[1.7]">Given to the <a class="text-spark hover:underline" href="https://openscience.network" target="_blank" rel="noopener noreferrer">Open Science Network</a>, where there are more of them.</p>
+      <p class="mt-8 font-smono text-[.75rem] text-ink-3 max-w-[62ch] leading-[1.7]">Given to the <a class="text-spark hover:underline" href="https://openscience.network" target="_blank" rel="noopener noreferrer">Open Science Network</a>, where there are more of them.</p>
     </div></section>
 
     {# ---------- writing & talks ---------- #}

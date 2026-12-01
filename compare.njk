@@ -11,14 +11,14 @@ description: "How Bonfire compares to community SaaS (Circle, Mighty Networks, S
    structural claims only, "as of 2026". Not a hit piece — mission-aligned
    projects are treated fairly in the notes below. Cell detail is on hover.
    ============================================================ #}
-{% set eyebrow = "flex items-center gap-3 font-smono text-[.72rem] font-bold tracking-[.18em] uppercase text-[var(--acc)]" %}
+{% set eyebrow = "flex items-center gap-3 font-smono text-[.75rem] font-bold tracking-normal uppercase text-[var(--acc)]" %}
 {% set display = "mt-[22px] font-disp font-[560] text-[clamp(1.9rem,4vw,3rem)] leading-[1.06] text-balance [font-variation-settings:'opsz'_96]" %}
-{% set cell = "card rounded-xl border border-ink/15 bg-gradient-to-b from-night-2 to-night px-[26px] py-7" %}
+{% set cell = "card rounded-xl border border-ink/15 bg-night-2 px-[26px] py-7" %}
 {% set cellh = "font-disp font-[620] text-[1.14rem] mt-1 mb-[7px]" %}
 {% set cellp = "text-ink-2 text-[.94rem]" %}
-{% set btnfire = "btn h-auto min-h-0 rounded-full border-0 px-6 py-[.9rem] font-smono text-[.82rem] font-bold tracking-[.05em] text-[#221302] bg-gradient-to-br from-spark via-flame to-ember hover:from-spark hover:via-flame hover:to-ember shadow-[0_6px_26px_-8px_rgba(232,145,43,.55)]" %}
+{% set btnfire = "btn h-auto min-h-0 rounded-full border-0 px-6 py-[.9rem] font-smono text-[.82rem] font-bold tracking-[.05em] text-[#221302] bg-gradient-to-br from-spark via-flame to-ember hover:from-spark hover:via-flame hover:to-ember" %}
 {% set btnline = "btn btn-ghost h-auto min-h-0 rounded-full px-6 py-[.9rem] font-smono text-[.82rem] font-bold tracking-[.05em] text-ink border border-ink/15 bg-ink/[0.03] hover:border-flame hover:text-spark hover:bg-ink/[0.03]" %}
-{% set rowlabel = "sticky left-0 z-[2] bg-night w-[150px] min-w-[150px] px-4 py-2.5 text-left font-smono text-[.64rem] font-medium text-ink-2 border-r border-ink/[0.07]" %}
+{% set rowlabel = "sticky left-0 z-[2] bg-night w-[150px] min-w-[150px] px-4 py-2.5 text-left font-smono text-[.75rem] font-medium text-ink-2 border-r border-ink/[0.07]" %}
 {% set stickyBonfire = "sticky left-[150px] z-[3] bg-[color-mix(in_srgb,var(--color-flame)_12%,var(--color-night))]" %}
 {% set stickyBonfireCell = "sticky left-[150px] z-[1] bg-[color-mix(in_srgb,var(--color-flame)_9%,var(--color-night))]" %}
 {# Switch to "logos" to restore the original platform-logo headers. #}
@@ -134,7 +134,7 @@ description: "How Bonfire compares to community SaaS (Circle, Mighty Networks, S
     {# ---------- hero ---------- #}
     <header class="pt-10 pb-[clamp(40px,5vw,60px)]" style="--acc:var(--color-flame)">
     <div class="max-w-[1140px] mx-auto px-7">
-      <p class="mb-[26px] font-smono text-[.7rem] tracking-[.08em] text-ink-3"><a class="hover:text-spark" href="/">Bonfire</a><span class="mx-2">/</span>Compare</p>
+      <p class="mb-[26px] font-smono text-[.75rem] tracking-[.08em] text-ink-3"><a class="hover:text-spark" href="/">Bonfire</a><span class="mx-2">/</span>Compare</p>
       <p class="{{ eyebrow }}"><i class="w-[9px] h-[9px] flex-none bg-[var(--acc)] [clip-path:polygon(50%_0,100%_50%,50%_100%,0_50%)]" aria-hidden="true"></i>How Bonfire compares</p>
       <h1 class="mt-[22px] font-disp font-semibold text-[clamp(2.1rem,5vw,3.7rem)] leading-[1.05] tracking-[-.02em] text-balance max-w-[20ch] [font-variation-settings:'opsz'_96]">Give your community <span class="fire-text">a world of its own.</span></h1>
       <p class="mt-[42px] text-[1.08rem] text-ink-2 max-w-[58ch] [&_b]:text-ink [&_b]:font-semibold">Most community tools are a room you rent inside someone else's building: you pay per member, live on their domain, and leave with only what they let you export. Bonfire is <b>open source, self-hostable and federated</b>: a space that's yours, connected to the whole open social web. Here's how they compare.</p>
@@ -147,7 +147,7 @@ description: "How Bonfire compares to community SaaS (Circle, Mighty Networks, S
     <section class="py-[clamp(40px,5vw,64px)] border-t border-ink/[0.07]" style="--acc:var(--color-flame)">
     <div class="max-w-[1140px] mx-auto px-7">
 
-      <div class="flex flex-wrap items-center gap-x-5 gap-y-2 mb-5 font-smono text-[.68rem] text-ink-3">
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-2 mb-5 font-smono text-[.75rem] text-ink-3">
         <span class="inline-flex items-center gap-1.5"><span class="icon-[ph--check-bold] text-leaf" aria-hidden="true"></span> yes</span>
         <span class="inline-flex items-center gap-1.5"><span class="icon-[ph--minus-bold] text-corn-2" aria-hidden="true"></span> partial / limited</span>
         <span class="inline-flex items-center gap-1.5"><span class="icon-[ph--x-bold] text-ink-3/50" aria-hidden="true"></span> no</span>
@@ -161,17 +161,17 @@ description: "How Bonfire compares to community SaaS (Circle, Mighty Networks, S
             <tr>
               <th class="sticky left-0 z-[4] bg-night-2 w-[150px] min-w-[150px]"></th>
               {%- for g in groups %}
-              <th colspan="{{ g.rows | length }}" class="px-2 py-2 text-center font-smono text-[.54rem] font-bold tracking-[.1em] uppercase border-b border-b-ink/[0.07] border-l border-l-ink/20 {{ stickyBonfire if g.rows[0].bonfire else 'bg-night-2 text-ink-3' }} {{ 'text-flame' if g.rows[0].bonfire }}">{{ g.cat }}</th>
+              <th colspan="{{ g.rows | length }}" class="px-2 py-2 text-center font-smono text-[.75rem] font-bold tracking-[.04em] uppercase border-b border-b-ink/[0.07] border-l border-l-ink/20 {{ stickyBonfire if g.rows[0].bonfire else 'bg-night-2 text-ink-3' }} {{ 'text-flame' if g.rows[0].bonfire }}">{{ g.cat }}</th>
               {%- endfor %}
             </tr>
             <tr>
-              <th class="sticky left-0 z-[4] bg-night-2 w-[150px] min-w-[150px] px-4 py-2 border-b border-ink/15 align-bottom font-smono text-[.6rem] font-bold tracking-[.1em] uppercase text-ink-3">Platform</th>
+              <th class="sticky left-0 z-[4] bg-night-2 w-[150px] min-w-[150px] px-4 py-2 border-b border-ink/15 align-bottom font-smono text-[.75rem] font-bold tracking-[.04em] uppercase text-ink-3">Platform</th>
               {%- for g in groups %}{%- for r in g.rows %}
               <th title="{{ r.name }}" style="min-width: {{ '112px' if platformHeaderStyle == 'names' else '80px' }}" class="px-2 py-3 align-bottom text-center border-b border-b-ink/[0.07] {{ 'border-l border-l-ink/20' if loop.first }} {{ stickyBonfire if r.bonfire else 'bg-night-2' }}">
                 {%- if platformHeaderStyle == "names" and r.bonfire -%}
                   <img src="{{ r.logoImg }}" alt="{{ r.name }}" class="h-6 mx-auto object-contain" loading="lazy">
                 {%- elif platformHeaderStyle == "names" -%}
-                  <span class="block max-w-[15ch] mx-auto font-disp font-[620] text-[.74rem] leading-[1.15] text-balance {{ 'text-flame' if r.bonfire else 'text-ink' }}">{{ r.name }}</span>
+                  <span class="block max-w-[15ch] mx-auto font-disp font-[620] text-[.75rem] leading-[1.15] text-balance {{ 'text-flame' if r.bonfire else 'text-ink' }}">{{ r.name }}</span>
                 {%- elif r.logoImg %}<img src="{{ r.logoImg }}" alt="{{ r.name }}" class="h-6 mx-auto object-contain" loading="lazy">
                 {%- elif r.logo %}<span class="{{ r.logo }} text-[20px] {{ 'text-flame' if r.bonfire else 'text-ink-2' }}" aria-hidden="true"></span><span class="sr-only">{{ r.name }}</span>
                 {%- elif r.logoChip %}<span class="inline-flex items-center justify-center bg-[#e9e4d6] rounded-[4px] p-[3px] mx-auto"><img src="{{ r.logoChip }}" alt="{{ r.name }}" class="h-[22px] w-[22px] object-contain grayscale" loading="lazy"></span><span class="sr-only">{{ r.name }}</span>
@@ -200,7 +200,7 @@ description: "How Bonfire compares to community SaaS (Circle, Mighty Networks, S
             {%- set bands = [{lab: "Ownership & openness", idx: [0,1,2,3,4,9]}, {lab: "Community features", idx: [5,6,7,8,10,11]}] %}
             {%- for band in bands %}
             <tr>
-              <th class="sticky left-0 z-[2] bg-night-3 w-[150px] min-w-[150px] px-4 py-1.5 text-left font-smono text-[.56rem] font-bold tracking-[.14em] uppercase text-ink-3 border-y border-ink/[0.07]">{{ band.lab }}</th>
+              <th class="sticky left-0 z-[2] bg-night-3 w-[150px] min-w-[150px] px-4 py-1.5 text-left font-smono text-[.75rem] font-bold tracking-[.04em] uppercase text-ink-3 border-y border-ink/[0.07]">{{ band.lab }}</th>
               <td colspan="99" class="bg-night-3/40 border-y border-ink/[0.07]"></td>
             </tr>
             {%- for i in band.idx %}
@@ -216,7 +216,7 @@ description: "How Bonfire compares to community SaaS (Circle, Mighty Networks, S
         </table>
       </div>
 
-      <p class="mt-4 font-smono text-[.66rem] text-ink-3 leading-[1.7] max-w-[70ch]">Scroll right for more platforms; hover any icon or platform for the detail behind it. Category-level and structural, as of 2026. Products within a category vary, and some span several. This isn't a scorecard of who's "best": Signal, the open-source forums, and mission-aligned projects like Roundabout and Acorn share many of our values with different tradeoffs. Spotted something wrong or out of date? <a class="text-spark hover:underline" href="/contact">Tell us and we'll fix it.</a><br><span class="inline-flex flex-wrap items-center gap-x-4 gap-y-1 mt-2">Mobile app: <span class="inline-flex items-center gap-1"><span class="icon-[ph--device-mobile-bold] text-leaf align-middle" aria-hidden="true"></span> your own branded app</span> <span class="inline-flex items-center gap-1"><span class="icon-[ph--app-window-bold] text-leaf align-middle" aria-hidden="true"></span> one shared platform app</span> <span class="inline-flex items-center gap-1"><span class="icon-[ph--stack-bold] text-leaf align-middle" aria-hidden="true"></span> an ecosystem of clients</span></span><br><span class="mt-2 inline-block">Icons via <a class="text-spark hover:underline" href="https://iconify.design" target="_blank" rel="noopener noreferrer">Iconify</a>; logos via <a class="text-spark hover:underline" href="https://logo.dev" target="_blank" rel="noopener noreferrer">Logo.dev</a>.</span></p>
+      <p class="mt-4 font-smono text-[.75rem] text-ink-3 leading-[1.7] max-w-[70ch]">Scroll right for more platforms; hover any icon or platform for the detail behind it. Category-level and structural, as of 2026. Products within a category vary, and some span several. This isn't a scorecard of who's "best": Signal, the open-source forums, and mission-aligned projects like Roundabout and Acorn share many of our values with different tradeoffs. Spotted something wrong or out of date? <a class="text-spark hover:underline" href="/contact">Tell us and we'll fix it.</a><br><span class="inline-flex flex-wrap items-center gap-x-4 gap-y-1 mt-2">Mobile app: <span class="inline-flex items-center gap-1"><span class="icon-[ph--device-mobile-bold] text-leaf align-middle" aria-hidden="true"></span> your own branded app</span> <span class="inline-flex items-center gap-1"><span class="icon-[ph--app-window-bold] text-leaf align-middle" aria-hidden="true"></span> one shared platform app</span> <span class="inline-flex items-center gap-1"><span class="icon-[ph--stack-bold] text-leaf align-middle" aria-hidden="true"></span> an ecosystem of clients</span></span><br><span class="mt-2 inline-block">Icons via <a class="text-spark hover:underline" href="https://iconify.design" target="_blank" rel="noopener noreferrer">Iconify</a>; logos via <a class="text-spark hover:underline" href="https://logo.dev" target="_blank" rel="noopener noreferrer">Logo.dev</a>.</span></p>
 
     </div>
     </section>
