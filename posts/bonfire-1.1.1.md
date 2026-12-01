@@ -3,7 +3,7 @@ title: "Bonfire 1.1.1: what's new and what's next"
 description: "Use Bonfire from the Mastodon app you already have, on iPhone or Android, and make your dashboard your own. Please help us with testing!"
 date: 2026-12-01
 tags: development
-image: /img/banner107.png
+image: /img/111.png
 layout: layouts/post.njk
 author: Bonfire Builders
 
