@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Inter:wght@400;500;600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap');
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 @plugin "@iconify/tailwind4";
@@ -109,7 +108,7 @@ body {
 .serif-bold {
   font-family: "Noto Serif", serif;
   font-optical-sizing: auto;
-  font-weight: 800;
+  font-weight: 700;
   font-style: normal;
   font-variation-settings:
     "wdth" 100;
@@ -123,63 +122,6 @@ body {
   font-variation-settings:
     "wdth" 100;
 }
-
-@font-face {
-  font-family: 'Geist';
-  src: url('/fonts/Geist-Regular.otf') format('otf'),
-       url('/fonts/Geist-Regular.woff2') format('woff2');
-  font-weight: 500;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: 'Geist';
-  src: url('/fonts/Geist-Bold.woff2') format('woff2'),
-       url('/fonts/Geist-Bold.otf') format('otf');
-  font-weight: 800;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: 'Geist';
-  src: url('/fonts/Geist-SemiBold.woff2') format('woff2'),
-       url('/fonts/Geist-SemiBold.otf') format('otf');
-  font-weight: 700;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: 'Geist';
-  src: url('/fonts/Geist-Light.otf') format('otf'),
-       url('/fonts/Geist-Light.woff2') format('woff2');
-  font-weight: 300;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: 'Geist';
-  src: url('/fonts/Geist-Medium.otf') format('otf'),
-       url('/fonts/Geist-Medium.woff2') format('woff2');
-  font-weight: 600;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: 'GeistMono';
-  src: url('/fonts/GeistMono-Medium.otf') format('otf'),
-       url('/fonts/GeistMono-Medium.woff2') format('woff2');
-  font-weight: medium;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: 'GeistMono';
-  src: url('/fonts/GeistMono-Regular.otf') format('otf'),
-       url('/fonts/GeistMono-Regular.woff2') format('woff2');
-  font-weight: normal;
-  font-style: normal;
-}
-
 
 .section--bg {
   height: 100%;
@@ -213,6 +155,89 @@ body {
   --color-corn: #8fa3ea;
   --color-corn-2: #b3c1f4;
   --color-leaf: #b9d96a;
+  /* Strong ease-out for anything that responds to the pointer. */
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
+}
+
+/* ============================================================
+   Site-wide interaction + type polish
+   ============================================================ */
+html {
+  /* A missing weight should fall back to the nearest real one, never a smeared fake bold. */
+  font-synthesis-weight: none;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Anchor targets clear the 64px sticky header. */
+[id] {
+  scroll-margin-top: 80px;
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+p, figcaption, li {
+  text-wrap: pretty;
+}
+
+a, button, [role="button"] {
+  touch-action: manipulation;
+}
+
+/* Underlines take thickness from the font and clear descenders. */
+a {
+  text-decoration-thickness: from-font;
+  text-underline-offset: .18em;
+  text-decoration-skip-ink: auto;
+}
+
+/* One neutral focus ring everywhere a component doesn't draw its own. */
+:where(a, button, [role="button"], summary):focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Press feedback: buttons answer the finger immediately. */
+.btn,
+.v2-press {
+  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease, scale 160ms var(--ease-out);
+}
+.btn:active,
+.v2-press:active {
+  scale: .97;
+  translate: none;
+}
+
+/* Skip link: off-screen until a keyboard user tabs to it. */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: 0;
+  z-index: 100;
+  translate: 0 -120%;
+  padding: .6rem 1rem;
+  border-radius: .5rem;
+  color: #221302;
+  background: var(--color-flame);
+  font-weight: 700;
+}
+.skip-link:focus-visible {
+  translate: 0 .75rem;
+}
+
+/* Reduced motion: keep colour and opacity changes, drop movement. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-property: color, background-color, border-color, opacity, box-shadow !important;
+  }
 }
 
 /* V2: hand-drawn underline highlight (svg data-uri, not expressible as a utility) */
@@ -238,6 +263,7 @@ body {
   position: absolute;
   inset: 0;
   pointer-events: none;
+  user-select: none;
 }
 .v2-ambient::before {
   content: "";
