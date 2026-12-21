@@ -1,84 +1,263 @@
 ---
 layout: layouts/base.njk
 title: Bonfire — Mosaic
-description: "A community space that's yours to keep. We co-design it around how your community actually works, and you own it outright: forkable, exportable, impossible to take away."
+description: "Your community space, built tile by tile. A monthly subscription to the team that builds Bonfire: we listen, design and build with you, and everything we make is yours to keep."
 ---
+{# ---- the numbers: change them here, they update everywhere on the page ---- #}
+{% set price = "€2,900" %}
+{% set price_embers = "€450" %}
+{% set price_year = "€29,000" %}
+{% set seats = "five" %}
+{% set next_start = "January 2027" %}
+
 {% set eyebrow = "flex items-center gap-3 font-smono text-[1rem] font-bold tracking-normal" %}
 {% set display = "mt-4 font-disp font-bold text-[clamp(1.6rem,3vw,2.35rem)] leading-[1.06] tracking-[-.02em] text-balance [font-variation-settings:'opsz'_96]" %}
 {% set bodyp = "mt-3.5 text-[1.02rem] text-ink-2 max-w-[42rem]" %}
 {% set btnfire = "btn h-auto min-h-0 rounded-full border-0 px-[1.4rem] py-[.85rem] font-smono text-[.78rem] font-bold tracking-[.05em] text-[#221302] bg-gradient-to-br from-spark via-flame to-ember hover:from-spark hover:via-flame hover:to-ember" %}
 {% set btnline = "btn btn-ghost h-auto min-h-0 rounded-full px-[1.4rem] py-[.85rem] font-smono text-[.78rem] font-bold tracking-[.05em] text-ink border border-ink/15 bg-ink/[0.03] hover:border-flame hover:text-spark hover:bg-ink/[0.03]" %}
-{% set phin = "flex items-center justify-center text-center font-smono text-[.75rem] text-ink-3 p-[18px] leading-[1.6] bg-[repeating-linear-gradient(135deg,transparent_0_22px,rgba(242,236,219,.022)_22px_44px)] [&_.tag]:text-flame [&_.tag]:block [&_.tag]:mb-1" %}
+{% set liw = "grid grid-cols-[auto_1fr] gap-3.5" %}
+{% set libh = "font-disp font-bold block mb-[3px] text-[.98rem]" %}
+{% set libt = "text-ink-2 text-[.92rem] leading-[1.55]" %}
+{% set dotmute = "w-2 h-2 mt-[7px] flex-none bg-ink-3/70 [clip-path:polygon(50%_0,100%_50%,50%_100%,0_50%)]" %}
+{% set dotfire = "w-2 h-2 mt-[7px] flex-none bg-flame [clip-path:polygon(50%_0,100%_50%,50%_100%,0_50%)]" %}
 
 <div class="relative overflow-x-clip bg-night text-ink font-body leading-[1.55] antialiased selection:bg-ember selection:text-[#160c02]">
   <div class="v2-ambient" aria-hidden="true"></div>
   <div class="relative z-[1]">
 
-    {# ===== hero — the ownership promise ===== #}
+    {# ===== hero ===== #}
     <header class="pt-[34px] pb-14">
     <div class="max-w-[1180px] mx-auto px-7">
       <p class="{{ eyebrow }} text-flame">Bonfire Mosaic</p>
-      <h1 class="mt-[18px] font-disp font-bold text-[clamp(2rem,4.8vw,3.6rem)] leading-[1.04] text-balance max-w-[15ch] [font-variation-settings:'opsz'_96]">A community space that's <span class="fire-text">yours to keep.</span></h1>
-      <p class="mt-5 text-[1.12rem] text-ink-2 max-w-[54ch]">Most communities online live on borrowed land: a platform that owns your members, sets the rules, raises the price, and can lock the doors whenever it likes. <b class="text-ink font-bold">Mosaic is the opposite.</b> We co-design a space around how your community works, and you own it outright: forkable, exportable, impossible to take away.</p>
+      <h1 class="mt-[18px] font-disp font-bold text-[clamp(2rem,4.8vw,3.6rem)] leading-[1.04] text-balance max-w-[16ch] [font-variation-settings:'opsz'_96]">Your community space, built <span class="fire-text">tile by tile.</span></h1>
+      <p class="mt-5 text-[1.12rem] text-ink-2 max-w-[56ch]">Most communities come to us with a feeling, not a spec: <b class="text-ink font-bold">Bonfire could be right for us, but we don't know how yet.</b> That's the right place to start. Mosaic is a monthly subscription to the team that builds Bonfire. We listen, design and build your space with you, one piece at a time, and everything we make is yours to keep.</p>
       <div class="flex flex-wrap gap-3 mt-[26px]">
         <a class="{{ btnfire }}" href="https://cal.com/bonfire-networks/meet">Book a call</a>
-        <a class="{{ btnline }}" href="#built">See what we've built</a>
+        <a class="{{ btnline }}" href="#how">See how it works</a>
       </div>
-      <p class="mt-6 font-smono text-[.75rem] text-ink-3 max-w-[62ch] leading-[1.7]">◼ We work closely with a handful of communities a year. We build the space with you and hand it over as yours.</p>
+      <p class="mt-6 font-smono text-[.75rem] text-ink-3 max-w-[70ch] leading-[1.7]">◼ {{ price }} a month · one tile at a time · pause or stop whenever you like · {{ seats }} communities at a time</p>
 
-      {# hero visual — the finished, owned space #}
       <figure class="mt-9 m-0">
         <img class="rounded-xl border border-ink/15 aspect-[16/8] w-full object-cover" src="/img/jacobin/ghostbonfire.png" alt="A community's own space on Bonfire, in their own brand and language, recognisably theirs" loading="lazy">
       </figure>
     </div></header>
 
-    {# ===== rented vs owned — the core contrast ===== #}
-    <section class="py-16 border-t border-ink/[0.07]">
+    {# ===== why a subscription — quote/pilot vs. subscription ===== #}
+    <section id="why" class="py-16 border-t border-ink/[0.07] scroll-mt-[70px]">
     <div class="max-w-[1180px] mx-auto px-7">
-      <p class="{{ eyebrow }} text-flame">Rented vs. owned</p>
-      <h2 class="{{ display }} max-w-[24ch]">Most communities online <span class="font-normal">don't belong to the community.</span></h2>
-      <p class="{{ bodyp }}">There are only two ways to run a community space. The difference comes down to who holds the keys. <a class="text-spark hover:underline" href="/compare">See how the options stack up →</a></p>
+      <p class="{{ eyebrow }} text-flame">Why a subscription</p>
+      <h2 class="{{ display }} max-w-[24ch]">Nobody knows what a community needs <span class="font-normal">until it's using something.</span></h2>
+      <p class="{{ bodyp }}">We used to quote projects. The quote was always a guess, because the features that ended up mattering were never in the brief: they turned up halfway through, once people had something to react to. So we'd suggest a pilot instead, and watch everyone shrink their ambitions to fit it. Mosaic drops both.</p>
 
-      {% set liw = "grid grid-cols-[auto_1fr] gap-3.5" %}
-      {% set libh = "font-disp font-bold block mb-[3px] text-[.98rem]" %}
-      {% set libt = "text-ink-2 text-[.92rem] leading-[1.55]" %}
       <div class="grid grid-cols-1 min-[821px]:grid-cols-2 gap-4 mt-[30px]">
 
-        {# rented — muted, cautionary #}
         <div class="rounded-xl border border-ink/15 bg-night-2 px-[26px] py-7">
-          <span class="font-smono text-[.75rem] tracking-[.04em] uppercase text-ink-3">Renting space on a platform</span>
+          <span class="font-smono text-[.75rem] tracking-[.04em] uppercase text-ink-3">A quote, or a pilot</span>
           <div class="flex flex-col gap-[18px] mt-[18px]">
-            <div class="{{ liw }}"><span class="w-2 h-2 mt-[7px] flex-none bg-ink-3/70 [clip-path:polygon(50%_0,100%_50%,50%_100%,0_50%)]" aria-hidden="true"></span><div><b class="{{ libh }} text-ink-2">You look like everyone else</b><span class="{{ libt }}">Same templates, same layout, same defaults. A client once told us every community on these tools ends up looking identical.</span></div></div>
-            <div class="{{ liw }}"><span class="w-2 h-2 mt-[7px] flex-none bg-ink-3/70 [clip-path:polygon(50%_0,100%_50%,50%_100%,0_50%)]" aria-hidden="true"></span><div><b class="{{ libh }} text-ink-2">You live on their terms</b><span class="{{ libt }}">Prices, rules and features change without asking you. You adapt, or you leave and lose everything.</span></div></div>
-            <div class="{{ liw }}"><span class="w-2 h-2 mt-[7px] flex-none bg-ink-3/70 [clip-path:polygon(50%_0,100%_50%,50%_100%,0_50%)]" aria-hidden="true"></span><div><b class="{{ libh }} text-ink-2">It can disappear</b><span class="{{ libt }}">Get cancelled, acquired or shut down, and your community goes with it. You were only ever a tenant.</span></div></div>
-            <div class="{{ liw }}"><span class="w-2 h-2 mt-[7px] flex-none bg-ink-3/70 [clip-path:polygon(50%_0,100%_50%,50%_100%,0_50%)]" aria-hidden="true"></span><div><b class="{{ libh }} text-ink-2">You're the product</b><span class="{{ libt }}">Your members and their data are what's actually being sold. The space works for the platform, not for you.</span></div></div>
+            <div class="{{ liw }}"><span class="{{ dotmute }}" aria-hidden="true"></span><div><b class="{{ libh }} text-ink-2">A quote is a guess</b><span class="{{ libt }}">To price a project you have to pretend you know what's in it. Neither of us does yet.</span></div></div>
+            <div class="{{ liw }}"><span class="{{ dotmute }}" aria-hidden="true"></span><div><b class="{{ libh }} text-ink-2">A pilot aims low</b><span class="{{ libt }}">Call something a pilot and everyone plans for it to be small, cheap and over soon. It usually is.</span></div></div>
+            <div class="{{ liw }}"><span class="{{ dotmute }}" aria-hidden="true"></span><div><b class="{{ libh }} text-ink-2">The best ideas arrive late</b><span class="{{ libt }}">What your members need shows up once they're using the space. By then the scope is closed.</span></div></div>
+            <div class="{{ liw }}"><span class="{{ dotmute }}" aria-hidden="true"></span><div><b class="{{ libh }} text-ink-2">It ends when it gets interesting</b><span class="{{ libt }}">The project wraps up just as the community starts to move, and the space stops moving with it.</span></div></div>
           </div>
         </div>
 
-        {# owned — flame, the promise #}
         <div class="rounded-xl border border-flame/30 bg-[linear-gradient(160deg,rgba(245,195,68,.08),rgba(255,223,130,.03))] px-[26px] py-7">
-          <span class="font-smono text-[.75rem] tracking-[.04em] uppercase text-flame">A space you own</span>
+          <span class="font-smono text-[.75rem] tracking-[.04em] uppercase text-flame">A subscription</span>
           <div class="flex flex-col gap-[18px] mt-[18px]">
-            <div class="{{ liw }}"><span class="w-2 h-2 mt-[7px] flex-none bg-flame [clip-path:polygon(50%_0,100%_50%,50%_100%,0_50%)]" aria-hidden="true"></span><div><b class="{{ libh }}">It looks like you</b><span class="{{ libt }}">Your identity, your structure, your language throughout. Recognisable as yours, and nowhere else's.</span></div></div>
-            <div class="{{ liw }}"><span class="w-2 h-2 mt-[7px] flex-none bg-flame [clip-path:polygon(50%_0,100%_50%,50%_100%,0_50%)]" aria-hidden="true"></span><div><b class="{{ libh }}">You set the terms</b><span class="{{ libt }}">Governance, boundaries and moderation are yours to decide, and yours to change whenever your community changes.</span></div></div>
-            <div class="{{ liw }}"><span class="w-2 h-2 mt-[7px] flex-none bg-flame [clip-path:polygon(50%_0,100%_50%,50%_100%,0_50%)]" aria-hidden="true"></span><div><b class="{{ libh }}">No one can take it away</b><span class="{{ libt }}">Open source, forkable, exportable. Move it to another team or run it yourself. Walk out with everything, any time.</span></div></div>
-            <div class="{{ liw }}"><span class="w-2 h-2 mt-[7px] flex-none bg-flame [clip-path:polygon(50%_0,100%_50%,50%_100%,0_50%)]" aria-hidden="true"></span><div><b class="{{ libh }}">It belongs to your community</b><span class="{{ libt }}">No one's harvesting your members. The space works for the people in it. Full stop.</span></div></div>
+            <div class="{{ liw }}"><span class="{{ dotfire }}" aria-hidden="true"></span><div><b class="{{ libh }}">Start with a feeling</b><span class="{{ libt }}">No brief, no spec. The first month is for working out what to build, and it's part of the price.</span></div></div>
+            <div class="{{ liw }}"><span class="{{ dotfire }}" aria-hidden="true"></span><div><b class="{{ libh }}">Aim as high as you like</b><span class="{{ libt }}">There's no scope to protect, so there's no reason to think small. The only question is what comes next.</span></div></div>
+            <div class="{{ liw }}"><span class="{{ dotfire }}" aria-hidden="true"></span><div><b class="{{ libh }}">Discovery is the work</b><span class="{{ libt }}">We keep exploring while we build. A new idea is the next tile on the board, never a change request.</span></div></div>
+            <div class="{{ liw }}"><span class="{{ dotfire }}" aria-hidden="true"></span><div><b class="{{ libh }}">It lasts as long as it's useful</b><span class="{{ libt }}">Pause when you have enough. Come back when your community outgrows it. Stop whenever you like, and keep everything.</span></div></div>
           </div>
         </div>
 
       </div>
     </div></section>
 
-    {# ===== what "yours" actually means — value cards ===== #}
-    <section class="py-16 border-t border-ink/[0.07]">
+    {# ===== how it works — the working flow ===== #}
+    <section id="how" class="py-16 border-t border-ink/[0.07] scroll-mt-[70px]">
     <div class="max-w-[1180px] mx-auto px-7">
-      <p class="{{ eyebrow }} text-flame">What "yours" actually means</p>
-      <h2 class="{{ display }} max-w-[24ch]">Not a place you rent. <span class="font-normal">A place that's built to be yours.</span></h2>
+      <p class="{{ eyebrow }} text-corn">How it works</p>
+      <h2 class="{{ display }} max-w-[24ch]">You know your community. <span class="font-normal">We know the software.</span></h2>
+      <p class="{{ bodyp }}">Mosaic puts the two in the same room, month after month. This is what it looks like from your side.</p>
+
+      {% set stepn = "font-smono text-[.75rem] text-flame tracking-[.08em]" %}
+      {% set steph = "font-disp font-bold text-[1.25rem]" %}
+      {% set stepp = "text-ink-2 text-[.97rem] m-0 col-start-2 min-[821px]:col-start-auto" %}
+      {% set steprow = "grid grid-cols-[auto_1fr] min-[821px]:grid-cols-[auto_1fr_1fr] gap-4 min-[821px]:gap-7 items-baseline px-1 py-[26px] border-b border-ink/15" %}
+      <div class="mt-7">
+        <div class="{{ steprow }}">
+          <span class="{{ stepn }}">01</span>
+          <div><h3 class="{{ steph }}">Month one: we listen</h3></div>
+          <p class="{{ stepp }}">Interviews and workshops with your people. How do you gather? Who decides what? Where does it break down today? We've never yet found a community that works the way its org chart says. You end the month with a first version of your space to walk around in, and a board full of things to build.</p>
+        </div>
+        <div class="{{ steprow }}">
+          <span class="{{ stepn }}">02</span>
+          <div><h3 class="{{ steph }}">You get a board</h3></div>
+          <p class="{{ stepp }}">A private Trello board, shared between your team and ours. Every idea becomes a card, written in plain words: "new members don't know where to start" is a perfectly good card. We add cards too, because we notice things in how your space is being used that are hard to see from inside.</p>
+        </div>
+        <div class="{{ steprow }}">
+          <span class="{{ stepn }}">03</span>
+          <div><h3 class="{{ steph }}">You choose what's next</h3></div>
+          <p class="{{ stepp }}">You drag the cards into order. We size them, and cut anything too big into tiles small enough to finish. Whatever sits at the top is what we build.</p>
+        </div>
+        <div class="{{ steprow }}">
+          <span class="{{ stepn }}">04</span>
+          <div><h3 class="{{ steph }}">We build one tile at a time</h3></div>
+          <p class="{{ stepp }}">One card in progress, always. Often it means assembling blocks that already exist, in Bonfire or in the wider open-source ecosystem. We write new code only where nothing exists yet, and then it becomes a block anyone can reuse. Most tiles land within a week or two.</p>
+        </div>
+        <div class="{{ steprow }}">
+          <span class="{{ stepn }}">05</span>
+          <div><h3 class="{{ steph }}">Your community tries it</h3></div>
+          <p class="{{ stepp }}">Each tile ships to your real space, for your real members. You comment on the card, we adjust, and it moves to Live only when you say it's done.</p>
+        </div>
+        <div class="{{ steprow }} !border-b-0">
+          <span class="{{ stepn }}">06</span>
+          <div><h3 class="{{ steph }}">Every month, we step back</h3></div>
+          <p class="{{ stepp }}">One call a month to walk the board together: what landed, what people are doing with it, what we've learned, what to try next. The rest of the time there are no status meetings. The board is the status.</p>
+        </div>
+      </div>
+
+      {# the board — an illustrative Trello board #}
+      {% set col = "rounded-xl border border-ink/15 bg-night-2 p-3.5 flex flex-col gap-2.5" %}
+      {% set colh = "font-smono text-[.72rem] tracking-[.06em] uppercase text-ink-3 flex justify-between px-1 pb-1" %}
+      {% set tile = "rounded-lg border border-ink/10 bg-night-3 px-3.5 py-3 text-[.9rem] leading-[1.35] text-ink-2" %}
+      <figure class="mt-10 m-0">
+        <div class="grid grid-cols-1 min-[561px]:grid-cols-2 min-[981px]:grid-cols-4 gap-3.5">
+          <div class="{{ col }}">
+            <div class="{{ colh }}"><span>Ideas</span><span>anyone adds</span></div>
+            <div class="{{ tile }}">A members-only circle for the editorial team</div>
+            <div class="{{ tile }}">A map of our local groups</div>
+            <div class="{{ tile }}">New members don't know where to start</div>
+          </div>
+          <div class="{{ col }}">
+            <div class="{{ colh }}"><span>Up next</span><span>you order</span></div>
+            <div class="{{ tile }}">A welcome path for new members</div>
+            <div class="{{ tile }}">Events calendar for local chapters</div>
+          </div>
+          <div class="{{ col }} !border-flame/40 bg-[linear-gradient(160deg,rgba(245,195,68,.08),rgba(255,223,130,.03))]">
+            <div class="{{ colh }} !text-flame"><span>Building</span><span>one at a time</span></div>
+            <div class="{{ tile }} !border-flame/40 !text-ink">Sign in with the membership people already have<span class="block mt-2 font-smono text-[.7rem] text-flame">◼ tile 07 · in progress</span></div>
+          </div>
+          <div class="{{ col }}">
+            <div class="{{ colh }}"><span>Live</span><span>you approve</span></div>
+            <div class="{{ tile }}">Our colours, logo and typeface</div>
+            <div class="{{ tile }}">Comments under every article</div>
+            <div class="{{ tile }}">Moderator roles for volunteers</div>
+          </div>
+        </div>
+        <figcaption class="mt-3.5 font-smono text-[.75rem] text-ink-3 leading-[1.7]">◼ An example board; yours will look nothing like it. For now it lives on Trello: everyone knows it, and there's nothing to install.</figcaption>
+      </figure>
+    </div></section>
+
+    {# ===== what a tile is ===== #}
+    <section id="tiles" class="py-16 border-t border-ink/[0.07] scroll-mt-[70px]">
+    <div class="max-w-[1180px] mx-auto px-7">
+      <p class="{{ eyebrow }} text-flame">What a tile is</p>
+      <h2 class="{{ display }} max-w-[24ch]">Small enough to finish. <span class="font-normal">Big enough to notice.</span></h2>
+      <p class="{{ bodyp }}">A tile is one improvement your members can see or feel, sized to ship in days. Bigger ideas become several tiles. Some of the kinds we've laid so far:</p>
 
       {% set vcard = "card group rounded-xl border border-ink/15 bg-night-2 px-[26px] py-7 flex flex-col gap-3 hover:border-[color-mix(in_srgb,var(--acc)_40%,transparent)]" %}
       {% set vico = "text-[1.7rem] leading-none text-[var(--acc)]" %}
       {% set vh = "font-disp font-bold text-[1.18rem] leading-[1.14]" %}
       {% set vt = "text-ink-2 text-[.95rem] m-0" %}
+      <div class="grid grid-cols-1 min-[681px]:grid-cols-2 min-[981px]:grid-cols-3 gap-4 mt-[30px]">
+        <div class="{{ vcard }}" style="--acc:var(--color-flame)">
+          <i class="ph-duotone ph-palette {{ vico }}" aria-hidden="true"></i>
+          <h3 class="{{ vh }}">A look that's yours</h3>
+          <p class="{{ vt }}">Your colours, typeface and language throughout, so the space is recognisably yours and nobody else's.</p>
+        </div>
+        <div class="{{ vcard }}" style="--acc:var(--color-flame)">
+          <i class="ph-duotone ph-key {{ vico }}" aria-hidden="true"></i>
+          <h3 class="{{ vh }}">A door people already have the key to</h3>
+          <p class="{{ vt }}">Sign-in through your existing membership, your CMS or ORCID. No second account to forget.</p>
+        </div>
+        <div class="{{ vcard }}" style="--acc:var(--color-flame)">
+          <i class="ph-duotone ph-chats-circle {{ vico }}" aria-hidden="true"></i>
+          <h3 class="{{ vh }}">Conversation where the reading happens</h3>
+          <p class="{{ vt }}">Federated comments under your articles, embedded in the site you already publish on.</p>
+        </div>
+        <div class="{{ vcard }}" style="--acc:var(--color-corn)">
+          <i class="ph-duotone ph-users-three {{ vico }}" aria-hidden="true"></i>
+          <h3 class="{{ vh }}">Groups shaped like your organisation</h3>
+          <p class="{{ vt }}">Circles, groups and topics that follow how you really work: chapters, desks, working groups.</p>
+        </div>
+        <div class="{{ vcard }}" style="--acc:var(--color-corn)">
+          <i class="ph-duotone ph-shield-check {{ vico }}" aria-hidden="true"></i>
+          <h3 class="{{ vh }}">Rules you wrote yourselves</h3>
+          <p class="{{ vt }}">Roles, boundaries and moderation tools set up for the people who run the space day to day.</p>
+        </div>
+        <div class="{{ vcard }}" style="--acc:var(--color-corn)">
+          <i class="ph-duotone ph-calendar-blank {{ vico }}" aria-hidden="true"></i>
+          <h3 class="{{ vh }}">Things to do together</h3>
+          <p class="{{ vt }}">Events, organisation profiles and the small rituals that give people a reason to come back.</p>
+        </div>
+      </div>
+    </div></section>
+
+    {# ===== price ===== #}
+    <section id="price" class="py-16 border-t border-ink/[0.07] scroll-mt-[70px]">
+    <div class="max-w-[1180px] mx-auto px-7">
+      <p class="{{ eyebrow }} text-corn-2">The price</p>
+      <h2 class="{{ display }} max-w-[22ch]">One plan. <span class="font-normal">One number.</span></h2>
+      <p class="{{ bodyp }}">No per-seat pricing, no tiers to decode, no quote to wait for. A developer on payroll costs more than this, takes months to hire and has never seen the code. Here you get the people who wrote it.</p>
+
+      {% set side = "rounded-xl border border-ink/15 bg-night-2 px-6 py-[22px]" %}
+      {% set sidek = "font-smono text-[.75rem] tracking-[.04em] uppercase text-corn" %}
+      {% set sideh = "font-disp font-bold text-[1.25rem] mt-1.5" %}
+      {% set sidep = "text-ink-2 text-[.93rem] mt-2 mb-0" %}
+      <div class="grid grid-cols-1 min-[901px]:grid-cols-[1.25fr_1fr] gap-4 mt-[30px]">
+
+        <div class="rounded-xl border border-flame/30 bg-[linear-gradient(160deg,rgba(245,195,68,.08),rgba(255,223,130,.03))] px-8 py-[34px] flex flex-col">
+          <span class="font-smono text-[.75rem] tracking-[.04em] uppercase text-flame">Mosaic</span>
+          <p class="m-0 mt-3 flex items-baseline flex-wrap gap-x-3"><span class="font-disp font-bold text-[clamp(2.6rem,6vw,4rem)] leading-none [font-variation-settings:'opsz'_96]">{{ price }}</span><span class="font-smono text-[.8rem] text-ink-3">a month · excl. VAT</span></p>
+          <p class="text-ink-2 text-[1.02rem] mt-4 mb-0">One tile in progress at a time. As many cards on the board as you like.</p>
+          <div class="flex flex-col gap-3 mt-6">
+            <div class="{{ liw }}"><span class="{{ dotfire }}" aria-hidden="true"></span><span class="text-ink-2 text-[.96rem]">The listening month: interviews and workshops with your people</span></div>
+            <div class="{{ liw }}"><span class="{{ dotfire }}" aria-hidden="true"></span><span class="text-ink-2 text-[.96rem]">Co-design, building and integrations, tile after tile</span></div>
+            <div class="{{ liw }}"><span class="{{ dotfire }}" aria-hidden="true"></span><span class="text-ink-2 text-[.96rem]">Bonfire updates, security patches and fixes</span></div>
+            <div class="{{ liw }}"><span class="{{ dotfire }}" aria-hidden="true"></span><span class="text-ink-2 text-[.96rem]">Training for your facilitators and moderators</span></div>
+            <div class="{{ liw }}"><span class="{{ dotfire }}" aria-hidden="true"></span><span class="text-ink-2 text-[.96rem]">A monthly review call, and a human who answers in between</span></div>
+            <div class="{{ liw }}"><span class="{{ dotfire }}" aria-hidden="true"></span><span class="text-ink-2 text-[.96rem]">Everything open source, and yours to keep</span></div>
+          </div>
+          <div class="flex flex-wrap gap-3 mt-7">
+            <a class="{{ btnfire }}" href="https://cal.com/bonfire-networks/meet">Book a call</a>
+          </div>
+          <p class="mt-auto pt-6 mb-0 font-smono text-[.75rem] text-ink-3 leading-[1.7]">◼ Your first season is three months: one to listen, two to build. After that it's month to month.</p>
+        </div>
+
+        <div class="flex flex-col gap-4">
+          <div class="{{ side }}">
+            <span class="{{ sidek }}">When you're not building</span>
+            <h3 class="{{ sideh }}">Embers · {{ price_embers }} a month</h3>
+            <p class="{{ sidep }}">Have enough for now? Drop to Embers. We keep your space updated, patched and fixed, and the board stays open for ideas. Come back to full pace whenever you're ready.</p>
+          </div>
+          <div class="{{ side }}">
+            <span class="{{ sidek }}">When a funder needs one number</span>
+            <h3 class="{{ sideh }}">A year upfront · {{ price_year }}</h3>
+            <p class="{{ sidep }}">Two months free, and a single line in a budget. If you're applying for a grant, we'll help you write Mosaic into it.</p>
+          </div>
+          <div class="{{ side }}">
+            <span class="{{ sidek }}">What isn't in the price</span>
+            <h3 class="{{ sideh }}">Hosting · paid to your host</h3>
+            <p class="{{ sidep }}">We don't sell hosting. Your space runs with one of our <a class="text-spark hover:underline" href="/hosting">co-op partners</a> or on your own servers, and you pay whoever runs it. We never earn a cent from where your space lives, so we have no reason to keep you anywhere.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="rounded-xl border border-dashed border-ink/15 px-[26px] py-6 mt-[22px]">
+        <p class="m-0 text-ink-2 text-base"><b class="text-ink font-bold">Too much for where you are right now?</b> Tell us, and we'll say so plainly if you don't need us. Bonfire is free software: you can run it yourself, and we'll help you get there through community <a class="text-spark hover:underline" href="/self-hosting#guided">install parties or a 1-on-1 setup session</a>. We'd rather send you away with a working plan than take money for work that shouldn't happen.</p>
+      </div>
+    </div></section>
+
+    {# ===== ownership ===== #}
+    <section id="yours" class="py-16 border-t border-ink/[0.07] scroll-mt-[70px]">
+    <div class="max-w-[1180px] mx-auto px-7">
+      <p class="{{ eyebrow }} text-flame">Rented vs. owned</p>
+      <h2 class="{{ display }} max-w-[24ch]">You subscribe to us. <span class="font-normal">You own everything else.</span></h2>
+      <p class="{{ bodyp }}">Most communities online live on borrowed land: a platform that owns your members, sets the rules, raises the price and can lock the doors whenever it likes. With Mosaic the subscription pays for our time and nothing more. The space is yours from the first day, and it stays yours the day you stop paying. <a class="text-spark hover:underline" href="/compare">See how the options stack up →</a></p>
+
       <div class="grid grid-cols-1 min-[681px]:grid-cols-2 gap-4 mt-[30px]">
         <div class="{{ vcard }}" style="--acc:var(--color-flame)">
           <i class="ph-duotone ph-fingerprint {{ vico }}" aria-hidden="true"></i>
@@ -87,8 +266,8 @@ description: "A community space that's yours to keep. We co-design it around how
         </div>
         <div class="{{ vcard }}" style="--acc:var(--color-flame)">
           <i class="ph-duotone ph-key {{ vico }}" aria-hidden="true"></i>
-          <h3 class="{{ vh }}">Owned outright, not rented</h3>
-          <p class="{{ vt }}">Open source and yours to keep. Forkable, exportable, no per-seat trap, and no subscription you're locked into. Take it to another team or run it yourself whenever you decide.</p>
+          <h3 class="{{ vh }}">Stop paying, keep everything</h3>
+          <p class="{{ vt }}">Open source, forkable, exportable. Cancel and your space carries on exactly as it is: the code, the data, the board. Take it to another team or run it yourself whenever you decide.</p>
         </div>
         <div class="{{ vcard }}" style="--acc:var(--color-corn)">
           <i class="ph-duotone ph-browsers {{ vico }}" aria-hidden="true"></i>
@@ -103,53 +282,12 @@ description: "A community space that's yours to keep. We co-design it around how
       </div>
     </div></section>
 
-    {# ===== how we build it with you ===== #}
-    <section id="how" class="py-16 border-t border-ink/[0.07] scroll-mt-[70px]">
-    <div class="max-w-[1180px] mx-auto px-7">
-      <p class="{{ eyebrow }} text-corn">How we build it with you</p>
-      <h2 class="{{ display }} max-w-[24ch]">You know your community. <span class="font-normal">We know the software.</span></h2>
-      <p class="{{ bodyp }}">Mosaic is those two things in a room together. You make the calls about how your community should run; we work out what that means in software, and everything we build goes back into the commons.</p>
-
-      {% set stepn = "font-smono text-[.75rem] text-flame tracking-[.08em]" %}
-      {% set steph = "font-disp font-bold text-[1.25rem]" %}
-      {% set stepw = "font-smono text-[.75rem] text-ink-3 mt-2" %}
-      {% set stepp = "text-ink-2 text-[.97rem] m-0 col-start-2 min-[821px]:col-start-auto" %}
-      {% set steprow = "grid grid-cols-[auto_1fr] min-[821px]:grid-cols-[auto_1fr_1fr] gap-4 min-[821px]:gap-7 items-baseline px-1 py-[26px] border-b border-ink/15" %}
-      <div class="mt-7 ">
-        <div class="{{ steprow }}">
-          <span class="{{ stepn }}">01</span>
-          <div><h3 class="{{ steph }}">You talk, we listen</h3></div>
-          <p class="{{ stepp }}">Interviews and workshops with your people. How do you gather? Who decides what? Where does it break down today? We've never yet found a community that works the way its org chart says.</p>
-        </div>
-        <div class="{{ steprow }}">
-          <span class="{{ stepn }}">02</span>
-          <div><h3 class="{{ steph }}">We co-design it together</h3></div>
-          <p class="{{ stepp }}">Together we shape the space: the circles, the roles, the boundaries, the flows. You make the calls about how your community should run; we work out what that means in software.</p>
-        </div>
-        <div class="{{ steprow }}">
-          <span class="{{ stepn }}">03</span>
-          <div><h3 class="{{ steph }}">We build it</h3></div>
-          <p class="{{ stepp }}">When possible this is simply assembling building blocks that already exist, and that doesn't stop at Bonfire's own extensions. Rather than succumb to "not invented here" syndrome, we interconnect with dedicated open-source tools across the wider ecosystem. We only write new code where something doesn't exist yet, and when we do, it becomes a block anyone can reuse.</p>
-        </div>
-        <div class="{{ steprow }}">
-          <span class="{{ stepn }}">04</span>
-          <div><h3 class="{{ steph }}">You take the keys</h3></div>
-          <p class="{{ stepp }}">Your brand, your language, your governance, and training for the people who'll actually run it day to day: your facilitators and your moderators. It's yours from here.</p>
-        </div>
-        <div class="{{ steprow }} !border-b-0">
-          <span class="{{ stepn }}">05</span>
-          <div><h3 class="{{ steph }}">We watch it grow</h3></div>
-          <p class="{{ stepp }}">We get you set up on our cooperative hosting network, or help your team with installing it up on your own infrastructure. And we remain available for updates, fixes and new features.</p>
-        </div>
-      </div>
-    </div></section>
-
     {# ===== proof ===== #}
     <section id="built" class="py-16 border-t border-ink/[0.07] scroll-mt-[70px]">
     <div class="max-w-[1180px] mx-auto px-7">
       <p class="{{ eyebrow }} text-flame">Who we've built with</p>
-      <h2 class="{{ display }} max-w-[24ch]">Three communities. <span class="font-normal">Three different spaces.</span></h2>
-      <p class="{{ bodyp }}">The same foundation, shaped three ways: a magazine, a research network and a care coalition need almost nothing in common. Each one owns what we built together.</p>
+      <h2 class="{{ display }} max-w-[24ch]">Three communities. <span class="font-normal">Three different mosaics.</span></h2>
+      <p class="{{ bodyp }}">The same foundation, shaped three ways: a magazine, a research network and a care coalition need almost nothing in common. Each one owns every tile we laid together.</p>
 
       <div class="grid grid-cols-1 min-[821px]:grid-cols-3 gap-[18px] mt-[26px]">
         <a class="card rounded-xl overflow-hidden border border-ink/15 hover:border-ink/25" href="/case-studies/jacobin/">
@@ -158,7 +296,7 @@ description: "A community space that's yours to keep. We co-design it around how
             <span class="font-smono text-[.75rem] tracking-[.04em] uppercase text-flame">A magazine</span>
             <h3 class="font-disp font-bold text-[1.18rem] leading-[1.12]">From audience to community</h3>
             <p class="text-ink-2 text-[.93rem] m-0">A community of readers who debate and belong. Publishing stayed on their Ghost site; the community lives on Bonfire, wearing their brand.</p>
-            <div class="mt-auto pt-[13px] border-t border-ink/[0.07] font-smono text-[.75rem] text-ink-3 flex justify-between gap-2">span class="text-spark">Read →</span></div>
+            <div class="mt-auto pt-[13px] border-t border-ink/[0.07] font-smono text-[.75rem] text-ink-3 flex justify-between gap-2"><b class="text-ink font-normal">Ghost + Bonfire</b><span class="text-spark">Read →</span></div>
           </div>
         </a>
         <a class="card rounded-xl overflow-hidden border border-ink/15 hover:border-ink/25" href="https://openscience.network" target="_blank" rel="noopener noreferrer">
@@ -187,58 +325,55 @@ description: "A community space that's yours to keep. We co-design it around how
     <div class="max-w-[1180px] mx-auto px-7">
       <p class="{{ eyebrow }} text-spark">The part no agency can offer</p>
       <div class="rounded-xl border border-spark/35 bg-spark/[0.04] px-8 py-[34px] mt-[26px]">
-        <h3 class="font-disp font-bold text-2xl mb-3">What you fund, everyone inherits. What others funded, you get for free.</h3>
-        <p class="text-ink-2 text-[1.02rem] max-w-[46rem] m-0">Everything built in Mosaic is open source and goes back into the commons. That changes the economics. Your budget builds shared building blocks that every community draws on, and your own space grows out of it.</p>
+        <h3 class="font-disp font-bold text-2xl mb-3">Every tile you fund, everyone inherits. Every tile others funded, you get for free.</h3>
+        <p class="text-ink-2 text-[1.02rem] max-w-[46rem] m-0">Everything built in Mosaic is open source and goes back into the commons. That changes what your subscription buys: your first month starts on top of years of tiles other communities already paid for.</p>
         <div class="grid grid-cols-1 min-[761px]:grid-cols-2 gap-[18px] min-[761px]:gap-7 mt-6">
           <div class="border-l-2 border-spark pl-[18px]">
             <b class="font-disp font-bold block mb-[5px]">You inherit what others already paid for</b>
             <span class="text-ink-2 text-[.95rem]">Researchers funded ORCID sign-in and publication imports. Jacobin funded federated comments and CMS integration. Both are sitting there, free, if you want them. You start further along than they did.</span>
           </div>
           <div class="border-l-2 border-spark pl-[18px]">
-            <b class="font-disp font-bold block mb-[5px]">What you fund outlives you</b>
-            <span class="text-ink-2 text-[.95rem]">The block we build for your need becomes available to every community after you. Your budget doesn't just give you a space of your own, but grows the commons everyone builds on.</span>
+            <b class="font-disp font-bold block mb-[5px]">What you fund outlives your subscription</b>
+            <span class="text-ink-2 text-[.95rem]">The tile we build for your need becomes available to every community after you. Your subscription gives you a space of your own, and grows the commons everyone builds on.</span>
           </div>
         </div>
-        {# <p class="font-disp font-normal text-[1.25rem] mt-[26px] text-ink">"You're not buying software. You're funding a commons, and getting a space of your own out of it."</p> #}
       </div>
     </div></section>
 
-    {# ===== ways to work together ===== #}
-    <section id="packages" class="py-16 border-t border-ink/[0.07] scroll-mt-[70px]">
+    {# ===== questions ===== #}
+    <section id="questions" class="py-16 border-t border-ink/[0.07] scroll-mt-[70px]">
     <div class="max-w-[1180px] mx-auto px-7">
-      <p class="{{ eyebrow }} text-corn-2">Ways to work together</p>
-      <h2 class="{{ display }} max-w-[22ch]">However far you want to go, <span class="font-normal">you end up owning it.</span></h2>
-      <p class="{{ bodyp }}">Every route is bespoke. We don't do per-seat plans or off-the-shelf tiers. Where you land depends on how much your community needs shaped.</p>
+      <p class="{{ eyebrow }} text-corn">Fair questions</p>
+      <h2 class="{{ display }} max-w-[24ch]">What people ask <span class="font-normal">before they start.</span></h2>
 
-      {% set pkg = "card rounded-xl border border-ink/15 px-6 py-[26px] gap-[9px] flex flex-col" %}
-      {% set pkgwho = "font-smono text-[.75rem] tracking-[.04em] uppercase text-corn" %}
-      {% set pkgfit = "mt-auto pt-3.5 font-smono text-[.75rem] text-ink-3 border-t border-ink/[0.07]" %}
-      <div class="grid grid-cols-1 min-[901px]:grid-cols-3 gap-4 mt-[26px]">
-        <div class="{{ pkg }}">
-          <span class="{{ pkgwho }}">You need it to fit</span>
-          <h3 class="font-disp font-bold text-[1.25rem] mt-1">Tailored space</h3>
-          <p class="text-ink-2 text-[.94rem] m-0">Bonfire wearing your identity, with your governance and the integrations you already rely on.</p>
-          <ul class="list-disc mt-2 pl-[18px] text-ink-2 text-[.9rem] [&_li]:mb-1"><li>Workshops with your team</li><li>Custom identity, roles &amp; boundaries</li><li>Integrations (CMS, membership, SSO)</li><li>Training + hosting</li></ul>
-          <div class="{{ pkgfit }}">◼ Weeks · scoped to a fixed quote</div>
+      {% set qrow = "grid grid-cols-1 min-[821px]:grid-cols-[1fr_1.4fr] gap-2 min-[821px]:gap-7 items-baseline px-1 py-[22px] border-b border-ink/15" %}
+      {% set qh = "font-disp font-bold text-[1.12rem] leading-[1.2] m-0" %}
+      {% set qp = "text-ink-2 text-[.97rem] m-0" %}
+      <div class="mt-7">
+        <div class="{{ qrow }}">
+          <h3 class="{{ qh }}">We don't know what we need yet.</h3>
+          <p class="{{ qp }}">Then you're like almost everyone we work with. That's what the first month is for, and why there's no brief to fill in before we talk.</p>
         </div>
-        <div class="{{ pkg }}">
-          <span class="{{ pkgwho }}">You need something new</span>
-          <h3 class="font-disp font-bold text-[1.25rem] mt-1">Co-design partnership</h3>
-          <p class="text-ink-2 text-[.94rem] m-0">Your community needs capabilities nobody's built yet, the way researchers needed DOIs on their profiles.</p>
-          <ul class="list-disc mt-2 pl-[18px] text-ink-2 text-[.9rem] [&_li]:mb-1"><li>Community research &amp; co-design</li><li>New blocks, built with you</li><li>Contributed back to the commons</li><li>Often grant-funded, and we'll help you apply</li></ul>
-          <div class="{{ pkgfit }}">◼ Months · scoped together</div>
+        <div class="{{ qrow }}">
+          <h3 class="{{ qh }}">How fast does a tile ship?</h3>
+          <p class="{{ qp }}">Most land within a week or two. If an idea is bigger than that, we cut it into tiles that aren't, so there's always something new to try.</p>
         </div>
-        <div class="{{ pkg }}">
-          <span class="{{ pkgwho }}">You want us to stay</span>
-          <h3 class="font-disp font-bold text-[1.25rem] mt-1">Ongoing partnership</h3>
-          <p class="text-ink-2 text-[.94rem] m-0">The unglamorous part that keeps a space alive: we maintain the code, a co-op runs the infrastructure.</p>
-          <ul class="list-disc mt-2 pl-[18px] text-ink-2 text-[.9rem] [&_li]:mb-1"><li>Code updates &amp; new features, on a retainer</li><li>Hosting &amp; backups via our co-op network</li><li>A human to call when it breaks</li><li>Or a clean handover, whenever you want</li></ul>
-          <div class="{{ pkgfit }}">◼ Ongoing · a retainer, cancel anytime and keep your space</div>
+        <div class="{{ qrow }}">
+          <h3 class="{{ qh }}">What if we need something big?</h3>
+          <p class="{{ qp }}">Big things are made of tiles. We break the idea down with you, build the piece that proves it first, and keep going from there. If it deserves dedicated funding, we'll help you find a grant for it.</p>
         </div>
-      </div>
-
-      <div class="rounded-xl border border-dashed border-ink/15 px-[26px] py-6 mt-[22px]">
-        <p class="m-0 text-ink-2 text-base"><b class="text-ink font-bold">Tell us your budget and we'll tell you honestly what's possible</b>, including when the answer is "you don't need us, here's how to do it yourself." And if self-hosting is the right call, we can still help you get there through community <a class="text-spark hover:underline" href="/self-hosting#guided">install parties or a 1-on-1 setup session</a>. We'd rather send you away with a working plan than take money for a project that shouldn't happen.</p>
+        <div class="{{ qrow }}">
+          <h3 class="{{ qh }}">What happens when we pause or cancel?</h3>
+          <p class="{{ qp }}">Your space stays online, untouched: it's hosted separately and it's yours. Pause to Embers and we keep it patched. Cancel completely and you still keep the code, the data and the board.</p>
+        </div>
+        <div class="{{ qrow }}">
+          <h3 class="{{ qh }}">Our funder needs a fixed budget.</h3>
+          <p class="{{ qp }}">Twelve months of Mosaic is a fixed number: {{ price_year }}. We've written our share of grant applications and will help with yours.</p>
+        </div>
+        <div class="{{ qrow }} !border-b-0">
+          <h3 class="{{ qh }}">Why only {{ seats }} communities?</h3>
+          <p class="{{ qp }}">Because we're a small team and we'd rather do this properly. When the seats are taken there's a waiting list, and we'll tell you how long it is.</p>
+        </div>
       </div>
     </div></section>
 
@@ -247,12 +382,12 @@ description: "A community space that's yours to keep. We co-design it around how
     <div class="max-w-[1180px] mx-auto px-7">
       <p class="{{ eyebrow }} text-flame justify-center">Let's talk</p>
       <h2 class="{{ display }} mx-auto max-w-[20ch]">Tell us how your community works.</h2>
-      <p class="mx-auto mt-3.5 text-[1.02rem] text-ink-2 max-w-[46ch]">We take on only a handful of communities a year, and we start by listening. If it's a fit, you walk away owning something no one can take from you.</p>
+      <p class="mx-auto mt-3.5 text-[1.02rem] text-ink-2 max-w-[46ch]">You don't need a plan, only the feeling that your community deserves a place of its own. We work with {{ seats }} communities at a time, and we start by listening.</p>
       <div class="flex flex-wrap justify-center gap-3 mt-[26px]">
         <a class="{{ btnfire }}" href="https://cal.com/bonfire-networks/meet">Book a call</a>
-        <a class="{{ btnline }}" href="#built">See what we've built</a>
+        <a class="{{ btnline }}" href="#price">See the price</a>
       </div>
-      <p class="mt-5 font-smono text-[.8rem] text-ink-3">or email <a class="text-spark hover:underline" href="mailto:mosaic@bonfirenetworks.org">mosaic@bonfirenetworks.org</a></p>
+      <p class="mt-5 font-smono text-[.8rem] text-ink-3">◼ Next start: {{ next_start }} · or email <a class="text-spark hover:underline" href="mailto:mosaic@bonfirenetworks.org">mosaic@bonfirenetworks.org</a></p>
     </div></section>
 
   </div>
