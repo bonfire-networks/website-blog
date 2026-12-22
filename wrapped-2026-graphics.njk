@@ -113,7 +113,7 @@ svg text{font-family:inherit}
 <section id="scr" class="k" data-n="653 changes"><h2 style="position:absolute;left:-9999px">653 changes</h2><div class="field" id="scrf"></div>
 <div class="nums" id="scrw"><span><b class="big">295</b>fixes</span><span><b class="big">177</b>new</span><span><b class="big">181</b>improved</span></div></section>
 
-<section id="line" class="k" data-n="Communities"><div class="bill" id="bill"></div><div class="foot"><p class="say">The communities and researchers who built Bonfire with us this year.</p></div></section>
+<section id="line" class="k" data-n="Communities"><div class="bill" id="bill"></div><div class="foot"><p class="say">Some of the communities and researchers who built Bonfire with us this year.</p></div></section>
 
 <section id="sun" class="r" data-n="45 names"><div class="bill" id="wall"></div></section>
 
@@ -121,7 +121,7 @@ svg text{font-family:inherit}
 
 <section id="road" class="r" data-n="On the road"><h2 class="big">On the road</h2><div class="full" id="roadg"></div></section>
 
-<section id="srv" class="k" data-n="44 servers"><div class="n big" aria-hidden="true">44</div><div class="say"><h2 class="big"><span style="position:absolute;left:-9999px">44 </span>Bonfire servers are burning, the most this year</h2><p>Around 4,000 accounts live on them.</p></div><div class="full ridge" id="srvg"></div></section>
+<section id="srv" class="k" data-n="44 servers"><div class="n big" aria-hidden="true">44</div><div class="say"><h2 class="big"><span style="position:absolute;left:-9999px">44 </span>Bonfire servers are burning bright</h2><p>Around 4,000 accounts live on them.</p></div><div class="full ridge" id="srvg"></div></section>
 
 <section id="venn" class="w" data-n="Built with others"><div class="txt"><h2 class="big">Better overlapped</h2><p class="say">Some parts of the fediverse should be built once, together.</p></div><div class="full" id="venng"></div></section>
 
@@ -156,7 +156,7 @@ function draw(){
   const lay=w=>{[...box.children].forEach(e=>fit(e,w));return box.offsetHeight};const h=lay(w);if(h>av)lay(w*av/h)}
  // names
  {const o=[...names.keys()].sort((a,b)=>(a*17%45)-(b*17%45)).map(i=>names[i]),tot=o.join('').length,n=tall?17:8,L=Array.from({length:n},()=>[]);let c=0;o.forEach(x=>{L[Math.min(n-1,Math.floor((c+x.length/2)/tot*n))].push(x);c+=x.length});
-  const box=$('#wall');box.innerHTML=(tall?'<div class="fit">45 people</div>':'<div class="fit">45 people and groups</div>')+L.filter(l=>l.length).map(l=>`<div class="fit">${l.map(x=>`<span>${x}</span>`).join('')}</div>`).join('');
+  const box=$('#wall');box.innerHTML=(tall?'<div class="fit">45+ people</div>':'<div class="fit">45+ people and groups</div>')+L.filter(l=>l.length).map(l=>`<div class="fit">${l.map(x=>`<span>${x}</span>`).join('')}</div>`).join('');
   const lay=w=>{[...box.children].forEach(e=>fit(e,w));return box.offsetHeight},w=W-2*p,h=lay(w),av=H-2*p-14;if(h>av)lay(w*av/h)}
  // road
  {const S=[['Brussels','31 Jan, 1 Feb','FOSDEM, two talks'],['Amsterdam','14 Feb','Ada & Zangemann reading'],['Rome','9 May','Nina Festival workshop'],['Amsterdam','4 to 6 Jun','PublicSpaces Conference'],['Luxembourg','7 Oct','Open Source Conference'],['Warwick','14 Oct','Open Science workshop']];
