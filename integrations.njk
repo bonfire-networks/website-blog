@@ -1,17 +1,73 @@
 ---
 layout: layouts/base.njk
-title: "Integrations"
-description: "Extensions are the building blocks of Bonfire apps. Each extension is modular and composable with the rest, and can be forked and customised for your exact needs."
+title: App integrations
+description: Connect Bonfire to the tools your community already uses, from Ghost and your own website to single sign-on, calendars and ORCID.
+ogType: website
+permalink: /integrations/
 ---
-<div class="bg-accent">
-  <div class="max-w-screen-lg  flex flex-col mx-auto py-12">  
-    <h1 class="text-6xl font-normal text-accent-content  ">Integrations</h1>
-    <h2 class="text-xl text-accent-content mt-4 max-w-(--breakpoint-sm)">Bonfire is not a single app, but comes in many flavours.</h2>
-  </div>
-</div>
-<div class="max-w-screen-lg mx-auto my-12">
-  <div class="grid grid-cols-3 gap-4">
+{# Only what exists in Bonfire's own code or is already documented on this site. Parts still in beta say so. #}
+{% set integrations = [
+  { name: "Any website", text: "Add a comment thread to any page with one script tag, on WordPress, Drupal, a static site or plain HTML. Readers reply with a Bonfire, Mastodon or other fediverse account.",
+    link: "/telling/", label: "See The Telling" },
+  { name: "Your sign-in", text: "Members sign in with an account they already have, through OpenID Connect or OAuth. Your Bonfire can also sign them in to your other apps.",
+    link: "https://github.com/bonfire-networks/bonfire_open_id", label: "Read the setup guide" },
+  { name: "ORCID and Zenodo", status: "Beta", text: "Researchers sign in with ORCID, and archive a discussion to Zenodo with a DOI so it can be cited.",
+    link: "/science/", label: "See Bonfire for research" },
+  { name: "Calendars", status: "Beta", text: "Import events from an iCal file, and save a Bonfire event to the calendar app you already use.",
+    link: "/features/", label: "See all features" },
+  { name: "Mastodon and the fediverse", text: "Follow and talk with people on Mastodon and other fediverse apps. A bridge reaches Bluesky too.",
+    link: "/features/", label: "See how it connects" }
+] %}
+{% include "publisher-styles.njk" %}
+<style>
+.integrations{max-width:1200px;margin:auto;padding:72px 32px 96px}
+.integrations>header{max-width:650px;margin-bottom:56px}
+.publishers .integrations p{font-size:1.0625rem;line-height:1.7;color:var(--color-ink-2);max-width:52ch;margin-bottom:18px}
+.publishers .integrations>header p{font-size:1.25rem;line-height:1.6;margin:0}
+.integrations a{color:var(--color-spark);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.integrations a:hover{color:#fff1c4}
+.integrations .links{display:flex;flex-wrap:wrap;gap:4px 28px}
+.integrations .links a{padding:10px 0}
+.integrations .main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center;padding-bottom:64px}
+.integrations .main img{display:block;width:100%;height:auto;border-radius:8px}
+.publishers .integrations .main h2{font-size:clamp(2rem,3.2vw,2.75rem);margin:0 0 16px}
+.integrations .rest{list-style:none;margin:0;padding:0}
+.integrations .rest li,.integrations .yours{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px 56px;padding:36px 0;border-top:1px solid #ffffff26}
+.publishers .integrations :is(.rest,.yours) h2{font-size:1.5rem;margin:0}
+.integrations .rest small{display:block;margin-top:6px;font:400 .9375rem/1.4 var(--font-body);letter-spacing:0;color:var(--color-ink-2)}
+.publishers .integrations :is(.rest,.yours) p{margin-bottom:8px}
+@media(max-width:760px){.integrations{padding:40px 22px 56px}.integrations>header{margin-bottom:36px}.integrations .main,.integrations .rest li,.integrations .yours{grid-template-columns:minmax(0,1fr)}.integrations .main{gap:28px;padding-bottom:44px}.integrations .main img{order:-1}.integrations .rest li,.integrations .yours{padding:28px 0}}
+</style>
 
+<main class="publishers">
+  <div class="integrations">
+    <header>
+      <h1>App integrations</h1>
+      <p>Keep the tools your community already uses, and connect them to Bonfire.</p>
+    </header>
 
+    <section class="main" aria-labelledby="ghost">
+      <div>
+        <h2 id="ghost">Ghost</h2>
+        <p>Keep publishing in Ghost. Articles arrive in Bonfire on their own, membership tiers decide who can enter which spaces, and discussions show under each article.</p>
+        <div class="links"><a href="/ghost/">See the Ghost integration</a><a href="/case-studies/jacobin/">How Jacobin uses it</a></div>
+      </div>
+      <img src="/img/jacobin/ghostbonfire.png" width="2906" height="1729" alt="Jacobin's Ghost publication beside its Bonfire community, sharing one visual identity" fetchpriority="high">
+    </section>
+
+    <ul class="rest">
+      {% for x in integrations %}
+      <li>
+        <h2>{{ x.name }}{% if x.status %}<small>{{ x.status }}</small>{% endif %}</h2>
+        <div><p>{{ x.text }}</p><div class="links"><a href="{{ x.link }}">{{ x.label }}</a></div></div>
+      </li>
+      {% endfor %}
+    </ul>
+
+    <section class="yours" aria-labelledby="yours">
+      <h2 id="yours">Need another one?</h2>
+      <div><p>Bonfire is open source, so new integrations can be built by you or with us.</p>
+      <div class="links"><a href="https://cal.com/bonfire-networks/meet">Book a call</a><a href="https://docs.bonfirenetworks.org">Read the documentation</a></div></div>
+    </section>
   </div>
-</div>
+</main>

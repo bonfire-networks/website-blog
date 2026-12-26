@@ -1,0 +1,26 @@
+{# The site map in one list, read by both the menu (nav.njk) and the footer (footer.njk).
+   Ordered by what a visitor asks: is it for me, what does it do, who is around it, who makes it. #}
+{% set menu = [
+  { name: "Who it’s for", links: [
+    ["Publishers", "/publishers/", "Give your readers a place to gather."],
+    ["Research", "/science", "Open science, run by its researchers."],
+    ["Museums", "/museums/", "Let people follow artists and collections."],
+    ["All flavours", "/apps", "Every ready-made starting point."]
+  ], more: ["Case studies", "/case-studies"] },
+  { name: "Toolkit", links: [
+    ["Features", "/features", "Building blocks you can combine."],
+    ["How it compares", "/compare", "Next to other community platforms."],
+    ["App integrations", "/integrations/", "Ghost, single sign-on, calendars and more."],
+    ["Website comments", "/telling", "With replies from Mastodon and beyond."]
+  ], more: ["Try the demo", "https://campground.bonfire.cafe"] },
+  { name: "Community", links: [
+    ["Get involved", "/community", "Contribute, or help sustain the commons."],
+    ["Documentation", "https://docs.bonfirenetworks.org", "Setup guides and technical reference."],
+    ["FAQs", "/faq", "Licensing, federation and privacy."]
+  ], more: ["Source code", "https://github.com/bonfire-networks"] },
+  { name: "About", links: [
+    ["About Bonfire", "/about", "The project, principles, and people behind it."],
+    ["Blog", "/blog", "Releases, stories, and notes from the team."],
+    ["Press", "/press/", "What people have written about us."]
+  ] }
+] %}

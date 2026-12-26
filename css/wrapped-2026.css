@@ -260,7 +260,7 @@ article:where(.wrapped)>.quote{margin-bottom:var(--far)}
 /* the end: an invitation. One opening, three ways in, a goodbye */
 article:where(.wrapped)>.fin{width:100%;margin:0;--e:max(20px,(100vw - 1160px)/2);display:grid;grid-template-columns:1fr 1fr;color:#000}
 :where(.wrapped) .fin>div{padding:clamp(56px,7vw,104px) var(--e)}
-:where(.wrapped) .fin h2,:where(.wrapped) .fin h3,:where(.wrapped) .fin dt,:where(.wrapped) .fin .bye{font-family:"Bricolage Grotesque",sans-serif;font-stretch:75%;font-weight:800;letter-spacing:-.005em;font-optical-sizing:none;font-variation-settings:"opsz" 96;color:inherit;margin:0;text-wrap:balance}
+:where(.wrapped) .fin h2,:where(.wrapped) .fin h3,:where(.wrapped) .fin .bye{font-family:"Bricolage Grotesque",sans-serif;font-stretch:75%;font-weight:800;letter-spacing:-.005em;font-optical-sizing:none;font-variation-settings:"opsz" 96;color:inherit;margin:0;text-wrap:balance}
 :where(.wrapped) .fin p{font-size:var(--read);line-height:1.5;margin:0;max-width:30em;text-wrap:pretty}
 :where(.wrapped) .fin h3{font-size:clamp(50px,6.4vw,92px);line-height:.88;margin-bottom:28px}
 :where(.wrapped) .e-top,:where(.wrapped) .e-build,:where(.wrapped) .e-buy,:where(.wrapped) .e-bye{grid-column:1/-1}
@@ -270,10 +270,8 @@ article:where(.wrapped)>.fin{width:100%;margin:0;--e:max(20px,(100vw - 1160px)/2
 :where(.wrapped) .e-build{background:var(--sun)}
 :where(.wrapped) .e-build h3{font-size:clamp(56px,9.4vw,150px);max-width:8em}
 :where(.wrapped) .fin>.e-fund{grid-column:1/-1;background:#f3f4f3}
-:where(.wrapped) .fin dl{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,48px);margin:clamp(36px,4vw,56px) 0 0}
-:where(.wrapped) .fin dl div{border-top:6px solid #000;padding-top:18px}
-:where(.wrapped) .fin dt{font-size:clamp(72px,9vw,136px);line-height:.86}
-:where(.wrapped) .fin dd{margin:14px 0 0;font:600 21px/1.35 "Bricolage Grotesque",sans-serif;max-width:14em}
+:where(.wrapped) .fin>.e-fund{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(32px,6vw,96px);align-items:center}
+:where(.wrapped) .e-fund svg{width:100%;max-width:440px;justify-self:end;display:block}
 :where(.wrapped) .fin .do{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;margin-top:clamp(32px,3.4vw,48px);font-weight:600}
 :where(.wrapped) .fin a{color:inherit;text-underline-offset:.2em}
 :where(.wrapped) .fin .wbtn{background:#000;color:#fff;text-decoration:none;padding:.72em 1.25em;border-radius:99px}
@@ -290,12 +288,8 @@ article:where(.wrapped)>.fin{width:100%;margin:0;--e:max(20px,(100vw - 1160px)/2
 :where(.wrapped) .fin .bye{font-size:clamp(50px,7.6vw,112px);line-height:.88;max-width:none;margin-bottom:24px}
 article:where(.wrapped){padding-bottom:0!important}
 @media(max-width:800px){
-  :where(.wrapped) .fin dl{grid-template-columns:1fr}
-  :where(.wrapped) .fin dl div{display:grid;grid-template-columns:3.2em 1fr;align-items:center;column-gap:0}
-  :where(.wrapped) .fin dt{font-size:64px;grid-column:1;width:130px}
-  :where(.wrapped) .fin dl div{grid-template-columns:130px 1fr}
-  :where(.wrapped) .fin dd{margin:0}
-  :where(.wrapped) .fin>.e-buy{grid-template-columns:1fr}
+  :where(.wrapped) .fin>.e-fund,:where(.wrapped) .fin>.e-buy{grid-template-columns:1fr}
+  :where(.wrapped) .e-fund svg{max-width:300px;justify-self:start}
   :where(.wrapped) .e-buy img{min-height:0;aspect-ratio:4/3}
   :where(.wrapped) .e-buy>div{padding:48px 20px 64px}
 }

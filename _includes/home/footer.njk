@@ -1,0 +1,43 @@
+{% from "home/menu.njk" import menu %}
+<footer class="foot">
+  <section class="backers" aria-labelledby="backers">
+    <h2 id="backers">Supported by organisations who believe in community-owned digital infrastructure</h2>
+    <div>
+      <a class="sponsor" href="{{ commonsSponsor.url }}" rel="sponsored"><img src="{{ commonsSponsor.logo }}" alt="" width="512" height="512" loading="lazy"><span>{{ commonsSponsor.displayName }}<small>{{ commonsSponsor.tier }}</small></span></a>
+      <a href="https://nlnet.nl"><img src="/img/w-nlnet.png" alt="NLnet" width="140" loading="lazy"></a>
+    </div>
+  </section>
+  <div class="news">
+    <div>
+      <h2>News from Bonfire</h2>
+      <p>Occasional updates about releases, community stories, and ways to take part.</p>
+    </div>
+    <div class="actions">
+      <a class="link" href="/subscribe">Get Bonfire updates</a>
+      <a class="link" href="https://bonfire.cafe/@bonfire" rel="me">Follow @bonfire@bonfire.cafe</a>
+    </div>
+  </div>
+  <div class="foot-grid">
+    {# The menu's groups, plus the few pages that only the footer links to. #}
+    {% set also = { "Toolkit": [["Widgets", "/widgets/"]], "About": [["Merch", "/shop/"]] } %}
+    {% for group in menu %}
+    <nav aria-label="{{ group.name }}">
+      <h2>{{ group.name }}</h2>
+      {# Comments are on the App integrations page. #}{% for link in group.links %}{% if link[1] != "/telling" %}<a href="{{ link[1] }}">{{ link[0] }}</a>
+      {% endif %}{% endfor %}{% if group.more %}<a href="{{ group.more[1] }}">{{ group.more[0] }}</a>{% endif %}
+      {% for link in also[group.name] %}<a href="{{ link[1] }}">{{ link[0] }}</a>{% endfor %}
+    </nav>
+    {% endfor %}
+    <nav aria-label="Get started">
+      <h2>Get started</h2>
+      <a href="/self-hosting">Run it yourself</a>
+      <a href="/hosting">Host it with a co-op</a>
+      <a href="/mosaic">Build it with us</a>
+      <a href="/start">Compare all three</a>
+    </nav>
+  </div>
+  <div class="foot-end">
+    <p><a href="https://opencollective.com/bonfire-networks">Open Collective</a> <a href="https://github.com/bonfire-networks/bonfire-app">Star us on GitHub</a></p>
+    <p><a href="/contact/">Contact</a> <a href="/conduct">Code&nbsp;of&nbsp;conduct</a> <a href="/privacy">Privacy</a></p>
+  </div>
+</footer>

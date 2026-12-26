@@ -1,0 +1,230 @@
+---js
+{
+  layout: "layouts/home-v2.njk",
+  // The new homepage, at its own address until it replaces index.njk. Not in the sitemap, and noindex in the layout.
+  permalink: "/v2/",
+  eleventyExcludeFromCollections: true,
+  themeColor: "#000000",
+  title: "Bonfire: build your community a world of its own",
+  description: "A space a community owns together, shaped to how you already gather, and connected to the whole open social web on your own terms.",
+  // Flavours, each with the community shaping it. `state` says how far along it really is.
+  hands: [
+    { id: "magazine", kind: "Newsroom", title: "Turn your readers into a community.",
+      text: "Newsroom is for publishers: connect your website, import your archive and link subscriptions to access.",
+      state: "In use at Jacobin",
+      quote: "“We wanted a platform that couldn’t be switched off by a foreign government or bought out by a billionaire.”", by: "Magdalena Berger, Jacobin DE",
+      proof: "/case-studies/jacobin/", proofLabel: "Read the case study",
+      link: "/publishers/", label: "See Bonfire for publishers" },
+    { id: "research", kind: "Open Science", title: "Give research a home its researchers run.",
+      text: "Open Science is for researchers: sign in with ORCID, bring your publications and make discussions citable.",
+      state: "Taking shape with Warwick",
+      story: "Academics, students and librarians are designing a space of their own at the University of Warwick.",
+      proof: "https://bonfire.cim.warwick.ac.uk/", proofLabel: "Visit their beta",
+      link: "/science", label: "See Bonfire for research" },
+    { id: "neighbourhood", kind: "Barrio", title: "A town square your neighbours control.",
+      text: "Barrio is for neighbourhoods: local events, mutual aid and decisions, close to home.",
+      state: "Taking shape with Totnes Pulse",
+      story: "An independent local journal is building a place for its town to share news, list events and decide together.",
+      proof: "https://beta.totnespulse.co.uk/", proofLabel: "Visit their beta",
+      link: "https://cal.com/bonfire-networks/meet", label: "Start a Barrio with us" },
+    // The visitor's own: the same layout with every piece still blank.
+    { id: "blank", kind: "Your community", title: "Or start one that’s all your own.",
+      text: "Your community may not fit a flavour. Begin with an empty layout and fill it your way.",
+      state: "Pieces to choose from",
+      story: "Groups, events, polls, articles, messages and more. Switch on what you need and leave out the rest.",
+      proof: "/features", proofLabel: "See all features",
+      link: "#start", label: "Launch your community" }
+  ],
+  more: [
+    ["Groups & topics", "/features#groups", "Spaces with their own members, rules and calendar, sorted by topic."],
+    ["Feeds & discovery", "/features#feeds", "Your own filters. No mysterious algorithm deciding what you get to see."],
+    ["Your data", "/features#data", "Import and export everything, and move to another Bonfire when you want."],
+    ["App integrations", "/integrations/", "Ghost, your own website, single sign-on, calendars and more."],
+    ["More than posts", "/features#beyond", "Events, polls and open science, with tasks and mutual aid in development."],
+    ["See all features", "/features", "Every building block, and how to add your own."]
+  ],
+  results: [
+    ["Tents on the street", [["great", "Great", 9], ["fine", "Seems fine", 2]]],
+    ["Move into the library hall", [["great", "Great", 1], ["fine", "Seems fine", 6], ["none", "Neutral", 3], ["worry", "Concerned", 1]]],
+    ["Postpone a week", [["none", "Neutral", 4], ["worry", "Concerned", 5], ["no", "Disagree", 2]]]
+  ],
+  // Outlets and links come from _data/press_coverage.json.
+  press: [
+    ["The Verge", "https://www.theverge.com/news/680895/fediverse-fediforum-2025-open-social-web-apps"],
+    ["Linux Magazine", "https://www.linux-magazine.com/Online/Features/How-the-Fediverse-Found-Parts-for-Its-Platforms/"],
+    ["The New Stack", "https://thenewstack.io/lighting-a-bonfire-under-social-media-devs-and-activitypub/"],
+    ["PublicSpaces", "https://publicspaces.net/2026/10/16/mentaal-nl-test-bonfire-voor-communitys-in-de-ggz/"]
+  ]
+}
+---
+{% include "home/nav.njk" %}
+<div class="hero">
+  <div class="hero-art" role="img" aria-label="Black and white engraving of a bear, a stag, a badger and a fox gathered at a fire at night. Two more fires burn in the distance, and a bird carries a burning branch between them.">
+    <picture>
+      <source media="(max-width: 760px)" type="image/avif" srcset="/img/home/hero-square-800.avif 800w, /img/home/hero-square-1170.avif 1170w" sizes="100vw">
+      <source type="image/avif" srcset="/img/home/hero-1200.avif 1200w, /img/home/hero-1700.avif 1700w, /img/home/hero-2200.avif 2200w" sizes="100vw">
+      <img src="/img/home/engraving-1800.webp" width="1800" height="1251" alt="" fetchpriority="high">
+    </picture>
+  </div>
+  <div class="hero-copy">
+    <h1>Build your community a&nbsp;world of its own</h1>
+    <p>Bonfire is free, open source software for running your own social network, governed by your community and as connected to the open social web as you choose.</p>
+    <div class="actions">
+      <a class="btn" href="#start">Launch your community</a>
+      <a class="link" href="https://campground.bonfire.cafe">Try the demo</a>
+    </div>
+  </div>
+</div>
+
+{% import "home/apps.njk" as apps %}
+{% include "home/icons.njk" %}
+<main id="content">
+  <section class="seen" aria-label="In the news">
+    <figure>
+      <blockquote><a href="https://techcrunch.com/2025/06/05/bonfires-new-software-lets-users-build-their-own-social-communities-free-from-platform-control">“Bonfire’s new software lets users build their own social communities, free from platform control”</a></blockquote>
+      <figcaption>TechCrunch</figcaption>
+    </figure>
+    <p class="outlets">Also in {% for o in press %}<a href="{{ o[1] }}">{{ o[0] }}</a>{% if loop.revindex == 2 %} and {% elif not loop.last %}, {% endif %}{% endfor %}. <a href="/press/">See all coverage</a></p>
+  </section>
+
+  <section class="s" id="story" data-hand="magazine">
+    <header><h2>The same Bonfire, in many different hands</h2><p>Start from a flavour made for your kind of community, then make it yours.</p></header>
+    <div class="tabs" role="tablist" aria-label="Flavours">
+      {%- for h in hands %}
+      <button type="button" role="tab" id="tab-{{ h.id }}" aria-controls="hand-{{ h.id }}" aria-selected="{{ 'true' if loop.first else 'false' }}"{% if not loop.first %} tabindex="-1"{% endif %} data-id="{{ h.id }}">{{ h.kind }}</button>
+      {%- endfor %}
+    </div>
+    <div class="stage">
+      {%- for h in hands %}
+      <article class="panel {{ h.id }}{% if loop.first %} on{% endif %}" role="tabpanel" id="hand-{{ h.id }}" aria-labelledby="tab-{{ h.id }}">
+        <div class="say-so">
+          <div class="lead"><h3>{{ h.title }}</h3><p>{{ h.text }}</p></div>
+          <div class="case">
+            <h4>{{ h.state }}</h4>
+            {% if h.quote %}<blockquote>{{ h.quote }}</blockquote><p>{{ h.by }}</p>{% else %}<p>{{ h.story }}</p>{% endif %}
+            <a href="{{ h.proof }}">{{ h.proofLabel }}</a>
+          </div>
+          <a class="btn" href="{{ h.link }}">{{ h.label }}</a>
+        </div>
+        {{ apps.app(h.id) }}
+      </article>
+      {%- endfor %}
+    </div>
+    <p class="after"><a class="link" href="/apps">See all flavours</a></p>
+  </section>
+
+  <section class="s" id="yours">
+    <header><h2>A place that’s truly yours</h2><p>Your own address, your own look, and only the features you need. No landlord can sell the building from under you.</p></header>
+    {% include "home/own.njk" %}
+    {% include "home/tiles.njk" %}
+    <figure class="real">
+      <figcaption><h3><a href="/features#decisions">Decide things together</a></h3><p>Put the options to the group, see how people feel about each one, and keep the outcome with the discussion.</p></figcaption>
+      <img class="ask" src="/img/home/decision-close.webp" width="1219" height="940" alt="Bonfire showing a group decision in Market Street Fair: “Rain plan: what do we do on Saturday?” Amara finds tents on the street great, moving into the library hall fine, and is concerned about postponing a week." loading="lazy">
+      {# Drawn after the results view of Bonfire's group decisions, with the votes of the 1.1 demo. #}
+      <div class="phone" role="img" aria-label="The same decision on a phone, with everyone’s reactions counted. Tents on the street: 9 great, 2 seem fine. Amara closes it: tents it is, setup at 7, bring tape and pegs.">
+        <div>
+          <p class="where">Market Street Fair</p>
+          <p class="q">Rain plan: what do we do on Saturday?</p>
+          {%- for o in results %}
+          <div class="opt"><b>{{ o[0] }}</b><p class="mix">{% for r in o[1] %}<i class="{{ r[0] }}" style="--n: {{ r[2] }}"></i>{% endfor %}</p><p class="sum">{% for r in o[1] %}<span class="{{ r[0] }}">{{ r[1] }} {{ r[2] }}</span>{% endfor %}</p></div>
+          {%- endfor %}
+          <p class="closed"><b>Group decision</b> Closed</p>
+          <div class="so"><img src="/img/home/person-amara.webp" width="192" height="192" alt="" loading="lazy"><p><b>Amara Osei</b>Tents it is! Setup at 7, bring tape and pegs.</p></div>
+        </div>
+      </div>
+    </figure>
+    <dl class="cols three also">
+      {%- for m in more %}
+      <div><dt><a href="{{ m[1] }}">{{ m[0] }}</a></dt><dd>{{ m[2] }}</dd></div>
+      {%- endfor %}
+    </dl>
+  </section>
+
+  <section class="s split" id="how">
+    <header><h2>How we build matters as much as what we build</h2><p>The tech industry likes to move fast and break things. We build slowly, listen first, and plan to be here for the long haul.</p><p><a class="link" href="/posts/slow-software-for-a-burning-world/">Read more on how we work</a></p></header>
+    <dl class="cols">
+        <div><dt><a href="/posts/matters-of-care-why-maintenance-comes-first/">Maintenance comes first</a></dt><dd>Upkeep was the first goal of our crowdfunding campaign, ahead of any extras.</dd></div>
+        <div><dt>People before releases</dt><dd>We share out the work so no one burns out, and release when it’s ready.</dd></div>
+        <div><dt><a href="/about">No one owns us</a></dt><dd>Free, open source and not for profit. No investors, no ads, and anyone can take the code and carry on without us.</dd></div>
+      </dl>
+  </section>
+
+  <section class="s" id="start">
+    <header><h2>Three ways to start</h2><p>Pick how much you want to run yourself.</p></header>
+    <ul class="ways">
+      <li class="self">
+        <div class="art"><img src="/img/home/way-self.webp" width="828" height="690" alt="A marten sitting on a log, holding one of its own" loading="lazy"></div>
+        <h3>Run it yourself</h3>
+        <p>Install Bonfire on your own server.</p>
+        <a class="btn" href="https://docs.bonfirenetworks.org/setup.html">Open the setup guide</a>
+      </li>
+      <li class="coop">
+        <div class="art"><img src="/img/home/way-coop.webp" width="828" height="690" alt="A fox with a paw on a badger’s shoulder, beside the fire" loading="lazy"></div>
+        <h3>Host it with a co-op</h3>
+        <p>You run the community, they run the server.</p>
+        <a class="btn" href="https://coquest.coop/en/#contact">Ask CoQuest for a quote</a>
+      </li>
+      <li class="team-up">
+        <div class="art"><img src="/img/home/way-us.webp" width="828" height="690" alt="A bear adding wood to the fire" loading="lazy"></div>
+        <h3>Build it with us</h3>
+        <p>We design and build your space with you.</p>
+        <a class="btn" href="https://cal.com/bonfire-networks/meet">Book a call</a>
+      </li>
+    </ul>
+  </section>
+
+  <section class="end" id="join">
+    <img src="/img/home/detail-far.webp" width="680" height="340" alt="Detail of the engraving: a ram and a boar at a distant fire of their own" loading="lazy">
+    <h2>The door is open.<br> Bring your people home.</h2>
+    <div class="actions">
+      <a class="btn" href="https://campground.bonfire.cafe/signup">Make an account on the demo</a>
+      <a class="link" href="/contact/">Talk to a human</a>
+    </div>
+  </section>
+</main>
+{% include "home/footer.njk" %}
+<script>
+{ // A block, so the dev server can run this again when it live-updates the page.
+  // The scene lights once per session.
+  try {
+    if (!sessionStorage.getItem('lit')) { document.body.classList.add('igniting'); sessionStorage.setItem('lit', '1'); }
+  } catch (e) {}
+
+  // A menu closes on a link, a click elsewhere, Escape, or when the keyboard moves past it.
+  document.querySelectorAll('.bar details').forEach((d) => {
+    const shut = (e) => { if (d.open && !d.contains(e.target)) d.open = false; };
+    document.addEventListener('pointerdown', shut);
+    document.addEventListener('focusin', shut);
+    d.addEventListener('click', (e) => { if (e.target.closest('a')) d.open = false; });
+    d.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || !d.open) return;
+      d.open = false;
+      d.querySelector('summary').focus();
+    });
+  });
+
+  const hands = document.querySelector('#story');
+  const tabs = [...hands.querySelectorAll('[role=tab]')];
+  const pick = (tab) => {
+    hands.classList.add('live');
+    hands.dataset.hand = tab.dataset.id;
+    tabs.forEach(t => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', on);
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).classList.toggle('on', on);
+    });
+  };
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => pick(tab));
+    tab.addEventListener('keydown', (e) => {
+      const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (to === undefined) return;
+      e.preventDefault();
+      const next = tabs[(to + tabs.length) % tabs.length];
+      next.focus({ preventScroll: true });
+      pick(next);
+    });
+  });
+}
+</script>

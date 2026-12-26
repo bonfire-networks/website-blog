@@ -1,0 +1,48 @@
+{#- "A place that's truly yours": one detailed Bonfire window and the panel that changes its look and switches its features on and off. Every switch must change something visible at every size. Plain radios and checkboxes; the CSS does the rest. -#}
+{%- macro ic(n) %}<svg class="ic"><use href="#i-{{ n }}"/></svg>{% endmacro -%}
+{%- macro tree() %}<svg class="tree" viewBox="0 0 32 32"><path d="M16 5a7 7 0 0 1 6.6 9.3A5.5 5.5 0 0 1 20 24h-2.6v4h-2.8v-4H12a5.5 5.5 0 0 1-2.6-9.7A7 7 0 0 1 16 5Z"/></svg>{% endmacro -%}
+{%- macro event() %}<p class="ev"><span class="date"><small>Mar</small>21</span><span><b>Planting day</b><small>Sunday at 10:00</small></span></p>{% endmacro -%}
+<div class="own">
+  <div class="win" role="img" aria-label="A community called Abbenay, running Bonfire on its own web address, with its own logo, look and features">
+    <div class="bar"><i></i><i></i><i></i><span>{{ tree() }}abbenay.example</span></div>
+    <div class="sd">
+      <b class="name">Abbenay</b>
+      <span class="go">Compose</span>
+      <ul><li>{{ ic("home") }}Home</li><li>{{ ic("bell") }}Notifications</li><li data-ext="messages">{{ ic("mail") }}Messages</li><li data-ext="events">{{ ic("event") }}Events</li></ul>
+      <ul class="gr" data-ext="groups"><li class="here">{{ tree() }}Climate Hub</li><li><i>M</i>Market Street Fair</li><li><i>R</i>Riverside Bakers</li><li><i>C</i>Community Band</li></ul>
+      <p class="me"><img src="/img/home/person-amara.webp" width="192" height="192" alt="" loading="lazy">Amara Osei</p>
+    </div>
+    <div class="mn">
+      <div class="top">{{ tree() }}<div><b class="ttl">Climate Hub</b><p class="who"><span><img src="/img/home/person-kwame.webp" width="192" height="192" alt="" loading="lazy"><img src="/img/home/person-amara.webp" width="192" height="192" alt="" loading="lazy"><img src="/img/home/person-tomas.webp" width="192" height="192" alt="" loading="lazy"></span>13 members</p></div><span class="go">Ask to join</span></div>
+      <p class="tags" data-ext="topics"><b>All</b><b># Street trees</b><b># Heatwave</b><b># Repairs</b></p>
+      <div class="inline" data-ext="events">{{ event() }}</div>
+      <p class="inline" data-ext="rules"><b>Our rules</b> Listen before you answer</p>
+      <div class="post poll" data-ext="polls">
+        <b>Where do we plant next?</b>
+        <p style="--v: 72%"><span>School yard</span></p>
+        <p style="--v: 41%"><span>Market Street</span></p>
+      </div>
+      <div class="post">
+        <p class="by"><img src="/img/home/person-kwame.webp" width="192" height="192" alt="" loading="lazy"><span><b>Kwame Mensah</b><small>@kwame</small></span></p>
+        <p>Not an oak, just something that came up on my balcony. Taking it as a sign.</p>
+        <img class="ph" src="/img/home/seedling.webp" width="1144" height="656" alt="" loading="lazy">
+      </div>
+    </div>
+    <div class="as">
+      <div class="box" data-ext="events"><b>Next event</b>{{ event() }}</div>
+      <div class="box" data-ext="rules"><b>Our rules</b><ul><li>Listen before you answer</li><li>Decide in the open</li></ul></div>
+    </div>
+  </div>
+  <div class="look">
+    <fieldset class="looks"><legend>Your look</legend>
+    {%- for l in ["Ember", "Grove", "Tide", "Poppy"] %}
+    <label><input type="radio" name="look" id="look-{{ l | lower }}"{% if loop.first %} checked{% endif %}><span>{{ l }}</span></label>
+    {%- endfor %}
+    </fieldset>
+    <fieldset class="exts"><legend>Your features</legend>
+    {%- for x in [["Groups", 1], ["Topics", 1], ["Events", 1], ["Polls", 0], ["Messages", 0], ["Rules", 1]] %}
+    <label class="x-{{ x[0] | lower }}"><input type="checkbox" role="switch" id="ext-{{ x[0] | lower }}"{% if x[1] %} checked{% endif %}><span>{{ x[0] }}</span></label>
+    {%- endfor %}
+    </fieldset>
+  </div>
+</div>

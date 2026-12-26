@@ -14,7 +14,7 @@ description: Bonfire's building blocks, at a glance. Bonfire is a kit of composa
 
 {% set sections = [
   {
-    id: "post", img: "faeturecomposer.png", acc: "var(--color-flame)", eyebrow: "Post & converse", link: false,
+    id: "post", img: "faeturecomposer.png", w: 2213, h: 968, acc: "var(--color-flame)", eyebrow: "Post & converse", link: false,
     head: "Room to", headhl: "say it properly.",
     intro: "A composer that fits each kind of post, and threads that let a conversation branch out and stay legible as it grows.",
     shot: "The composer: formatting, mentions, and boundary controls in one place",
@@ -28,7 +28,7 @@ description: Bonfire's building blocks, at a glance. Bonfire is a kit of composa
     ]
   },
   {
-    id: "feeds", img: "featurefilters.png", acc: "var(--color-corn)", eyebrow: "Feeds & discovery", link: false,
+    id: "feeds", img: "featurefilters.png", w: 2213, h: 968, acc: "var(--color-corn)", eyebrow: "Feeds & discovery", link: false,
     head: "The feed is", headhl: "yours to build.",
     intro: "No mysterious algorithm ranking your people. You assemble the feeds you want, out of the filters that matter to you, and keep the ones that work.",
     shot: "The custom feed builder: filtering by content type, circle and source instance",
@@ -42,7 +42,7 @@ description: Bonfire's building blocks, at a glance. Bonfire is a kit of composa
     ]
   },
   {
-    id: "boundaries", img: "boundaries_post.png", acc: "var(--color-flame)", link: "/docs/boundaries/", linktext: "How boundaries work, in the docs →",
+    id: "boundaries", img: "boundaries_post.png", w: 983, h: 562, acc: "var(--color-flame)", link: "/docs/boundaries/", linktext: "How boundaries work, in the docs →",
     eyebrow: "Circles & boundaries",
     head: "Who sees what is", headhl: "your call.",
     intro: "Most networks give you one blunt switch: public, or not. Bonfire helps you foster your relationships, and lets every post carry its own rules.",
@@ -86,7 +86,7 @@ description: Bonfire's building blocks, at a glance. Bonfire is a kit of composa
     ]
   },
   {
-    id: "connect", img: "archi.png", shot: "Archipelago mode: choosing exactly which servers and people your instance federates with", acc: "var(--color-corn)", link: false,
+    id: "connect", img: "archi.png", w: 1570, h: 975, shot: "Archipelago mode: choosing exactly which servers and people your instance federates with", acc: "var(--color-corn)", link: false,
     eyebrow: "Federation & reach",
     head: "Open to the world,", headhl: "as far as you like.",
     intro: "Your space is yours to open wide or keep closed. You decide who's invited through the door.",
@@ -98,7 +98,7 @@ description: Bonfire's building blocks, at a glance. Bonfire is a kit of composa
     ]
   },
   {
-    id: "data", img: "import_status.png", shot: "The import dashboard: circles, follows and posts arriving from another instance", acc: "var(--color-leaf)", link: false,
+    id: "data", img: "import_status.png", w: 3246, h: 2318, shot: "The import dashboard: circles, follows and posts arriving from another instance", acc: "var(--color-leaf)", link: false,
     eyebrow: "Your data",
     head: "Nothing here is", headhl: "holding you hostage.",
     intro: "A space can't be turned against its people when everyone is free to leave with everything. Moving instances shouldn't mean starting from scratch, so it doesn't.",
@@ -110,14 +110,14 @@ description: Bonfire's building blocks, at a glance. Bonfire is a kit of composa
     ]
   },
   {
-    id: "beyond", img: "group_over.png", shot: "Discovering groups to join across the fediverse", acc: "var(--color-corn)", link: "/apps", linktext: "See what communities assembled →",
+    id: "beyond", img: "group_over.png", w: 1570, h: 975, shot: "Discovering groups to join across the fediverse", acc: "var(--color-corn)", link: "/apps", linktext: "See what communities assembled →",
     eyebrow: "Beyond the microblog",
     head: "Blocks for what your", headhl: "community does.",
     intro: "Talking is only the start. These blocks create a collaborative place where things get organised, decided, made, and kept. Several are still being built. We'd rather say so than pretend.",
     cards: [
-      { icon: "ph-users-three", name: "Groups", text: "Groups with their own membership, visibility settings and governance. Local-only for now, while federation is designed in the open with the SWICG task force.", status: "Beta" },
+      { icon: "ph-users-three", name: "Groups", id: "groups", text: "Groups with their own membership, visibility settings and governance. Local-only for now, while federation is designed in the open with the SWICG task force.", status: "Beta" },
       { icon: "ph-calendar-check", name: "Events", text: "Organise a gathering, and let people know they're coming.", status: "Beta" },
-      { icon: "ph-chart-bar", name: "Decisions & consensus", text: "More than a quick poll: run proposals, structured consensus, and weighted score voting, so a group picks the lightest process that fits the decision.", status: "Beta" },
+      { icon: "ph-chart-bar", name: "Decisions & consensus", id: "decisions", text: "More than a quick poll: run proposals, structured consensus, and weighted score voting, so a group picks the lightest process that fits the decision.", status: "Beta" },
       { icon: "ph-scroll", name: "Community rules", text: "Shared expectations for an instance or a group, so newcomers know the space they're entering and moderators have something concrete to point to.", status: "Beta" },
       { icon: "ph-megaphone", name: "Announcements", text: "Broadcast to every member: a call to action, an urgent update, or a downtime warning lands in notifications and as a push, rather than hoping it surfaces in the feed." },
       { icon: "ph-kanban", name: "Tasks & Kanban", text: "To-do lists and boards that work across instances, so coordinating doesn't mean leaving.", status: "In development" },
@@ -186,7 +186,7 @@ description: Bonfire's building blocks, at a glance. Bonfire is a kit of composa
 
       <div class="grid grid-cols-1 min-[681px]:grid-cols-2 min-[1001px]:grid-cols-3 gap-3.5 mt-[34px]">
         {%- for c in s.cards %}
-        <div class="{{ cell }}">
+        <div{% if c.id %} id="{{ c.id }}"{% endif %} class="{{ cell }}{% if c.id %} scroll-mt-[70px]{% endif %}">
           <div class="flex items-start justify-between gap-3">
             <span class="{{ ic }}" aria-hidden="true"><i class="ph-duotone {{ c.icon }}"></i></span>
             {% if c.status %}<span class="{{ soon }}">{{ c.status }}</span>{% endif %}
@@ -205,7 +205,7 @@ description: Bonfire's building blocks, at a glance. Bonfire is a kit of composa
          `image:` + `alt:` in the section data above, and this block with an <img>. #}
       {% if s.shot and s.img %}
       <figure class="m-0 mt-4">
-        <img class="block mx-auto max-w-full max-h-[500px] w-auto rounded-xl border border-ink/15" src="/img/{{ s.img }}" alt="{{ s.shot }}" loading="lazy">
+        <img class="block mx-auto max-w-full max-h-[500px] w-auto rounded-xl border border-ink/15" style="width:min(100%, {{ s.w }}px, {{ 500 * s.w / s.h }}px);aspect-ratio:{{ s.w }}/{{ s.h }}" src="/img/{{ s.img }}" alt="{{ s.shot }}" loading="lazy">
       </figure>
       {% endif %}
 

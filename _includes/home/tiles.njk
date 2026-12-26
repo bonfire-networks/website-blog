@@ -1,0 +1,54 @@
+{#- Three ideas, one drawing each. The people are those of the 1.1 demo (DiceBear, CC0). -#}
+{%- macro face(who) %}<img class="face" src="/img/home/person-{{ who }}.webp" width="192" height="192" alt="" loading="lazy">{% endmacro -%}
+{# One post per kind. Each line is a sentence, and the faces show how many people it covers. #}
+{% set posts = [
+  { id: "news", kind: "Announcement", says: "The street market moves to Sunday.", photo: true,
+    may: [["The whole web", "can see it", ["tomas", "mei", "kwame", "lena", "elif", "daniel", "rosa", "clara"]], ["Members", "can react", ["tomas", "mei", "kwame", "lena", "elif"]], ["Moderators", "can reply", ["tomas", "mei"]]] },
+  { id: "ask", kind: "Question", says: "Who can bring a ladder on Saturday?",
+    may: [["Members", "can see, react and reply", ["tomas", "mei", "kwame", "lena", "elif"]]] },
+  { id: "note", kind: "Private note", says: "I need a break for a few weeks.",
+    may: [["Two friends", "can see, react and reply", ["daniel", "clara"]]] }
+] %}
+<div class="tiles">
+  <article class="tile boundaries">
+    <h3><a href="/features#boundaries">You decide who sees, reacts and replies</a></h3>
+    <p>Every post can have its own rules, from a public announcement to a note between friends.</p>
+    <div class="rules">
+      <fieldset>
+        <legend>Kind of post</legend>
+        {%- for x in posts %}
+        <label><input type="radio" name="post" value="{{ x.id }}"{% if loop.first %} checked{% endif %} autocomplete="off"><span>{{ x.kind }}</span></label>
+        {%- endfor %}
+      </fieldset>
+      {%- for x in posts %}
+      <div class="post" data-post="{{ x.id }}">
+        <p class="by">{{ face("amara") }}<b>Amara Osei</b></p>
+        <p class="says">{{ x.says }}</p>
+        {%- if x.photo %}<img class="snap" src="/img/home/market-flags.webp" width="1100" height="550" alt="" loading="lazy">{% endif %}
+        <ul>
+          {%- for m in x.may %}
+          <li><span><b>{{ m[0] }}</b> {{ m[1] }}</span><span class="pile">{% for who in m[2] %}{{ face(who) }}{% endfor %}</span></li>
+          {%- endfor %}
+        </ul>
+      </div>
+      {%- endfor %}
+    </div>
+  </article>
+  <article class="tile safety">
+    <h3><a href="/features#safety">No one moderates alone</a></h3>
+    <p>Share out the work of welcoming people and handling reports. Import blocklists that other communities have already built.</p>
+    <ul class="jobs">
+      <li>{{ face("amara") }}<span><b>Amara</b> welcomed Clara</span></li>
+      <li>{{ face("tomas") }}<span><b>Tomás</b> handled a report</span></li>
+      <li>{{ face("mei") }}<span><b>Mei</b> imported a blocklist</span></li>
+    </ul>
+  </article>
+  <article class="tile reach">
+    <h3><a href="/features#connect">Reach people who never signed up</a></h3>
+    <p>People on Mastodon and the rest of the open social web can join in from the app they already use. Or stay invite-only.</p>
+    <div class="talk">
+      <div>{{ face("rosa") }}<p><small>Rosa, on Mastodon</small><span>Can I link to your map in my article?</span></p></div>
+      <div class="ours">{{ face("kwame") }}<p><small>Kwame, in your community</small><span>Please do!</span></p></div>
+    </div>
+  </article>
+</div>
