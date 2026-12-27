@@ -75,7 +75,7 @@ p { text-wrap: pretty; }
   --near: 1.5rem; --mid: clamp(2.5rem, 3.4vw, 3rem); --far: clamp(6rem, 11vw, 10rem);
   /* Type, eight steps only. The drawn apps have their own sizes, like any app would. */
   --t1: .9375rem; --t2: 1.0625rem; --t3: 1.1875rem; --t4: 1.375rem; --t5: 2.25rem; --t6: clamp(2.5rem, 4.2vw, 3.75rem); --t7: clamp(2.75rem, 5.2vw, 5.25rem); --t8: clamp(3.5rem, 7.2vw, 7rem); }
-.home .nav, .home .foot { width: var(--wide); margin-inline: auto; padding-inline: 0; }
+.home .nav, .home .foot { width: calc(100% - 2 * var(--gut)); margin-inline: auto; padding-inline: 0; }
 .home [id] { scroll-margin-top: 0; }
 
 /* Opening: words on black, the engraving rising out of it below. */
@@ -89,6 +89,8 @@ html:has(.home) { scroll-padding-top: 7rem; }
 .home .bar summary svg { transition: rotate .16s var(--ease); }
 .home .bar [open] > summary svg { rotate: 180deg; }
 .home .drop { position: relative; }
+/* The open sheet covers the bottom of the focus ring, leaving two loose bars: underline the name instead. */
+.home .drop[open] > summary:focus-visible { outline: 0; text-decoration: underline; text-underline-offset: .25em; }
 .home .sheet { position: absolute; background: #fff; color: #000; border-radius: 12px; }
 .home .drop .sheet { top: calc(100% + .25rem); left: -1.5rem; width: 22rem; padding: .625rem; }
 .home .drop:nth-last-of-type(-n+2) .sheet { left: auto; right: -1.5rem; }
@@ -518,6 +520,7 @@ html:has(.home) { scroll-padding-top: 7rem; }
 .home .sponsor small { display: block; color: var(--soft); font-weight: 400; font-size: .9375rem; }
 .home .foot-grid { grid-template-columns: repeat(5, auto); justify-content: space-between; }
 .home .foot-end a { margin: 0 1.25rem 0 0; }
+.home .foot-end p:last-child a:last-child { margin-right: 0; }
 
 /* The condensed headline cut from Wrapped 2026 keeps its largest optical size at every scale. */
 .home :is(h1, h2, .tile h3, .real h3, .say-so h3, .app h4, .app .logo, .agenda time) { font-optical-sizing: none; font-variation-settings: "opsz" 96; }

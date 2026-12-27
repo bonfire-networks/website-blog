@@ -1,0 +1,96 @@
+/* The Barrio page (barrio.njk). Everything else comes from home.css; this only holds the drawings the homepage doesn't have. */
+
+/* Opening: real screens stand where the homepage has its engraving. Sizes follow the stage, so the phone always covers the menu of the screen behind it, below its logo and button. */
+.home .square { order: 2; position: relative; width: var(--wide); aspect-ratio: 9 / 5; margin: var(--mid) auto 0; container-type: inline-size; background: #ffc861; }
+.home .square img { display: block; height: auto; }
+.home .square .screen { position: absolute; top: 3.75cqw; left: 9.5cqw; width: 84cqw; border-radius: 1.2cqw 1.2cqw 0 0; box-shadow: 0 1rem 3rem rgb(80 50 0 / .22); }
+.home .square .handset { position: absolute; top: 13.8cqw; left: 5.75cqw; box-sizing: border-box; width: 24cqw; padding: .6cqw .6cqw 0; border-radius: 3.2cqw 3.2cqw 0 0; background: #111; box-shadow: 0 1rem 3rem rgb(80 50 0 / .35); }
+.home .square .handset img { width: 100%; border-radius: 2.6cqw 2.6cqw 0 0; }
+.home .statement { max-width: 25em; font: 700 clamp(var(--t4), 2.6vw, var(--t5))/1.18 var(--display); font-variation-settings: normal; letter-spacing: -.02em; }
+
+/* An article with its first comments. */
+.home .story { flex: 1; display: flex; flex-direction: column; margin-bottom: 1.875rem; padding: 1.5rem; border-radius: 8px; background: #fff; }
+.home .story .snap { flex: 1 1 12rem; width: 100%; height: 0; min-height: 11rem; border-radius: 6px; object-fit: cover; object-position: 50% 60%; }
+.home .story .says { margin: 1.25rem 0 1.5rem; font: 700 clamp(1.75rem, 3vw, 2.625rem)/1.1 var(--display); letter-spacing: -.02em; text-wrap: balance; }
+.home .story li { display: flex; align-items: center; gap: .875rem; padding: .875rem 0; border-top: 1px solid rgb(0 0 0 / .16); }
+.home .story li:last-child { padding-bottom: 0; }
+.home .story .face { width: 2.75rem; height: 2.75rem; }
+.home .story b { display: block; font-weight: 600; }
+.home .rooms li { justify-content: space-between; min-height: 4.75rem; }
+.home .rooms .face { border-color: var(--ember); }
+
+/* One calendar: the day large, who hosts it under the title. */
+.home .dates { background: #a5d8b4; }
+.home .dates time { flex: none; width: 5.5rem; font: 800 condensed 2.25rem/.9 var(--display); font-variation-settings: "opsz" 96; }
+.home .dates small { display: block; margin-top: .3125rem; font: 500 .9375rem/1.2 var(--text); }
+.home .dates b { display: block; }
+.home .dates li span { font-size: var(--t2); line-height: 1.35; }
+.home .dates li b { font-size: var(--t3); }
+/* A decision with its reactions counted. */
+.home .decide { --great: #4fae6d; --fine: #a5d8b4; --worry: #f2c14e; background: var(--night); color: #fff; }
+.home .ballot { display: grid; gap: .5rem; margin-top: auto; padding-bottom: 1.875rem; }
+.home .ballot .ask-town { margin-bottom: .75rem; font: 700 1.75rem/1.1 var(--display); letter-spacing: -.02em; text-wrap: balance; }
+.home .ballot > div { padding: .875rem 1rem; border-radius: 8px; background: #000; }
+.home .ballot b { font-weight: 600; }
+.home .ballot .mix { display: flex; gap: 2px; height: .75rem; margin: .5625rem 0 .5rem; border-radius: 99px; overflow: hidden; }
+.home .ballot .mix i { flex: var(--n) 0 0; background: var(--tone); }
+.home .ballot .sum { display: flex; flex-wrap: wrap; gap: .125rem 1rem; color: #c4c4c4; font-size: .9375rem; }
+.home .ballot .sum span { white-space: nowrap; }
+.home .ballot .sum span::before { content: ""; display: inline-block; width: .5rem; height: .5rem; margin-right: .375rem; border-radius: 2px; background: var(--tone); }
+.home .ballot .great { --tone: var(--great); } .home .ballot .fine { --tone: var(--fine); } .home .ballot .worry { --tone: var(--worry); }
+
+/* A shop: a question and its answer on the left, the profile on the phone. */
+.home .shop { margin-bottom: 0; }
+.home .reply { align-self: end; display: grid; gap: 1rem; max-width: 34rem; padding-bottom: 1.875rem; }
+.home .reply p { display: flex; align-items: end; gap: .75rem; }
+.home .reply .ours { flex-direction: row-reverse; }
+.home .reply span { padding: .75rem 1.125rem; border-radius: 1.25rem 1.25rem 1.25rem .25rem; background: #fff; color: #000; font-size: var(--t3); line-height: 1.35; }
+.home .reply .ours span { border-radius: 1.25rem 1.25rem .25rem 1.25rem; background: #000; color: #fff; }
+.home .reply b { display: block; font-size: var(--t1); font-weight: 600; }
+.home .shop .opt p { margin-top: .25rem; color: #c4c4c4; font-size: .9375rem; }
+.home .shop .event { background: var(--ember); color: #000; }
+.home .shop .event p { color: inherit; }
+
+/* Three ways to earn, as three pieces of paper on one desk: a subscriber's card, a poster, an advert. */
+.home .earn { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 2.5rem; padding: 3rem 2.75rem 2.75rem; border-radius: 12px; overflow: hidden; background: #f0827c; color: #000; }
+.home .earn li { display: grid; grid-template-rows: 21rem auto 1fr; }
+.home .earn h3 { margin-top: 2.25rem; font: 800 condensed var(--t5)/.95 var(--display); font-optical-sizing: none; font-variation-settings: "opsz" 96; letter-spacing: -.005em; }
+.home .earn li > p { margin-top: .75rem; font-size: var(--t2); line-height: 1.45; }
+.home .desk { display: grid; place-items: center; }
+.home .desk > div { box-shadow: 0 1rem 2.5rem rgb(0 0 0 / .24); }
+.home .desk :is(b, small, span) { display: block; }
+.home .desk small { font-size: .875rem; line-height: 1.35; text-wrap: balance; }
+.home .desk :is(.mast, .poster b, .advert b) { font: 800 condensed 2.25rem/.9 var(--display); font-optical-sizing: none; font-variation-settings: "opsz" 96; letter-spacing: -.005em; text-wrap: balance; }
+.home .card { display: flex; flex-direction: column; justify-content: space-between; width: min(100%, 19rem); aspect-ratio: 1.586; padding: 1.25rem; border-radius: 14px; background: #000; color: #fff; rotate: -4deg; }
+.home .card .mast { color: var(--ember); }
+.home .card p { display: flex; align-items: center; gap: .75rem; }
+.home .card p b { font-size: var(--t3); font-weight: 600; line-height: 1.2; }
+.home .poster { display: flex; flex-direction: column; width: 15.5rem; min-height: 21rem; padding: 1.25rem; background: var(--ember); rotate: 2deg; }
+.home .poster small { font-size: 1rem; font-weight: 600; }
+.home .desk .poster b { margin: .75rem 0 .875rem; font-size: 4.25rem; line-height: .82; }
+.home .poster span { margin-bottom: 1rem; }
+.home .poster p { margin-top: auto; padding-top: .75rem; border-top: 2px solid; font-size: .875rem; }
+.home .advert { width: min(100%, 17.5rem); padding: 1.5rem 1.25rem; outline: 1px solid #000; outline-offset: -.5rem; background: #fff; text-align: center; rotate: -2deg; }
+.home .desk .advert b { margin: 1rem 0 .875rem; font-size: 3.75rem; line-height: .85; }
+.home .advert p { margin-top: 1rem; font-size: .9375rem; font-weight: 600; }
+@media (max-width: 1000px) {
+  .home .earn { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; padding: 2.5rem 2rem; }
+  .home .earn li { grid-template: auto auto / 19rem minmax(0, 1fr); align-content: center; column-gap: 2.5rem; }
+  .home .earn .desk { grid-row: span 2; }
+  .home .earn h3 { align-self: end; margin-top: 0; }
+  .home .earn li > p { align-self: start; }
+}
+
+@media (min-width: 761px) { .home .pairs { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 760px) {
+  .home .square { height: 34rem; aspect-ratio: auto; }
+  .home .square .screen { display: none; }
+  .home .square .handset { position: static; justify-self: center; width: min(19.5rem, 100% - 2.5rem); margin-top: 1.5rem; padding: .5rem .5rem 0; border-radius: 2.5rem 2.5rem 0 0; }
+  .home .square .handset img { border-radius: 2rem 2rem 0 0; }
+  .home .story { padding: 1.125rem; margin-bottom: 1.25rem; }
+  .home .reply { padding-bottom: 0; }
+  .home .earn { gap: 3rem; padding: 2rem 1.25rem; }
+  .home .earn li { grid-template: none / minmax(0, 1fr); }
+  .home .earn .desk { grid-row: auto; }
+  .home .earn h3 { margin-top: 1.75rem; }
+}
