@@ -12,7 +12,7 @@ author: Bonfire Builders
 
 We are pleased to announce that Bonfire has been awarded a grant from the [Culture of Solidarity Fund](https://culturalfoundation.eu/stories/culture-of-solidarity-fund/) to support cross-border cultural initiatives of solidarity in times of uncertainty and "infodemic". 
 
-The grant will be used to release a beta version of [Bonfire Social](https://bonfirenetworks.org/bonfire_classic/) and to develop Zappa – a custom bonfire extension to empower communities with a dedicated tool to deal with the coronavirus "infodemic" and online misinformation in general. 
+The grant will be used to release a beta version of [Bonfire Social](https://bonfirenetworks.org/app/social/) and to develop Zappa – a custom bonfire extension to empower communities with a dedicated tool to deal with the coronavirus "infodemic" and online misinformation in general. 
 
 ## The Zappa extension
 ![](https://www.rollingstone.it/wp-content/uploads/2017/09/frank-zappa.jpg)

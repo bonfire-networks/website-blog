@@ -1,0 +1,68 @@
+/* The publishers page (publishers.njk), on top of home.css and the drawings in barrio.css. */
+/* Newspaper pink. barrio.css says where a flavour's colour goes. */
+.home[data-flavour="publishers"] { --key: #ffb39e; --tint: #ffe1d8; }
+
+/* A front page: one sheet, thin rules between the stories instead of tiles. */
+.home .frontpage { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 0; padding: 1.75rem 2.25rem 2.25rem; border-radius: 4px; background: var(--tint); color: #000; line-height: 1.45; }
+.home .masthead { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1.5rem; padding-bottom: 1.125rem; border-bottom: 5px double #000; font-size: var(--t1); }
+.home .masthead b { font: 800 condensed clamp(2.75rem, 6.6vw, 5.75rem)/.85 var(--display); font-optical-sizing: none; font-variation-settings: "opsz" 96; letter-spacing: -.01em; }
+.home .masthead span:last-child { text-align: right; }
+.home .frontpage h3 { font: 800 condensed var(--t5)/.95 var(--display); font-optical-sizing: none; font-variation-settings: "opsz" 96; letter-spacing: -.005em; text-wrap: balance; }
+.home .frontpage h3 + p { margin-top: .625rem; }
+.home .frontpage li { border-top: 1px solid rgb(0 0 0 / .3); }
+.home .frontpage b { font-weight: 600; }
+.home .frontpage .splash { grid-column: span 2; grid-row: span 2; display: flex; flex-direction: column; padding-right: 2rem; }
+.home .splash h3 { font-size: clamp(2.75rem, 5vw, 4.5rem); line-height: .88; }
+.home .splash h3 + p { max-width: 34rem; font-size: var(--t3); }
+.home .splash > div { flex: 1; display: flex; flex-direction: column; margin-top: 1.5rem; }
+.home .splash img:not(.face) { flex: 1 1 18rem; width: 100%; height: 0; min-height: 16rem; object-fit: cover; object-position: 50% 60%; }
+.home .splash .says { margin: 1rem 0 1.25rem; font: 700 var(--t4)/1.2 var(--display); letter-spacing: -.01em; }
+.home .letters { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.5rem; }
+.home .letters li { display: flex; gap: .75rem; padding-top: .875rem; }
+.home .letters .face { width: 2.75rem; height: 2.75rem; }
+.home .letters b { display: block; }
+.home :is(.clubs, .listings) { padding-left: 2rem; border-left: 1px solid #000; }
+.home :is(.clubs, .listings) ul { margin-top: 1.25rem; }
+.home .clubs li { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .75rem 0; }
+.home .clubs .pile .face { width: 2.25rem; height: 2.25rem; border-color: var(--tint); }
+.home .listings li { display: grid; grid-template-columns: 6.25rem minmax(0, 1fr); padding: .75rem 0; }
+.home .listings time { grid-row: span 2; font-weight: 600; }
+/* Cut out and keep. */
+.home .coupon { display: flex; flex-direction: column; padding: 1.5rem; border: 2px dashed #000; }
+.home .coupon ul { margin-top: auto; padding-top: 1.25rem; }
+.home .coupon li { display: flex; justify-content: space-between; gap: 1rem; padding: .75rem 0; }
+.home .coupon li:last-child { padding-bottom: 0; }
+.home .coupon li span { text-align: right; }
+.home .tips { grid-column: span 2; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 2rem; margin-left: 2rem; padding: 1.5rem 1.75rem; background: #000; color: #fff; }
+.home .tips .reply { align-self: center; max-width: none; padding: 0; }
+
+/* Jacobin's front page, running off the bottom edge. */
+.home .front { display: block; background: var(--night); margin: 0; padding: 2.75rem 2.75rem 0; }
+.home .front figcaption { max-width: 40rem; color: #fff; }
+.home .front img { width: 100%; margin-top: 2.25rem; border-radius: 12px 12px 0 0; box-shadow: 0 1rem 3rem rgb(20 30 50 / .3); }
+.home #jacobin .after { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1.75rem; }
+
+@media (max-width: 760px) {
+  /* This phone screen is shorter than Barrio's, so the stage ends where it does. */
+  [data-flavour="publishers"] .square { height: auto; }
+  .home .front { padding: 1.5rem 0 0 1.25rem; }
+  .home .front figcaption { padding-right: 1.25rem; }
+  /* Kept large enough to read, so it runs off the right edge too. */
+  .home .front img { width: 40rem; max-width: none; margin-top: 1.75rem; border-radius: 10px 0 0 0; }
+}
+@media (max-width: 1000px) {
+  .home .frontpage { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home .frontpage .splash { grid-row: auto; padding-right: 0; }
+  .home .clubs { padding-left: 0; padding-right: 2rem; border: 0; }
+  .home :is(.coupon, .tips) { grid-column: 1 / -1; margin: 0; }
+}
+@media (max-width: 760px) {
+  .home .frontpage { grid-template-columns: minmax(0, 1fr); padding: 1.25rem; }
+  .home .masthead { grid-template-columns: 1fr 1fr; gap: .75rem; }
+  .home .masthead b { grid-column: 1 / -1; grid-row: 1; font-size: 13.5vw; text-align: center; white-space: nowrap; }
+  .home .frontpage .splash { grid-column: auto; }
+  .home .splash img:not(.face) { flex: none; height: 13rem; min-height: 0; }
+  .home .letters { grid-template-columns: minmax(0, 1fr); gap: .875rem; }
+  .home :is(.clubs, .listings) { padding: 1.5rem 0 0; border: 0; border-top: 1px solid #000; }
+  .home .tips { grid-template-columns: minmax(0, 1fr); padding: 1.5rem 1.25rem; }
+}

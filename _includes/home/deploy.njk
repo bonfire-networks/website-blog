@@ -1,0 +1,24 @@
+{# Ways to install a flavour, and who to ask for help. Uses `apps`, the flavour of the current /app/ page. #}
+<section class="s">
+  <header><h2>Setup a new {{ apps.name }} server</h2></header>
+  <ul class="hosts">
+    {% for host in [
+      ["Co-op Cloud", "/img/coopcloud1.png", "https://docs.bonfirenetworks.org/deploy.html"],
+      ["Docker", "/img/docker.png", "https://docs.bonfirenetworks.org/deploy.html"],
+      ["GUIX", "/img/guix.png", "https://docs.bonfirenetworks.org/deploy.html"],
+      ["Yunohost", "/img/yunohost.png", "https://apps.yunohost.org/app/bonfire"]
+    ] %}
+    <li><a href="{{ host[2] }}"><img src="{{ host[1] }}" alt="" width="238" height="238" loading="lazy">{{ host[0] }}</a></li>
+    {% endfor %}
+  </ul>
+</section>
+<section class="s slab kit">
+  <h2>Do you need help with installation?</h2>
+  <div>
+    <p>Contact us for cooperative hosting and support services.</p>
+    <div class="actions">
+      <a class="btn" href="https://cal.com/bonfire-networks/meet">Book a call</a>
+      <a class="link" href="mailto:team@bonfire.cafe">Write us at team@bonfire.cafe</a>
+    </div>
+  </div>
+</section>

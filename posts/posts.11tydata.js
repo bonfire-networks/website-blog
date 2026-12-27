@@ -126,7 +126,8 @@ module.exports = {
     image: async (data) => {
       if (data.remoteUrl && !data.image) {
         const parsed = await fetchRemotePostWithMetadata(data.remoteUrl);
-        return parsed?.data?.image || "/img/banner.png";
+        // The path is relative to the server the post comes from, not to this site.
+        return parsed?.data?.image ? new URL(parsed.data.image, data.remoteUrl).href : "/img/banner.png";
       }
       return data.image || "/img/banner.png";
     }

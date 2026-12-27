@@ -1,0 +1,76 @@
+/* Mosaic (mosaic.njk), on top of home.css, pages.css and start.css (the numbered steps, .aside).
+   Its own classes start with mz-, because short names like .look and .shot are taken on the homepage. */
+.home .mz-eyebrow { color: var(--ember); font-size: var(--t2); font-weight: 600; line-height: 1.4; }
+.home .hero-copy .mz-eyebrow { margin: 0 0 .75rem; font-size: var(--t2); }
+.home .s header .mz-eyebrow { margin: 0 0 .75rem; color: var(--ember); font-size: var(--t2); }
+.home .mz-hero b { font-weight: 600; }
+
+/* The mosaic under the opening. */
+.home .mz-laid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .875rem; width: var(--wide); margin: var(--mid) auto 0; }
+.home .mz-laid > div { position: relative; border-radius: 12px; overflow: hidden; background: #000; isolation: isolate; aspect-ratio: 1; }
+.home .mz-laid img { width: 100%; height: 100%; object-fit: cover; }
+.home .mz-laid > :not(.mz-shot)::after { content: ""; position: absolute; inset: 0; background: var(--c); mix-blend-mode: multiply; }
+.home .mz-laid .mz-bear { --c: var(--ember); }
+.home .mz-laid .mz-bear img { object-position: 25% 30%; }
+.home .mz-laid .mz-fox { --c: var(--sky); }
+.home .mz-laid .mz-sprout { --c: #ffb39e; }
+.home .mz-laid .mz-marten { --c: #b8adff; }
+.home .mz-laid .mz-shot { grid-area: 1 / 1 / 2 / -1; aspect-ratio: 1600 / 952; }
+@media (min-width: 761px) {
+  .home .mz-laid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .home .mz-laid .mz-shot { grid-area: 1 / 2 / 4 / 6; aspect-ratio: auto; }
+  .home .mz-laid .mz-bear { grid-area: 1 / 1 / 3 / 2; aspect-ratio: auto; }
+  .home .mz-laid .mz-sprout { grid-area: 3 / 1; }
+  .home .mz-laid .mz-marten { grid-area: 1 / 6; }
+  .home .mz-laid .mz-fox { grid-area: 2 / 6 / 4 / 7; aspect-ratio: auto; }
+  .home .mz-laid .mz-fox img { object-position: 60% 50%; }
+}
+
+/* Renting against owning, one point per row. */
+.home .mz-versus { display: grid; gap: .875rem; }
+.home .mz-heads { display: none; }
+.home .mz-row { display: grid; border-radius: 12px; overflow: hidden; }
+.home .mz-row > div { padding: 1.5rem; }
+.home .mz-rent { background: var(--night); }
+.home .mz-own { background: var(--ember); color: #000; }
+.home .mz-tag { display: block; margin-bottom: .75rem; font-size: var(--t1); font-weight: 500; }
+.home .mz-row h3 { font: 700 var(--t4)/1.2 var(--display); letter-spacing: -.005em; }
+.home .mz-row p { margin-top: .5rem; line-height: 1.5; }
+.home .mz-rent p { color: var(--read); }
+@media (min-width: 761px) {
+  .home .mz-row, .home .mz-heads { display: grid; grid-template-columns: 1fr 1fr; }
+  .home .mz-heads b { padding: 0 1.75rem; font-weight: 600; }
+  .home .mz-row > div { padding: 1.75rem; }
+  .home .mz-tag { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+  .home .mz-four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.home .mz-four li { padding: clamp(1.5rem, 2.6vw, 2rem); }
+
+.home .parts .mz-eyebrow { margin: 0 0 .5rem; color: var(--ember); }
+.home .parts .mz-fact { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
+.home .mz-fact b { color: #fff; font-weight: 600; }
+
+/* The commons */
+.home .mz-commons h2 { max-width: 11em; }
+.home .slab > .mz-lede { display: block; margin: 0; grid-column: auto; }
+.home .mz-lede .mz-eyebrow { margin-bottom: .75rem; color: inherit; }
+.home .mz-lede p:last-child { font-size: var(--t3); line-height: 1.5; }
+.home .mz-commons h3 { margin-bottom: .5rem; font: 700 var(--t4)/1.2 var(--display); }
+
+/* Ways to work together: the cards share their rows, so lists and footers line up. */
+.home .mz-packs { display: grid; gap: .875rem; }
+.home .mz-packs > li { display: grid; align-content: start; padding: clamp(1.5rem, 2.4vw, 2rem); border-radius: 12px; background: var(--paper); color: #000; line-height: 1.45; }
+.home .mz-packs > li:nth-child(2) { background: var(--ember); }
+.home .mz-packs > li:nth-child(3) { background: #b8adff; }
+.home .mz-who { font-weight: 600; }
+.home .mz-packs h3 { margin: .5rem 0 1rem; font: 800 condensed var(--t5)/.95 var(--display); font-variation-settings: "opsz" 96; }
+.home .mz-packs .adds { margin: 1.5rem 0; }
+.home .mz-fit { padding-top: 1rem; border-top: 2px solid #000; font-weight: 500; }
+@media (min-width: 901px) {
+  .home .mz-packs { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto auto 1fr auto; row-gap: 0; }
+  .home .mz-packs > li { grid-row: span 5; grid-template-rows: subgrid; }
+}
+.home .s .aside { width: auto; max-width: 46rem; margin-top: var(--mid); line-height: 1.55; }
+.home .aside b { color: #fff; font-weight: 600; }
+.home .end p.mz-eyebrow { color: var(--ember); font-size: var(--t2); }
+.home .end p.mz-mail { font-size: var(--t2); }

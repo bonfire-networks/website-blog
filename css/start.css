@@ -1,0 +1,68 @@
+/* Get started, self-hosting and hosting (start.njk, self-hosting.njk, hosting.njk), on top of home.css and pages.css. */
+
+/* Get started: one wide band per way, in the colours and engravings of the .ways cards. */
+.home .routes { display: grid; gap: .875rem; width: var(--wide); margin: var(--mid) auto 0; }
+.home .route { --btn-bg: #000; --btn-fg: #fff; --btn-bg-hover: #333; display: grid; border-radius: 12px; overflow: hidden; background: var(--ink); color: #000; }
+.home .route.self { --btn-bg: #fff; --btn-fg: #000; --btn-bg-hover: var(--ember); background: var(--night); color: #fff; }
+.home .route.coop { --ink: var(--sky); }
+.home .route.team-up { --ink: var(--ember); }
+.home .route .art { position: relative; min-height: 13rem; background: #000; isolation: isolate; }
+.home .route .art::after { content: ""; position: absolute; inset: 0; background: var(--ink, #fff); mix-blend-mode: multiply; }
+.home .route .art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.home .route .says { padding: clamp(1.5rem, 3.4vw, 3rem); }
+.home .route h2 { font-size: var(--t7); }
+.home .route .fit { margin: 1rem 0; font-weight: 600; }
+.home .route .fit + p { max-width: 34rem; font-size: var(--t3); line-height: 1.45; }
+.home .route .adds { margin: 1.5rem 0 1.75rem; }
+.home .route.self .adds li { border-color: #535868; }
+.home .route .note { margin-top: 1.25rem; font-size: var(--t1); }
+.home .route .note a { text-decoration-thickness: 1px; text-underline-offset: .25em; }
+.home .route :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.home .slab.try { background: var(--paper); }
+@media (min-width: 761px) { .home .route { grid-template-columns: 5fr 7fr; } }
+@media (max-width: 860px) { .home .cols.three { grid-template-columns: minmax(0, 1fr); } }
+
+/* Self-hosting: what you get against what it takes, then the five steps. */
+.home .scales { display: grid; gap: .875rem; width: var(--wide); margin: var(--mid) auto 0; line-height: 1.45; }
+.home .scales section { padding: clamp(1.5rem, 3vw, 2.25rem); border-radius: 12px; background: var(--ember); color: #000; }
+.home .scales .takes { background: var(--paper); }
+.home .scales h2 { font-size: var(--t6); }
+.home .scales .adds { margin-bottom: 0; }
+.home .scales .takes li::before { content: "\2013"; }
+.home .aside { width: min(40rem, 100% - 2 * var(--gut)); margin: 1.75rem auto 0; color: var(--soft); text-align: center; text-wrap: balance; }
+.home .aside a { color: #fff; text-decoration-thickness: 1px; text-underline-offset: .25em; }
+.home .steps { list-style: none; padding: 0; counter-reset: step; }
+.home .steps > li { counter-increment: step; display: grid; gap: .75rem var(--gut); padding: clamp(1.75rem, 3vw, 2.5rem) 0; border-top: 1px solid var(--rule); }
+.home .steps > li::before { content: counter(step); color: var(--ember); font: 800 condensed var(--t7)/.8 var(--display); font-variation-settings: "opsz" 96; }
+.home .steps h3 { font: 800 condensed var(--t5)/1 var(--display); font-optical-sizing: none; font-variation-settings: "opsz" 96; text-wrap: balance; }
+.home .steps p { color: var(--read); line-height: 1.6; }
+.home .steps b { color: #fff; font-weight: 600; }
+.home .steps code { padding: .125em .35em; border-radius: 4px; background: #3d414f; color: #fff; font: .875em/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
+.home .deploys { display: grid; gap: .875rem; margin: 1.5rem 0 0; }
+.home .deploys > div { padding: 1.25rem; border-radius: 12px; background: var(--night); }
+.home .deploys dt { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; font: 700 var(--t3)/1.2 var(--display); }
+.home .deploys .status { padding: .125rem .625rem; border-radius: 99px; background: var(--ember); color: #000; font: 500 .875rem/1.4 var(--text); }
+.home .deploys dd { margin: .5rem 0 0; color: var(--read); font-size: var(--t1); line-height: 1.5; }
+.home .after-steps { justify-content: center; margin-top: var(--near); }
+@media (min-width: 761px) {
+  .home .scales, .home .deploys { grid-template-columns: 1fr 1fr; }
+  .home .steps > li { grid-template-columns: 4rem 4fr 7fr; }
+}
+@media (min-width: 1001px) { .home .ways.pair { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 50rem; margin-inline: auto; } }
+
+/* Hosting: the partners, then the plan. */
+.home .hero-copy + .banner { margin-top: var(--mid); }
+.home .partners { display: grid; gap: .875rem; }
+.home .partners li { --btn-bg: #000; --btn-fg: #fff; --btn-bg-hover: #333; display: flex; flex-direction: column; align-items: center; gap: 1.5rem; padding: 2rem 1.5rem 1.5rem; border-radius: 12px; background: var(--paper); color: #000; text-align: center; }
+.home .partners :is(img, span) { width: 11rem; height: 11rem; border-radius: 12px; }
+.home .partners .mark { padding: 1.25rem; }
+.home .partners h3 { font: 800 condensed var(--t5)/1 var(--display); font-variation-settings: "opsz" 96; }
+.home .partners h3 a { color: inherit; }
+.home .partners .btn { width: 100%; margin-top: auto; padding-inline: .5rem; }
+.home .partners .open { --btn-bg: #fff; --btn-fg: #000; --btn-bg-hover: var(--ember); background: none; outline: 2px dashed #6a6f80; outline-offset: -2px; color: #fff; }
+.home .partners .open span { display: grid; place-items: center; font: 400 6rem/1 var(--display); }
+@media (min-width: 861px) { .home .partners { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.home .values { width: var(--wide); margin: var(--mid) auto 0; }
+.home .values h3 { margin-top: 0; }
+.home .values > p { max-width: 46rem; margin: var(--mid) auto 0; color: var(--read); font-size: var(--t3); line-height: 1.55; text-align: center; text-wrap: balance; }
+@media (min-width: 1001px) { .home .values .bricks { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

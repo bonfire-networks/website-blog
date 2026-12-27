@@ -1,423 +1,263 @@
 ---
-layout: layouts/base.njk
+layout: layouts/home-page.njk
 title: Bonfire — Community
 description: Bonfire isn't a product with users, it's a commons with participants. Whoever you are, there's a way in.
 ---
-
-{% set eyebrow = "flex items-center gap-3 font-smono text-[1rem] font-bold tracking-normal uppercase" %}
-{% set display = "mt-4 font-disp font-bold text-[clamp(1.6rem,3vw,2.3rem)] leading-[1.06] tracking-[-.02em] text-balance" %}
-{% set bodyp = "mt-3.5 text-[1.02rem] text-ink-2 max-w-[42rem]" %}
-{% set golink = "mt-auto pt-3 font-smono text-[.75rem] tracking-[.05em] uppercase text-spark hover:underline" %}
-{% set btnfire = "btn h-auto min-h-0 rounded-full border-0 px-5 py-[.8rem] font-smono text-[.78rem] font-bold uppercase tracking-[.05em] text-[#221302] bg-gradient-to-br from-spark via-flame to-ember hover:from-spark hover:via-flame hover:to-ember" %}
-{% set btnline = "btn btn-ghost h-auto min-h-0 rounded-full px-5 py-[.8rem] font-smono text-[.78rem] font-bold uppercase tracking-[.05em] text-ink border border-ink/15 bg-ink/[0.03] hover:border-flame hover:text-spark hover:bg-ink/[0.03]" %}
-
-<div class="relative overflow-x-clip bg-night text-ink font-body leading-[1.55] antialiased selection:bg-ember selection:text-[#160c02]">
-  <div class="v2-ambient" aria-hidden="true"></div>
-  <div class="relative z-[1]">
-
-    {# hero + intent router #}
-    <header class="py-24">
-    <div class="max-w-[1180px] w-full mx-auto px-7">
-      <div class="flex flex-col gap-6">
-        <div>
-          <p class="{{ eyebrow }} text-flame">Community</p>
-          <h1 class="mt-5 font-disp font-bold text-[clamp(3.35rem,7.4vw,6rem)] leading-[.94] tracking-[-.035em] text-balance">Get involved.</h1>
-        </div>
-        <p class="max-w-[36rem] pb-1 text-[clamp(1.05rem,1.6vw,1.28rem)] leading-[1.55] text-ink-2">Whoever you are, there's a way to take part. Come to listen, lend a hand, bring your community, or sustain the care work.</p>
-      </div>
-
-      {# <nav aria-label="Choose how to participate" class="grid grid-cols-1 min-[601px]:grid-cols-2 min-[901px]:grid-cols-4 gap-px mt-[clamp(2.5rem,5vw,4.5rem)] rounded-xl overflow-hidden border border-ink/15 bg-ink/15">
-        <a class="group flex min-h-[15.5rem] flex-col gap-2 bg-night px-[22px] py-[26px] transition-[background-color] duration-200 hover:bg-night-2 focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-flame" href="#gather">
-          <span class="font-smono text-[.75rem] tracking-[.04em] uppercase text-ink-3">No commitment</span>
-          <h2 class="font-disp font-bold text-[1.28rem] text-flame">Hang out</h2>
-          <p class="text-ink-2 text-[.94rem] m-0">Come see what it's like. Lurk in the chat, poke at the campground, follow along.</p>
-          <span class="{{ golink }} transition-transform duration-200 group-hover:translate-x-1">Where we gather →</span>
-        </a>
-        <a class="group flex min-h-[15.5rem] flex-col gap-2 bg-night px-[22px] py-[26px] transition-[background-color] duration-200 hover:bg-night-2 focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-leaf" href="#help">
-          <span class="font-smono text-[.75rem] tracking-[.04em] uppercase text-ink-3">An hour or an afternoon</span>
-          <h2 class="font-disp font-bold text-[1.28rem] text-leaf">Help out</h2>
-          <p class="text-ink-2 text-[.94rem] m-0">Translate a screen, file a bug, fix a good first issue, improve the docs.</p>
-          <span class="{{ golink }} transition-transform duration-200 group-hover:translate-x-1">Ways to help →</span>
-        </a>
-        <a class="group flex min-h-[15.5rem] flex-col gap-2 bg-night px-[22px] py-[26px] transition-[background-color] duration-200 hover:bg-night-2 focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-spark" href="#organize">
-          <span class="font-smono text-[.75rem] tracking-[.04em] uppercase text-ink-3">Ongoing</span>
-          <h2 class="font-disp font-bold text-[1.28rem] text-spark">Shape it</h2>
-          <p class="text-ink-2 text-[.94rem] m-0">Bring a real need from a real community, and co-design what's missing with us.</p>
-          <span class="{{ golink }} transition-transform duration-200 group-hover:translate-x-1">Bring your community →</span>
-        </a>
-        <a class="group flex min-h-[15.5rem] flex-col gap-2 bg-night px-[22px] py-[26px] transition-[background-color] duration-200 hover:bg-night-2 focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-corn" href="#support">
-          <span class="font-smono text-[.75rem] tracking-[.04em] uppercase text-ink-3">Whatever you can</span>
-          <h2 class="font-disp font-bold text-[1.28rem] text-corn">Sustain it</h2>
-          <p class="text-ink-2 text-[.94rem] m-0">Fund the unglamorous work: maintenance, care, and the people who do it.</p>
-          <span class="{{ golink }} transition-transform duration-200 group-hover:translate-x-1">Support the care →</span>
-        </a>
-      </nav> #}
-    </div></header>
-
-    {# where we gather #}
-    <section id="gather" class="py-16 border-t border-ink/[0.07] scroll-mt-[70px]">
-    <div class="max-w-[1180px] mx-auto px-7">
-      <p class="{{ eyebrow }} text-corn">Where we gather</p>
-      <h2 class="{{ display }} ">Three rooms, all of them <span class="italic font-normal">open.</span></h2>
-      <div class="grid grid-cols-1 min-[821px]:grid-cols-3 gap-4 mt-[26px]">
-        <div class="card rounded-xl border border-ink/15 bg-night-2 px-[22px] py-6 gap-2">
-          <span class="font-smono text-[.75rem] tracking-[.04em] uppercase text-corn">The workshop</span>
-          <h3 class="font-disp font-bold text-[1.1rem]">Matrix chat</h3>
-          <p class="text-ink-2 text-[.93rem] m-0">Day-to-day talk: questions, half-formed ideas, what people are working on. The easiest door: just say hello.</p>
-          <a class="{{ golink }}" href="https://matrix.to/#/%23bonfire-networks:matrix.org">Join the chat →</a>
-        </div>
-        <div class="card rounded-xl border border-ink/15 bg-night-2 px-[22px] py-6 gap-2">
-          <span class="font-smono text-[.75rem] tracking-[.04em] uppercase text-corn">The playground</span>
-          <h3 class="font-disp font-bold text-[1.1rem]">The campground</h3>
-          <p class="text-ink-2 text-[.93rem] m-0">Our open test instance. Make an account, break things, tell us what felt wrong. Data may get reset now and then, don't move in.</p>
-          <a class="{{ golink }}" href="https://campground.bonfire.cafe/">Sign up on the campground →</a>
-        </div>
-        <div class="card rounded-xl border border-ink/15 bg-night-2 px-[22px] py-6 gap-2">
-          <span class="font-smono text-[.75rem] tracking-[.04em] uppercase text-corn">The square</span>
-          <h3 class="font-disp font-bold text-[1.1rem]">The fediverse</h3>
-          <p class="text-ink-2 text-[.93rem] m-0">Where we post news, share what we're building, and converse in public. Follow, reply, boost.</p>
-          <a class="{{ golink }}" href="https://bonfire.cafe/@Bonfire">Follow @Bonfire →</a>
-        </div>
-      </div>
-    </div></section>
-
-    {# ways to help #}
-    <section id="help" class="py-16 border-t border-ink/[0.07] scroll-mt-[70px]">
-    <div class="max-w-[1180px] mx-auto px-7">
-      <p class="{{ eyebrow }} text-flame">Ways to help</p>
-      <h2 class="{{ display }} ">Small things count. <span class="italic font-normal">Most of Bonfire is small things.</span></h2>
-      {% set ct = "card rounded-xl border border-ink/15 px-[19px] py-5 gap-[7px] hover:border-ink/25" %}
-      {% set cttime = "badge h-auto self-start rounded-full bg-transparent border-ink/15 px-2 py-[3px] font-smono text-[.75rem] tracking-[.04em] uppercase text-ink-3" %}
-      {% set cth = "font-disp font-bold text-[1.05rem] mt-1" %}
-      {% set ctp = "text-ink-2 text-[.91rem] m-0" %}
-      <div class="grid grid-cols-1 min-[621px]:grid-cols-2 min-[901px]:grid-cols-3 gap-3.5 mt-[26px]">
-        <div class="{{ ct }} border-leaf/40 bg-leaf/[0.04]">
-          {# <span class="{{ cttime }} text-leaf border-leaf/40">★ Start here · an afternoon</span> #}
-          <h3 class="{{ cth }}">Fix a good first issue</h3>
-          <p class="{{ ctp }}">We keep a list of small, well-described tasks specifically for newcomers to the codebase.</p>
-          <a class="{{ golink }}" href="https://github.com/bonfire-networks/bonfire-app/issues?q=is%3Aissue+is%3Aopen+label%3A%22Good+first+issue%22">Browse good first issues →</a>
-        </div>
-        <div class="{{ ct }}">
-          {# <span class="{{ cttime }}">30 minutes</span> #}
-          <h3 class="{{ cth }}">Translate a screen</h3>
-          <p class="{{ ctp }}">Bonfire so far speaks English, German, and a bit of other languages like Italian, French, Catalan, etc. If yours is missing, you can fix that.</p>
-          <a class="{{ golink }}" href="https://explore.transifex.com/bonfire/bonfire/">Translate on Transifex →</a>
-        </div>
-        <div class="{{ ct }}">
-          {# <span class="{{ cttime }}">10 minutes</span> #}
-          <h3 class="{{ cth }}">Report what broke</h3>
-          <p class="{{ ctp }}">Something felt wrong, confusing, or inaccessible? That's may be a bug. Tell us, especially the small annoyances.</p>
-          <a class="{{ golink }}" href="https://github.com/bonfire-networks/bonfire-app/issues/new?template=bug_report.md">Open an issue →</a>
-        </div>
-        <div class="{{ ct }}">
-          {# <span class="{{ cttime }}">An evening</span> #}
-          <h3 class="{{ cth }}">Write code</h3>
-          <p class="{{ ctp }}">Elixir, Phoenix, LiveView. Set up a local environment from the docs and dig into an extension.</p>
-          <a class="{{ golink }}" href="https://docs.bonfirenetworks.org/">Read the docs →</a>
-          <a class="{{ golink }}" href="https://github.com/bonfire-networks/bonfire-app">Get the code →</a>
-        </div>
-        <div class="{{ ct }}">
-          {# <span class="{{ cttime }}">An hour</span> #}
-          <h3 class="{{ cth }}">Improve the docs or website</h3>
-          <p class="{{ ctp }}">If something confused you, it'll confuse the next person. Writing it down is a real contribution.</p>
-          <a class="{{ golink }}" href="https://github.com/bonfire-networks/bonfire-app/issues/new?template=BLANK_ISSUE">Suggest a doc fix →</a>
-        </div>
-        <div class="{{ ct }}">
-          {# <span class="{{ cttime }}">Ongoing</span> #}
-          <h3 class="{{ cth }}">Propose an idea</h3>
-          <p class="{{ ctp }}">A feature, a better flow, a challenge to an assumption we've made. We'd rather be argued with early.</p>
-          <a class="{{ golink }}" href="https://github.com/bonfire-networks/bonfire-app/issues/new?template=feature_request.md">Open a proposal →</a>
-        </div>
-      </div>
-    </div></section>
-
-    {# bring your community #}
-    <section id="organize" class="py-16 border-t border-ink/[0.07] scroll-mt-[70px]">
-    <div class="max-w-[1180px] mx-auto px-7">
-      <p class="{{ eyebrow }} text-flame">Bring your community</p>
-      <div class="grid grid-cols-1 min-[881px]:grid-cols-[1.15fr_.85fr] gap-6 min-[881px]:gap-10 items-center mt-[26px] rounded-xl border border-ink/15 px-8 py-[34px]">
-        <div>
-          <h3 class="font-disp font-bold text-2xl mb-2.5">Got a community that needs a home?</h3>
-          <p class="text-ink-2 text-base mb-[18px] max-w-[38rem]">Real communities with real needs are what move this project. Co-ops, collectives, unions, newsrooms, research groups, care and mutual aid networks... come tell us how you actually work, and we'll shape a space around it together. Everything we build with you goes back into the commons, for whoever needs it next.</p>
-          <div class="flex flex-wrap gap-[11px]">
-            <a class="{{ btnfire }}" href="/mosaic">Learn more</a>
-            <a class="{{ btnline }}" href="/case-studies">See how others did it →</a>
-          </div>
-        </div>
-        <img src="/img/jacobin/j10-boundary-presets.png" alt="A co-design workshop with a community" class="w-full rounded-xl border border-ink/15 object-cover min-h-[14rem] max-h-[22rem]">
-        {# <div class="w-full aspect-video rounded-xl border border-dashed border-ink/15 flex items-center justify-center text-center font-smono text-[.75rem] text-ink-3 leading-[1.6] bg-[repeating-linear-gradient(135deg,transparent_0_22px,rgba(242,236,219,.022)_22px_44px)]"><span class="max-w-[30ch]"><span class="text-flame">[ SHOT ]</span><br>a co-design workshop / community session</span></div> #}
-      </div>
-    </div></section>
-
-    {# support the care work #}
-    <section id="support" class="py-16 border-t border-ink/[0.07] scroll-mt-[70px]">
-    <div class="max-w-[1180px] mx-auto px-7">
-      <p class="{{ eyebrow }} text-flame">Support the care work</p>
-      <h2 class="{{ display }} max-w-[22ch]">Fund the unglamorous part. <span class="italic font-normal">It's what keeps the project alive.</span></h2>
-      <p class="{{ bodyp }}">Most funders want to pay for the new and shiny, rather than maintenance, like fixing bugs, answering questions, keeping things usable on old phones and slow connections, moderating, translating. That work is what makes software trustworthy.</p>
-
-      {# stats — update from Open Collective (or wire to _data at build time) #}
-      {# <div class="grid grid-cols-1 min-[521px]:grid-cols-2 min-[901px]:grid-cols-4 gap-px mt-[26px] rounded-xl overflow-hidden border border-ink/15 bg-ink/15">
-        {% set oc = [
-          { n: "33", l: "Backers", s: "People and orgs chipping in." },
-          { n: "€888", l: "Income, past year", s: "That's the whole community chest." },
-          { n: "€439", l: "In the collective now", s: "Every euro in and out is public." },
-          { n: "3", l: "Monthly supporters", s: "Recurring gifts we can actually plan around." }
-        ] %}
-        {% for o in oc %}
-        <div class="bg-night-2 px-[22px] py-6">
-          <div class="font-disp font-bold text-[1.9rem] leading-none tracking-[-.02em] text-flame">{{ o.n }}</div>
-          <div class="mt-2 font-smono text-[.75rem] tracking-[.04em] uppercase text-ink-3">{{ o.l }}</div>
-          <div class="mt-1.5 text-[.84rem] text-ink-2">{{ o.s }}</div>
-        </div>
-        {% endfor %}
-      </div> #}
-
-      {# <div class="mt-[26px] border-l-2 border-flame pl-[22px]">
-        <p class="font-disp font-normal italic text-[clamp(1.1rem,2.1vw,1.45rem)] leading-[1.3] m-0">“Thirty-three people fund the maintenance of software used by thousands. That's the honest picture, and it's why one more backer genuinely changes it.”</p>
-      </div> #}
-      <h2 class="{{ display }} max-w-[24ch] mt-[34px]">Donate</h2>
-
-      {% set tier = "card rounded-xl border border-ink/15 px-5 py-[22px] gap-[7px]" %}
-      <div class="grid grid-cols-1 min-[561px]:grid-cols-2 min-[901px]:grid-cols-4 gap-3.5 mt-[26px]">
-        <div class="{{ tier }}">
-          <div class="font-disp font-bold text-[1.45rem]">€3</div><div class="font-smono text-[.75rem] tracking-[.04em] uppercase text-ink-3">a month</div>
-          <p class="text-ink-2 text-[.9rem] mt-1.5 m-0">Keeps a translation up to date, so someone reads Bonfire in their own language.</p>
-          <a class="{{ golink }}" href="https://opencollective.com/bonfire-networks/donate?interval=month&amount=3&contributeAs=me">Back it →</a>
-        </div>
-        <div class="{{ tier }} border-flame/60 bg-flame/5">
-          <div class="font-disp font-bold text-[1.45rem] text-flame">€6</div><div class="font-smono text-[.75rem] tracking-[.04em] uppercase text-ink-3">a month · most chosen</div>
-          <p class="text-ink-2 text-[.9rem] mt-1.5 m-0">A chunk of unglamorous work: a bug fixed, a question answered, docs unstuck.</p>
-          <a class="{{ golink }}" href="https://opencollective.com/bonfire-networks/donate?interval=month&amount=6&contributeAs=me">Back it →</a>
-        </div>
-        <div class="{{ tier }}">
-          <div class="font-disp font-bold text-[1.45rem]">€12</div><div class="font-smono text-[.75rem] tracking-[.04em] uppercase text-ink-3">a month</div>
-          <p class="text-ink-2 text-[.9rem] mt-1.5 m-0">Helps us slow a release when someone's ill or burnt out, instead of pushing through.</p>
-          <a class="{{ golink }}" href="https://opencollective.com/bonfire-networks/donate?interval=month&amount=12&contributeAs=me">Back it →</a>
-        </div>
-        <div class="{{ tier }}">
-          <div class="font-disp font-bold text-[1.45rem]">Any</div><div class="font-smono text-[.75rem] tracking-[.04em] uppercase text-ink-3">one-off</div>
-          <p class="text-ink-2 text-[.9rem] mt-1.5 m-0">Or fund a specific feature, a circle, or a co-design sprint with your community.</p>
-          <a class="{{ golink }}" href="/contact">Let's chat →</a>
-        </div>
-      </div>
-
-      <div class="grid gap-3.5 mt-[34px]">
-        <div class="grid grid-cols-[auto_1fr] gap-3.5">
-          <span class="w-2 h-2 mt-[7px] bg-flame [clip-path:polygon(50%_0,100%_50%,50%_100%,0_50%)]" aria-hidden="true"></span>
-          <div><b class="font-disp font-bold block mb-0.5">Maintenance first</b><span class="text-ink-2 text-[.95rem]">We made care and maintenance the condition of our crowdfunding success, before any exciting stretch goal.</span></div>
-        </div>
-        <div class="grid grid-cols-[auto_1fr] gap-3.5">
-          <span class="w-2 h-2 mt-[7px] bg-flame [clip-path:polygon(50%_0,100%_50%,50%_100%,0_50%)]" aria-hidden="true"></span>
-          <div><b class="font-disp font-bold block mb-0.5">Radically transparent</b><span class="text-ink-2 text-[.95rem]">Expenses are public on Open Collective, fiscally hosted by Open Source Europe. You can see exactly where it goes.</span></div>
-        </div>
-        <div class="grid grid-cols-[auto_1fr] gap-3.5">
-          <span class="w-2 h-2 mt-[7px] bg-flame [clip-path:polygon(50%_0,100%_50%,50%_100%,0_50%)]" aria-hidden="true"></span>
-          <div><b class="font-disp font-bold block mb-0.5">No investors, no ads, nothing to sell</b><span class="text-ink-2 text-[.95rem]">Community-funded means no one can buy us and turn Bonfire against you later.</span></div>
-        </div>
-      </div>
-
-      <p class="{{ eyebrow }} text-flame mt-10">The 33 who already do</p>
-      {# <p class="mt-3 text-[.96rem] text-ink-2 max-w-[42rem]">Listed alphabetically. No tiers, no top donors, no gold badges — a commons doesn't rank the people who keep it alive.</p> #}
-      {# every backer identical — no ranking, no featuring, no "+more" #}
-      {% set backers = [
-        { href: "https://opencollective.com/adrian-garne", ini: "AG", name: "Adrian Garner" },
-        { href: "https://opencollective.com/alain-reul", ini: "AR", name: "Alain Reul" },
-        { href: "https://opencollective.com/anhnguyennguyen", img: "https://opencollective-production.s3.us-west-1.amazonaws.com/account-avatar/88966c7b-75a2-49ac-b930-c9a5f8ea90df/Profilfoto%202022.jpg", name: "Anh Nguyen Nguyen" },
-        { href: "https://opencollective.com/virtual-assembly", img: "https://opencollective-production.s3.us-west-1.amazonaws.com/86944010-a278-11eb-9926-edef06b407fd.png", name: "Assemblée Virtuelle" },
-        { href: "https://opencollective.com/user-5119344d", ini: "BG", name: "Benjamin Goering" },
-        { href: "https://opencollective.com/boringcactus", img: "https://www.gravatar.com/avatar/c9a31233bfce1190ef3c6b0cee24db67?default=404", name: "boringcactus" },
-        { href: "https://opencollective.com/box464", img: "https://opencollective-production.s3.us-west-1.amazonaws.com/account-avatar/2e20c665-d1f1-4930-8c9f-1482504c5797/KoFiProfilePicBox464WithDog04.png", name: "box464" },
-        { href: "https://opencollective.com/dougbelshaw", img: "https://opencollective-production.s3.us-west-1.amazonaws.com/account-avatar/b01496b5-9105-49ef-8102-e669fe5cd6ab/doug-2024.png", name: "Doug Belshaw" },
-        { href: "https://opencollective.com/dragan-espenschied", img: "https://opencollective-production.s3.us-west-1.amazonaws.com/3a3c1830-e5aa-11eb-9c9a-639d2919f18e.png", name: "Dragan Espenschied" },
-        { href: "https://opencollective.com/wwahammy", ini: "ES", name: "Eric Schultz" },
-        { href: "https://opencollective.com/user-2dabddbe", ini: "GL", name: "Giacomo Leidi" },
-        { href: "https://opencollective.com/guest-fcd12b36", ini: "G", name: "Guest" },
-        { href: "https://opencollective.com/incognito-b5d93a52", ini: "IN", name: "Incognito" },
-        { href: "https://opencollective.com/incognito-d0c5298a", ini: "IN", name: "Incognito" },
-        { href: "https://opencollective.com/jeffrey-yasskin", ini: "JY", name: "Jeffrey Yasskin" },
-        { href: "https://opencollective.com/guest-408021b8", ini: "JK", name: "John Kilcoyne" },
-        { href: "https://opencollective.com/jorgesat", img: "https://opencollective-production.s3.us-west-1.amazonaws.com/account-avatar/5baa4909-7d13-447a-89da-95586f9f2fe0/IMG-20210321-WA0015-01-02.jpg", name: "Jorge Saturno" },
-        { href: "https://opencollective.com/khwenamo", ini: "KH", name: "Khwenamo" },
-        { href: "https://opencollective.com/manuel-dorso", img: "https://www.gravatar.com/avatar/78443abf0deaeda5163b8f16908f2611?default=404", name: "Manuel D'Orso" },
-        { href: "https://opencollective.com/marek-lach", img: "https://opencollective-production.s3.us-west-1.amazonaws.com/f9913760-2634-11ea-ba46-0dfda079c668.jpeg", name: "Marek Ľach" },
-        { href: "https://opencollective.com/mayel", img: "https://opencollective-production.s3.us-west-1.amazonaws.com/5716d980-f113-11eb-ab99-7d33d249fcd6.jpg", name: "Mayel" },
-        { href: "https://opencollective.com/michcio", ini: "MI", name: "michcia" },
-        { href: "https://opencollective.com/mindaugasd", ini: "MD", name: "mindaugasd" },
-        { href: "https://opencollective.com/ntnsndr", img: "https://opencollective-production.s3.us-west-1.amazonaws.com/fe359650-2099-11e8-92fb-3b4d2207fe6d.jpg", name: "Nathan Schneider" },
-        { href: "https://opencollective.com/oce-foundation-eur", img: "https://opencollective-production.s3.us-west-1.amazonaws.com/account-avatar/708f5a4f-fe45-4df4-9b0b-99a87f7968b7/Ajouter%20un%20sous-titre%20(4).png", name: "Open Collective Europe" },
-        { href: "https://opencollective.com/pinage404", img: "https://opencollective-production.s3.us-west-1.amazonaws.com/2f1f0770-0ffc-11eb-885f-c561305120e6.png", name: "pinage404" },
-        { href: "https://opencollective.com/ruben33", img: "https://opencollective-production.s3.us-west-1.amazonaws.com/account-avatar/7b34daac-c9e8-4ba9-8c31-f40ddadfde02/avatar.thumb.jpeg.a6e512ab795166b602d0f089abc023fa.jpg", name: "Ruben" },
-        { href: "https://opencollective.com/guest-3eb59fd3", ini: "SR", name: "Sean Riley" },
-        { href: "https://opencollective.com/steven-fierens1", ini: "SF", name: "Steven Fierens" },
-        { href: "https://opencollective.com/tanguy-fardet1", ini: "TF", name: "Tanguy Fardet" },
-        { href: "https://opencollective.com/the-programmers-fulcrum", img: "https://opencollective-production.s3.us-west-1.amazonaws.com/account-avatar/cb9c713f-013b-4359-9e1a-9fa9f8b805cb/Reuben-Headshot-Mohawk-square-2.jpg", name: "The Programmer's Fulcrum" },
-        { href: "https://opencollective.com/guest-db3e2864", ini: "TH", name: "Theadora" },
-        { href: "https://opencollective.com/zabbeer", ini: "ZA", name: "zabbeer" }
-      ] %}
-      <div class="flex flex-wrap items-center gap-2.5 mt-[22px]">
-        {% for b in backers %}
-        <a class="flex items-center gap-[9px] rounded-full border border-ink/15 bg-night-2 py-[5px] pl-[5px] pr-3.5 hover:border-flame" href="{{ b.href }}">
-          {% if b.img %}<img class="w-[26px] h-[26px] rounded-full object-cover flex-none" src="{{ b.img }}" alt="" loading="lazy">{% else %}<span class="w-[26px] h-[26px] rounded-full bg-night-3 text-ink-3 font-smono text-[.75rem] flex items-center justify-center flex-none">{{ b.ini }}</span>{% endif %}
-          <span class="text-[.86rem] text-ink-2 whitespace-nowrap">{{ b.name }}</span>
-        </a>
-        {% endfor %}
-      </div>
-
-      <div class="flex flex-wrap gap-[11px] mt-[30px]">
-        <a class="{{ btnfire }}" href="https://opencollective.com/bonfire-networks">Back Bonfire on Open Collective</a>
-        <a class="{{ btnline }}" href="mailto:team@bonfire.cafe">Fund a feature or a circle</a>
-      </div>
-      <p class="mt-4 font-smono text-[.75rem] text-ink-3">Fiscal host: Open Source Europe · every expense is public on Open Collective</p>
-    </div></section>
-
-    {# crowdfunding contributors who opted in to public credit #}
-    <section id="contributors" class="py-16 border-t border-ink/[0.07] scroll-mt-[70px]">
-    <div class="max-w-[1180px] mx-auto px-7">
-      <p class="{{ eyebrow }} text-flame">Thank you</p>
-      <h2 class="{{ display }} max-w-[24ch]">You helped keep this fire <span class="italic font-normal">going.</span></h2>
-      <p class="{{ bodyp }}">These contributors backed our crowdfunding campaign. We're grateful to every one of them.</p>
-
-      {% set creditedContributors = [
-        { name: "+mala", href: "http://3564020356.org/" },
-        { name: "Adam Mizerski", href: "https://etam-software.eu/" },
-        { name: "Adam Rice", href: "http://8stars.org/" },
-        { name: "Adrian Garner", href: "https://adrian.com.au/" },
-        { name: "Adrian-Paul Carrières", href: "" },
-        { name: "Alice Ice", href: "" },
-        { name: "Alison Wilder", href: "https://alisonwilder.com/" },
-        { name: "Allison Clift-Jennings", href: "" },
-        { name: "Andrés Hirunatan", href: "" },
-        { name: "Benjamin Ortiz", href: "" },
-        { name: "BjornW", href: "https://burobjorn.nl/" },
-        { name: "Bryan L. Fordham", href: "https://www.naughtybaptist.com/" },
-        { name: "BT Free", href: "https://btfrer.org/" },
-        { name: "Chris Wood", href: "https://www.chris-wood.design/" },
-        { name: "Csepp", href: "https://trainpats.eu/" },
-        { name: "Dan Ritz", href: "https://www.danritz.com/" },
-        { name: "Daniel Waxweiler", href: "https://www.danielwaxweiler.net/" },
-        { name: "David Edgar", href: "https://aus.social/@gilmae" },
-        { name: "Dawn", href: "" },
-        { name: "Dimitra B", href: "" },
-        { name: "Dom Bonanni", href: "" },
-        { name: "Doubar", href: "" },
-        { name: "Doug Belshaw", href: "https://dougbelshaw.com/" },
-        { name: "Dragan Espenschied", href: "https://despens.digital/" },
-        { name: "Duncan Lock", href: "https://duncanlock.net/" },
-        { name: "Dustin Beltramo", href: "https://mastodon.green/@dtbeltramo" },
-        { name: "Eivind Mork", href: "" },
-        { name: "Eliot Lash", href: "https://social.coop/@Eliot_L" },
-        { name: "Eric Jennings", href: "https://killyour.guru/" },
-        { name: "Erlend Sogge Heggen", href: "https://erlend.sh/" },
-        { name: "Ethan Marcotte", href: "https://ethanmarcotte.com/" },
-        { name: "Evan Hahn", href: "https://evanhahn.com/" },
-        { name: "Freddie Johnson", href: "https://newsmast.social/@FreddieJ" },
-        { name: "Frederik Elwert", href: "https://fedihum.org/@felwert" },
-        { name: "Gjalt-Jorn Peters", href: "https://behaviorchange.eu/" },
-        { name: "Graham", href: "https://www.prograham.net/" },
-        { name: "Grigorios Piperagkas", href: "" },
-        { name: "iexos", href: "" },
-        { name: "Jade Ambrose", href: "https://jade.hopepunk.me/" },
-        { name: "James Suszynski", href: "https://fixforward.org/" },
-        { name: "janusode", href: "https://momou.social/@janusode" },
-        { name: "Jeremiah Lee", href: "https://www.jeremiahlee.com/" },
-        { name: "Johanna B", href: "https://johannab.ca/" },
-        { name: "Jonas Richter", href: "" },
-        { name: "Justin du Coeur", href: "https://social.coop/@jducoeur" },
-        { name: "Kris Arnold", href: "" },
-        { name: "Laurenz Vock", href: "" },
-        { name: "Louis Merlin", href: "https://louismerl.in/" },
-        { name: "Lukas Helebrandt", href: "" },
-        { name: "Marty | DigiGeek", href: "https://digi.geek.nz/" },
-        { name: "Matt McNamara", href: "" },
-        { name: "Melting Voices", href: "https://mastodon.social/@chaosresearchparty" },
-        { name: "Michael Fürstenberg", href: "" },
-        { name: "Miss K. Lorena", href: "" },
-        { name: "mlednor", href: "" },
-        { name: "Nadia.moe", href: "https://nadia.moe/" },
-        { name: "Nathan Hurel", href: "https://ublog.hurel.me/@nathan" },
-        { name: "Nathan Schneider", href: "https://nathanschneider.info/" },
-        { name: "Nicolas Fressengeas", href: "https://www.fressengeas.net/" },
-        { name: "Ole Rauch", href: "https://www.brumaireverlag.de/" },
-        { name: "Oliver Bucher", href: "" },
-        { name: "pfm", href: "https://untalkative.one/" },
-        { name: "pinage404", href: "https://wheretofind.me/@pinage404" },
-        { name: "Real name", href: "" },
-        { name: "Rick Miloch", href: "" },
-        { name: "Robb Knight", href: "https://rknight.me/" },
-        { name: "Robin Riley", href: "https://riley.pub/" },
-        { name: "safonas", href: "https://vkl.world/@safonas" },
-        { name: "Seann Aswell", href: "https://seannaswell.com/" },
-        { name: "Sebbe", href: "" },
-        { name: "Shlee", href: "https://fedicloud.au/" },
-        { name: "Simon Carpentier", href: "https://spacebar.ca/" },
-        { name: "SnowboardTechie", href: "https://snowboardtechie.com/" },
-        { name: "Sohyeon Hwang (Princeton HCI)", href: "https://www.sohyeonhwang.com/" },
-        { name: "Stephen P. Anderson", href: "" },
-        { name: "theothertom", href: "https://epsom.social/@tom" },
-        { name: "Thomas Schwarz", href: "" },
-        { name: "Thorbjörn Sievert", href: "https://tsievert.com/" },
-        { name: "Timothée Goguely", href: "https://mastodon.design/@timotheegoguely" },
-        { name: "Ville Ranki", href: "https://tampere.hacklab.fi/" },
-        { name: "Vincent Bernstein", href: "https://vincent.bernstein.me/" },
-        { name: "Wilhelm Fitzpatrick", href: "http://www.3roses.com/" },
-        { name: "Wouter Tebbens", href: "https://social.coop/@Wtebbens" },
-        { name: "Zack Slayton", href: "" },
-        { name: "Zack W", href: "https://www.owlfolio.org/" },
-        { name: "Zeggo", href: "https://mastodontti.fi/@zeggo" },
-        { name: "zelf", href: "https://www.zelf.site/" }
-      ] %}
-
-      <ul class="mt-8 grid grid-cols-1 min-[561px]:grid-cols-2 min-[761px]:grid-cols-3 min-[901px]:grid-cols-4 gap-x-8 gap-y-3" aria-label="Contributors">
-        {% for contributor in creditedContributors %}
-        <li class="flex min-w-0 items-center gap-2.5">
-          <span class="h-2 w-2 flex-none bg-flame [clip-path:polygon(50%_0,100%_50%,50%_100%,0_50%)]" aria-hidden="true"></span>
-          {% if contributor.href %}
-          <a class="min-w-0 text-[.94rem] text-ink-2 underline decoration-ink/25 underline-offset-4 transition-colors hover:text-spark hover:decoration-spark focus-visible:outline-2 focus-visible:outline-flame" href="{{ contributor.href }}" target="_blank" rel="noopener noreferrer">{{ contributor.name }}</a>
-          {% else %}
-          <span class="min-w-0 text-[.94rem] text-ink-2">{{ contributor.name }}</span>
-          {% endif %}
-        </li>
-        {% endfor %}
-      </ul>
-    </div></section>
-
-    {# stay in touch #}
-    <section id="touch" class="py-16 border-t border-ink/[0.07] scroll-mt-[70px]">
-    <div class="max-w-[1180px] mx-auto px-7">
-      <p class="{{ eyebrow }} text-ink-3">Stay in touch</p>
-      <div class="grid grid-cols-1 min-[561px]:grid-cols-2 min-[901px]:grid-cols-4 gap-px mt-6 rounded-xl overflow-hidden border border-ink/15 bg-ink/15">
-        <div class="bg-night px-5 py-[22px]">
-          <div class="font-smono text-[.75rem] tracking-[.04em] uppercase text-ink-3">Daily</div>
-          <h3 class="font-disp font-bold text-base mt-2 mb-1.5">The fediverse</h3>
-          <p class="text-ink-2 text-[.88rem] mb-2.5">News, updates, and public discourse.</p>
-          <a class="font-smono text-[.75rem] text-spark hover:underline" href="https://bonfire.cafe/@Bonfire">Follow @Bonfire →</a>
-        </div>
-        <div class="bg-night px-5 py-[22px]">
-          <div class="font-smono text-[.75rem] tracking-[.04em] uppercase text-ink-3">Now and then</div>
-          <h3 class="font-disp font-bold text-base mt-2 mb-1.5">The blog</h3>
-          <p class="text-ink-2 text-[.88rem] mb-2.5">Development updates, essays, and what we learned.</p>
-          <a class="font-smono text-[.75rem] text-spark hover:underline" href="/blog">Read the blog →</a>
-        </div>
-        <div class="bg-night px-5 py-[22px]">
-          <div class="font-smono text-[.75rem] tracking-[.04em] uppercase text-ink-3">Every few months</div>
-          <h3 class="font-disp font-bold text-base mt-2 mb-1.5">Newsletter</h3>
-          <p class="text-ink-2 text-[.88rem] mb-2.5">A short digest. We won't clog your inbox.</p>
-          <a class="font-smono text-[.75rem] text-spark hover:underline" href="/subscribe">Subscribe →</a>
-        </div>
-        <div class="bg-night px-5 py-[22px]">
-          <div class="font-smono text-[.75rem] tracking-[.04em] uppercase text-ink-3">Any time</div>
-          <h3 class="font-disp font-bold text-base mt-2 mb-1.5">Just email us</h3>
-          <p class="text-ink-2 text-[.88rem] mb-2.5">Something else in mind? There are humans at the other end.</p>
-          <a class="font-smono text-[.75rem] text-spark hover:underline" href="mailto:team@bonfire.cafe">team@bonfire.cafe →</a>
-        </div>
-      </div>
-
-      <div class="flex flex-wrap items-center justify-between gap-5 mt-[30px] rounded-xl border border-dashed border-ink/15 px-[26px] py-6">
-        <p class="m-0 text-[.96rem] text-ink-2 max-w-[52rem]"><b class="text-ink font-bold">Everyone here must abide by the code of conduct.</b> It's long, specific, and rooted in care, because a commons only works if people are safe in it.</p>
-        <a class="{{ btnline }}" href="/conduct">Read the code of conduct</a>
-      </div>
-    </div></section>
-
+<div class="hero">
+  <div class="hero-copy">
+    <h1>Get involved</h1>
+    <p>Whoever you are, there's a way to take part. Come to listen, lend a hand, bring your community, or sustain the care work.</p>
   </div>
 </div>
+<nav class="topics jump" aria-label="On this page">
+  <a href="#gather">Where we gather</a>
+  <a href="#help">Ways to help</a>
+  <a href="#organize">Bring your community</a>
+  <a href="#support">Support the care work</a>
+  <a href="#touch">Stay in touch</a>
+</nav>
+
+<section class="s first" id="gather">
+  <header><h2>Three rooms, all of them open</h2></header>
+  <div class="clips">
+    <ul>
+      <li class="tile">
+        <p class="meta"><b>The workshop</b></p>
+        <h3><a href="https://matrix.to/#/%23bonfire-networks:matrix.org">Matrix chat</a></h3>
+        <p>Day-to-day talk: questions, half-formed ideas, what people are working on. The easiest door: just say hello.</p>
+        <p class="cta" aria-hidden="true">Join the chat</p>
+      </li>
+      <li class="tile">
+        <p class="meta"><b>The playground</b></p>
+        <h3><a href="https://campground.bonfire.cafe/">The campground</a></h3>
+        <p>Our open test instance. Make an account, break things, tell us what felt wrong. Data may get reset now and then, don't move in.</p>
+        <p class="cta" aria-hidden="true">Sign up on the campground</p>
+      </li>
+      <li class="tile">
+        <p class="meta"><b>The square</b></p>
+        <h3><a href="https://bonfire.cafe/@Bonfire">The fediverse</a></h3>
+        <p>Where we post news, share what we're building, and converse in public. Follow, reply, boost.</p>
+        <p class="cta" aria-hidden="true">Follow @Bonfire</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="s" id="help">
+  <header><h2>Small things count</h2><p>Most of Bonfire is small things.</p></header>
+  <dl class="cols three">
+    {% for way in [
+      ["Fix a good first issue", "We keep a list of small, well-described tasks specifically for newcomers to the codebase.", [["Browse good first issues", "https://github.com/bonfire-networks/bonfire-app/issues?q=is%3Aissue+is%3Aopen+label%3A%22Good+first+issue%22"]]],
+      ["Translate a screen", "Bonfire so far speaks English, German, and a bit of other languages like Italian, French, Catalan, etc. If yours is missing, you can fix that.", [["Translate on Transifex", "https://explore.transifex.com/bonfire/bonfire/"]]],
+      ["Report what broke", "Something felt wrong, confusing, or inaccessible? That may be a bug. Tell us, especially the small annoyances.", [["Open an issue", "https://github.com/bonfire-networks/bonfire-app/issues/new?template=bug_report.md"]]],
+      ["Write code", "Elixir, Phoenix, LiveView. Set up a local environment from the docs and dig into an extension.", [["Read the docs", "https://docs.bonfirenetworks.org/"], ["Get the code", "https://github.com/bonfire-networks/bonfire-app"]]],
+      ["Improve the docs or website", "If something confused you, it'll confuse the next person. Writing it down is a real contribution.", [["Suggest a doc fix", "https://github.com/bonfire-networks/bonfire-app/issues/new?template=BLANK_ISSUE"]]],
+      ["Propose an idea", "A feature, a better flow, a challenge to an assumption we've made. We'd rather be argued with early.", [["Open a proposal", "https://github.com/bonfire-networks/bonfire-app/issues/new?template=feature_request.md"]]]
+    ] %}
+    <div><dt>{{ way[0] }}</dt><dd>{{ way[1] }}</dd><dd class="go">{% for l in way[2] %}<a href="{{ l[1] }}">{{ l[0] }}</a> {% endfor %}</dd></div>
+    {% endfor %}
+  </dl>
+</section>
+
+<section class="s slab bring" id="organize">
+  <div>
+    <h2>Got a community that needs a&nbsp;home?</h2>
+    <p>Real communities with real needs are what move this project. Co-ops, collectives, unions, newsrooms, research groups, care and mutual aid networks... come tell us how you actually work, and we'll shape a space around it together. Everything we build with you goes back into the commons, for whoever needs it next.</p>
+    <div class="actions">
+      <a class="btn" href="/mosaic">Learn more</a>
+      <a class="link" href="/case-studies">See how others did it</a>
+    </div>
+  </div>
+  <img src="/img/jacobin/j10-boundary-presets.png" alt="An author’s profile on a phone, in Jacobin’s community, beside one of the magazine’s line drawings" loading="lazy">
+</section>
+
+<section class="s" id="support">
+  <header>
+    <h2>Fund the unglamorous&nbsp;part</h2>
+    <p>It's what keeps the project alive. Most funders want to pay for the new and shiny, rather than maintenance, like fixing bugs, answering questions, keeping things usable on old phones and slow connections, moderating, translating. That work is what makes software trustworthy.</p>
+  </header>
+  <h3 class="kind">Donate</h3>
+  <ul class="tiers">
+    {% for t in [
+      ["€3", "a month", "Keeps a translation up to date, so someone reads Bonfire in their own language.", "Back it", "https://opencollective.com/bonfire-networks/donate?interval=month&amount=3&contributeAs=me"],
+      ["€6", "a month · most chosen", "A chunk of unglamorous work: a bug fixed, a question answered, docs unstuck.", "Back it", "https://opencollective.com/bonfire-networks/donate?interval=month&amount=6&contributeAs=me"],
+      ["€12", "a month", "Helps us slow a release when someone's ill or burnt out, instead of pushing through.", "Back it", "https://opencollective.com/bonfire-networks/donate?interval=month&amount=12&contributeAs=me"],
+      ["Any", "one-off", "Or fund a specific feature, a circle, or a co-design sprint with your community.", "Let's chat", "/contact"]
+    ] %}
+    <li><h4>{{ t[0] }} <small>{{ t[1] }}</small></h4><p>{{ t[2] }}</p><a class="btn" href="{{ t[4] }}" aria-label="{{ t[3] }}, {{ t[0] }} {{ t[1] }}">{{ t[3] }}</a></li>
+    {% endfor %}
+  </ul>
+  <dl class="cols three">
+    <div><dt>Maintenance first</dt><dd>We made care and maintenance the condition of our crowdfunding success, before any exciting stretch goal.</dd></div>
+    <div><dt>Radically transparent</dt><dd>Expenses are public on Open Collective, fiscally hosted by Open Source Europe. You can see exactly where it goes.</dd></div>
+    <div><dt>No investors, no ads, nothing to sell</dt><dd>Community-funded means no one can buy us and turn Bonfire against you later.</dd></div>
+  </dl>
+
+  <h3 class="kind">The 33 who already do</h3>
+  {# Listed alphabetically, every backer identical: no ranking, no featuring, no "+more". #}
+  {% set backers = [
+  { href: "https://opencollective.com/adrian-garne", ini: "AG", name: "Adrian Garner" },
+  { href: "https://opencollective.com/alain-reul", ini: "AR", name: "Alain Reul" },
+  { href: "https://opencollective.com/anhnguyennguyen", img: "https://opencollective-production.s3.us-west-1.amazonaws.com/account-avatar/88966c7b-75a2-49ac-b930-c9a5f8ea90df/Profilfoto%202022.jpg", name: "Anh Nguyen Nguyen" },
+  { href: "https://opencollective.com/virtual-assembly", img: "https://opencollective-production.s3.us-west-1.amazonaws.com/86944010-a278-11eb-9926-edef06b407fd.png", name: "Assemblée Virtuelle" },
+  { href: "https://opencollective.com/user-5119344d", ini: "BG", name: "Benjamin Goering" },
+  { href: "https://opencollective.com/boringcactus", img: "https://www.gravatar.com/avatar/c9a31233bfce1190ef3c6b0cee24db67?default=404", name: "boringcactus" },
+  { href: "https://opencollective.com/box464", img: "https://opencollective-production.s3.us-west-1.amazonaws.com/account-avatar/2e20c665-d1f1-4930-8c9f-1482504c5797/KoFiProfilePicBox464WithDog04.png", name: "box464" },
+  { href: "https://opencollective.com/dougbelshaw", img: "https://opencollective-production.s3.us-west-1.amazonaws.com/account-avatar/b01496b5-9105-49ef-8102-e669fe5cd6ab/doug-2024.png", name: "Doug Belshaw" },
+  { href: "https://opencollective.com/dragan-espenschied", img: "https://opencollective-production.s3.us-west-1.amazonaws.com/3a3c1830-e5aa-11eb-9c9a-639d2919f18e.png", name: "Dragan Espenschied" },
+  { href: "https://opencollective.com/wwahammy", ini: "ES", name: "Eric Schultz" },
+  { href: "https://opencollective.com/user-2dabddbe", ini: "GL", name: "Giacomo Leidi" },
+  { href: "https://opencollective.com/guest-fcd12b36", ini: "G", name: "Guest" },
+  { href: "https://opencollective.com/incognito-b5d93a52", ini: "IN", name: "Incognito" },
+  { href: "https://opencollective.com/incognito-d0c5298a", ini: "IN", name: "Incognito" },
+  { href: "https://opencollective.com/jeffrey-yasskin", ini: "JY", name: "Jeffrey Yasskin" },
+  { href: "https://opencollective.com/guest-408021b8", ini: "JK", name: "John Kilcoyne" },
+  { href: "https://opencollective.com/jorgesat", img: "https://opencollective-production.s3.us-west-1.amazonaws.com/account-avatar/5baa4909-7d13-447a-89da-95586f9f2fe0/IMG-20210321-WA0015-01-02.jpg", name: "Jorge Saturno" },
+  { href: "https://opencollective.com/khwenamo", ini: "KH", name: "Khwenamo" },
+  { href: "https://opencollective.com/manuel-dorso", img: "https://www.gravatar.com/avatar/78443abf0deaeda5163b8f16908f2611?default=404", name: "Manuel D'Orso" },
+  { href: "https://opencollective.com/marek-lach", img: "https://opencollective-production.s3.us-west-1.amazonaws.com/f9913760-2634-11ea-ba46-0dfda079c668.jpeg", name: "Marek Ľach" },
+  { href: "https://opencollective.com/mayel", img: "https://opencollective-production.s3.us-west-1.amazonaws.com/5716d980-f113-11eb-ab99-7d33d249fcd6.jpg", name: "Mayel" },
+  { href: "https://opencollective.com/michcio", ini: "MI", name: "michcia" },
+  { href: "https://opencollective.com/mindaugasd", ini: "MD", name: "mindaugasd" },
+  { href: "https://opencollective.com/ntnsndr", img: "https://opencollective-production.s3.us-west-1.amazonaws.com/fe359650-2099-11e8-92fb-3b4d2207fe6d.jpg", name: "Nathan Schneider" },
+  { href: "https://opencollective.com/oce-foundation-eur", img: "https://opencollective-production.s3.us-west-1.amazonaws.com/account-avatar/708f5a4f-fe45-4df4-9b0b-99a87f7968b7/Ajouter%20un%20sous-titre%20(4).png", name: "Open Collective Europe" },
+  { href: "https://opencollective.com/pinage404", img: "https://opencollective-production.s3.us-west-1.amazonaws.com/2f1f0770-0ffc-11eb-885f-c561305120e6.png", name: "pinage404" },
+  { href: "https://opencollective.com/ruben33", img: "https://opencollective-production.s3.us-west-1.amazonaws.com/account-avatar/7b34daac-c9e8-4ba9-8c31-f40ddadfde02/avatar.thumb.jpeg.a6e512ab795166b602d0f089abc023fa.jpg", name: "Ruben" },
+  { href: "https://opencollective.com/guest-3eb59fd3", ini: "SR", name: "Sean Riley" },
+  { href: "https://opencollective.com/steven-fierens1", ini: "SF", name: "Steven Fierens" },
+  { href: "https://opencollective.com/tanguy-fardet1", ini: "TF", name: "Tanguy Fardet" },
+  { href: "https://opencollective.com/the-programmers-fulcrum", img: "https://opencollective-production.s3.us-west-1.amazonaws.com/account-avatar/cb9c713f-013b-4359-9e1a-9fa9f8b805cb/Reuben-Headshot-Mohawk-square-2.jpg", name: "The Programmer's Fulcrum" },
+  { href: "https://opencollective.com/guest-db3e2864", ini: "TH", name: "Theadora" },
+  { href: "https://opencollective.com/zabbeer", ini: "ZA", name: "zabbeer" }
+] %}
+  <ul class="people">
+    {% for b in backers %}
+    <li><a href="{{ b.href }}">{% if b.img %}<img src="{{ b.img }}" alt="" width="32" height="32" loading="lazy">{% else %}<i aria-hidden="true">{{ b.ini }}</i>{% endif %}{{ b.name }}</a></li>
+    {% endfor %}
+  </ul>
+  <div class="actions">
+    <a class="btn" href="https://opencollective.com/bonfire-networks">Back Bonfire on Open Collective</a>
+    <a class="link" href="mailto:team@bonfire.cafe">Fund a feature or a circle</a>
+  </div>
+  <p class="fine">Fiscal host: Open Source Europe · every expense is public on Open Collective</p>
+</section>
+
+{# Crowdfunding contributors who opted in to public credit. #}
+<section class="s" id="contributors">
+  <header><h2>You helped keep this fire&nbsp;going</h2><p>These contributors backed our crowdfunding campaign. We're grateful to every one of them.</p></header>
+  {% set creditedContributors = [
+  { name: "+mala", href: "http://3564020356.org/" },
+  { name: "Adam Mizerski", href: "https://etam-software.eu/" },
+  { name: "Adam Rice", href: "http://8stars.org/" },
+  { name: "Adrian Garner", href: "https://adrian.com.au/" },
+  { name: "Adrian-Paul Carrières", href: "" },
+  { name: "Alice Ice", href: "" },
+  { name: "Alison Wilder", href: "https://alisonwilder.com/" },
+  { name: "Allison Clift-Jennings", href: "" },
+  { name: "Andrés Hirunatan", href: "" },
+  { name: "Benjamin Ortiz", href: "" },
+  { name: "BjornW", href: "https://burobjorn.nl/" },
+  { name: "Bryan L. Fordham", href: "https://www.naughtybaptist.com/" },
+  { name: "BT Free", href: "https://btfrer.org/" },
+  { name: "Chris Wood", href: "https://www.chris-wood.design/" },
+  { name: "Csepp", href: "https://trainpats.eu/" },
+  { name: "Dan Ritz", href: "https://www.danritz.com/" },
+  { name: "Daniel Waxweiler", href: "https://www.danielwaxweiler.net/" },
+  { name: "David Edgar", href: "https://aus.social/@gilmae" },
+  { name: "Dawn", href: "" },
+  { name: "Dimitra B", href: "" },
+  { name: "Dom Bonanni", href: "" },
+  { name: "Doubar", href: "" },
+  { name: "Doug Belshaw", href: "https://dougbelshaw.com/" },
+  { name: "Dragan Espenschied", href: "https://despens.digital/" },
+  { name: "Duncan Lock", href: "https://duncanlock.net/" },
+  { name: "Dustin Beltramo", href: "https://mastodon.green/@dtbeltramo" },
+  { name: "Eivind Mork", href: "" },
+  { name: "Eliot Lash", href: "https://social.coop/@Eliot_L" },
+  { name: "Eric Jennings", href: "https://killyour.guru/" },
+  { name: "Erlend Sogge Heggen", href: "https://erlend.sh/" },
+  { name: "Ethan Marcotte", href: "https://ethanmarcotte.com/" },
+  { name: "Evan Hahn", href: "https://evanhahn.com/" },
+  { name: "Freddie Johnson", href: "https://newsmast.social/@FreddieJ" },
+  { name: "Frederik Elwert", href: "https://fedihum.org/@felwert" },
+  { name: "Gjalt-Jorn Peters", href: "https://behaviorchange.eu/" },
+  { name: "Graham", href: "https://www.prograham.net/" },
+  { name: "Grigorios Piperagkas", href: "" },
+  { name: "iexos", href: "" },
+  { name: "Jade Ambrose", href: "https://jade.hopepunk.me/" },
+  { name: "James Suszynski", href: "https://fixforward.org/" },
+  { name: "janusode", href: "https://momou.social/@janusode" },
+  { name: "Jeremiah Lee", href: "https://www.jeremiahlee.com/" },
+  { name: "Johanna B", href: "https://johannab.ca/" },
+  { name: "Jonas Richter", href: "" },
+  { name: "Justin du Coeur", href: "https://social.coop/@jducoeur" },
+  { name: "Kris Arnold", href: "" },
+  { name: "Laurenz Vock", href: "" },
+  { name: "Louis Merlin", href: "https://louismerl.in/" },
+  { name: "Lukas Helebrandt", href: "" },
+  { name: "Marty | DigiGeek", href: "https://digi.geek.nz/" },
+  { name: "Matt McNamara", href: "" },
+  { name: "Melting Voices", href: "https://mastodon.social/@chaosresearchparty" },
+  { name: "Michael Fürstenberg", href: "" },
+  { name: "Miss K. Lorena", href: "" },
+  { name: "mlednor", href: "" },
+  { name: "Nadia.moe", href: "https://nadia.moe/" },
+  { name: "Nathan Hurel", href: "https://ublog.hurel.me/@nathan" },
+  { name: "Nathan Schneider", href: "https://nathanschneider.info/" },
+  { name: "Nicolas Fressengeas", href: "https://www.fressengeas.net/" },
+  { name: "Ole Rauch", href: "https://www.brumaireverlag.de/" },
+  { name: "Oliver Bucher", href: "" },
+  { name: "pfm", href: "https://untalkative.one/" },
+  { name: "pinage404", href: "https://wheretofind.me/@pinage404" },
+  { name: "Real name", href: "" },
+  { name: "Rick Miloch", href: "" },
+  { name: "Robb Knight", href: "https://rknight.me/" },
+  { name: "Robin Riley", href: "https://riley.pub/" },
+  { name: "safonas", href: "https://vkl.world/@safonas" },
+  { name: "Seann Aswell", href: "https://seannaswell.com/" },
+  { name: "Sebbe", href: "" },
+  { name: "Shlee", href: "https://fedicloud.au/" },
+  { name: "Simon Carpentier", href: "https://spacebar.ca/" },
+  { name: "SnowboardTechie", href: "https://snowboardtechie.com/" },
+  { name: "Sohyeon Hwang (Princeton HCI)", href: "https://www.sohyeonhwang.com/" },
+  { name: "Stephen P. Anderson", href: "" },
+  { name: "theothertom", href: "https://epsom.social/@tom" },
+  { name: "Thomas Schwarz", href: "" },
+  { name: "Thorbjörn Sievert", href: "https://tsievert.com/" },
+  { name: "Timothée Goguely", href: "https://mastodon.design/@timotheegoguely" },
+  { name: "Ville Ranki", href: "https://tampere.hacklab.fi/" },
+  { name: "Vincent Bernstein", href: "https://vincent.bernstein.me/" },
+  { name: "Wilhelm Fitzpatrick", href: "http://www.3roses.com/" },
+  { name: "Wouter Tebbens", href: "https://social.coop/@Wtebbens" },
+  { name: "Zack Slayton", href: "" },
+  { name: "Zack W", href: "https://www.owlfolio.org/" },
+  { name: "Zeggo", href: "https://mastodontti.fi/@zeggo" },
+  { name: "zelf", href: "https://www.zelf.site/" }
+] %}
+  <ul class="names" aria-label="Contributors">
+    {% for c in creditedContributors %}<li>{% if c.href %}<a href="{{ c.href }}">{{ c.name }}</a>{% else %}{{ c.name }}{% endif %}</li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="s" id="touch">
+  <header><h2>Stay in touch</h2></header>
+  <dl class="cols four">
+    {% for t in [
+      ["The fediverse", "Daily", "News, updates, and public discourse.", "Follow @Bonfire", "https://bonfire.cafe/@Bonfire"],
+      ["The blog", "Now and then", "Development updates, essays, and what we learned.", "Read the blog", "/blog"],
+      ["Newsletter", "Every few months", "A short digest. We won't clog your inbox.", "Subscribe", "/subscribe"],
+      ["Just email us", "Any time", "Something else in mind? There are humans at the other end.", "team@bonfire.cafe", "mailto:team@bonfire.cafe"]
+    ] %}
+    <div><dt>{{ t[0] }}</dt><dd class="when">{{ t[1] }}</dd><dd>{{ t[2] }}</dd><dd class="go"><a href="{{ t[4] }}">{{ t[3] }}</a></dd></div>
+    {% endfor %}
+  </dl>
+</section>
+
+<section class="s slab kit" id="conduct">
+  <h2>Everyone here must abide by the code of&nbsp;conduct</h2>
+  <div>
+    <p>It's long, specific, and rooted in care, because a commons only works if people are safe in it.</p>
+    <a class="btn" href="/conduct">Read the code of conduct</a>
+  </div>
+</section>

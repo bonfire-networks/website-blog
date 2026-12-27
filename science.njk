@@ -1,84 +1,40 @@
----
-layout: layouts/base.njk
-title: "Bonfire for research: the Open Science Network and scholarly partnerships"
-description: "Bonfire partners with universities, scholarly networks and science communicators to research, co-design and experiment with community-owned digital infrastructure, including the Open Science Network."
-image: /img/osn22.png
----
-{# ============================================================
-   SCIENCE: Bonfire for research communities.
+---js
+{
+  // Same layout and drawings as Barrio and the publishers page. This page is already public, so `published` keeps it indexed and shareable.
+  layout: "layouts/home-v2.njk",
+  permalink: "/science/",
+  published: true,
+  flavour: "science", // its colour, in css/science.css
+  themeColor: "#000000",
+  title: "Bonfire for scholars: give research a home its researchers run",
+  description: "Bonfire partners with universities, scholarly networks and science communicators to research, co-design and experiment with community-owned digital infrastructure, including the Open Science Network.",
+  image: "/img/osn22.png",
 
-   THIS PAGE IS A SHOP WINDOW, NOT A SPECIFICATION.
-   It does not replace openscience.network. Two audiences:
-   non-scientists, who should learn Bonfire serves researchers
-   and click nothing; and scientists, who should get thirsty and
-   click through to OSN. So: teasers, quotes, name-drops and
-   links, NOT explanatory prose. If a reader finishes this page
-   feeling they now know everything, it has failed. Every claim
-   ends in a destination. When in doubt, hand off.
-
-   Content framing is inherited from the `research` recipe in
-   _includes/v2/recipes.njk (the homepage Community Fit Explorer):
-   same corn accent, same starts/blocks/becomes argument, same
-   block list. If that recipe changes, change this to match, and
-   never claim as shipped anything the recipe flags `soon: true`.
-
-   Class vocabulary is the current house style, shared with
-   features.njk / compare.njk / vs-mastodon.njk.
-
-   NAMING REAL PEOPLE AND INSTITUTIONS, so:
-   · Every partner description must be one they'd endorse. Say
-     what they do and state the connection plainly; never imply
-     endorsement of Bonfire that hasn't been given.
-   · Bonfire is a PARTNER on PROVIDES, not the lead, and it is a
-     scoping phase with no findings yet. Do not upgrade it.
-   · open_science.md (2023) is a funding PROPOSAL. Preprints,
-     Crossref DOIs, journals-as-groups, editor roles and review
-     badging are all proposed there, not built. Don't mine it.
-   · Publications are other people's work. Authors, venue, year,
-     and the DOI where there is one.
-   ============================================================ #}
-
-{% set uses = [
-  { icon: "ph-users-three", name: "A space for a research group or a learned society",
-    text: "Groups with their own membership and rules, topics inside them, a shared calendar, and a way to decide things together.",
-    status: "1.0 beta", link: "/features#beyond", linktext: "The building blocks in full" },
-  { icon: "ph-broadcast", name: "Science communication you own",
-    text: "Post from your institution's own domain and reach people across Mastodon and the wider fediverse. Nothing between you and the public that can be sold or switched off." },
-  { icon: "ph-shield-check", name: "Spaces that need not be public",
-    text: "Not every research conversation should be public. Boundaries decide per post who can see, reply or quote, and archipelago mode lets a group of institutions federate only with each other.",
-    link: "/vs-mastodon#boundaries", linktext: "How boundaries work" },
-  { icon: "ph-database", name: "Scholarly data",
-    text: "ORCID identity, and one-click archiving of a discussion to Zenodo with a DOI.",
-    status: "Beta", link: "https://openscience.network", linktext: "On the Open Science Network" }
-] %}
-
-{# The OSN feature bento comes from _data/osn.json, shared with the
-   "What is included" widget on /app/open-science/ so the two can't
-   drift. Content there, styling here. Deliberately a teaser: it ends
-   on a link out, not on the last cell. #}
-
-{# Partner names and links must stay in sync with the `communities` arrays
-   in _data/apps.json (open-science :119, community :163). Kept here rather
-   than looped from that data because those arrays also carry non-research
-   entries (WeDistribute), and because UCL/PROVIDES belongs to neither
-   flavour. If you add a partner there, add them here too. #}
-{# One flat list, ordered by how deeply/recently involved each partner is rather than by category: the `kind` line on each card carries the categorisation. #}
-{% set partners = [
+  // A SHOP WINDOW, NOT A SPECIFICATION. It doesn't replace openscience.network: tease, name, quote and hand off.
+  //
+  // Naming real people and institutions, so:
+  // - Every partner description must be one they'd endorse. Say what they do and state the connection plainly; never imply an endorsement of Bonfire that hasn't been given.
+  // - Bonfire is a PARTNER on PROVIDES (UCL), not the lead, and it is a scoping phase with no findings yet. Do not upgrade it.
+  // - open_science.md (2023) is a funding PROPOSAL. Preprints, Crossref DOIs, journals-as-groups, editor roles and review badging are proposed there, not built. Don't mine it.
+  // - Publications are other people's work: authors, venue, year, and the DOI where there is one.
+  //
+  // Names and links must stay in sync with the `communities` arrays in _data/apps.json. Ordered by how deeply and recently each is involved.
+  partners: [
   { name: "University of Warwick", dom: "warwick.ac.uk", url: "https://warwick.ac.uk/fac/cross_fac/cim/", kind: "Fellowship · Centre for Interdisciplinary Methodologies",
     text: "Under the fellowship <i>Participatory Design: A Living Lab for the Federated Research Commons</i>, a Bonfire server at Warwick is where research infrastructure gets co-designed, with academics, students, librarians, data stewards and research software engineers at the same table.",
     link: "https://warwick.ac.uk/fac/cross_fac/methodshub/methods-fellowships/fellows/mayel/", linktext: "The fellowship" },
   { name: "Princeton University", dom: "princeton.edu", remoteImg: "https://upload.wikimedia.org/wikipedia/commons/d/d0/Princeton_seal.svg", url: "https://hci.princeton.edu/", kind: "Governance research · Human-Computer Interaction",
-    text: "Protocol-based research into community-governed platforms. Together we designed Bonfire's community rules, drawing on <a class=\"text-spark hover:underline\" href=\"http://crowcards.org\" target=\"_blank\" rel=\"noopener noreferrer\">CrowCards</a>. The underlying workshops with fediverse organisers were published at CHI 2026.",
+    text: "Protocol-based research into community-governed platforms. Together we designed Bonfire’s community rules, drawing on <a href=\"http://crowcards.org\">CrowCards</a>. The underlying workshops with fediverse organisers were published at CHI 2026.",
     link: "https://doi.org/10.1145/3772318.3790855", linktext: "The CHI 2026 paper" },
   { name: "UCL (University College London)", dom: "ucl.ac.uk", remoteImg: "https://cdn.ucl.ac.uk/favicons/android-chrome-192x192.png", url: "https://www.ucl.ac.uk/bartlett/", kind: "Safety research · The Bartlett",
-    text: "Participating in <i>Preventing Online Violence in Digital Education Spaces</i>, a UCL-led network on technology-facilitated harassment and abuse in digital learning. We're one of the partners in its scoping phase, helping shape the research and tools that come out of it.",
+    text: "Participating in <i>Preventing Online Violence in Digital Education Spaces</i>, a UCL-led network on technology-facilitated harassment and abuse in digital learning. We’re one of the partners in its scoping phase, helping shape the research and tools that come out of it.",
     link: "/moderation-toolkit", linktext: "Our moderation work" },
   { name: "Niboe", dom: "niboe.info", img: "/img/niboe_logo.webp", url: "https://niboe.info", kind: "Co-design",
-    text: "Researchers and activists who use their social presence to share findings and counter disinformation. They shaped the open-science work from the beginning and co-wrote the <a class=\"text-spark hover:underline\" href=\"/open_science/\">original proposal</a>." },
+    text: "Researchers and activists who use their social presence to share findings and counter disinformation. They shaped the open-science work from the beginning and co-wrote the <a href=\"/open_science/\">original proposal</a>." },
   { name: "SciBeh", dom: "scibeh.org", img: "/img/scibeh_logo.png", url: "https://www.scibeh.org/", kind: "Research network",
     text: "Behavioural scientists building infrastructure for crisis knowledge management: how knowledge gets made, integrated and argued over when it matters quickly. Ulrike Hahn co-authored the Open Science Network paper below." },
   { name: "Prosocial Design Network", dom: "prosocialdesign.org", remoteImg: "https://miro.medium.com/v2/resize:fit:415/1*0cpB7gRD0Yr8VhEJBwOIcg.png", url: "https://www.prosocialdesign.org/", kind: "Design research · ongoing",
-    text: "A network cataloguing evidence-based design patterns for healthier online spaces. We built one of their patterns, labelling misleading content with links to reliable sources, as a working Bonfire extension in a matter of hours, and we're continuing to work with them.",
+    text: "A network cataloguing evidence-based design patterns for healthier online spaces. We built one of their patterns, labelling misleading content with links to reliable sources, as a working Bonfire extension in a matter of hours, and we’re continuing to work with them.",
     link: "/posts/safer-social-networking-bonfire-s-recent-experiment-with-prosocial-design-patterns/", linktext: "How the first experiment went" },
   { name: "Sciety", dom: "sciety.org", url: "https://sciety.org", kind: "Running Bonfire · open evaluation · eLife",
     text: "Sciety Discussions is a Bonfire server where researchers discuss preprints and their peer evaluations straight from a Sciety article page, with ORCID sign-in and discussions archived to Zenodo as citable, persistent objects. A pilot with early adopters, funded by NLnet.",
@@ -86,13 +42,11 @@ image: /img/osn22.png
   { name: "Knowledge Commons", dom: "kcommons.org", img: "/img/kcommons_logo.png", url: "https://kcommons.org/", kind: "Scholarly network",
     text: "A network for researchers and knowledge creators across disciplines: discovering open-access scholarship and teaching materials, sharing work in the repository, and making interdisciplinary connections.",
     link: "/posts/why-community-matters-groups-as-the-next-step-for-the-fediverse/", linktext: "Why groups matter for them" }
-] %}
+  ],
 
-{# Testimonials given to the Open Science Network, reused with attribution.
-   Source: openscience.network src/_includes/sections/testimonials.html.
-   Verbatim, trimmed only at sentence boundaries. If you shorten one further,
-   shorten to a full sentence: these are named people with real affiliations. #}
-{% set voices = [
+  // Given to the Open Science Network, reused with attribution (openscience.network src/_includes/sections/testimonials.html).
+  // Verbatim, trimmed only at sentence boundaries. The first one opens the page.
+  voices: [
   { quote: "Science needs digital infrastructure for scientific discourse that is scholar-owned and scholar-led. Only with that can the full potential of open science be fulfilled.",
     who: "Prof. Ulrike Hahn", where: "Birkbeck, University of London",
     url: "https://fediscience.org/@UlrikeHahn",
@@ -109,14 +63,11 @@ image: /img/osn22.png
     who: "Dr Jorge Saturno", where: "Physikalisch-Technische Bundesanstalt, and editor at Niboe",
     url: "https://kumulonimb.us",
     avatar: "https://cdn.masto.host/indiewebsocial/cache/accounts/avatars/114/104/559/671/046/767/original/b08fc62dfed3d3dd.jpeg" }
-] %}
+  ],
 
-{# TODO: the EGU entry wants `url2` + `linktext2: "Full text"` adding once the
-   full paper is published; only the abstract exists so far.
-
-   `quote` must be VERBATIM from the source. Checked against the published
-   text, American spellings and all. Paraphrase belongs in `text`, not here. #}
-{% set writing = [
+  // `quotes` must be VERBATIM from the source, American spellings and all. Paraphrase belongs in `text`.
+  // TODO: link the EGU full paper once it is published; only the abstract exists so far.
+  writing: [
   { title: "Open Science Network: distributed social infrastructure for open scientific discussion",
     who: "Saturno, Minutillo, de Borniol, Boudes, Fressengeas & Hahn", venue: "EGU General Assembly", year: "2026",
     quotes: [
@@ -128,7 +79,7 @@ image: /img/osn22.png
     who: "Asta von Schröder", venue: "winoda.de", year: "2026",
     quotes: [
       "[Platforms like Twitter] can hold personal networks hostage at any time and change the rules of the game.",
-      "The vision is a digital network of researchers—free of advertising and algorithms—that instead provides optimal support for the community's very specific needs."
+      "The vision is a digital network of researchers—free of advertising and algorithms—that instead provides optimal support for the community’s very specific needs."
     ],
     url: "https://winoda.de/en/2026/08/12/science-communication-in-the-fediverse-mastodon-and-open-science-network/", linktext: "Read the article" },
   { title: "Bridging preprints and the Fediverse: Start discussions on Sciety, and continue them everywhere",
@@ -141,305 +92,218 @@ image: /img/osn22.png
       "We envision these implementations being crafted in the open, through a co-designing process that unites scientists, researchers, and activists."
     ],
     url: "/open_science/", linktext: "Read the proposal" }
-] %}
+  ],
 
-{# shared class strings, from features.njk / vs-mastodon.njk #}
-{% set eyebrow = "flex items-center gap-3 font-smono text-[.75rem] font-bold tracking-normal text-[var(--acc)]" %}
-{% set display = "mt-[22px] font-disp font-bold text-[clamp(1.9rem,4vw,3rem)] leading-[1.06] text-balance [font-variation-settings:'opsz'_96]" %}
-{% set cell = "group card rounded-xl border border-ink/15 bg-night-2 px-[26px] py-7 hover:border-[color-mix(in_srgb,var(--acc)_40%,transparent)]" %}
-{% set ic = "w-[42px] h-[42px] rounded-[11px] flex items-center justify-center text-[22px] text-[var(--acc)] bg-[color-mix(in_srgb,var(--acc)_7%,transparent)] border border-[color-mix(in_srgb,var(--acc)_24%,transparent)] transition-[translate,background-color] duration-200 ease-[cubic-bezier(.23,1,.32,1)] group-hover:-translate-y-0.5 group-hover:bg-[color-mix(in_srgb,var(--acc)_13%,transparent)]" %}
-{% set cellh = "font-disp font-bold text-[1.16rem] mt-[15px] mb-[7px]" %}
-{% set cellp = "text-ink-2 text-[.94rem]" %}
-{% set soon = "badge h-auto shrink-0 rounded-full bg-transparent border-ink/15 px-2.5 py-[3px] font-smono text-[.75rem] tracking-[.04em] uppercase text-ink-3" %}
-{% set more = "inline-flex items-center gap-[9px] mt-[30px] pb-[3px] font-smono text-[.8rem] tracking-[.05em] text-spark border-b border-spark/35 hover:border-spark" %}
-{% set jump = "font-smono text-[.75rem] tracking-[.06em] text-ink-2 border border-ink/15 rounded-full px-3.5 py-[7px] hover:text-spark hover:border-flame" %}
-{% set cardlink = "inline-flex items-center gap-1.5 pb-[2px] font-smono text-[.75rem] tracking-[.05em] text-spark border-b border-spark/35 hover:border-spark" %}
-{% set sector = "font-smono text-[.75rem] tracking-[.04em] text-ink-3" %}
-{% set btnfire = "btn h-auto min-h-0 rounded-full border-0 px-6 py-[.9rem] font-smono text-[.82rem] font-bold tracking-[.05em] text-[#221302] bg-gradient-to-br from-spark via-flame to-ember hover:from-spark hover:via-flame hover:to-ember" %}
-{% set btnline = "btn btn-ghost h-auto min-h-0 rounded-full px-6 py-[.9rem] font-smono text-[.82rem] font-bold tracking-[.05em] text-ink border border-ink/15 bg-ink/[0.03] hover:border-flame hover:text-spark hover:bg-ink/[0.03]" %}
+  build: [
+    ["Co-design and extend", "An intervention can ship as an extension and run on a live server without forking the app, in hours rather than months.", [["/posts/safer-social-networking-bonfire-s-recent-experiment-with-prosocial-design-patterns/", "One we built in an afternoon"]]],
+    ["Study the mechanisms", "Governance, moderation and decision processes are explicit and adjustable, in real communities rather than lab conditions. You can change the thing you’re studying, not only observe it.", [["http://crowcards.org", "CrowCards"], ["https://doi.org/10.1145/3772318.3790855", "CHI 2026 paper"]]],
+    ["Contribute to the commons", "Whatever we build together is free software under the AGPL. What one community funds, every community inherits.", [["/extensions", "Browse the extensions"], ["https://github.com/bonfire-networks", "Browse the sources"]]]
+  ],
 
-<style>
-  .participant-card {
-    display: flex;
-    flex-direction: column;
-    min-height: 220px;
-  }
-  .participant-card__logo {
-    display: flex;
-    width: 100%;
-    height: 144px;
-    flex: none;
-    align-items: center;
-    justify-content: center;
-  }
-  .participant-card__logo img,
-  .participant-card__fallback {
-    width: 96px;
-    height: 96px;
-  }
-  .participant-card__name {
-    font-size: clamp(1.4rem, 2.2vw, 1.75rem);
-    font-weight: 650;
-  }
-  @media (min-width: 48rem) {
-    .participant-card {
-      min-height: 240px;
-      flex-direction: row;
-    }
-    .participant-card__logo {
-      width: 240px;
-      height: 240px;
-    }
-    .participant-card__logo img,
-    .participant-card__fallback {
-      width: 160px;
-      height: 160px;
-    }
-  }
-</style>
-
-<div class="relative overflow-x-clip bg-night text-ink font-body leading-[1.58] antialiased selection:bg-ember selection:text-[#160c02]" style="--acc:var(--color-corn)">
-  <div class="v2-ambient" aria-hidden="true"></div>
-  <div class="relative z-[1]">
-
-    {# ---------- hero ---------- #}
-    <header class="pt-10 pb-[clamp(40px,5vw,60px)]">
-    <div class="max-w-[1140px] mx-auto px-7">
-      <h1 class="mt-[22px] font-disp font-bold text-[clamp(2.1rem,5vw,3.7rem)] leading-[1.05] tracking-[-.02em] text-balance max-w-[20ch] [font-variation-settings:'opsz'_96]">Open science infrastructure, shaped by the communities who rely on it.</h1>
-
-      <p class="mt-[36px] text-[1.08rem] text-ink-2 max-w-[62ch] [&_b]:text-ink [&_b]:font-bold">Bonfire partners with universities, scholarly networks and science communicators who <b>run spaces</b> of their own, <b>co-design around real practice</b>, and <b>research how communities actually work</b>, such as experimenting with new forms of governance and open knowledge exchange.</p>
-
-      <p class="mt-5 text-[1.08rem] text-ink-2 max-w-[62ch]">Our collaborations span living labs at Warwick, governance research with Princeton HCI and design experiments with the Prosocial Design Network, and together they shape the <a class="text-spark hover:underline" href="https://openscience.network" target="_blank" rel="noopener noreferrer">Open Science Network</a>, a scholarly edition of Bonfire. The code, design patterns and methods we develop return to the commons, openly licensed.</p>
-
-      <div class="flex flex-wrap gap-3.5 mt-9">
-        <a class="{{ btnfire }}" href="#who">Explore our collaborations</a>
-        <a class="{{ btnline }}" href="/contact">Propose a collaboration</a>
-      </div>
-    </div></header>
-
-    <main>
-
-    {# ---------- logo wall. Peers first: for a university reader this band
-         does more persuading than any feature description below it. The
-         `logo` filter (see .eleventy.js) fetches greyscale logos at build
-         time and inlines them, returning "" on failure, so every entry
-         falls back to its name set in type. ---------- #}
-    <section id="who" class="py-[clamp(30px,4vw,44px)] border-t border-ink/[0.07] scroll-mt-[70px]">
-    <div class="max-w-[1140px] mx-auto px-7">
-      <h2 class="font-disp font-bold text-[clamp(1.55rem,2.5vw,2.15rem)] leading-[1.1] tracking-[-.02em] text-ink text-balance [font-variation-settings:'opsz'_72]">Who is running, building, or studying it</h2>
-      {# <ul class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px mt-8 overflow-hidden rounded-xl border border-ink/[0.09] bg-ink/[0.09]">
-        {%- for p in partners %}
-        <li class="flex bg-night-2">
-          {% set src = p.img or (p.remoteImg | inlineImage) or (p.dom | logo) %}
-          <a class="group/logo flex min-h-[96px] w-full items-center justify-start gap-4 px-6 py-5 transition-colors duration-200 hover:bg-ink/[0.035] focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-spark min-[521px]:min-h-[132px] min-[521px]:justify-center min-[521px]:px-7 lg:min-h-[150px]" href="{{ p.url or '#who' }}"{% if p.url %} target="_blank" rel="noopener noreferrer"{% endif %}>
-            {%- if src %}<img class="h-12 w-12 shrink-0 object-contain opacity-65 grayscale transition-[opacity,filter] duration-200 group-hover/logo:opacity-100 group-hover/logo:grayscale-0" src="{{ src }}" alt="" loading="lazy">{% endif -%}
-            <span class="font-disp font-bold text-[1.02rem] leading-[1.2] text-ink-2 transition-colors duration-200 group-hover/logo:text-ink">{{ p.name }}</span>
-          </a>
-        </li>
-        {%- endfor %}
-      </ul> #}
-      <div class="mt-12">
-        <div class="grid grid-cols-1 gap-3.5 mt-5">
-      {%- for p in partners %}
-          <article class="participant-card group overflow-hidden rounded-xl border border-ink/15 bg-night-2 transition-colors hover:border-[color-mix(in_srgb,var(--acc)_40%,transparent)]">
-            {% set src = p.img or (p.remoteImg | inlineImage) or (p.dom | logo) %}
-            {# The logo links to the same place as the card's title. aria-hidden
-               plus tabindex=-1 keeps it out of the tab order and off screen
-               readers, so the name link above isn't announced twice. #}
-            <a class="participant-card__logo block border-b border-ink/10 bg-ink/[0.035] p-6 md:border-b-0 md:border-r" href="{{ p.url or p.link }}"{% if '//' in (p.url or p.link) %} target="_blank" rel="noopener noreferrer"{% endif %} tabindex="-1" aria-hidden="true">
-              {% if src %}
-              <img class="object-contain opacity-75 grayscale transition-[opacity,filter] duration-200 group-hover:opacity-100 group-hover:grayscale-0" src="{{ src }}" alt="" loading="lazy">
-              {% else %}
-              <span class="participant-card__fallback flex items-center justify-center bg-ink/[0.06] font-disp text-4xl font-bold text-ink-2">{{ p.name | first }}</span>
-              {% endif %}
-            </a>
-            <div class="flex min-w-0 flex-1 flex-col justify-center px-6 py-7 md:px-9 md:py-6">
-              <h3 class="participant-card__name font-disp leading-[1.08] tracking-[-.02em] text-ink">
-                {% if p.url %}<a class="transition-colors hover:text-spark" href="{{ p.url }}" target="_blank" rel="noopener noreferrer">{{ p.name }} <span class="text-ink-3 text-[.68em]" aria-hidden="true">↗</span></a>{% else %}{{ p.name }}{% endif %}
-              </h3>
-              <p class="{{ sector }} mt-2">{{ p.kind }}</p>
-              <p class="{{ cellp }} mt-5 max-w-[72ch]">{{ p.text | safe }}</p>
-              {% if p.link %}<div class="mt-4"><a class="{{ cardlink }}" href="{{ p.link }}"{% if '//' in p.link %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ p.linktext }} <span aria-hidden="true">→</span></a></div>{% endif %}
-            </div>
-          </article>
-          {%- endfor %}
-        </div>
+  // Drawn examples, invented.
+  works: [["Articles", 14], ["Preprints", 6], ["Datasets", 3]],
+  servers: [["University", "lena"], ["Learned society", "kwame"], ["Lab", "mei"]],
+  elements: [["Or", "ORCID"], ["Oa", "OpenAlex"], ["Ze", "Zenodo"], ["Cr", "Crossref"]]
+}
+---
+{%- macro face(who) %}<img class="face" src="/img/home/person-{{ who }}.webp" width="192" height="192" alt="" loading="lazy">{% endmacro -%}
+{# barrio.css holds the drawings the flavour pages share. science.css only adds what differs. #}
+<link rel="stylesheet" href="/css/barrio.css">
+<link rel="stylesheet" href="/css/science.css">
+{% include "home/nav.njk" %}
+<main id="content">
+  <div class="hero">
+    <div class="hero-copy">
+      <h1>Give research a&nbsp;home its researchers run</h1>
+      <p>Bonfire partners with universities, scholarly networks and science communicators on open science infrastructure. Together we’re shaping the Open Science Network, a scholarly edition of Bonfire.</p>
+      <div class="actions">
+        <a class="btn" href="/contact/">Propose a collaboration</a>
+        <a class="link" href="https://openscience.network">Visit the Open Science Network</a>
       </div>
     </div>
-
-    </section>
-
-
-
-    {# ---------- what they switch on ---------- #}
-    {# <section id="uses" class="py-[clamp(56px,7vw,96px)] border-t border-ink/[0.07] scroll-mt-[70px]">
-      <div class="max-w-[1140px] mx-auto px-7">
-      <p class="{{ eyebrow }}"><i class="w-[9px] h-[9px] flex-none bg-[var(--acc)] [clip-path:polygon(50%_0,100%_50%,50%_100%,0_50%)]" aria-hidden="true"></i>What they switch on</p>
-      <h2 class="{{ display }}">A kit, not <span class="corn-text">a product.</span></h2>
-      <p class="mt-5 text-[1.02rem] text-ink-2 max-w-[44rem]">A research group, a scholarly society and a science-communication collective each end up with something different, and the Open Science Network is a set already assembled for scholarship, a starting point rather than the finished article.</p>
-
-      <div class="grid grid-cols-1 min-[681px]:grid-cols-2 gap-3.5 mt-[34px]">
-        {%- for c in uses %}
-        <div class="{{ cell }}">
-          <div class="flex items-start justify-between gap-3">
-            <span class="{{ ic }}" aria-hidden="true"><i class="ph-duotone {{ c.icon }}"></i></span>
-            {% if c.status %}<span class="{{ soon }}">{{ c.status }}</span>{% endif %}
-          </div>
-          <h3 class="{{ cellh }}">{{ c.name }}</h3>
-          <p class="{{ cellp }}">{{ c.text | safe }}</p>
-          {% if c.link %}<div class="mt-3"><a class="{{ cardlink }}" href="{{ c.link }}"{% if '//' in c.link %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ c.linktext }} <span aria-hidden="true">→</span></a></div>{% endif %}
-        </div>
-        {%- endfor %}
-      </div>
-
-      <a class="{{ more }}" href="/features">Every building block in the kit →</a>
-    </div></section> #}
-
-    {# ---------- the Open Science Network ---------- #}
-    <section id="osn" class="py-[clamp(56px,7vw,96px)] border-t border-ink/[0.07] scroll-mt-[70px]">
-    <div class="max-w-[1140px] mx-auto px-7">
-      <p class="{{ eyebrow }}"><i class="w-[9px] h-[9px] flex-none bg-[var(--acc)] [clip-path:polygon(50%_0,100%_50%,50%_100%,0_50%)]" aria-hidden="true"></i>The Open Science Network</p>
-      <h2 class="{{ display }}">Bonfire, assembled <span class="corn-text">for scholarship.</span></h2>
-      <p class="mt-5 text-[1.02rem] text-ink-2 max-w-[44rem]">The Open Science Network is a ready-made set of building blocks, put together for research and governed by the researchers who use it, shaped with the scholarly organisations above. It's a starting point rather than a finished product: every community that takes it up reshapes it. <a class="text-spark hover:underline" href="https://www.univ-lorraine.fr/" target="_blank" rel="noopener noreferrer">Université de Lorraine</a> and the Paris region digital university network (<a class="text-spark hover:underline" href="https://unif.fr" target="_blank" rel="noopener noreferrer">UNIF</a>) are among the institutions lining up next. A university, a scholarly society, a lab or a collective can each run its own server, shaped to meet their needs, and stay connected to all the others.</p>
-
-      <div class="grid grid-cols-1 lg:grid-cols-6 gap-3.5 mt-[34px]">
-        {%- for f in osn.included %}
-        <div class="{{ cell }} !p-0 overflow-hidden lg:col-span-{{ f.span }}">
-          <img class="h-56 w-full object-cover {{ f.pos }}" src="{{ f.img }}" alt="" loading="lazy">
-          <div class="px-[26px] py-7">
-            <span class="{{ ic }}" aria-hidden="true"><i class="ph-duotone {{ f.icon }}"></i></span>
-            <h3 class="{{ cellh }}">{{ f.name }}</h3>
-            <p class="{{ cellp }}">{{ f.text }}</p>
-          </div>
-        </div>
-        {%- endfor %}
-      </div>
-    </div></section>
-
-    {# ---------- explore the Open Science Network ---------- #}
-    <section id="osn-explore" aria-labelledby="osn-explore-title" class="py-[clamp(56px,7vw,88px)] border-t border-ink/[0.07] scroll-mt-[70px]">
-    <div class="max-w-[1140px] mx-auto px-7">
-      <div class="grid grid-cols-1 min-[821px]:grid-cols-2 gap-10 min-[821px]:gap-16 lg:gap-24 items-start">
-        <div>
-          <p class="{{ eyebrow }}"><i class="w-[9px] h-[9px] flex-none bg-[var(--acc)] [clip-path:polygon(50%_0,100%_50%,50%_100%,0_50%)]" aria-hidden="true"></i>Explore further</p>
-          <h2 id="osn-explore-title" class="{{ display }}">See the network <span class="corn-text">in action.</span></h2>
-          <p class="mt-5 text-[1.02rem] text-ink-2 max-w-[44rem]">There's a great deal more of it than fits here, including pilot servers with your own branding and onboarding.</p>
-        </div>
-
-        <nav class="border-y border-ink/15 divide-y divide-ink/15" aria-label="Explore the Open Science Network">
-          <a class="group flex min-h-16 items-center justify-between gap-5 py-5 font-disp font-bold text-[1.08rem] text-ink-2 transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-spark" href="https://openscience.network" target="_blank" rel="noopener noreferrer">
-            <span>Visit openscience.network</span><span class="text-spark transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">↗</span>
-          </a>
-          <a class="group flex min-h-16 items-center justify-between gap-5 py-5 font-disp font-bold text-[1.08rem] text-ink-2 transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-spark" href="https://sandbox.openscience.network" target="_blank" rel="noopener noreferrer">
-            <span>Try the sandbox</span><span class="text-spark transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">↗</span>
-          </a>
-          {# <a class="group flex min-h-16 items-center justify-between gap-5 py-5 font-disp font-bold text-[1.08rem] text-ink-2 transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-spark" href="/oscars">
-            <span>Read the OSCARS proposal</span><span class="text-spark transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
-          </a>#}
-        </nav>
-      </div>
-    </div></section>
-
-    {# ---------- co-design & research ---------- #}
-    <section id="codesign" class="py-[clamp(56px,7vw,96px)] border-t border-ink/[0.07] scroll-mt-[70px]">
-    <div class="max-w-[1140px] mx-auto px-7">
-      <p class="{{ eyebrow }}"><i class="w-[9px] h-[9px] flex-none bg-[var(--acc)] [clip-path:polygon(50%_0,100%_50%,50%_100%,0_50%)]" aria-hidden="true"></i>Co-design &amp; research</p>
-      <h2 class="{{ display }}">Build on it, <span class="corn-text">or study it.</span></h2>
-
-      <blockquote class="mt-9 border-l-2 border-[var(--acc)] pl-[22px] max-w-[52rem]">
-        <p class="font-disp font-normal text-[clamp(1.15rem,2.2vw,1.6rem)] leading-[1.28] text-ink">“We're not just piloting a platform, we're piloting the process.”</p>
-        <footer class="mt-3 font-smono text-[.75rem] tracking-[.06em] text-ink-3">Warwick Methods Fellowship · <span class="text-corn-2">A Living Lab for the Federated Research Commons</span></footer>
-      </blockquote>
-
-      <div class="grid grid-cols-1 min-[821px]:grid-cols-3 gap-3.5 mt-9">
-        <div class="{{ cell }}">
-          <h3 class="{{ cellh }} !mt-0">Co-design and extend</h3>
-          <p class="{{ cellp }}">Because it's modular the whole way down, an intervention can ship as an extension and run on a live server without forking the app, in hours rather than months. A collaboration can take whatever shape suits: a grant, a consortium, a fellowship, or our co-design programme <a class="text-spark hover:underline" href="/mosaic">Mosaic</a>.</p>
-          <div class="mt-3"><a class="{{ cardlink }}" href="/posts/safer-social-networking-bonfire-s-recent-experiment-with-prosocial-design-patterns/">One we built in an afternoon <span aria-hidden="true">→</span></a></div>
-        </div>
-        <div class="{{ cell }}">
-          <h3 class="{{ cellh }} !mt-0">Study the mechanisms</h3>
-          <p class="{{ cellp }}">Governance, moderation and decision processes are all explicit and adjustable, in real communities rather than lab conditions. You can change the thing you're studying, not only observe it, and because servers federate you can study how communities behave across institutions. For example: CrowCards, designed with Princeton for documenting how a community governs itself.</p>
-          <div class="flex flex-wrap gap-x-5 gap-y-1 mt-3">
-            <a class="{{ cardlink }}" href="http://crowcards.org" target="_blank" rel="noopener noreferrer">CrowCards<span aria-hidden="true">↗</span></a>
-            <a class="{{ cardlink }}" href="https://doi.org/10.1145/3772318.3790855" target="_blank" rel="noopener noreferrer">CHI 2026 paper <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-        <div class="{{ cell }}">
-          <h3 class="{{ cellh }} !mt-0">Contribute to the commons</h3>
-          <p class="{{ cellp }}">Whatever we build together is free software under the AGPL: yours to run and fork long after the funding ends, and everyone else's to build on. What one community funds, every community inherits.</p>
-          <div class="flex flex-wrap gap-x-5 gap-y-1 mt-3">
-            <a class="{{ cardlink }}" href="/extensions">Browse the extensions <span aria-hidden="true">→</span></a>
-            <a class="{{ cardlink }}" href="https://github.com/bonfire-networks" target="_blank" rel="noopener noreferrer">Browse the sources <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-      </div>
-
-      <a class="{{ more }}" href="/contact">Talk to us about a collaboration →</a>
-    </div></section>
-
-    {# ---------- voices ---------- #}
-    <section id="voices" class="py-[clamp(56px,7vw,96px)] border-t border-ink/[0.07] scroll-mt-[70px]">
-    <div class="max-w-[1140px] mx-auto px-7">
-      <p class="{{ eyebrow }}"><i class="w-[9px] h-[9px] flex-none bg-[var(--acc)] [clip-path:polygon(50%_0,100%_50%,50%_100%,0_50%)]" aria-hidden="true"></i>What researchers say</p>
-      <h2 class="{{ display }}">Some of the <span class="corn-text">scholars driving it.</span></h2>
-
-      <div class="grid grid-cols-1 min-[821px]:grid-cols-2 gap-3.5 mt-[34px]">
-        {%- for v in voices %}
-        <figure class="{{ cell }} m-0 flex flex-col">
-          <blockquote class="flex-1"><p class="font-disp text-[1.12rem] leading-[1.42] text-ink">“{{ v.quote }}”</p></blockquote>
-          <figcaption class="mt-5 pt-4 border-t border-ink/[0.07] flex items-start gap-3.5">
-            {%- set face = v.avatar | inlineImage %}
-            {% if face %}<a class="shrink-0" href="{{ v.url }}"{% if '//' in v.url %} target="_blank" rel="noopener noreferrer"{% endif %} tabindex="-1" aria-hidden="true"><img class="h-11 w-11 rounded-full object-cover border border-ink/15 transition-opacity duration-200 hover:opacity-80" src="{{ face }}" alt="" loading="lazy"></a>{% endif %}
-            <span class="min-w-0">
-              <a class="font-disp font-bold text-[1.02rem] text-ink hover:text-spark" href="{{ v.url }}"{% if '//' in v.url %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ v.who }} <span class="text-ink-2 text-[.8em]" aria-hidden="true">↗</span></a>
-              <span class="block mt-0.5 text-[.86rem] leading-snug text-ink-2">{{ v.where }}</span>
-            </span>
-          </figcaption>
-        </figure>
-        {%- endfor %}
-      </div>
-
-      <p class="mt-8 font-smono text-[.75rem] text-ink-3 max-w-[62ch] leading-[1.7]">Given to the <a class="text-spark hover:underline" href="https://openscience.network" target="_blank" rel="noopener noreferrer">Open Science Network</a>, where there are more of them.</p>
-    </div></section>
-
-    {# ---------- writing & talks ---------- #}
-    <section id="writing" class="py-[clamp(56px,7vw,96px)] border-t border-ink/[0.07] scroll-mt-[70px]">
-    <div class="max-w-[1140px] mx-auto px-7">
-      <p class="{{ eyebrow }}"><i class="w-[9px] h-[9px] flex-none bg-[var(--acc)] [clip-path:polygon(50%_0,100%_50%,50%_100%,0_50%)]" aria-hidden="true"></i>Writing &amp; talks</p>
-      <h2 class="{{ display }}">On <span class="corn-text">the record.</span></h2>
-      <p class="mt-5 text-[1.02rem] text-ink-2 max-w-[44rem]">Papers, abstracts and articles, written by collaborators or independent observers.</p>
-
-      <div class="flex flex-col gap-3.5 mt-[34px]">
-        {%- for w in writing %}
-        <div class="{{ cell }}">
-          <h3 class="{{ cellh }} !mt-0 !mb-2"><a class="hover:text-spark" href="{{ w.url }}"{% if '//' in w.url %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ w.title }}</a></h3>
-          <p class="text-[.86rem] text-ink-2"><b class="font-bold text-ink">{{ w.who }}</b> · {{ w.venue }} · {{ w.year }}</p>
-          {% if w.quotes %}<blockquote class="mt-3 border-l-2 border-[var(--acc)] pl-4 flex flex-col gap-2.5">
-            {%- for q in w.quotes %}<p class="font-disp text-[1.06rem] leading-[1.4] {{ 'text-ink' if loop.last else 'text-ink-2' }}">“{{ q }}”</p>{%- endfor %}
-          </blockquote>{% endif %}
-          {% if w.text %}<p class="{{ cellp }} mt-3">{{ w.text }}</p>{% endif %}
-          <div class="flex flex-wrap gap-x-5 gap-y-1 mt-4">
-            <a class="{{ cardlink }}" href="{{ w.url }}" target="_blank" rel="noopener noreferrer">{{ w.linktext }} <span aria-hidden="true">↗</span></a>
-            {% if w.url2 %}<a class="{{ cardlink }}" href="{{ w.url2 }}" target="_blank" rel="noopener noreferrer">{{ w.linktext2 }} <span aria-hidden="true">↗</span></a>{% endif %}
-          </div>
-        </div>
-        {%- endfor %}
-      </div>
-    </div></section>
-
-    {# ---------- CTA ---------- #}
-    <section class="text-center pt-[clamp(60px,8vw,110px)] pb-[clamp(80px,9vw,140px)] border-t border-ink/[0.07]">
-    <div class="max-w-[1140px] mx-auto px-7">
-      <h2 class="mx-auto max-w-[44ch] font-disp font-bold text-[clamp(2rem,4.6vw,3.4rem)] leading-[1.05] text-balance [font-variation-settings:'opsz'_96]">Every research community deserves <span class="italic font-normal text-flame">a digital lab of its own.</span></h2>
-      <div class="flex flex-wrap justify-center gap-3.5 mt-[34px]">
-        <a class="{{ btnfire }}" href="https://openscience.network" target="_blank" rel="noopener noreferrer">Learn more about the Open Science Network</a>
-        <a class="{{ btnline }}" href="https://sandbox.openscience.network" target="_blank" rel="noopener noreferrer">Try the sandbox</a>
-        <a class="{{ btnline }}" href="/contact">Start a conversation</a>
-      </div>
-      <p class="mt-[26px] font-smono text-[.82rem] text-ink-3">Free software, no investors, no ads, no lock-in. <a class="text-spark border-b border-spark/35 pb-0.5 hover:border-spark" href="/mosaic">How co-design works.</a></p>
-    </div></section>
-
-    </main>
+    {# Cut out of img/osn.png. On a phone, only the paper in front. #}
+    <div class="stage square">
+      <picture>
+        <source media="(max-width: 760px)" srcset="/img/science/paper.webp" width="1052" height="1096">
+        <img src="/img/science/network-desktop.webp" width="1700" height="1401" alt="A researcher’s profile on the Open Science Network, with sign-in through ORCID or Zenodo, their publications by type and topic, and a post sharing one of their papers with its authors, DOI and abstract." fetchpriority="high">
+      </picture>
+    </div>
   </div>
-</div>
+
+  <section class="seen" aria-label="What researchers say">
+    <figure>
+      <blockquote>“{{ voices[0].quote }}”</blockquote>
+      <figcaption><a href="{{ voices[0].url }}">{{ voices[0].who }}</a>, {{ voices[0].where }}</figcaption>
+    </figure>
+    {# Peers first: for a university reader these names persuade more than any feature below. #}
+    <p class="outlets">Running, building or studying it: {% for p in partners %}<a href="#{{ p.dom | replace(".", "-") }}">{{ p.name | replace(" (University College London)", "") }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>
+  </section>
+
+  {# The words come from _data/osn.json. The drawings are this page's. #}
+  <section class="s" id="osn">
+    <header><h2>Bonfire, assembled for scholarship</h2><p>The Open Science Network is a starting point, governed by the researchers who use it. Every community that takes it up reshapes it.</p></header>
+    <div class="tiles folio">
+      <article class="tile annotated">
+        <div class="about">
+        <h3>{{ osn.included[1].name }}</h3>
+        <p>{{ osn.included[1].text | replace("'", "’") }}</p>
+          <div class="cite" aria-hidden="true"><b>Cite this discussion</b><p>Amara, Tomás and others. What helps a forest return after fire? Archived on Zenodo, 2026.</p><span>DOI</span></div>
+        </div>
+        <div class="preprint" aria-hidden="true">
+          <div class="text">
+            <p class="says">What helps a forest return after fire?</p>
+            <i></i><i></i><i></i>
+            <p class="mark">Seedlings returned first on shaded slopes.</p>
+            <i></i><i></i><i></i><i></i>
+          </div>
+          <ul>
+            <li>{{ face("amara") }}<span><b>Amara</b>Does this hold on steeper slopes?</span></li>
+            <li>{{ face("tomas") }}<span><b>Tomás, author</b>Partly. I’ve added our field data.</span></li>
+          </ul>
+        </div>
+      </article>
+      <article class="tile identity">
+        <h3>{{ osn.included[0].name }}</h3>
+        <p>{{ osn.included[0].text | replace("'", "’") }}</p>
+        <div class="profile" aria-hidden="true">
+          <p>{{ face("clara") }}<span><b>Clara</b>Signed in with ORCID</span></p>
+          <ul>
+            {%- for w in works %}
+            <li style="--n: {{ w[1] }}"><span>{{ w[0] }}</span><i></i><b>{{ w[1] }}</b></li>
+            {%- endfor %}
+          </ul>
+        </div>
+      </article>
+      <article class="tile graph">
+        <h3>{{ osn.included[3].name }}</h3>
+        <p>{{ osn.included[3].text | replace("'", "’") }}</p>
+        <div class="web" aria-hidden="true">
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M50 50 15 20M50 50 15 80M50 50 84 18M50 50 84 82"/></svg>
+          <b class="hub">Paper</b>
+          <span style="left: 15%; top: 20%">Co-authors</span><span style="left: 15%; top: 80%">Dataset</span><span style="left: 84%; top: 18%">Abstract</span><span style="left: 84%; top: 82%">Related work</span>
+        </div>
+      </article>
+      <article class="tile servers">
+        <h3>{{ osn.included[2].name }}</h3>
+        <p>{{ osn.included[2].text | replace("'", "’") }}</p>
+        <ul aria-hidden="true">
+          {%- for v in servers %}
+          <li>{{ face(v[1]) }}<b>{{ v[0] }}</b></li>
+          {%- endfor %}
+        </ul>
+      </article>
+      <article class="tile elements">
+        <h3>{{ osn.included[4].name }}</h3>
+        <p>{{ osn.included[4].text | replace("'", "’") }}</p>
+        <ul aria-hidden="true">
+          {%- for e in elements %}
+          <li><b>{{ e[0] }}</b>{{ e[1] }}</li>
+          {%- endfor %}
+          <li class="next"><b>+</b>Your own</li>
+        </ul>
+      </article>
+    </div>
+    <p class="after"><a class="link" href="https://openscience.network">See the network in action</a> <a class="link" href="https://sandbox.openscience.network">Try the sandbox</a></p>
+  </section>
+
+  <section class="s" id="who">
+    <header><h2>Who is running, building or studying it</h2></header>
+    <ul class="peers">
+      {%- for p in partners %}
+      <li id="{{ p.dom | replace(".", "-") }}">
+        {# Logos are fetched when the site is built and inlined. Without one, the name stands alone. #}
+        {% set src = p.img or (p.remoteImg | inlineImage) or (p.dom | logo) %}
+        <div class="logo">{% if src %}<img src="{{ src }}" alt="" loading="lazy">{% endif %}</div>
+        <div>
+          <h3><a href="{{ p.url }}">{{ p.name }}</a></h3>
+          <p class="kind">{{ p.kind }}</p>
+          <p>{{ p.text | safe }}</p>
+          {% if p.link %}<p><a href="{{ p.link }}">{{ p.linktext }}</a></p>{% endif %}
+        </div>
+      </li>
+      {%- endfor %}
+    </ul>
+  </section>
+
+  <section class="s split" id="codesign">
+    <header><h2>Build on it, or study it</h2><p>“We’re not just piloting a platform, we’re piloting the process.”</p><p class="by">Warwick Methods Fellowship, A Living Lab for the Federated Research Commons</p></header>
+    <dl class="cols">
+      {%- for b in build %}
+      <div><dt>{{ b[0] }}</dt><dd>{{ b[1] }}</dd><dd class="go">{% for l in b[2] %}<a href="{{ l[0] }}">{{ l[1] }}</a>{% endfor %}</dd></div>
+      {%- endfor %}
+    </dl>
+  </section>
+
+  <section class="s" id="voices">
+    <header><h2>What researchers say</h2></header>
+    <ul class="voices">
+      {%- for v in voices %}{% if not loop.first %}
+      <li>
+        <blockquote>“{{ v.quote }}”</blockquote>
+        {% set pic = v.avatar | inlineImage %}
+        <div class="who">{% if pic %}<img src="{{ pic }}" alt="" loading="lazy">{% endif %}<p><a href="{{ v.url }}">{{ v.who }}</a>{{ v.where }}</p></div>
+      </li>
+      {%- endif %}{% endfor %}
+    </ul>
+    <p class="after">Given to the <a href="https://openscience.network">Open Science Network</a>, where there are more of them.</p>
+  </section>
+
+  <section class="s" id="writing">
+    <header><h2>On the record</h2><p>Papers, abstracts and articles, written by collaborators or independent observers.</p></header>
+    <dl class="cols pairs">
+      {%- for w in writing %}
+      <div><dt><a href="{{ w.url }}">{{ w.title }}</a></dt><dd class="by">{{ w.who }}. {{ w.venue }}, {{ w.year }}</dd>
+        {%- for q in w.quotes %}<dd>“{{ q }}”</dd>{% endfor %}{% if w.text %}<dd>{{ w.text }}</dd>{% endif %}</div>
+      {%- endfor %}
+    </dl>
+  </section>
+
+  <section class="s" id="start">
+    <header><h2>Three ways to start</h2><p>A university, a scholarly society, a lab or a collective can each run its own server, and stay connected to all the others.</p></header>
+    <ul class="ways">
+      <li class="team-up">
+        <div class="art"><img src="/img/home/way-us.webp" width="828" height="690" alt="A bear adding wood to the fire" loading="lazy"></div>
+        <h3>Research it with us</h3>
+        <p>Through a grant, a consortium, a fellowship, or our co-design programme, <a href="/mosaic">Mosaic</a>.</p>
+        <a class="btn" href="/contact/">Propose a collaboration</a>
+      </li>
+      <li class="coop">
+        <div class="art"><img src="/img/home/way-coop.webp" width="828" height="690" alt="A fox with a paw on a badger’s shoulder, beside the fire" loading="lazy"></div>
+        <h3>Pilot a server</h3>
+        <p>Try the Open Science Network with your own branding and onboarding.</p>
+        <a class="btn" href="https://openscience.network">See the network</a>
+      </li>
+      <li class="self">
+        <div class="art"><img src="/img/home/way-self.webp" width="828" height="690" alt="A marten sitting on a log, holding one of its own" loading="lazy"></div>
+        <h3>Run it yourself</h3>
+        <p>Install, customise and run Bonfire with your own team or technical partner.</p>
+        <a class="btn" href="/self-hosting/">Explore self-hosting</a>
+      </li>
+    </ul>
+  </section>
+
+  <section class="end" id="join">
+    <img src="/img/home/detail-far.webp" width="680" height="340" alt="Detail of the engraving: a ram and a boar at a distant fire of their own" loading="lazy">
+    <h2>Tell us about<br> your research.</h2>
+    <div class="actions">
+      <a class="btn" href="/contact/">Start a conversation</a>
+      <a class="link" href="https://sandbox.openscience.network">Try the sandbox</a>
+    </div>
+  </section>
+</main>
+{% include "home/footer.njk" %}
+<script>
+{ // Same as in v2.njk: a menu closes on a link, a click elsewhere, Escape, or when the keyboard moves past it.
+  document.querySelectorAll('.bar details').forEach((d) => {
+    const shut = (e) => { if (d.open && !d.contains(e.target)) d.open = false; };
+    document.addEventListener('pointerdown', shut);
+    document.addEventListener('focusin', shut);
+    d.addEventListener('click', (e) => { if (e.target.closest('a')) d.open = false; });
+    d.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || !d.open) return;
+      d.open = false;
+      d.querySelector('summary').focus();
+    });
+  });
+}
+</script>

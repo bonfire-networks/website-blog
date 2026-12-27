@@ -1,0 +1,24 @@
+/* App integrations (integrations.njk), on top of home.css and pages.css.
+   A row is two pieces, the tool and what it does in Bonfire. The tool's round tab plugs into the piece beside it, or below it on a phone. */
+.home .plugs { --tab: 2.75rem; display: grid; gap: .875rem; width: var(--wide); margin: var(--mid) auto 0; }
+.home .plug { display: grid; border-radius: 12px; overflow: hidden; background: var(--night); }
+.home .tool { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; padding: clamp(1.5rem, 3vw, 2.25rem); background: var(--c); color: #000; }
+.home .tool::after { content: ""; position: absolute; top: 100%; left: clamp(1.5rem, 3vw, 2.25rem); width: var(--tab); height: calc(var(--tab) / 2); border-radius: 0 0 99px 99px; background: inherit; }
+.home .tool h2 { max-width: 9em; font-size: var(--t6); line-height: .95; }
+.home .tool .status { padding: .125rem .75rem; border: 1px solid currentColor; border-radius: 99px; font-size: var(--t1); }
+.home .does { display: flex; flex-direction: column; justify-content: center; gap: 1rem; padding: calc(var(--tab) / 2 + 1.5rem) clamp(1.5rem, 3vw, 2.25rem) clamp(1.5rem, 3vw, 2.25rem); }
+.home .does > p:first-child { max-width: 36rem; font-size: var(--t3); line-height: 1.5; }
+.home .plug .go { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; font-weight: 500; }
+.home .plug .go a { padding: .375rem 0; text-decoration-thickness: 1px; text-underline-offset: .25em; }
+@media (hover: hover) { .home .plug .go a:hover { text-decoration-thickness: 2px; } }
+.home .plug.first h2 { font-size: var(--t8); }
+.home .plug.first .tool > p:not(.go) { font-size: var(--t3); line-height: 1.45; }
+@media (max-width: 760px) { .home .plug.first .tool::after { left: auto; right: clamp(1.5rem, 3vw, 2.25rem); } } /* clear of the picture's logo */
+.home .plug > img { width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 761px) {
+  .home .plug { grid-template-columns: 5fr 7fr; }
+  .home .tool { justify-content: center; }
+  .home .tool::after { top: calc(50% - var(--tab) / 2); left: 100%; width: calc(var(--tab) / 2); height: var(--tab); border-radius: 0 99px 99px 0; }
+  .home .does { padding: clamp(1.75rem, 3.4vw, 2.75rem) clamp(1.5rem, 3vw, 2.25rem) clamp(1.75rem, 3.4vw, 2.75rem) calc(var(--tab) / 2 + clamp(1.5rem, 3.4vw, 2.75rem)); }
+  .home .plug.first .tool { gap: 1.5rem; }
+}

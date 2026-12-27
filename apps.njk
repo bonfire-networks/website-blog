@@ -1,49 +1,71 @@
 ---
-layout: layouts/base.njk
-title: "Apps"
-description: "Bonfire is not a single app, but comes in many flavours..."
+layout: layouts/home-page.njk
+title: "Bonfire flavours: pick a starting point for your community"
+description: "Every flavour is the same free, open source Bonfire, set up for a different kind of community: publishers, researchers, neighbourhoods, or any group of people."
 ---
-
-<div class="">
-  <div class="max-w-screen-lg px-4 xl:px-0 flex flex-col mx-auto py-12">  
-    <h1 class="text-5xl serif-bold">Apps</h1>
-    <h2 class="text-xl text-base-content mt-4 max-w-(--breakpoint-sm)">
-Bonfire comes in diverse flavors, it's not a monolithic app. Tailor your experience by choosing the right one for your community, then enhance it further with extensions and themes for a perfect fit.</h2>
-  </div> 
-</div>
-
-<div class="max-w-screen-lg  px-4 xl:px-0  mx-auto my-12">
-  <div class="grid xl:grid-cols-3 grid-cols-1 md:grid-cols-2 gap-4">
-   {# Newsroom and Barrio have no repository or /app/ page of their own yet, so they are cards here rather than entries in _data/apps.json (which would also generate those pages). #}
-   {% set shaping = [
-     { name: "Newsroom", link: "/publishers/", status: "In use at Jacobin", icon: "/img/jacobin/jacobin-social.png",
-       description: "For publishers: connect your website, import your archive and link subscriptions to access, so readers become a community." },
-     { name: "Barrio", link: "/barrio/", status: "Taking shape", icon: "/img/totnes.png",
-       description: "For neighbourhoods: local events, mutual aid and decisions, close to home. Taking shape with Totnes Pulse. Book a call to start one with us." }
-   ] %}
-   {% for item in shaping %}
-      <a href="{{item.link}}">
-      <div class="relative col-span-1 border border-base-content/20 rounded-2xl  h-full  p-4 hover:bg-base-content/5 group">
-          <span class="badge badge-sm absolute right-3 top-3 badge-info">{{item.status}}</span>
-          <div style="background-image: url({{item.icon}})" class="bg-no-repeat bg-cover h-[250px] w-full bg-center rounded-xl"></div>
-          <div class="">
-            <h2 class="text-xl mt-8 font-bold mb-2">{{item.name}}</h2>
-            <p class="text-base text-base-content/80">{{item.description}}</p>
-          </div>
-      </div>
-      </a>
-    {% endfor %}
-   {% for item in apps %}
-      <a href="/app/{{item.flavour}}">
-      <div class="relative col-span-1 border border-base-content/20 rounded-2xl  h-full  p-4 hover:bg-base-content/5 group">
-          <span class="{{ 'badge badge-sm absolute right-4 top-4 badge-success' if 'Release' in item.status else 'badge badge-sm absolute right-3 top-3 badge-info' }} ">{{item.status}}</span>
-          <div style="background-image: url({{item.icon}})" class="bg-no-repeat bg-cover h-[250px] w-full bg-center rounded-xl"></div>
-          <div class="">
-            <h2 class="text-xl mt-8 font-bold mb-2">{{item.name}}</h2>
-            <p class="text-base text-base-content/80">{{item.description}}</p>
-          </div>
-      </div>  
-      </a>
-    {% endfor %}
+{# No screenshots here on purpose: the live ones belong to the communities that run them. Each flavour is told by who it is for and what it adds.
+   The details come from each flavour's own page (/publishers/, /science/, /barrio/, /app/community/, /app/social/); keep them in step. #}
+{% set flavours = [
+  { id: "community", for: "For any community · the default", name: "Communities", link: "/app/community/", state: "Stable",
+    text: "Everything a group needs to talk, decide and organise together. If you’re not sure which to pick, start here.",
+    adds: ["Groups with their own members and rules", "Topics that keep conversations findable", "Polls, group decisions and consensus checks", "Events, in a calendar or a list", "Shared profiles for teams and collectives", "Public groups anyone on the fediverse can join"] },
+  { id: "newsroom", for: "For publishers", name: "Newsroom", link: "/publishers/", state: "In use at Jacobin",
+    text: "A place for your readers to gather around your journalism.",
+    adds: ["Your archive, and the comments on your website", "Memberships that decide who can enter which space", "Story ideas from readers, straight to the newsroom"] },
+  { id: "science", for: "For researchers", name: "Open Science", link: "/science/", state: "In beta",
+    text: "A home for scholarly discussion, run by the researchers who use it.",
+    adds: ["Sign-in with ORCID, Zenodo or your institution", "Discussions that can take a DOI and be cited", "Papers that arrive with their metadata"] },
+  { id: "barrio", for: "For neighbourhoods", name: "Barrio", link: "/barrio/", state: "Taking shape with Totnes Pulse",
+    text: "A town square for local news, events and decisions, run by your local paper.",
+    adds: ["Notices everyone can find", "One calendar for the whole town", "A group for each club, street or school"] },
+  { id: "social", for: "For people following people", name: "Social", link: "/app/social/", state: "Stable",
+    text: "A simpler space for posts, feeds and conversation, without the group tools.",
+    adds: ["Feeds you build and sort yourself", "Circles for the different people in your life", "A say in who can see, reply to or quote each post"] }
+] %}
+<div class="hero">
+  <div class="hero-copy">
+    <h1>Pick a starting&nbsp;point</h1>
+    <p>Every flavour is the same free, open source Bonfire, set up for a different kind of community. Start from the closest one, then switch features on or off to make it yours.</p>
   </div>
 </div>
+
+<section class="kit-of" aria-label="Flavours">
+  <ul class="picks">
+    {% for f in flavours %}
+    <li class="pick {{ f.id }}">
+      <p class="for">{{ f.for }}</p>
+      <h2><a href="{{ f.link }}">{{ f.name }}</a></h2>
+      <p class="what">{{ f.text }}</p>
+      <ul class="adds" aria-label="What {{ f.name }} offers">{% for a in f.adds %}<li>{{ a }}</li>{% endfor %}</ul>
+      <p class="where"><span>{{ f.state }}</span><b aria-hidden="true">See {{ f.name }}</b></p>
+    </li>
+    {% endfor %}
+  </ul>
+  <div class="base">
+    <h2>In every&nbsp;Bonfire</h2>
+    <ul>
+      {% for b in ["Profiles and feeds", "Private messages", "Circles and boundaries", "Full-text search", "Moderation tools", "Your own look", "Import and export", "Fediverse connection, if you want it"] %}<li>{{ b }}</li>
+      {% endfor %}
+    </ul>
+    <a class="link" href="/features">See all features</a>
+  </div>
+</section>
+
+<section class="s">
+  <header><h2>Still being built</h2><p>Works in progress. Come and help shape them.</p></header>
+  <dl class="cols two">
+    {% for item in apps %}{% if item.status == "In development" %}
+    <div><dt><a href="/app/{{ item.flavour }}/">{{ item.name }}</a></dt><dd class="when">{{ item.status }}</dd><dd>{{ item.description }}</dd></div>
+    {% endif %}{% endfor %}
+  </dl>
+</section>
+
+<section class="end">
+  <img src="/img/home/detail-far.webp" width="680" height="340" alt="Detail of the engraving: a ram and a boar at a distant fire of their own" loading="lazy">
+  <h2>None of these quite&nbsp;fits?</h2>
+  <p>Tell us how your community works, and we’ll help you find where to start.</p>
+  <div class="actions">
+    <a class="btn" href="https://cal.com/bonfire-networks/meet">Book a call</a>
+    <a class="link" href="https://campground.bonfire.cafe">Try the demo</a>
+  </div>
+</section>

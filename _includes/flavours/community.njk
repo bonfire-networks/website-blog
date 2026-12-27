@@ -1,43 +1,19 @@
-
-
-<div class="flex flex-col gap-6">
-
-<div class="flex items-center gap-8 ">
-  <div class="bg-cover bg-no-repeat h-[180px] w-[180px] min-w-[180px] bg-[url('/img/1a.jpg')]"></div>
-  <div class="">
-    <h2 class="text-2xl font-bold tracking-wide text-base-content">
-      Create public and private groups
-    </h2>
-    <p class="mt-1  text-base-content/90">
-      This feature allows users to form open groups for wide-reaching discussions or private groups for confidential, selective conversations. This flexibility supports both inclusive community engagement and controlled, private interactions.</p>
-  </div>
-</div>
-  
-<div class="flex items-center gap-8 ">
-  <div class="bg-cover bg-no-repeat h-[180px] w-[180px] min-w-[180px] bg-[url('/img/4a.jpg')]"></div>
-  <div class="">
-    <h2 class="text-2xl font-bold tracking-wide text-base-content">Organize your discussions in topics</h2>
-    <p class="mt-1  text-base-content/90">
-      Users can streamline their conversations by creating topics. This functionality allows for the categorization of discussions into distinct topics, fostering focused dialogue and easier navigation through group interactions.</p>
-  </div>
-</div>
-
-
-
-<div class="flex items-center gap-8 ">
-  <div class="bg-cover bg-no-repeat h-[180px] w-[180px] min-w-[180px] bg-[url('/img/3a.jpg')]"></div>
-  <div class="">
-    <h2 class="text-2xl font-bold tracking-wide text-base-content">
-      Create and assign custom roles 
-    </h2>
-    <p class="mt-1  text-base-content/90">
-      Users can create and assign multiple roles in groups. This feature allows for personalized management of group dynamics and responsibilities. This flexibility in role assignment enables tailored governance structures within communities, enhancing both organization and user engagement.</p>
-  </div>
-</div>
-
-
-
-
-
-
-</div>
+{# The default flavour. Facts and pictures come from the 1.1 and July 2026 announcements; no client screenshots.
+   Custom group roles are planned, not shipped, so they are not listed. #}
+{% include "home/deploy.njk" %}
+<section class="s">
+  <header><h2>What is included</h2></header>
+  <ul class="parts">
+    {% for part in [
+      ["/img/press/screenshots/groups_profile.jpg", "Groups with their own rules", "Each group has its own members, moderators and community rules. Choose who can find it, read it, join it and post in it, or start from a preset: an open network, a local community, an announcement channel or a private club."],
+      ["/img/bonfire-1.1-topic-red.webp", "A room for every topic", "Topics give every project, question or team its own space inside a group. Follow the whole group, or only the topics you care about."],
+      ["/img/bonfire-1.1-poll-red.webp", "Decide together", "Take a quick poll, score the options in a group decision, or run a consensus check that shows where you agree and where you don’t."],
+      ["/img/event.png", "Events", "See what’s coming up in a calendar or a list, including events shared from other community calendars."],
+      ["/img/press/screenshots/multiple_profiles.png", "Shared profiles", "Give a collective, a magazine or a working group its own profile, run by several people without sharing a password."],
+      ["/img/bonfire-1.1-notifications-red.webp", "Notifications on your terms", "Choose who can reach you, about what, and how: in the app, on your phone, or in an email digest."]
+    ] %}
+    <li><img src="{{ part[0] }}" alt="" loading="lazy"><div><h3>{{ part[1] }}</h3><p>{{ part[2] }}</p></div></li>
+    {% endfor %}
+  </ul>
+  <p class="after"><a class="link" href="/posts/for-the-things-we-can-only-do-together/">Read about the 1.1 release</a> <a class="link" href="https://docs.bonfirenetworks.org/groups.html">Guide to groups</a></p>
+</section>

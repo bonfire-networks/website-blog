@@ -129,15 +129,6 @@ module.exports = function(eleventyConfig) {
   });
 
 
-  eleventyConfig.addFilter('remoteMarkdown', async function(url) {
-    const content = await fetchRemoteMarkdown(url).catch(function (error) {
-      console.error(`remoteMarkdown fetch failed for ${url}:`, error.message);
-      return "";
-    });
-
-    return md.render(content || "");
-});
-
   // https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#valid-date-string
   eleventyConfig.addFilter('htmlDateString', (dateObj) => {
     return DateTime.fromJSDate(dateObj, {zone: 'utc'}).toFormat('yyyy-LL-dd');

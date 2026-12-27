@@ -1,127 +1,50 @@
 ---
-layout: layouts/base.njk
+layout: layouts/home-page.njk
 templateClass: tmpl-post
+ogType: article
 ---
-
-{% set cardtag = "font-smono text-[.75rem] tracking-[.04em] text-ink-3 border border-ink/15 rounded-full px-2.5 py-1 hover:border-flame hover:text-spark" %}
-
-<div class="relative overflow-x-clip bg-night text-ink font-body leading-[1.62] antialiased selection:bg-ember selection:text-[#160c02]">
-  <div class="v2-ambient" aria-hidden="true"></div>
-  <div class="relative z-[1]">
-
-    {# ===== header ===== #}
-    <header class="pt-10 pb-4">
-      <div class="max-w-[740px] mx-auto px-7">
-        {% if tags %}
-        <div class="flex flex-wrap items-center gap-1.5 mb-4">
-          {%- for tag in tags | filterTagList -%}
-          {%- set tagUrl %}/tags/{{ tag | slug }}/{% endset -%}
-          <a class="{{ cardtag }}" href="{{ tagUrl | url }}">{{ tag }}</a>
-          {%- endfor %}
-        </div>
-        {% endif %}
-        <h1 class="font-disp font-bold text-[clamp(1.9rem,4vw,3rem)] leading-[1.1] tracking-[-.02em] text-balance [font-variation-settings:'opsz'_96]">{{ title }}</h1>
-        <p class="mt-4 font-smono text-[.75rem] tracking-[.06em] text-ink-3">Published {{ date | readableDate }}</p>
-      </div>
-      <div class="max-w-[900px] mx-auto px-7 mt-8">
-        {% if header_html %}
-          {{ header_html | safe }}
-        {% else %}
-          <img src="{{ image }}" alt="" fetchpriority="high" class="w-full max-h-[520px] rounded-xl border border-ink/15 object-cover" />
-        {% endif %}
-      </div>
-    </header>
-
-    <div class="max-w-[740px] mx-auto px-7 pb-16">
-
-      {% if canonicalUrl %}
-      <div class="mt-4 mb-8 rounded-xl border border-dashed border-corn/40 bg-corn/5 px-5 py-4 text-[.92rem] text-ink-2">
-        ◼ This article was originally published <a class="text-corn-2 font-bold hover:underline" href="{{ canonicalUrl }}" target="_blank" rel="noopener">on the fediverse at {{ canonicalUrl | replace('https://', '') | replace('http://', '') | split('/') | first }}</a>
-      </div>
-      {% endif %}
-
-      {# article body — typography plugin, tuned to the v2 palette #}
-      <article class="mt-6 prose prose-invert prose-lg max-w-none
-        prose-headings:font-disp prose-headings:font-bold prose-headings:text-ink prose-headings:tracking-[-.015em]
-        prose-p:text-ink-2 prose-li:text-ink-2 prose-strong:text-ink prose-em:text-ink
-        prose-a:text-spark prose-a:underline prose-a:decoration-spark/35 prose-a:transition-colors hover:prose-a:decoration-spark
-        prose-blockquote:border-l-flame prose-blockquote:text-ink prose-blockquote:font-disp prose-blockquote:not-italic
-        prose-code:text-corn-2 prose-pre:bg-night-2 prose-pre:border prose-pre:border-ink/15 prose-pre:rounded-xl
-        prose-img:rounded-xl prose-img:border prose-img:border-ink/15
-        prose-hr:border-ink/[0.07] prose-figcaption:text-ink-3
-        prose-th:text-ink-3 prose-td:text-ink-2">
-        {{ content | safe }}
-      </article>
-
-      {% if canonicalUrl %}
-      <div class="mt-10 rounded-xl border border-dashed border-ink/15 px-5 py-4 flex flex-wrap items-center justify-between gap-3">
-        <p class="m-0 text-[.95rem] text-ink-2">Comments and boosts live on the fediverse.</p>
-        <a class="font-smono text-[.75rem] tracking-[.05em] text-spark border-b border-spark/35 pb-0.5 hover:border-spark" href="{{ canonicalUrl }}" target="_blank" rel="noopener">Join the discussion →</a>
-      </div>
-      {% endif %}
-
-      {# ===== the Telling: federated comments =====
-          #}
-      {%- set tellingInstance = metadata.telling.instance %}
-      {%- set siteRoot = metadata.telling.siteRoot %}
-      {# tellingPostId is computed in posts/posts.11tydata.js: set for posts syndicated from Bonfire, so the Telling targets their existing thread. #}
-      <section
-        class="mt-16 border-y border-ink/[0.07] bg-night-2 py-12 md:mt-24"
-        style="width: 100vw; margin-left: calc(50% - 50vw);"
-        aria-labelledby="post-discussion-title">
-        <div class="mx-auto px-7" style="max-width: 1440px;">
-          <div class="max-w-[820px] mx-auto">
-          <div class="mb-10">
-            <div class="flex items-end gap-4">
-              <div>
-                <p class="mb-2 font-smono text-[.75rem] tracking-[.04em] text-spark">The Telling</p>
-                <h2 id="post-discussion-title" class="font-disp text-3xl font-bold leading-[1.12] tracking-[-.02em] text-ink text-balance md:text-5xl">
-                  Continue the conversation.
-                </h2>
-              </div>
-            </div>
-            <p class="mt-5 max-w-[42ch] text-[.95rem] leading-relaxed text-ink-2">
-              Questions, reflections, and additions are welcome. This thread is federated, so the conversation can travel beyond this page.
-            </p>
-            <a
-              class="mt-4 inline-flex items-center gap-2 border-b border-ink/15 pb-0.5 font-smono text-[.75rem] tracking-[.05em] text-ink-3 hover:border-spark hover:text-spark"
-              href="/conduct">
-              Read our Code of Conduct <span aria-hidden="true">→</span>
-            </a>
-          </div>
-          <script
-            src="{{ tellingInstance }}/js/comments_embed.js?v1.0"
-            data-published-at="{{ date | htmlDateString }}" 
-            {% if tellingPostId %}data-post-id="{{ tellingPostId }}"{% endif %} data-media-uri="{{ siteRoot }}{{ page.url }}" 
-            data-theme="dark" 
-            data-mode="nested" 
-            async></script>
-          </div>
-        </div>
-      </section>
-
-      {# prev / next #}
-      {%- set nextPost = collections.posts | getNextCollectionItem(page) %}
-      {%- set previousPost = collections.posts | getPreviousCollectionItem(page) %}
-      {%- if nextPost or previousPost %}
-      <div class="grid grid-cols-1 min-[601px]:grid-cols-2 gap-3.5 mt-12">
-        {%- if previousPost %}
-        <a class="card rounded-xl border border-ink/15 bg-night-2 px-5 py-4 gap-1 hover:border-ink/25" href="{{ previousPost.url | url }}">
-          <span class="font-smono text-[.75rem] tracking-[.04em] text-ink-3">← Previous</span>
-          <span class="font-disp font-bold text-[1.02rem] leading-snug">{{ previousPost.data.title }}</span>
-        </a>
-        {%- else %}<span class="hidden min-[601px]:block"></span>{% endif %}
-        {%- if nextPost %}
-        <a class="card rounded-xl border border-ink/15 bg-night-2 px-5 py-4 gap-1 items-end text-right hover:border-ink/25" href="{{ nextPost.url | url }}">
-          <span class="font-smono text-[.75rem] tracking-[.04em] text-ink-3">Next →</span>
-          <span class="font-disp font-bold text-[1.02rem] leading-snug">{{ nextPost.data.title }}</span>
-        </a>
-        {%- endif %}
-      </div>
-      {%- endif %}
-
-      {% include "newsletter.njk" %}
-    </div>
-
+<article>
+  <header class="post-head">
+    <h1>{{ title }}</h1>
+    <p class="meta"><time datetime="{{ date | htmlDateString }}">{{ date | readableDate }}</time>{% for tag in tags | filterTagList %} <a href="/tags/{{ tag | slug }}/">{{ tag }}</a>{% endfor %}</p>
+  </header>
+  <div class="cover">
+    {% if header_html %}{{ header_html | safe }}{% else %}<img src="{{ image }}" alt="" fetchpriority="high">{% endif %}
   </div>
-</div>
+
+  <div class="prose">
+    {% if canonicalUrl %}
+    <p class="note">This article was originally published <a href="{{ canonicalUrl }}">on the fediverse at {{ canonicalUrl | replace('https://', '') | replace('http://', '') | split('/') | first }}</a></p>
+    {% endif %}
+    {{ content | safe }}
+    {% if canonicalUrl %}
+    <p class="note">Comments and boosts live on the fediverse. <a href="{{ canonicalUrl }}">Join the discussion</a></p>
+    {% endif %}
+  </div>
+</article>
+
+{# The Telling: federated comments. tellingPostId is computed in posts/posts.11tydata.js: set for posts syndicated from Bonfire, so the Telling targets their existing thread. #}
+<section class="telling" aria-labelledby="post-discussion-title">
+  <h2 id="post-discussion-title">Continue the conversation</h2>
+  <p>Questions, reflections, and additions are welcome. This thread is federated, so the conversation can travel beyond this page. <a href="/conduct">Read our Code of Conduct</a></p>
+  <div>
+    <script
+      src="{{ metadata.telling.instance }}/js/comments_embed.js?v1.0"
+      data-published-at="{{ date | htmlDateString }}"
+      {% if tellingPostId %}data-post-id="{{ tellingPostId }}"{% endif %} data-media-uri="{{ metadata.telling.siteRoot }}{{ page.url }}"
+      data-theme="dark"
+      data-mode="nested"
+      async></script>
+  </div>
+</section>
+
+{%- set nextPost = collections.posts | getNextCollectionItem(page) %}
+{%- set previousPost = collections.posts | getPreviousCollectionItem(page) %}
+{% if nextPost or previousPost %}
+<nav class="more-posts" aria-label="More posts">
+  {% if previousPost %}<a href="{{ previousPost.url | url }}"><span>Previous</span><b>{{ previousPost.data.title }}</b></a>{% endif %}
+  {% if nextPost %}<a class="next" href="{{ nextPost.url | url }}"><span>Next</span><b>{{ nextPost.data.title }}</b></a>{% endif %}
+</nav>
+{% endif %}
+
+{% include "home/signup.njk" %}

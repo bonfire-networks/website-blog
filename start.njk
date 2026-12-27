@@ -1,64 +1,65 @@
 ---
-layout: layouts/base.njk
+layout: layouts/home-page.njk
 title: Bonfire — Get started
 description: "Everything you need to set up and configure a new Bonfire instance: self-hosted, managed, or co-designed with us."
 ---
-{# ============================================================
-   V2 · GET STARTED — three doors, no noise (Tailwind + daisyUI)
-   Each route card sets --acc (flame / corn / leaf); the who-label,
-   diamond and hover tint read it.
-   ============================================================ #}
-{% from "v2/setup-routes.njk" import routes %}
-
-<div class="relative overflow-x-clip bg-night text-ink font-body leading-[1.58] antialiased selection:bg-ember selection:text-[#160c02]">
-  <div class="v2-ambient" aria-hidden="true"></div>
-  <div class="relative z-[1]">
-
-    {# page header #}
-    <header class="pt-11 pb-10">
-    <div class="max-w-[1180px] mx-auto px-7">
-      <h1 class="font-disp font-bold text-[clamp(2rem,4.4vw,3.2rem)] leading-[1.05] text-balance [font-variation-settings:'opsz'_96]">Set up Bonfire: <span class="fire-text">three ways in.</span></h1>
-      <p class="mt-[18px] text-[1.08rem] text-ink-2 max-w-[52ch]">Everything you need to set up and configure a new Bonfire instance. Pick the route that matches how much you want to run yourself.</p>
-    </div></header>
-
-    {# three routes #}
-    <main><div class="max-w-[1180px] mx-auto px-7">
-      <div class="pt-2 pb-[26px]">
-        {{ routes() }}
-      </div>
-
-      {# try first strip #}
-      <div class="flex flex-wrap items-center justify-between gap-[22px] mt-2 rounded-xl border border-dashed border-ink/15 px-7 py-[26px]">
-        <p class="m-0 text-[.98rem] text-ink-2 max-w-[52rem]"><b class="text-ink font-bold">Not sure yet? Try it first.</b> The campground is our open test instance. Make an account, poke around, break things. Data gets reset now and then, so don't move in.</p>
-        <a class="font-smono text-[.75rem] tracking-[.05em] text-spark border-b border-spark/35 pb-0.5 whitespace-nowrap hover:border-spark" href="https://campground.bonfire.cafe/">Wander the campground →</a>
-      </div>
-    </div></main>
-
-    {# if you get stuck #}
-    <section class="pt-14 pb-[76px]">
-    <div class="max-w-[1180px] mx-auto px-7">
-      <p class="flex items-center gap-3 mb-[18px] font-smono text-[.75rem] font-bold tracking-normal text-ink-3"><i class="w-[9px] h-[9px] flex-none bg-ink-3 [clip-path:polygon(50%_0,100%_50%,50%_100%,0_50%)]" aria-hidden="true"></i>If you get stuck</p>
-      <div class="grid grid-cols-1 min-[821px]:grid-cols-3 rounded-xl border border-ink/15 overflow-hidden">
-        <div class="p-[22px]">
-          <div class="font-smono text-[.75rem] tracking-[.04em] text-ink-3">Read</div>
-          <h3 class="font-disp font-bold text-[1.05rem] mt-2 mb-1.5">Documentation</h3>
-          <p class="text-ink-2 text-[.9rem] mb-2.5">Installation, configuration, and everything on building with Bonfire.</p>
-          <a class="font-smono text-[.75rem] text-spark hover:underline" href="https://docs.bonfirenetworks.org">docs.bonfirenetworks.org →</a>
-        </div>
-        <div class="p-[22px] border-t border-ink/15 min-[821px]:border-t-0 min-[821px]:border-l">
-          <div class="font-smono text-[.75rem] tracking-[.04em] text-ink-3">Ask</div>
-          <h3 class="font-disp font-bold text-[1.05rem] mt-2 mb-1.5">The chat</h3>
-          <p class="text-ink-2 text-[.9rem] mb-2.5">Day-to-day talk with the team and other hosts. The easiest door: just say hello.</p>
-          <a class="font-smono text-[.75rem] text-spark hover:underline" href="https://matrix.to/#/%23bonfire-networks:matrix.org">Join us on Matrix →</a>
-        </div>
-        <div class="p-[22px] border-t border-ink/15 min-[821px]:border-t-0 min-[821px]:border-l">
-          <div class="font-smono text-[.75rem] tracking-[.04em] text-ink-3">Email</div>
-          <h3 class="font-disp font-bold text-[1.05rem] mt-2 mb-1.5">Talk to a human</h3>
-          <p class="text-ink-2 text-[.9rem] mb-2.5">Something else in mind? There are humans at the other end.</p>
-          <a class="font-smono text-[.75rem] text-spark hover:underline" href="mailto:team@bonfire.cafe">team@bonfire.cafe →</a>
-        </div>
-      </div>
-    </div></section>
-
+{# The page that compares the three ways in full. The short cards on the other new pages (.ways in home.css) are the same three: keep them in step.
+   Keep the ids, other sites may link to them. #}
+{% set ways = [
+  { id: "diy", look: "self", art: "way-self", alt: "A marten sitting on a log, holding one of its own",
+    name: "Run it yourself", fit: "Good if you have a server and some sysadmin comfort",
+    text: "Install Bonfire on your own server. You’ll need to be comfortable with the command line.",
+    list: ["Full control, on your own infrastructure", "Open source under the AGPL, free forever", "Installs with Docker"],
+    btn: ["How to self-host", "/self-hosting"], link: ["Setup guide", "https://docs.bonfirenetworks.org/setup.html"],
+    note: ["New to servers?", "Join an install party or a 1-on-1 setup", "/self-hosting#guided"] },
+  { id: "managed", look: "coop", art: "way-coop", alt: "A fox with a paw on a badger’s shoulder, beside the fire",
+    name: "Host it with a co-op", fit: "Good if you want your own space, not a sysadmin job",
+    text: "You run the community, they run the server. It’s part of a young network of co-ops that sustains Bonfire’s development, hosting and support.",
+    list: ["No servers to look after", "Updates and backups handled", "Co-op infrastructure, not a corporate cloud"],
+    btn: ["About co-op hosting", "/hosting"], link: ["Get in touch", "https://cal.com/bonfire-networks/meet"] },
+  { id: "custom", look: "team-up", art: "way-us", alt: "A bear adding wood to the fire",
+    name: "Build it with us", fit: "Good if your community needs a space shaped around it",
+    text: "With Mosaic, the Bonfire team builds a space for your community and supports you through the whole process.",
+    list: ["Co-design workshops with your people", "Your identity, governance and integrations", "Training, ongoing care and co-op hosting"],
+    btn: ["How Mosaic works", "/mosaic"], link: ["Book a call", "https://cal.com/bonfire-networks/meet"] }
+] %}
+<link rel="stylesheet" href="/css/start.css">
+<div class="hero">
+  <div class="hero-copy">
+    <h1>Three ways to&nbsp;start</h1>
+    <p>Every one gets you your own Bonfire. Pick by how much you want to run yourself.</p>
   </div>
 </div>
+
+<ul class="routes" aria-label="Ways to start">
+  {% for w in ways %}
+  <li class="route {{ w.look }}" id="{{ w.id }}">
+    <div class="art"><img src="/img/home/{{ w.art }}.webp" width="828" height="690" alt="{{ w.alt }}"{% if not loop.first %} loading="lazy"{% endif %}></div>
+    <div class="says">
+      <h2>{{ w.name }}</h2>
+      <p class="fit">{{ w.fit }}</p>
+      <p>{{ w.text }}</p>
+      <ul class="adds" aria-label="What you get">{% for x in w.list %}<li>{{ x }}</li>{% endfor %}</ul>
+      <div class="actions"><a class="btn" href="{{ w.btn[1] }}">{{ w.btn[0] }}</a><a class="link" href="{{ w.link[1] }}">{{ w.link[0] }}</a></div>
+      {% if w.note %}<p class="note">{{ w.note[0] }} <a href="{{ w.note[2] }}">{{ w.note[1] }}</a></p>{% endif %}
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+
+<section class="s slab kit try">
+  <h2>Not sure yet? Try it&nbsp;first</h2>
+  <div>
+    <p>The campground is our open test server. Make an account, poke around, break things. Data gets reset now and then, so don’t move in.</p>
+    <div class="actions"><a class="btn" href="https://campground.bonfire.cafe/">Visit the campground</a></div>
+  </div>
+</section>
+
+<section class="s">
+  <header><h2>If you get stuck</h2></header>
+  <dl class="cols three">
+    <div><dt><a href="https://docs.bonfirenetworks.org">Read the documentation</a></dt><dd>Installation, configuration, and everything on building with Bonfire.</dd></div>
+    <div><dt><a href="https://matrix.to/#/%23bonfire-networks:matrix.org">Ask in the Matrix chat</a></dt><dd>Day-to-day talk with the team and other hosts. The easiest way in: just say hello.</dd></div>
+    <div><dt><a href="mailto:team@bonfire.cafe">Email team@bonfire.cafe</a></dt><dd>Something else in mind? There are humans at the other end.</dd></div>
+  </dl>
+</section>

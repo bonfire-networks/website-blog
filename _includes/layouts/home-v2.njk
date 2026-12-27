@@ -3,16 +3,32 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
-  <title>{{ title }}</title>
-  <meta name="description" content="{{ description }}">
+  {% if not published %}<meta name="robots" content="noindex">{% endif %}
+  <title>{{ title or metadata.title }}</title>
+  <meta name="description" content="{{ description or metadata.description }}">
   <meta name="theme-color" content="{{ themeColor }}">
+  {% if published %}
+  <meta property="og:title" content="{{ title or metadata.title }}">
+  <meta property="og:description" content="{{ description or metadata.description }}">
+  <meta property="og:type" content="{{ ogType or 'website' }}">
+  <meta property="og:url" content="{{ page.url | absoluteUrl(metadata.url) }}">
+  {% if image %}<meta property="og:image" content="{{ image | absoluteUrl(metadata.url) }}">{% endif %}
+  <meta name="twitter:card" content="summary_large_image">
+  <script defer data-domain="bonfirenetworks.org" src="https://plausible.bonfire.cafe/js/script.js"></script>
+  {% endif %}
+  <link rel="alternate" href="{{ metadata.feed.path | url }}" type="application/atom+xml" title="{{ metadata.title }}">
+  {% if templateClass == "tmpl-post" %}
+  {#- Points fediverse servers at this post's Telling thread. Same lookup as in base.njk, explained there. #}
+  {%- set embedLookup = metadata.telling.instance + "/comments/embed?media_uri=" + ((metadata.telling.siteRoot + page.url) | urlencode) %}
+  {%- set threadLookup = metadata.telling.instance + "/post/" + tellingPostId if tellingPostId else embedLookup %}
+  <link rel="alternate" type="application/activity+json" href="{{ threadLookup | activityThread(embedLookup) }}">
+  {% endif %}
   <link rel="icon" type="image/x-icon" href="/img/favicon.ico">
   <link rel="preload" as="font" type="font/woff2" href="/fonts/BricolageGrotesque-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/fonts/Inter-latin.woff2" crossorigin>
   <link rel="stylesheet" href="/css/home.css">
 </head>
-<body class="home">
+<body class="home"{% if flavour %} data-flavour="{{ flavour }}"{% endif %}>
   <a class="skip" href="#content">Skip to content</a>
   {{ content | safe }}
 </body>

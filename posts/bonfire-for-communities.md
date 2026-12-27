@@ -126,31 +126,13 @@ None of this came out of a product planning meeting. It came out of our [Mosaic]
 **[Jacobin](https://www.jacobin.de/)** (the German edition of a socialist magazine, publishing a daily essay and a quarterly print issue) asked its readers to fund ["Jacobin 2.0"](https://www.startnext.com/jacobin2-0/mehr-infos). 1,015 backers funded the website relaunch and kept going until they'd unlocked the next tier: a community platform, "a calmer, protected space for political debate" where readers go backstage with the editorial team and suggest and discuss topics, free of any tech billionaire's algorithm. Six months of discussions and co-design produced the Ghost integration, the comments widget, and much of the groups-and-topics design. [jacobin.social](https://jacobin.social) opens its doors today, and the collaboration also produced a complete German translation of Bonfire. 
 
 <div class="not-prose my-10">
-<a
-  href="/case-studies/jacobin/"
-  aria-label="Read the Jacobin case study: From audience to community"
-  class="group grid w-full overflow-hidden rounded-xl border border-ink/15 bg-night-2 text-ink no-underline transition-colors hover:border-ink/30 hover:!no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-spark md:grid-cols-[minmax(220px,.82fr)_minmax(0,1.18fr)]">
-  <span class="relative min-h-[220px] overflow-hidden bg-[#f23222] md:min-h-full">
-    <img
-      src="/img/jacobin/jacobin-social.png"
-      alt="Jacobin Social, the community space created for Jacobin’s German edition"
-      class="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.025]" />
-  </span>
-  <span class="flex min-w-0 flex-col justify-center px-6 py-7 sm:px-7">
-    <span class="mb-3 flex flex-wrap items-center gap-2">
-      <span class="font-smono text-[.66rem] tracking-[.1em] text-flame">A magazine · Independent media</span>
-      <span class="rounded-full border border-ink/15 px-2 py-1 font-smono text-[.6rem] tracking-[.08em] text-ink-3">◼ Co-designed with us</span>
-    </span>
-    <span class="font-disp text-[clamp(1.45rem,4vw,2rem)] font-[620] leading-[1.08] tracking-[-.02em] text-ink">
-      Jacobin: From audience to community
-    </span>
-    <span class="mt-3 text-[.95rem] leading-[1.55] text-ink-2">
-      How Jacobin gave its readers a federated home for debate, organising, and solidarity.
-    </span>
-    <span class="mt-5 inline-flex items-center gap-2 font-smono text-[.72rem] tracking-[.04em] text-spark">
-      Read the full story in our case study
-      <span aria-hidden="true" class="transition-transform duration-300 ease-out group-hover:translate-x-1">→</span>
-    </span>
+<a class="story" href="/case-studies/jacobin/">
+  <img src="/img/jacobin/jacobin-social.png" alt="Jacobin Social, the community space created for Jacobin’s German edition">
+  <span>
+    <small>A magazine · Independent media · Co-designed with us</small>
+    <b>Jacobin: From audience to community</b>
+    <span>How Jacobin gave its readers a federated home for debate, organising, and solidarity.</span>
+    <u>Read the full story in our case study</u>
   </span>
 </a>
 </div>

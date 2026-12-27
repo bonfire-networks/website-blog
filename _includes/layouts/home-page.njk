@@ -1,0 +1,28 @@
+---
+# The inner pages in the new style (about, press, blog, tags, posts): menu, content, footer. Their styles are in css/pages.css, on top of home.css.
+layout: layouts/home-v2.njk
+published: true
+themeColor: "#000000"
+startHref: /start
+---
+<link rel="stylesheet" href="/css/pages.css">
+{% include "home/nav.njk" %}
+<main id="content">
+{{ content | safe }}
+</main>
+{% include "home/footer.njk" %}
+<script>
+{ // Same as in v2.njk: a menu closes on a link, a click elsewhere, Escape, or when the keyboard moves past it.
+  document.querySelectorAll('.bar details').forEach((d) => {
+    const shut = (e) => { if (d.open && !d.contains(e.target)) d.open = false; };
+    document.addEventListener('pointerdown', shut);
+    document.addEventListener('focusin', shut);
+    d.addEventListener('click', (e) => { if (e.target.closest('a')) d.open = false; });
+    d.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || !d.open) return;
+      d.open = false;
+      d.querySelector('summary').focus();
+    });
+  });
+}
+</script>

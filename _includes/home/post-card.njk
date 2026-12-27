@@ -1,0 +1,15 @@
+{# One post in a list, used by blog.njk and tags.njk. The title's link covers the card; the tags stay clickable above it. #}
+{% macro meta(post) %}
+<p class="meta">
+  {%- if post.date %}<time datetime="{{ post.date | htmlDateString }}">{{ post.date | readableDate }}</time>{% endif %}
+  {%- for tag in post.data.tags | filterTagList %} <a href="/tags/{{ tag | slug }}/">{{ tag }}</a>{% endfor -%}
+</p>
+{% endmacro %}
+{% macro postCard(post) %}
+<li class="card">
+  <div class="pic">{% if post.data.image %}<img src="{{ post.data.image }}" alt="" loading="lazy">{% endif %}</div>
+  {{ meta(post) }}
+  <h2><a href="{{ post.url | url }}">{{ post.data.title or "Untitled" }}</a></h2>
+  {% if post.data.description %}<p class="sum">{{ post.data.description }}</p>{% endif %}
+</li>
+{% endmacro %}

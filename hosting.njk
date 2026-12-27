@@ -1,111 +1,76 @@
 ---
-layout: layouts/base.njk
+layout: layouts/home-page.njk
 title: Bonfire - Cooperative Hosting Network
 description: Cooperative hosting for communities that want their own Bonfire space without having to run the servers themselves.
 ---
-{# ============================================================
-   V2 · HOSTING — cooperative hosting network (Tailwind + daisyUI)
-   Same content as before, v2 skin.
-   ============================================================ #}
-{% set eyebrow = "flex items-center gap-3 font-smono text-[1rem] font-bold tracking-normal uppercase" %}
-{% set display = "mt-4 font-disp font-bold text-[clamp(1.6rem,3vw,2.3rem)] leading-[1.06] tracking-[-.02em] text-balance [font-variation-settings:'opsz'_96]" %}
-{% set bodyp = "mt-5 text-[1.05rem] text-ink-2 max-w-[1180px] [&_a]:text-spark [&_a:hover]:underline [&_b]:text-ink [&_b]:font-bold" %}
-{% set btnfire = "btn h-auto min-h-0 rounded-full border-0 px-[1.4rem] py-[.85rem] font-smono text-[.78rem] font-bold uppercase tracking-[.05em] text-[#221302] bg-gradient-to-br from-spark via-flame to-ember hover:from-spark hover:via-flame hover:to-ember" %}
-{% set btnline = "btn btn-ghost h-auto min-h-0 rounded-full px-[1.4rem] py-[.85rem] font-smono text-[.78rem] font-bold uppercase tracking-[.05em] text-ink border border-ink/15 bg-ink/[0.03] hover:border-flame hover:text-spark hover:bg-ink/[0.03] normal-case" %}
-
-<div class="relative overflow-x-clip bg-night text-ink font-body leading-[1.55] antialiased selection:bg-ember selection:text-[#160c02]">
-  <div class="v2-ambient" aria-hidden="true"></div>
-  <div class="relative z-[1]">
-
-    {# ===== header ===== #}
-    <header class="pt-10 pb-14">
-    <div class="max-w-[1180px] mx-auto px-7">
-      <p class="mb-[26px] font-smono text-[.75rem] tracking-[.08em] uppercase text-ink-3"><a class="hover:text-spark" href="/">Bonfire</a><span class="mx-2">/</span><a class="hover:text-spark" href="/start">Set up &amp; host</a><span class="mx-2">/</span>Cooperative Hosting Network</p>
-      <h1 class="font-disp font-bold text-[clamp(2.1rem,5vw,3.7rem)] leading-[1.05] tracking-[-.02em] max-w-[17ch] text-balance [font-variation-settings:'opsz'_96]">Cooperative <span class="fire-text">Hosting Network.</span></h1>
-      <p class="mt-[18px] font-disp font-normal text-[clamp(1.15rem,2.2vw,1.6rem)] leading-[1.3] text-ink max-w-[42ch]">Your community keeps control of its Bonfire space. Cooperative partners handle the servers, setup, and technical support.</p>
-      <div class="flex flex-wrap gap-3 mt-7">
-        <a class="{{ btnfire }}" href="#hosting-partners">Find a hosting partner</a>
-        <a class="{{ btnline }}" href="/contact">Help build the network</a>
-      </div>
-    </div></header>
-
-    {# ===== why cooperative hosting ===== #}
-    <section class="py-14 border-t border-ink/[0.07]">
-    <div class="max-w-[1180px] mx-auto px-7">
-      <p class="{{ eyebrow }} text-flame">Why cooperative hosting</p>
-      <h2 class="{{ display }} max-w-[24ch]">Own your community's space. <span class="font-normal">Share the infrastructure.</span></h2>
-      <div class="max-w-[74ch]">
-        <p class="{{ bodyp }}">You shouldn't have to become a sysadmin to own your community's spacem, or to rely on a Big Tech landlord. <a class="underline decoration-ink/30 underline-offset-2 hover:decoration-spark hover:text-spark" href="/self-hosting">Self-hosting</a> can offer autonomy, but going it alone often means relying on the same giant cloud providers, with every small instance duplicating infrastructure and energy use.</p>
-        <p class="{{ bodyp }}">What matters is who governs the infrastructure, not simply where the machines sit. Cooperative hosting offers a third path: <b>shared, community-owned infrastructure</b> operated for mutual benefit.</p>
-        <p class="{{ bodyp }}">The Cooperative Hosting Network is an open invitation to build that path together: a sustainable, resilient ecosystem for Bonfire hosting, development, and technical support.</p>
-      </div>
-    </div></section>
-
-    {# ===== hosting partners — get hosted today + join ===== #}
-    <section id="hosting-partners" class="py-14 border-t border-ink/[0.07] scroll-mt-8">
-    <div class="max-w-[1180px] mx-auto px-7">
-      <p class="{{ eyebrow }} text-corn">Hosting partners <a href="#hosting-partners">#</a></p>
-      <h2 class="{{ display }} max-w-[26ch]">Get hosted today, <span class="font-normal">or help build the network.</span></h2>
-      <p class="{{ bodyp }}">While the wider cooperative network is still taking shape, partners in the cooperative ecosystem already run Bonfire instances. It's a joint effort with Co-op Cloud and CoQuest, with more co-ops and providers in conversation, and we're looking for others to join.</p>
-
-      {% set partner = "block text-center group" %}
-      {% set partnerimg = "w-full aspect-square rounded-xl object-cover border border-ink/15 bg-night-2 group-hover:border-flame/40" %}
-      {% set partnername = "mt-3 font-disp font-bold text-base text-ink" %}
-      <div class="grid grid-cols-2 min-[821px]:grid-cols-4 gap-4 min-[821px]:gap-6 mt-8">
-        <div class="text-center">
-          <a class="{{ partner }}" href="https://coopcloud.tech/" target="_blank" rel="noopener noreferrer">
-            <img class="{{ partnerimg }}" src="/img/coopcloud.png" alt="Co-op Cloud" loading="lazy" class="bg-[#f6f6f1] w-full aspect-square rounded-xl object-contain p-8">
-            <div class="{{ partnername }}">Co-op Cloud</div>
-          </a>
-          <a class="mt-1.5 inline-block font-smono text-[.75rem] text-spark hover:underline" href="https://docs.coopcloud.tech/intro/managed/" target="_blank" rel="noopener noreferrer">Co-ops offering managed hosting →</a>
-        </div>
-        <div class="text-center">
-          <a class="{{ partner }}" href="https://coquest.coop/en" target="_blank" rel="noopener noreferrer">
-            {# svg logo: object-contain + padding instead of the photo treatment #}
-            <img src="/img/coquest.svg" alt="CoQuest" loading="lazy" class="bg-[#f6f6f1] w-full aspect-square rounded-xl object-contain p-8">
-            <div class="{{ partnername }}">CoQuest</div>
-          </a>
-          <a class="mt-1.5 inline-block font-smono text-[.75rem] text-spark hover:underline" href="https://coquest.coop/en/#contact" target="_blank" rel="noopener noreferrer">Get in touch →</a>
-        </div>
-        <div class="text-center">
-          <a class="{{ partner }}" href="/contact">
-            <div class="w-full aspect-square rounded-xl border border-dashed border-ink/20 bg-night-2 flex items-center justify-center group-hover:border-flame/40">
-              <span class="font-disp font-normal text-[2.6rem] leading-none text-ink-3 group-hover:text-spark">+</span>
-            </div>
-            <div class="{{ partnername }}">Become a partner</div>
-          </a>
-          <a class="mt-1.5 inline-block font-smono text-[.75rem] text-spark hover:underline" href="/contact">Offer hosting or services →</a>
-        </div>
-      </div>
-    </div></section>
-
-    {# ===== the model ===== #}
-    <section id="csa-model" class="py-16">
-    <div class="max-w-[1180px] mx-auto px-7">
-      <p class="{{ eyebrow }} text-flame">The model <a href="#csa-model">#</a></p>
-      <p class="{{ bodyp }}">We're looking for more participants to join in building a sustainable and resilient cooperative hosting ecosystem in the face of digital landscapes dominated by profit-driven giants. Our model, inspired by Open Cooperative Ecosystems and <a href="https://en.wikipedia.org/wiki/Community-supported_agriculture" target="_blank" rel="noopener noreferrer">Community Supported Agriculture (CSA)</a>, treats the software, the infrastructure it runs on, and the communities that use it as parts of one system that sustains itself. We see it as a way to keep not-for-profit free software projects alive, while avoiding the traps of SaaS (software as a service) or other models.</p>
-      <p class="{{ bodyp }}">Such a cooperative alliance brings together many kinds of people, all pitching in: users, communities, moderators, tech supporters, infrastructure operators, translators, designers, developers, and more. Participation and contribution can come in various forms: financial support, resource sharing, labour, and active participation in decision-making and project upkeep.</p>
-      <p class="{{ bodyp }}">This approach based on solidarity and mutual aid would ensure resiliency, accessibility and diversity, while promoting open community involvement. It puts trust, transparency, and people's control over their own tools back at the heart of how the software gets made.</p>
-      <p class="{{ bodyp }}">The Cooperative Hosting Network would greatly simplify the setup, hosting, and operation of a Bonfire instance through an automated install wizard and dashboard, which would act as a gateway to an ecosystem of developers, designers, hosting providers, and other relevant services, which would work together to provide users and communities with:</p>
-
-      {# the four values #}
-      {% set val = "grid grid-cols-[auto_1fr] gap-3.5 rounded-xl border border-ink/15 bg-night-2 p-[18px]" %}
-      {% set valb = "w-2 h-2 mt-[7px] bg-flame [clip-path:polygon(50%_0,100%_50%,50%_100%,0_50%)]" %}
-      <div class="grid grid-cols-1 min-[761px]:grid-cols-2 gap-3.5 mt-8">
-        <div class="{{ val }}"><span class="{{ valb }}" aria-hidden="true"></span><div><b class="font-disp font-bold block mb-[3px] text-base">Openness</b><span class="text-ink-2 text-[.95rem]">Designers, developers, and sysadmins, among other workers, can join the ecosystem to provide services and receive compensation.</span></div></div>
-        <div class="{{ val }}"><span class="{{ valb }}" aria-hidden="true"></span><div><b class="font-disp font-bold block mb-[3px] text-base">Mutualism</b><span class="text-ink-2 text-[.95rem]">Participants that meet specific criteria may exchange services in-kind, and benefit from special rates or pro-bono services.</span></div></div>
-        <div class="{{ val }}"><span class="{{ valb }}" aria-hidden="true"></span><div><b class="font-disp font-bold block mb-[3px] text-base">Flexibility</b><span class="text-ink-2 text-[.95rem]">From a personal instance to a large community, the hosting ecosystem will guide the user based on their specific needs and budget.</span></div></div>
-        <div class="{{ val }}"><span class="{{ valb }}" aria-hidden="true"></span><div><b class="font-disp font-bold block mb-[3px] text-base">Inclusivity</b><span class="text-ink-2 text-[.95rem]">Users and communities can collectively shape the ecosystem's roadmaps, by co-designing and funding desired features.</span></div></div>
-      </div>
-
-      <p class="{{ bodyp }}">The dashboard would also double as a decentralized economic network, transparently recording every contribution and distributing funds based on value equations democratically defined by the ecosystem stakeholders.</p>
-
-    </div></section>
-
-      <div class=">
-        <img class="w-full max-h-[420px] object-cover block" src="/img/mush.png" alt="" loading="lazy">
-        <div class="absolute inset-0 pointer-events-none bg-[linear-gradient(to_top,rgba(12,14,21,.55),transparent_40%)]" aria-hidden="true"></div>
-      </div>
-
+<link rel="stylesheet" href="/css/start.css">
+<div class="hero">
+  <div class="hero-copy">
+    <h1>Cooperative Hosting&nbsp;Network</h1>
+    <p>Your community keeps control of its Bonfire space. Cooperative partners handle the servers, setup, and technical support.</p>
+    <div class="actions">
+      <a class="btn" href="#hosting-partners">Find a hosting partner</a>
+      <a class="link" href="/contact">Help build the network</a>
+    </div>
   </div>
+  <img class="banner" src="/img/mush.png" width="1330" height="640" alt="Small mushrooms growing together on a mossy forest floor">
 </div>
+
+<section class="s slab">
+  <h2>Own your space. Share the infrastructure</h2>
+  <p>You shouldn’t have to become a sysadmin, or rely on a Big Tech landlord, to own your community’s space.</p>
+  <div>
+    <p><a href="/self-hosting">Self-hosting</a> can offer autonomy, but going it alone often means relying on the same giant cloud providers, with every small instance duplicating infrastructure and energy use. What matters is who governs the infrastructure, not simply where the machines sit.</p>
+    <p>Cooperative hosting offers a third path: <b>shared, community-owned infrastructure</b> operated for mutual benefit. The network is an open invitation to build that path together: a sustainable, resilient ecosystem for Bonfire hosting, development, and technical support.</p>
+  </div>
+</section>
+
+<section class="s" id="hosting-partners">
+  <header><h2>Get hosted today</h2><p>The wider network is still taking shape, but partners already run Bonfire instances. It’s a joint effort with Co&#8209;op Cloud and CoQuest. More co-ops and providers are in conversation, and we’re looking for others to join.</p></header>
+  <ul class="partners">
+    <li>
+      <img src="/img/coopcloud.png" width="290" height="290" alt="" loading="lazy">
+      <h3><a href="https://coopcloud.tech/">Co-op Cloud</a></h3>
+      <a class="btn" href="https://docs.coopcloud.tech/intro/managed/">See co-ops offering hosting</a>
+    </li>
+    <li>
+      <img class="mark" src="/img/coquest.svg" width="290" height="290" alt="" loading="lazy">
+      <h3><a href="https://coquest.coop/en">CoQuest</a></h3>
+      <a class="btn" href="https://coquest.coop/en/#contact">Ask CoQuest for a quote</a>
+    </li>
+    <li class="open">
+      <span aria-hidden="true">+</span>
+      <h3>Your co-op?</h3>
+      <a class="btn" href="/contact">Offer hosting or services</a>
+    </li>
+  </ul>
+</section>
+
+<section class="s split" id="csa-model">
+  <header><h2>Where we want to take it</h2><p>We’re looking for more people to join in building a sustainable and resilient hosting ecosystem, in a digital landscape dominated by profit-driven giants.</p></header>
+  <div class="words">
+    <p>Our model is inspired by Open Cooperative Ecosystems and <a href="https://en.wikipedia.org/wiki/Community-supported_agriculture">Community Supported Agriculture (CSA)</a>. It treats the software, the infrastructure it runs on, and the communities that use it as parts of one system that sustains itself. We see it as a way to keep not-for-profit free software projects alive, while avoiding the traps of SaaS (software as a service) or other models.</p>
+    <p>Such an alliance brings together many kinds of people, all pitching in: users, communities, moderators, tech supporters, infrastructure operators, translators, designers, developers, and more. They can contribute money, resources or labour, and take an active part in decisions and upkeep.</p>
+    <p>This approach, based on solidarity and mutual aid, would ensure resiliency, accessibility and diversity. It puts trust, transparency, and people’s control over their own tools back at the heart of how the software gets made.</p>
+    <p>The network would greatly simplify setting up, hosting and operating a Bonfire instance, through an automated install wizard and dashboard. These would open the way to an ecosystem of developers, designers, hosting providers and other services, working together on four values:</p>
+  </div>
+</section>
+<section class="values" aria-label="The four values">
+  <ul class="bricks">
+    <li><h3>Openness</h3><p>Designers, developers, and sysadmins, among other workers, can join the ecosystem to provide services and receive compensation.</p></li>
+    <li><h3>Mutualism</h3><p>Participants that meet specific criteria may exchange services in kind, and benefit from special rates or pro-bono services.</p></li>
+    <li><h3>Flexibility</h3><p>From a personal instance to a large community, the hosting ecosystem will guide people based on their specific needs and budget.</p></li>
+    <li><h3>Inclusivity</h3><p>Users and communities can collectively shape the ecosystem’s roadmaps, by co-designing and funding desired features.</p></li>
+  </ul>
+  <p>The dashboard would also double as a decentralised economic network, transparently recording every contribution and distributing funds based on value equations democratically defined by the ecosystem’s stakeholders.</p>
+</section>
+
+<section class="end">
+  <img src="/img/home/detail-far.webp" width="680" height="340" alt="Detail of the engraving: a ram and a boar at a distant fire of their own" loading="lazy">
+  <h2>Help build the&nbsp;network</h2>
+  <p>Whether you need hosting or can offer it, we’d like to hear from you.</p>
+  <div class="actions">
+    <a class="btn" href="/contact">Get in touch</a>
+    <a class="link" href="/start">Compare all three ways to start</a>
+  </div>
+</section>
