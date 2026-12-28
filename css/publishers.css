@@ -2,6 +2,17 @@
 /* Newspaper pink. barrio.css says where a flavour's colour goes. */
 .home[data-flavour="publishers"] { --key: #ffb39e; --tint: #ffe1d8; }
 
+/* Why now: the story reads down the left, its one number stands on the right. */
+.home #why { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; gap: var(--mid) clamp(2.5rem, 7vw, 6.5rem); }
+.home #why h2 { max-width: 9em; margin-bottom: 2rem; line-height: .98; }
+.home .why-copy p { max-width: 33rem; font-size: var(--t3); line-height: 1.6; letter-spacing: -.011em; color: var(--read); }
+.home .why-copy .turn { margin-top: 1.25rem; color: #fff; }
+.home .toll { margin: 0; }
+.home .toll b { display: block; color: var(--key); font: 800 condensed clamp(7rem, 17vw, 14rem)/.8 var(--display); font-variation-settings: "opsz" 96; letter-spacing: -.02em; }
+.home .toll figcaption { max-width: 24rem; margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid rgb(255 255 255 / .3); line-height: 1.5; color: var(--read); text-wrap: pretty; }
+.home .toll a { white-space: nowrap; }
+.home #why + .seen { margin-top: var(--far); }
+
 /* The first tile runs the full width: one conversation, on the website and in the community. */
 .home .tile.article { grid-column: 1 / -1; background: var(--key); }
 .home .sync { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: stretch; margin-bottom: 1.875rem; }
@@ -51,6 +62,12 @@
 .home .terms p { max-width: 24rem; margin-top: 1rem; font-size: var(--t1); line-height: 1.5; }
 
 @media (max-width: 760px) {
+  /* One column: the number comes between the problem and the answer. */
+  .home #why { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .home .why-copy { display: contents; }
+  .home #why h2 { margin: 0; }
+  .home .toll { margin: 1rem 0; }
+  .home .why-copy .turn { order: 1; margin: 0; }
   /* This phone screen is shorter than Barrio's, so the stage ends where it does. */
   [data-flavour="publishers"] .square { height: auto; }
   .home .front { padding: 1.5rem 0 0 1.25rem; }

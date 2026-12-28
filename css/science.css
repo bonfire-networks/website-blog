@@ -58,16 +58,6 @@
 
 .home #osn .after { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1.75rem; }
 
-/* The people involved: logo, name, what we do together. */
-.home .peers { display: grid; gap: 3rem var(--gut); }
-.home .peers li { display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: 1.25rem; }
-.home .peers .logo { display: grid; place-items: center; width: 4rem; height: 4rem; border-radius: 8px; overflow: hidden; background: var(--night); }
-.home .peers .logo img { width: 100%; height: 100%; object-fit: contain; filter: grayscale(1); }
-.home .peers h3 { font: var(--h4); letter-spacing: -.01em; }
-.home .peers h3 a { text-decoration-color: #666; }
-.home .peers p { margin-top: .5rem; color: var(--read); }
-.home .peers .kind { margin-top: .25rem; color: var(--key); font-size: var(--t1); }
-
 .home .split .by, .home .cols .by { font-size: var(--t1); letter-spacing: 0; }
 .home .split header .by { margin-top: .5rem; }
 .home .cols .go { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
@@ -83,14 +73,11 @@
 .home .voices .who a { display: block; color: inherit; font-weight: 600; }
 .home .ways p a { color: inherit; }
 
-@media (min-width: 761px) { .home .peers { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 1001px) { .home .voices { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 760px) {
   [data-flavour="science"] .square { height: auto; }
   [data-flavour="science"] .square img { width: calc(100% - 2.5rem); margin: 1.25rem auto; border-radius: 14px; }
   .home .voices { padding: 1.75rem 1.25rem; }
-  .home .peers li { grid-template-columns: 3rem minmax(0, 1fr); gap: 1rem; }
-  .home .peers .logo { width: 3rem; height: 3rem; }
 }
 @media (max-width: 1000px) {
   .home .folio .tile { grid-column: 1 / -1; }

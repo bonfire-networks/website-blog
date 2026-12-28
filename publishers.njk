@@ -31,6 +31,24 @@
     ["tomas", "Tomas", "Replies from another Bonfire community"],
     ["mei", "Mei", "Reads you on Bluesky, through a bridge"]
   ],
+  // Real newsrooms: say what each one is and state the connection plainly. Never imply an endorsement that hasn't been given.
+  // `kind` starts with where they are with Bonfire. Only Jacobin is running it; Totnes Pulse has a beta.
+  partners: [
+    { name: "Jacobin DE", dom: "jacobin.de", url: "https://jacobin.de/", kind: "Running Bonfire · Germany",
+      text: "The German edition of the socialist magazine. Its readers and its newsroom meet on Jacobin.social, connected to the magazine’s articles and subscriptions.",
+      link: "/case-studies/jacobin/", linktext: "The case study" },
+    { name: "Totnes Pulse", dom: "totnespulse.co.uk", url: "https://www.totnespulse.co.uk/", kind: "Trying a beta · United Kingdom",
+      text: "A volunteer-run independent paper in Devon, building a place for its town to share news, list events and decide together.",
+      link: "https://beta.totnespulse.co.uk/", linktext: "Visit their beta" },
+    { name: "Apache", dom: "apache.be", url: "https://apache.be/", kind: "Building with us · Belgium",
+      text: "Investigative journalism from Flanders, funded by its readers and owned by a cooperative." },
+    { name: "openDemocracy", dom: "opendemocracy.net", url: "https://www.opendemocracy.net/", kind: "Building with us · United Kingdom",
+      text: "An independent international media platform that sets out to challenge power and encourage democratic debate." },
+    { name: "NRC", dom: "nrc.nl", url: "https://www.nrc.nl/", kind: "Building with us · Netherlands",
+      text: "A Dutch daily newspaper, known for its analysis and investigative reporting." },
+    { name: "Internazionale", dom: "internazionale.it", url: "https://www.internazionale.it/", kind: "Building with us · Italy",
+      text: "A weekly magazine that brings journalism from around the world to readers in Italian." }
+  ],
   scope: [
     ["Community structure", "Groups, topics and access rules."],
     ["Your publishing platform", "Integration, membership configuration and article import."],
@@ -63,7 +81,7 @@
   <div class="hero">
     <div class="hero-copy">
       <h1>Give your readers a&nbsp;place to belong</h1>
-      <p>Bonfire gives your readers and your newsroom a community of their own, connected to your articles and memberships. It carries your look, runs on infrastructure you control, and no platform stands between you and your readers.</p>
+      <p>Bonfire brings your readers and your newsroom together in a community of their own, connected to your articles and memberships. It carries your look, and runs on infrastructure you control.</p>
       <div class="actions">
         <a class="btn" href="https://cal.com/bonfire-networks/meet">Discuss your project</a>
         <a class="link" href="#inside">See what’s inside</a>
@@ -76,20 +94,25 @@
     </div>
   </div>
 
+  {# The problem first, then Jacobin's quote as the answer to it.
+     Figure: the report's one-year finding, for all Canadian outlets on Facebook and Instagram together. #}
+  <section class="s" id="why">
+    <div class="why-copy">
+      <h2>A platform can cut you off from your readers</h2>
+      <p>In August 2023, Meta blocked news in Canada rather than pay publishers for it. Most Canadians kept using Facebook or Instagram. Newsrooms lost the followings they had spent years building there.</p>
+      <p class="turn">On Bonfire, readers join a community you run. No platform decides whether you can reach them.</p>
+    </div>
+    <figure class="toll">
+      <b>85%</b>
+      <figcaption>of Canadian news outlets’ engagement on Facebook and Instagram was gone a year later. <a href="https://mediatechdemocracy.com/en/publications/meta-news-ban_2024/">Read the study</a></figcaption>
+    </figure>
+  </section>
+
   <section class="seen" aria-label="What Jacobin says">
     <figure>
       <blockquote>“We wanted a platform that couldn’t be switched off by a foreign government or bought out by a billionaire.”</blockquote>
       <figcaption>Magdalena Berger, Jacobin DE</figcaption>
     </figure>
-  </section>
-
-  {# Figure: the report's one-year finding, for all Canadian outlets on Facebook and Instagram together. #}
-  <section class="s" id="why">
-    <header>
-      <h2>Your readers are still there. The platforms stand in between.</h2>
-      <p>In August 2023, Meta blocked news in Canada rather than pay publishers for it. A year later, Canadian outlets had <a href="https://mediatechdemocracy.com/en/publications/meta-news-ban_2024/">lost 85% of their engagement</a> on Facebook and Instagram. Most Canadians were still using one or the other.</p>
-      <p>A following built over ten years can become unreachable overnight. In a community of your own, that relationship stays with you.</p>
-    </header>
   </section>
 
   <section class="s" id="inside">
@@ -174,6 +197,25 @@
       <img src="/img/publishers/website.webp" width="1580" height="944" alt="Jacobin’s website. A row of posts from Jacobin.social, its community, runs above the politics articles." loading="lazy">
     </figure>
     <p class="after"><a class="link" href="/case-studies/jacobin/">Explore the case study</a> <a class="link" href="https://jacobin.de/social/">Read why Jacobin built it</a></p>
+  </section>
+
+  <section class="s" id="who">
+    <header><h2>Who is running it, or building with us</h2></header>
+    <ul class="peers">
+      {%- for p in partners %}
+      <li id="{{ p.dom | replace(".", "-") }}">
+        {# Logos are fetched when the site is built and inlined. Without one, the name stands alone. #}
+        {% set src = p.img or (p.remoteImg | inlineImage) or (p.dom | logo) %}
+        <div class="logo">{% if src %}<img src="{{ src }}" alt="" loading="lazy">{% endif %}</div>
+        <div>
+          <h3><a href="{{ p.url }}">{{ p.name }}</a></h3>
+          <p class="kind">{{ p.kind }}</p>
+          <p>{{ p.text }}</p>
+          {% if p.link %}<p><a href="{{ p.link }}">{{ p.linktext }}</a></p>{% endif %}
+        </div>
+      </li>
+      {%- endfor %}
+    </ul>
   </section>
 
   <section class="s" id="scope">
