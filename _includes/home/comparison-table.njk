@@ -1,6 +1,6 @@
 {# The table on /compare/, /vs-atmosphere/ and /vs-mastodon/. Its data is in _data/comparison.js; set comparison_page to one of the views there first. On an app's own page (/vs-slack/), `versus` comes from the pagination and only that column shows. The page needs a heading with id="versus". #}
 {%- set cmp = comparison | comparisonView(comparison_page, versus.app.name) %}
-{%- macro cell(c, words) %}<span class="{{ c[0] }}">{{ words[c[0]] }}</span>{% if c[1] %}<small>{{ c[1] }}</small>{% endif %}{% endmacro %}
+{%- macro cell(c, words, ownWords) %}<span class="{{ c[0] }}">{{ c[1] if (ownWords and c[1]) else words[c[0]] }}</span>{% set note = c[2] if ownWords else c[1] %}{% if note %}<small>{{ note }}</small>{% endif %}{% endmacro %}
 {% if cmp.kinds.length %}
 {# Without JavaScript the buttons stay hidden and the table shows every tool and row. #}
 {% if cmp.kinds.length > 1 %}<div class="kinds" role="group" aria-labelledby="versus" hidden>
@@ -39,8 +39,8 @@
       {%- for r in b.rows %}
       <tr data-hide="{{ r.hide }}">
         <th scope="row">{{ r.label }}</th>
-        <td class="us">{{ cell(cmp.bonfire.cells[r.key], cmp.words) }}</td>
-        {%- for k in cmp.kinds %}{% for t in k.tools %}<td data-kind="{{ k.id }}">{{ cell(t.cells[r.key] or ["unknown"], cmp.words) }}</td>{% endfor %}{% endfor %}
+        <td class="us">{{ cell(cmp.bonfire.cells[r.key], cmp.words, r.ownWords) }}</td>
+        {%- for k in cmp.kinds %}{% for t in k.tools %}<td data-kind="{{ k.id }}">{{ cell(t.cells[r.key] or ["unknown"], cmp.words, r.ownWords) }}</td>{% endfor %}{% endfor %}
       </tr>
       {%- endfor %}
     </tbody>

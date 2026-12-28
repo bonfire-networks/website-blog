@@ -9,8 +9,8 @@
 @media (hover: hover) { .home .kinds :is(button[aria-pressed="false"], a):hover { background: #3d414e; } }
 
 .home .chart { --label: 10rem; --n: 28; position: relative; overflow-x: auto; border-radius: 12px; background: #fff; color: #000; }
-/* --n counts the tools on show, Bonfire included: equal columns that never get narrower than 6rem. */
-.home .chart table { width: 100%; min-width: calc(var(--label) + var(--n) * 6rem); table-layout: fixed; border-collapse: separate; border-spacing: 0; font-size: var(--t1); line-height: 1.3; }
+/* --n counts the tools on show, Bonfire included: equal columns that never get narrower than 6.3rem, which fits "Nonprofit". */
+.home .chart table { width: 100%; min-width: calc(var(--label) + var(--n) * 6.3rem); table-layout: fixed; border-collapse: separate; border-spacing: 0; font-size: var(--t1); line-height: 1.3; }
 .home .chart :is(th, td) { padding: .75rem .5rem .75rem .75rem; border-top: 1px solid #dedfe0; text-align: left; vertical-align: top; font-weight: 400; }
 .home .chart [hidden] { display: none; }
 .home .chart thead :is(th, td) { padding-block: 1.25rem 1rem; border: 0; font-size: .8125rem; font-weight: 600; }
@@ -27,8 +27,10 @@
 .home .chart .us small { color: #000; }
 
 /* A full, half, empty or dashed circle, so the answer never depends on colour. */
-.home .chart td > span { display: flex; align-items: center; gap: .4375rem; font-weight: 500; }
-.home .chart td > span::before { content: ""; flex: none; box-sizing: border-box; width: .875rem; height: .875rem; border: 2px solid #000; border-radius: 50%; }
+.home .chart td { padding-right: .125rem; }
+.home .chart td > small { padding-right: .375rem; }
+.home .chart td > span { display: flex; align-items: flex-start; gap: .3125rem; font-weight: 500; }
+.home .chart td > span::before { content: ""; flex: none; box-sizing: border-box; margin-top: .125rem; width: .875rem; height: .875rem; border: 2px solid #000; border-radius: 50%; }
 .home .chart .yes::before { background: #000; }
 .home .chart .partial::before { background: linear-gradient(90deg, #000 50%, transparent 50%); }
 .home .chart .soon::before { border-style: dashed; }
