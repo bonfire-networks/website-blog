@@ -3,9 +3,9 @@
 .home .versus h2 { text-align: center; font: var(--h4); letter-spacing: -.01em; word-spacing: 0; }
 .home .kinds { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin: 1.25rem 0 2rem; }
 .home .kinds[hidden] { display: none; }
-.home .kinds button { min-height: 2.75rem; padding: .5rem 1.125rem; border: 0; border-radius: 99px; background: var(--night); color: #fff; font-weight: 500; cursor: pointer; }
+.home .kinds :is(button, a) { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .5rem 1.125rem; border: 0; border-radius: 99px; background: var(--night); color: #fff; font-weight: 500; text-decoration: none; cursor: pointer; }
 .home .kinds button[aria-pressed="true"] { background: var(--ember); color: #000; }
-@media (hover: hover) { .home .kinds button[aria-pressed="false"]:hover { background: #3d414e; } }
+@media (hover: hover) { .home .kinds :is(button[aria-pressed="false"], a):hover { background: #3d414e; } }
 
 .home .chart { --label: 10rem; --n: 28; position: relative; overflow-x: auto; border-radius: 12px; background: #fff; color: #000; }
 /* --n counts the tools on show, Bonfire included: equal columns that never get narrower than 6rem. */
@@ -34,6 +34,12 @@
 .home .chart td > .no { color: #6a6d74; font-weight: 400; }
 .home .chart .no::before { border-color: #a5a8ae; }
 
+/* The fediverse comparison has a page of its own. */
+.home .fedi { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem var(--gut); margin-top: .875rem; padding: clamp(1.5rem, 3vw, 2.5rem); border-radius: 12px; background: var(--sky); color: #000; }
+.home .fedi h3 { font: var(--h4); letter-spacing: -.01em; word-spacing: 0; }
+.home .fedi p { max-width: 36rem; margin-top: .5rem; color: #000; }
+.home .fedi .btn { flex: none; background: #000; color: #fff; }
+
 .home .versus .fine { max-width: 34rem; margin: 1.5rem auto 0; color: var(--soft); font-size: var(--t1); text-align: center; }
 .home .versus .fine a { color: #fff; text-decoration-thickness: 1px; text-underline-offset: .25em; }
 
@@ -41,7 +47,9 @@
 @media (min-width: 1200px) { .home .chart { --label: 12.5rem; --w: min(84rem, 100vw - 4rem); width: var(--w); margin-inline: calc((100% - var(--w)) / 2); } }
 @media (max-width: 760px) {
   .home .kinds { flex-wrap: nowrap; justify-content: flex-start; margin-inline: calc(-1 * var(--gut)); padding-inline: var(--gut); overflow-x: auto; scrollbar-width: none; }
-  .home .kinds button { flex: none; }
+  .home .kinds :is(button, a) { flex: none; }
+  .home .fedi { display: block; }
+  .home .fedi .btn { margin-top: 1.25rem; }
   .home .chart { --label: 6.75rem; margin-inline: calc(-1 * var(--gut) + .5rem); }
   .home .chart tr > :first-child { padding-left: .875rem; font-size: .8125rem; }
 }
