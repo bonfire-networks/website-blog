@@ -26,16 +26,16 @@
         {%- endfor %}{% endfor %}
       </tr>
     </thead>
+    {%- for b in cmp.bands %}
     <tbody>
+      <tr class="band" data-hide="{{ b.hide }}"><th scope="rowgroup">{{ b.name }}</th><td class="us"></td>{% for k in cmp.kinds %}{% for t in k.tools %}<td data-kind="{{ k.id }}"></td>{% endfor %}{% endfor %}</tr>
+      {%- if loop.first %}
       <tr class="model">
         <th scope="row">What it costs</th>
         <td class="us">{{ cmp.bonfire.model }}</td>
         {%- for k in cmp.kinds %}{% for t in k.tools %}<td data-kind="{{ k.id }}">{{ t.model }}</td>{% endfor %}{% endfor %}
       </tr>
-    </tbody>
-    {%- for b in cmp.bands %}
-    <tbody>
-      <tr class="band" data-hide="{{ b.hide }}"><th scope="rowgroup">{{ b.name }}</th><td class="us"></td>{% for k in cmp.kinds %}{% for t in k.tools %}<td data-kind="{{ k.id }}"></td>{% endfor %}{% endfor %}</tr>
+      {%- endif %}
       {%- for r in b.rows %}
       <tr data-hide="{{ r.hide }}">
         <th scope="row">{{ r.label }}</th>
