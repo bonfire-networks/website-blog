@@ -8,7 +8,8 @@ image: /img/boundaries_post.png
    BONFIRE VS MASTODON: the delta, and the honest reverse.
 
    Same structure and styles as features.njk (css/features.css), plus
-   a few of its own in css/vs-mastodon.css. Edit the `sections` array
+   a few of its own in css/vs-mastodon.css. The table comes from
+   _data/comparison.js, shared with /compare/ and /vs-atmosphere/. Edit the `sections` array
    below, the markup loops over it. `status` values must match the
    ones in features.njk and _data/extensions.json. If they drift, the
    two pages start contradicting each other.
@@ -149,7 +150,7 @@ image: /img/boundaries_post.png
       { name: "Blocklists you import yourself", text: "Curated lists from Garden Fence, Seirdy’s or Fediseer, imported by you as a user, not only by your admin.", link: "/moderation-toolkit", linktext: "The moderation toolkit" },
       { name: "Shows what others drop", text: "Object types Bonfire doesn’t implement are still stored and shown with a fallback preview. Tested against PeerTube, Mobilizon, BookWyrm, Funkwhale, Castopod, and more. More of the fediverse stays legible." }
     ],
-    parity: "Bridging to Bluesky and the ATmosphere works the same way it does from Mastodon, via fed.brid.gy, and admin-level domain blocks are the same deal. The two projects often build together, too: Mastodon wrote the FEP for consent-based quoting and Bonfire shipped it alongside them, and federated groups are being worked out at the W3C task force."
+    parity: "<a href=\"/vs-atmosphere/#bridge\">Bridging to Bluesky and the ATmosphere</a> works the same way it does from Mastodon, via fed.brid.gy, and admin-level domain blocks are the same deal. The two projects often build together, too: Mastodon wrote the FEP for consent-based quoting and Bonfire shipped it alongside them, and federated groups are being worked out at the W3C task force."
   },
   {
     id: "data", colour: "#ffb39e", img: ["import.webp", 980, 1410, "46rem"],
@@ -186,6 +187,7 @@ image: /img/boundaries_post.png
 ] %}
 
 <link rel="stylesheet" href="/css/features.css">
+<link rel="stylesheet" href="/css/compare.css">
 <link rel="stylesheet" href="/css/vs-mastodon.css">
 <div class="hero">
   <div class="hero-copy">
@@ -198,29 +200,12 @@ image: /img/boundaries_post.png
   {% endfor %}<a class="vm-to-gaps" href="#gaps">What Bonfire doesn’t do</a>
 </nav>
 
-{% for s in sections %}
-<section class="s fx" id="{{ s.id }}" style="--c: {{ s.colour }}">
-  <header>
-    <p class="fx-name">{{ s.eyebrow }}</p>
-    <h2>{{ s.head }}</h2>
-    <p>{{ s.intro | safe }}</p>
-    {% if s.link %}<a class="link" href="{{ s.link }}">{{ s.linktext }}</a>{% endif %}
-  </header>
-  <ul class="fx-list fx-{{ s.cards.length }}">
-    {% for c in s.cards %}
-    <li>
-      <h3>{{ c.name }}</h3>
-      <p>{{ c.text | safe }}</p>
-      {% if c.link %}<a href="{{ c.link }}"{% if c.link.indexOf("http") == 0 %} target="_blank" rel="noopener"{% endif %}>{{ c.linktext }}</a>{% endif %}
-      {% if c.status %}<span class="fx-status">{{ c.status }}</span>{% endif %}
-    </li>
-    {% endfor %}
-  </ul>
-  {# Anything Mastodon also ships belongs HERE and not in a card above. See the rules at the top of the file. #}
-  {% if s.parity %}<div class="vm-same"><h3>Same as Mastodon</h3><p>{{ s.parity | safe }}</p></div>{% endif %}
-  {% if s.img %}<div class="fx-art vm-art" style="--w: {{ s.img[3] }}"><img src="/img/features/{{ s.img[0] }}" width="{{ s.img[1] }}" height="{{ s.img[2] }}" alt="{{ s.shot }}" loading="lazy"></div>{% endif %}
+<section class="versus vm-glance" aria-labelledby="versus">
+  <h2 id="versus">Side by side</h2>
+  {% set comparison_page = "mastodon" %}{% include "home/comparison-table.njk" %}
 </section>
-{% endfor %}
+
+{% set versus_same = "Same as Mastodon" %}{% include "home/versus-sections.njk" %}
 
 <section class="s split" id="gaps">
   <header>
@@ -228,10 +213,7 @@ image: /img/boundaries_post.png
     <p>Mastodon has a decade of work behind it, and we federate with it rather than against it. Some of the below is what it does and we don’t. Some are on our to-do list, others are deliberate trade-offs.</p>
     <p class="vm-checked">Both sides of this page are checked against Mastodon’s changelog and roadmap, and against Bonfire’s own. Last checked August 2026. Spotted something wrong or out of date? <a href="/contact/">Tell us and we’ll fix it.</a></p>
   </header>
-  <dl class="cols">
-    {% for g in gaps %}<div><dt>{{ g.name }}{% if g.byChoice %} <span class="vm-choice">By choice</span>{% endif %}</dt><dd>{{ g.text | safe }}</dd></div>
-    {% endfor %}
-  </dl>
+  {% include "home/versus-gaps.njk" %}
 </section>
 
 <section class="end">

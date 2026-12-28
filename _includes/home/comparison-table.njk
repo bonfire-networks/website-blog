@@ -1,0 +1,87 @@
+{# The table on /compare/, /vs-atmosphere/ and /vs-mastodon/. Its data is in _data/comparison.js; set comparison_page to one of the views there first. On an app's own page (/vs-slack/), `versus` comes from the pagination and only that column shows. The page needs a heading with id="versus". #}
+{%- set cmp = comparison | comparisonView(comparison_page, versus.app.name) %}
+{%- macro cell(c, words) %}<span class="{{ c[0] }}">{{ words[c[0]] }}</span>{% if c[1] %}<small>{{ c[1] }}</small>{% endif %}{% endmacro %}
+{% if cmp.kinds.length %}
+{# Without JavaScript the buttons stay hidden and the table shows every tool and row. #}
+{% if cmp.kinds.length > 1 %}<div class="kinds" role="group" aria-labelledby="versus" hidden>
+  {%- for k in cmp.kinds %}{% if comparison_page != "compare" or (k.id not in comparison.views.mastodon and k.id not in comparison.views.atmosphere) %}
+  <button type="button" data-kind="{{ k.id }}" aria-pressed="false">{{ k.name }}</button>
+  {%- endif %}{% endfor %}
+  {%- if comparison_page == "compare" %}
+  {# These have a page of their own, so they link there. Their columns still show under "All of them". #}
+  <a href="/vs-mastodon/">Mastodon</a>
+  <a href="/vs-atmosphere/">Bluesky &amp; ATmosphere</span></a>
+  {%- endif %}
+  <button type="button" data-kind="" aria-pressed="false">All of them</button>
+</div>{% endif %}
+<div class="chart" data-first="{% if comparison_page != "atmosphere" %}{{ cmp.kinds[0].id }}{% endif %}" role="region" aria-label="Comparison table" tabindex="0">
+  <table>
+    <thead>
+      <tr>
+        <td></td>
+        <th scope="col" class="us"><img src="/img/bonfire.png" alt="" width="36" height="36">Bonfire</th>
+        {%- for k in cmp.kinds %}{% for t in k.tools %}
+        {% set src = t.img or (t.dom | logo) %}
+        <th scope="col" data-kind="{{ k.id }}">{% if src %}<img src="{{ src }}" alt="" width="36" height="36">{% endif %}{% if cmp.kinds.length > 1 %}<a href="{{ t | appUrl }}">{{ t.name }}</a>{% else %}{{ t.name }}{% endif %}</th>
+        {%- endfor %}{% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="model">
+        <th scope="row">What it costs</th>
+        <td class="us">{{ cmp.bonfire.model }}</td>
+        {%- for k in cmp.kinds %}{% for t in k.tools %}<td data-kind="{{ k.id }}">{{ t.model }}</td>{% endfor %}{% endfor %}
+      </tr>
+    </tbody>
+    {%- for b in cmp.bands %}
+    <tbody>
+      <tr class="band" data-hide="{{ b.hide }}"><th scope="rowgroup">{{ b.name }}</th><td class="us"></td>{% for k in cmp.kinds %}{% for t in k.tools %}<td data-kind="{{ k.id }}"></td>{% endfor %}{% endfor %}</tr>
+      {%- for r in b.rows %}
+      <tr data-hide="{{ r.hide }}">
+        <th scope="row">{{ r.label }}</th>
+        <td class="us">{{ cell(cmp.bonfire.cells[r.key], cmp.words) }}</td>
+        {%- for k in cmp.kinds %}{% for t in k.tools %}<td data-kind="{{ k.id }}">{{ cell(t.cells[r.key] or ["unknown"], cmp.words) }}</td>{% endfor %}{% endfor %}
+      </tr>
+      {%- endfor %}
+    </tbody>
+    {%- endfor %}
+  </table>
+</div>
+{# Plain links to each app's page: every app on the full pages, the others of its kind on an app's own. #}
+{% if versus %}<nav class="versus-links" aria-label="Compare Bonfire with one tool">
+  {% if versus.app %}<p><b>Compare Bonfire with</b>
+    {% for k in comparison.kinds %}{% if k.id == versus.kind %}{% for t in k.tools %}{% if t.name != versus.app.name %}<a href="{{ t | appUrl }}">{{ t | shortName }}</a> {% endif %}{% endfor %}{% endif %}{% endfor %}
+    <a href="/compare/">All of them</a></p>
+  {% else %}{% for k in cmp.kinds %}<p><b>{{ k.name }}</b>
+    {% for t in k.tools %}<a href="{{ t | appUrl }}">Bonfire vs {{ t | shortName }}</a> {% endfor %}</p>
+  {% endfor %}{% endif %}
+</nav>{% endif %}
+<script>
+{ // One kind of tool at a time. The address keeps the choice, so /compare/#chat can be shared.
+  const chart = document.querySelector('.chart');
+  const buttons = [...document.querySelectorAll('.kinds button')];
+  const cells = chart.querySelectorAll('[data-kind]');
+  const rows = chart.querySelectorAll('[data-hide]');
+  const show = (kind) => {
+    cells.forEach((c) => { c.hidden = kind !== '' && c.dataset.kind !== kind; });
+    rows.forEach((r) => { r.hidden = r.dataset.hide.split(' ').includes(kind || 'all'); });
+    buttons.forEach((b) => b.setAttribute('aria-pressed', b.dataset.kind === kind));
+    chart.style.setProperty('--n', chart.querySelectorAll('thead [data-kind]:not([hidden])').length + 1);
+    chart.scrollLeft = 0;
+    const on = buttons.find((b) => b.dataset.kind === kind);
+    if (on) on.parentElement.scrollLeft = on.offsetLeft - (on.parentElement.clientWidth - on.offsetWidth) / 2;
+  };
+  const fromHash = () => {
+    const id = location.hash.slice(1);
+    return id && chart.querySelector(`thead [data-kind="${CSS.escape(id)}"]`) ? id : chart.dataset.first;
+  };
+  if (buttons.length) buttons[0].parentElement.hidden = false;
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    show(b.dataset.kind);
+    history.replaceState(null, '', b.dataset.kind ? '#' + b.dataset.kind : location.pathname);
+  }));
+  window.addEventListener('hashchange', () => show(fromHash()));
+  show(fromHash());
+}
+</script>
+{% endif %}

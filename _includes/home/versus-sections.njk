@@ -1,0 +1,24 @@
+{# The card sections of /vs-mastodon/ and /vs-atmosphere/. Set `sections`, and `versus_same` as the name of the note under the cards. #}
+{% for s in sections %}
+<section class="s fx" id="{{ s.id }}" style="--c: {{ s.colour }}">
+  <header>
+    <p class="fx-name">{{ s.eyebrow }}</p>
+    <h2>{{ s.head }}</h2>
+    <p>{{ s.intro | safe }}</p>
+    {% if s.link %}<a class="link" href="{{ s.link }}">{{ s.linktext }}</a>{% endif %}
+  </header>
+  <ul class="fx-list fx-{{ s.cards.length }}">
+    {% for c in s.cards %}
+    <li>
+      <h3>{{ c.name }}</h3>
+      <p>{{ c.text | safe }}</p>
+      {% if c.link %}<a href="{{ c.link }}"{% if c.link.indexOf("http") == 0 %} target="_blank" rel="noopener"{% endif %}>{{ c.linktext }}</a>{% endif %}
+      {% if c.status %}<span class="fx-status">{{ c.status }}</span>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {# Anything the other side also has belongs HERE and not in a card above. See the rules at the top of vs-mastodon.njk. #}
+  {% if s.parity %}<div class="vm-same"><h3>{{ s.parityName or versus_same }}</h3><p>{{ s.parity | safe }}</p></div>{% endif %}
+  {% if s.img %}<div class="fx-art vm-art" style="--w: {{ s.img[3] }}"><img src="/img/features/{{ s.img[0] }}" width="{{ s.img[1] }}" height="{{ s.img[2] }}" alt="{{ s.shot }}" loading="lazy"></div>{% endif %}
+</section>
+{% endfor %}

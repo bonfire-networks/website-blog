@@ -1,158 +1,39 @@
 ---js
 {
-  // Category-level, structural claims only, as of 2026. Not a hit piece: mission-aligned projects are treated fairly in the notes under the table.
-  // Bonfire's own column follows /features/ and the 1.1 announcement (17 November 2026). Update it with each release.
   layout: "layouts/home-v2.njk",
-  permalink: "/compare/",
+  // One page with every tool, then one for each (/vs-slack/). The list is worked out in lib/comparisonRows.js.
+  pagination: { data: "comparison.pages.compare", size: 1, alias: "versus", addAllPagesToCollections: true },
+  permalink: (data) => data.versus.url,
   published: true, // indexed, unlike the drafts that share this layout
   themeColor: "#000000",
-  title: "Bonfire vs Circle, Skool, Mighty Networks, Discord and more: the open, federated community platform",
-  description: "How Bonfire compares to community SaaS (Circle, Mighty Networks, Skool, Bettermode…), creator platforms, team chat (Slack, Discord), messaging (Signal, WhatsApp), open source (Discourse, BuddyPress) and ATproto (Acorn, Roundabout): open source, self-hostable, federated, and yours.",
-  image: "/img/bonfire-1.1-cover.jpg",
-  // Every `cells` list follows this order.
-  axes: ["Open source", "Self-host and own your data", "Federated", "End-to-end encryption", "Your brand and domain", "Groups and spaces", "Events and calendar", "Polls and decisions", "Courses", "Mobile app", "Import and export", "Governance and moderation"],
-  bands: [
-    { name: "Ownership and openness", rows: [0, 1, 2, 3, 4, 9] },
-    { name: "Community features", rows: [5, 6, 7, 8, 10, 11] }
-  ],
-  words: { yes: "Yes", partial: "Partly", no: "No", soon: "Coming" },
-  // [status, what sits behind it]
-  bonfire: { model: "Nonprofit. Free under the AGPL, no ads or VC",
-    cells: [["yes"], ["yes"], ["yes", "public groups too"], ["soon", "with MLS"], ["yes"], ["yes"], ["yes"], ["yes"], ["partial", "with other open source tools"], ["yes", "web app, and Mastodon apps"], ["yes"], ["yes", "and shared decisions"]] },
-  kinds: [
-    { id: "platforms", name: "Community platforms", tools: [
-      { name: "Circle", dom: "circle.so", model: "Subscription + 2% transaction fee",
-        cells: [["no"], ["no"], ["no"], ["no"], ["partial", "on some plans"], ["yes"], ["yes"], ["partial"], ["yes"], ["yes", "branded, on some plans"], ["partial", "export only"], ["yes"]] },
-      { name: "Mighty Networks", dom: "mightynetworks.com", model: "Subscription + transaction fee",
-        cells: [["no"], ["no"], ["no"], ["no"], ["partial", "on the Pro plan"], ["yes"], ["yes"], ["partial"], ["yes"], ["yes", "branded app"], ["partial"], ["yes"]] },
-      { name: "Skool", dom: "skool.com", model: "$99/mo + transaction fee",
-        cells: [["no"], ["no"], ["no"], ["no"], ["no", "same look for everyone"], ["yes"], ["partial", "calendar only"], ["no"], ["yes", "classroom"], ["yes", "shared platform app"], ["partial"], ["partial"]] },
-      { name: "Bettermode", dom: "bettermode.com", model: "Tiered SaaS",
-        cells: [["no"], ["no"], ["no"], ["no"], ["partial", "on some plans"], ["yes", "spaces"], ["partial"], ["partial"], ["no"], ["yes", "shared platform app"], ["partial"], ["partial"]] },
-      { name: "Disciple", dom: "disciplemedia.com", model: "$300+/mo",
-        cells: [["no"], ["no"], ["no"], ["no"], ["yes", "own app"], ["yes"], ["yes"], ["partial"], ["partial"], ["yes", "your own app"], ["partial"], ["yes"]] },
-      { name: "Hivebrite", dom: "hivebrite.io", model: "Enterprise, scales per member",
-        cells: [["no"], ["no"], ["no"], ["no"], ["yes"], ["yes"], ["yes"], ["partial"], ["partial"], ["yes", "branded app"], ["partial"], ["yes", "for enterprises"]] },
-      { name: "GroupApp", img: "/img/logos/groupapp.png", model: "$49+/mo, 0% transaction fee",
-        cells: [["no"], ["no"], ["no"], ["no"], ["partial", "on some plans"], ["yes"], ["yes"], ["partial"], ["yes"], ["yes", "shared platform app"], ["partial"], ["partial"]] },
-      { name: "Higher Logic Vanilla", dom: "higherlogic.com", model: "Enterprise (open source core ended)",
-        cells: [["partial", "older version"], ["partial", "old version only"], ["no"], ["no"], ["yes"], ["yes"], ["partial"], ["partial", "idea voting"], ["no"], ["partial"], ["partial"], ["yes"]] },
-      { name: "Co:app", dom: "coapp.io", model: "Freemium €0–399/mo + platform fees (EU)",
-        cells: [["no"], ["no"], ["partial", "between Co:apps only"], ["no"], ["yes", "white label"], ["yes"], ["yes"], ["yes", "polls"], ["no"], ["yes", "branded app"], ["partial", "through an API"], ["partial", "rules only"]] }
-    ] },
-    { id: "chat", name: "Team chat", tools: [
-      { name: "Slack", dom: "slack.com", model: "Freemium, per-seat",
-        cells: [["no"], ["no"], ["no"], ["no"], ["no"], ["yes", "channels"], ["partial", "integrations"], ["partial", "with an add-on"], ["no"], ["yes", "shared platform app"], ["partial", "export only"], ["partial"]] },
-      { name: "Discord", dom: "discord.com", model: "Freemium",
-        cells: [["no"], ["no"], ["no"], ["no"], ["no"], ["yes", "servers"], ["partial", "basic events"], ["partial", "polls only"], ["no"], ["yes", "shared platform app"], ["no"], ["partial"]] }
-    ] },
-    { id: "messaging", name: "Messaging", tools: [
-      { name: "Signal", img: "/img/logos/signal.svg", model: "Nonprofit, free",
-        cells: [["yes"], ["no", "centralised"], ["no"], ["yes", "by default"], ["no"], ["yes", "groups"], ["no"], ["partial", "polls only"], ["no"], ["yes", "shared platform app"], ["no"], ["no"]] },
-      { name: "WhatsApp", dom: "whatsapp.com", model: "Free, owned by Meta",
-        cells: [["no"], ["no"], ["no"], ["yes", "by default"], ["no"], ["yes", "groups"], ["partial", "basic events"], ["partial", "polls only"], ["no"], ["yes", "shared platform app"], ["partial"], ["no"]] }
-    ] },
-    { id: "facebook", name: "Facebook Groups", tools: [
-      { name: "Facebook Groups", dom: "facebook.com", model: "Free, ad-funded",
-        cells: [["no"], ["no"], ["no"], ["no"], ["no"], ["yes", "groups"], ["yes"], ["partial", "polls only"], ["no"], ["yes", "shared platform app"], ["partial"], ["no", "run by algorithm"]] }
-    ] },
-    { id: "open-source", name: "Open source", tools: [
-      { name: "Discourse", dom: "discourse.org", model: "Free (GPL) or hosted SaaS",
-        cells: [["yes"], ["yes"], ["partial", "with a plugin"], ["no"], ["yes"], ["partial", "categories"], ["partial", "with a plugin"], ["yes"], ["no"], ["yes", "hub app or web app"], ["yes"], ["yes", "forum"]] },
-      { name: "BuddyPress / WordPress", dom: "wordpress.org", model: "Free (GPL) + your hosting",
-        cells: [["yes"], ["yes"], ["partial", "blog only"], ["no"], ["yes"], ["yes"], ["partial", "with a plugin"], ["partial", "with a plugin"], ["partial", "with a course plugin"], ["partial"], ["yes"], ["partial"]] }
-    ] },
-    { id: "atproto", name: "ATproto", tools: [
-      { name: "Acorn (Blacksky)", dom: "acorn.blacksky.community", model: "$299–$1,199/mo, by community size",
-        cells: [["partial", "built on an open stack"], ["partial", "managed for you"], ["partial", "over ATproto"], ["no"], ["yes", "own domain"], ["partial", "feeds"], ["no"], ["no"], ["no"], ["yes", "Bluesky and other apps"], ["partial"], ["yes", "rich tools"]] },
-      { name: "Roundabout (New_ Public)", dom: "joinroundabout.com", model: "Nonprofit-run, US closed beta",
-        cells: [["partial", "planned"], ["no"], ["no", "no group federation yet"], ["no"], ["no"], ["partial", "channels"], ["yes"], ["no"], ["no"], ["partial"], ["no"], ["yes", "steward-led"]] }
-    ] },
-    { id: "courses", name: "Courses", tools: [
-      { name: "Kajabi", dom: "kajabi.com", model: "Creator and course SaaS",
-        cells: [["no"], ["no"], ["no"], ["no"], ["partial", "domain only"], ["partial", "up to 3"], ["partial"], ["no"], ["yes"], ["yes", "branded, as an add-on"], ["partial"], ["partial"]] },
-      { name: "Teachable", dom: "teachable.com", model: "Course SaaS",
-        cells: [["no"], ["no"], ["no"], ["no"], ["partial"], ["partial"], ["no"], ["no"], ["yes"], ["partial"], ["partial"], ["partial"]] },
-      { name: "Thinkific", dom: "thinkific.com", model: "Course SaaS",
-        cells: [["no"], ["no"], ["no"], ["no"], ["partial"], ["partial"], ["no"], ["no"], ["yes"], ["partial"], ["partial"], ["partial"]] },
-      { name: "Podia", dom: "podia.com", model: "Creator SaaS",
-        cells: [["no"], ["no"], ["no"], ["no"], ["partial"], ["partial", "spaces"], ["no"], ["no"], ["yes"], ["partial"], ["partial"], ["partial"]] },
-      { name: "Fourthwall", dom: "fourthwall.com", model: "Creator commerce, % fee",
-        cells: [["no"], ["no"], ["no"], ["no"], ["partial", "subdomain"], ["no", "links to Discord"], ["partial"], ["partial"], ["no"], ["partial"], ["partial"], ["no"]] },
-      { name: "HighLevel", dom: "gohighlevel.com", model: "Agency reseller SaaS",
-        cells: [["no"], ["no"], ["no"], ["no"], ["yes", "white label"], ["yes"], ["yes"], ["no"], ["yes"], ["partial", "as an add-on"], ["partial"], ["partial"]] },
-      { name: "AccessAlly", dom: "accessally.com", model: "Paid WordPress plugin licence",
-        cells: [["partial", "runs on WordPress"], ["yes", "on your WordPress"], ["no"], ["no"], ["yes"], ["partial", "with BuddyPress"], ["partial"], ["no"], ["yes"], ["partial"], ["partial"], ["partial"]] }
-    ] },
-    { id: "memberships", name: "Memberships and newsletters", tools: [
-      { name: "Patreon", dom: "patreon.com", model: "Membership, 8–12% + payment fees",
-        cells: [["no"], ["no"], ["no"], ["no"], ["no", "on patreon.com"], ["partial", "up to 10 chats"], ["no"], ["partial", "polls only"], ["no"], ["yes", "shared platform app"], ["partial", "member list only"], ["partial", "creator-led"]] },
-      { name: "Substack", dom: "substack.com", model: "Freemium, 10% of paid subs",
-        cells: [["no"], ["no"], ["no"], ["no"], ["partial", "custom domain"], ["partial", "one chat, plus Notes"], ["no"], ["partial", "polls only"], ["no"], ["yes", "shared platform app"], ["yes", "posts and list"], ["partial"]] }
-    ] }
-  ]
+  eleventyComputed: {
+    title: ({ versus }) => versus.app ? `${versus.short} vs Bonfire: features, price and ownership compared` : "Bonfire vs Circle, Skool, Mighty Networks, Discord and more: the open, federated community platform",
+    description: ({ versus }) => versus.app ? `${versus.short} and Bonfire side by side: what each one costs, who owns your community’s data, and how they handle groups, events, decisions and moderation.` : "How Bonfire compares to community SaaS (Circle, Mighty Networks, Skool, Bettermode…), creator platforms, team chat (Slack, Discord), messaging (Signal, WhatsApp), open source (Discourse, BuddyPress) and ATproto (Acorn, Roundabout): open source, self-hostable, federated, and yours."
+  },
+  image: "/img/bonfire-1.1-cover.jpg"
 }
 ---
 <link rel="stylesheet" href="/css/compare.css">
 {% include "home/nav.njk" %}
-{%- macro cell(c, words) %}<span class="{{ c[0] }}">{{ words[c[0]] }}</span>{% if c[1] %}<small>{{ c[1] }}</small>{% endif %}{% endmacro %}
 <main id="content">
   <div class="hero">
     <div class="hero-copy">
-      <h1>Give your community a&nbsp;world of its own</h1>
-      <p>Most community tools are a room you rent inside someone else’s building. Bonfire is open source, self-hostable and federated: a space that’s yours, connected to the whole open social web.</p>
+      {% if versus.app %}<h1>{{ versus.short }} or&nbsp;Bonfire?</h1>
+      <p>See where they differ, if you’re choosing a home for your community. Bonfire is open source, self-hostable and federated: a space that’s yours, connected to the whole open social web.</p>
+      {% else %}<h1>Give your community a&nbsp;world of its own</h1>
+      <p>Most community tools are a room you rent inside someone else’s building. Bonfire is open source, self-hostable and federated: a space that’s yours, connected to the whole open social web.</p>{% endif %}
     </div>
   </div>
 
   <section class="versus" aria-labelledby="versus">
-    <h2 id="versus">What do you use now?</h2>
-    {# Without JavaScript the buttons stay hidden and the table shows every tool. #}
-    <div class="kinds" role="group" aria-labelledby="versus" hidden>
-      {%- for k in kinds %}
-      <button type="button" data-kind="{{ k.id }}" aria-pressed="false">{{ k.name }}</button>
-      {%- endfor %}
-      <a href="/vs-mastodon/">Mastodon</a>
-      <button type="button" data-kind="" aria-pressed="false">All of them</button>
-    </div>
-    <div class="chart" role="region" aria-label="Comparison table" tabindex="0">
-      <table>
-        <thead>
-          <tr>
-            <td></td>
-            <th scope="col" class="us"><img src="/img/bonfire.png" alt="" width="36" height="36">Bonfire</th>
-            {%- for k in kinds %}{% for t in k.tools %}
-            {% set src = t.img or (t.dom | logo) %}
-            <th scope="col" data-kind="{{ k.id }}">{% if src %}<img src="{{ src }}" alt="" width="36" height="36">{% endif %}{{ t.name }}</th>
-            {%- endfor %}{% endfor %}
-          </tr>
-        </thead>
-        <tbody>
-          <tr class="model">
-            <th scope="row">What it costs</th>
-            <td class="us">{{ bonfire.model }}</td>
-            {%- for k in kinds %}{% for t in k.tools %}<td data-kind="{{ k.id }}">{{ t.model }}</td>{% endfor %}{% endfor %}
-          </tr>
-        </tbody>
-        {%- for b in bands %}
-        <tbody>
-          <tr class="band"><th scope="rowgroup">{{ b.name }}</th><td class="us"></td>{% for k in kinds %}{% for t in k.tools %}<td data-kind="{{ k.id }}"></td>{% endfor %}{% endfor %}</tr>
-          {%- for i in b.rows %}
-          <tr>
-            <th scope="row">{{ axes[i] }}</th>
-            <td class="us">{{ cell(bonfire.cells[i], words) }}</td>
-            {%- for k in kinds %}{% for t in k.tools %}<td data-kind="{{ k.id }}">{{ cell(t.cells[i], words) }}</td>{% endfor %}{% endfor %}
-          </tr>
-          {%- endfor %}
-        </tbody>
-        {%- endfor %}
-      </table>
-    </div>
+    <h2 id="versus">{% if versus.app %}{{ versus.short }} and Bonfire, side by side{% else %}What do you use now?{% endif %}</h2>
+    {% set comparison_page = "compare" %}{% include "home/comparison-table.njk" %}
     <div class="fedi">
       <div>
-        <h3>Already on Mastodon?</h3>
-        <p>Keep the people you follow. Bonfire is on the same network, and gives your community its own place there, with groups, events and shared decisions.</p>
+        <h3>Already on Mastodon or Bluesky?</h3>
+        <p>Keep the people you follow. Bonfire is on the same network as Mastodon, and a bridge connects it to Bluesky. Your community gets its own place, with groups, events and shared decisions.</p>
       </div>
-      <a class="btn" href="/vs-mastodon/">See Mastodon vs Bonfire</a>
+      <div class="fedi-links"><a class="btn" href="/vs-mastodon/">Mastodon vs Bonfire</a> <a class="btn" href="/vs-atmosphere/">Bluesky vs Bonfire</a></div>
     </div>
     <p class="fine">As of 2026. Products change and some span several kinds, so this isn’t a scorecard of who’s best. Signal, the open source forums, Roundabout and Acorn share many of our values, with different tradeoffs. Spotted something wrong or out of date? <a href="/contact/">Tell us and we’ll fix it</a>. Logos from <a href="https://logo.dev">Logo.dev</a>.</p>
   </section>
@@ -177,31 +58,3 @@
   </section>
 </main>
 {% include "home/footer.njk" %}
-<script>
-{ // One kind of tool at a time. The address keeps the choice, so /compare/#chat can be shared.
-  const chart = document.querySelector('.chart');
-  const buttons = [...document.querySelectorAll('.kinds button')];
-  const cells = chart.querySelectorAll('[data-kind]');
-  const show = (kind) => {
-    cells.forEach((c) => { c.hidden = kind !== '' && c.dataset.kind !== kind; });
-    buttons.forEach((b) => b.setAttribute('aria-pressed', b.dataset.kind === kind));
-    chart.style.setProperty('--n', chart.querySelectorAll('thead [data-kind]:not([hidden])').length + 1);
-    chart.scrollLeft = 0;
-    const on = buttons.find((b) => b.dataset.kind === kind);
-    on.parentElement.scrollLeft = on.offsetLeft - (on.parentElement.clientWidth - on.offsetWidth) / 2;
-  };
-  const fromHash = () => {
-    const id = location.hash.slice(1);
-    return buttons.some((b) => b.dataset.kind && b.dataset.kind === id) ? id : 'platforms';
-  };
-  document.querySelector('.kinds').hidden = false;
-  buttons.forEach((b) => b.addEventListener('click', () => {
-    show(b.dataset.kind);
-    history.replaceState(null, '', b.dataset.kind ? '#' + b.dataset.kind : location.pathname);
-  }));
-  window.addEventListener('hashchange', () => show(fromHash()));
-  show(fromHash());
-}
-{
-}
-</script>

@@ -4,6 +4,7 @@
 .home .kinds { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin: 1.25rem 0 2rem; }
 .home .kinds[hidden] { display: none; }
 .home .kinds :is(button, a) { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .5rem 1.125rem; border: 0; border-radius: 99px; background: var(--night); color: #fff; font-weight: 500; text-decoration: none; cursor: pointer; }
+.home .kinds a { gap: .5rem; }
 .home .kinds button[aria-pressed="true"] { background: var(--ember); color: #000; }
 @media (hover: hover) { .home .kinds :is(button[aria-pressed="false"], a):hover { background: #3d414e; } }
 
@@ -38,7 +39,16 @@
 .home .fedi { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem var(--gut); margin-top: .875rem; padding: clamp(1.5rem, 3vw, 2.5rem); border-radius: 12px; background: var(--sky); color: #000; }
 .home .fedi h3 { font: var(--h4); letter-spacing: -.01em; word-spacing: 0; }
 .home .fedi p { max-width: 36rem; margin-top: .5rem; color: #000; }
+.home .fedi-links { display: flex; flex: none; flex-wrap: wrap; gap: .75rem; }
 .home .fedi .btn { flex: none; background: #000; color: #fff; }
+
+/* Links to each tool's own page. */
+.home .chart thead a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.home .versus-links { margin-top: 1.5rem; font-size: var(--t1); line-height: 1.9; }
+.home .versus-links p { color: var(--soft); }
+.home .versus-links b { margin-right: .5rem; color: #fff; font-weight: 600; }
+.home .versus-links a { display: inline-block; margin-right: .875rem; color: var(--soft); text-decoration-thickness: 1px; text-underline-offset: .25em; }
+.home .versus-links a:hover { color: #fff; }
 
 .home .versus .fine { max-width: 34rem; margin: 1.5rem auto 0; color: var(--soft); font-size: var(--t1); text-align: center; }
 .home .versus .fine a { color: #fff; text-decoration-thickness: 1px; text-underline-offset: .25em; }
@@ -49,7 +59,11 @@
   .home .kinds { flex-wrap: nowrap; justify-content: flex-start; margin-inline: calc(-1 * var(--gut)); padding-inline: var(--gut); overflow-x: auto; scrollbar-width: none; }
   .home .kinds :is(button, a) { flex: none; }
   .home .fedi { display: block; }
-  .home .fedi .btn { margin-top: 1.25rem; }
+  .home .fedi-links { margin-top: 1.25rem; }
   .home .chart { --label: 6.75rem; margin-inline: calc(-1 * var(--gut) + .5rem); }
   .home .chart tr > :first-child { padding-left: .875rem; font-size: .8125rem; }
 }
+
+/* Only one tool to compare with, so no buttons above: a narrower table. */
+.home .versus h2 + .chart { margin-top: 1.5rem; }
+@media (min-width: 761px) { .home .versus h2 + .chart[data-first] { width: 100%; max-width: 52rem; margin-inline: auto; } }

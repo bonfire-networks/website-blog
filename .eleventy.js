@@ -11,6 +11,7 @@ const { EleventyRenderPlugin } = require("@11ty/eleventy");
 const EleventyFetch = require("@11ty/eleventy-fetch");
 const { AssetCache } = EleventyFetch;
 const { resolveActivityThread } = require("./lib/activityThread");
+const { comparisonView, appUrl, shortName } = require("./lib/comparisonRows");
 const axios = require('axios');
 const matter = require('gray-matter');
 
@@ -20,6 +21,11 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addPlugin(pluginSyntaxHighlight);
   eleventyConfig.addPlugin(pluginNavigation);
   eleventyConfig.addPlugin(EleventyRenderPlugin);
+
+  // One page's comparison table, from _data/comparison.js
+  eleventyConfig.addFilter("comparisonView", comparisonView);
+  eleventyConfig.addFilter("appUrl", appUrl);
+  eleventyConfig.addFilter("shortName", shortName);
 
   // Build-time logo fetch via logo.dev → cached, inlined as a data URI so nothing
   // loads from a third party at runtime.  Usage: {{ "circle.so" | logo }}
