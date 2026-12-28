@@ -1,19 +1,19 @@
 ---
 layout: layouts/home-page.njk
 title: "Self-host Bonfire: run your own federated community server"
-description: "Host Bonfire yourself: what it takes, the shape of the install (server, domain, mail & DNS, then Co-op Cloud, Docker, bare-metal or Guix), and where to get help. Open source, AGPL, free forever."
+description: "Host Bonfire yourself: what it takes, how to prepare your server, domain, email and DNS, the ways to install it (Co-op Cloud, Docker, bare metal or Guix), and where to get help. Open source, AGPL, free forever."
 ---
-{# The honest bridge between "should I?" and the docs. Only the outline lives here: the real steps are in the setup guide, which we link to. #}
-{% set gives = ["Full control, on infrastructure you choose", "Your data, your moderation, your code of conduct", "No fees, no ads. Open source, free forever", "Full federation with the open social web", "A ready-made flavour, or your own mix of extensions"] %}
-{% set takes = ["A server or virtual machine you look after, with SSH access and about 8&nbsp;GB of RAM or more, depending on how many people are active", "Comfort at the command line", "Updates, backups and security are your responsibility", "When a member needs help, you’re tech support", "A few hours for the initial setup, and ongoing care after"] %}
+{# The setup guide: whether to self-host, then preparing the server, domain, email and DNS. It replaces docs/SETUP.md and docs/user_guides/running-your-own.md in bonfire-app. Installing and configuring stay in the hosting guide (docs/DEPLOY.md there), which steps 3 to 5 link to. #}
+{% set gives = ["Full control, on infrastructure you choose", "Your data, your moderation, your code of conduct", "Independence: no company or outside admin can take it away", "No fees, no ads. Open source, free forever", "Full federation with the open social web", "A ready-made flavour, or your own mix of extensions"] %}
+{% set takes = ["A server or virtual machine you look after, with SSH access and about 8&nbsp;GB of RAM or more, depending on how many people are active", "Comfort at the command line", "Updates, backups and security are your responsibility", "When a member needs help, you’re tech support", "A few hours for the initial setup, plus up to a day for DNS changes to spread, and ongoing care after"] %}
 <link rel="stylesheet" href="/css/start.css">
 <div class="hero">
   <div class="hero-copy">
     <h1>Host Bonfire yourself</h1>
     <p>Bonfire is <b>open source under the AGPL, free forever</b>. Run it on your own infrastructure, with your data, your policies and no fees. It’s the right way for communities with the technical capacity, or the appetite to build it.</p>
     <div class="actions">
-      <a class="btn" href="https://docs.bonfirenetworks.org/setup.html">Full setup guide</a>
-      <a class="link" href="https://github.com/bonfire-networks/bonfire-app">Browse the code</a>
+      <a class="btn" href="#setup">Start setting up</a>
+      <a class="link" href="https://docs.bonfirenetworks.org/deploy.html" target="_blank" rel="noopener">App setup guide</a>
     </div>
   </div>
 </div>
@@ -22,34 +22,62 @@ description: "Host Bonfire yourself: what it takes, the shape of the install (se
   <section><h2>What you get</h2><ul class="adds">{% for x in gives %}<li>{{ x }}</li>{% endfor %}</ul></section>
   <section class="takes"><h2>What it takes</h2><ul class="adds">{% for x in takes %}<li>{{ x | safe }}</li>{% endfor %}</ul></section>
 </div>
+<p class="aside">It suits a person who wants an independent home online, a group hosting its own community, or a project that needs its own features. You don’t have to be an expert: start small, and grow as you learn.</p>
 <p class="aside">Not very technical? You needn’t do it alone: <a href="#guided">we can help you set it up</a>. Or hand the running over to a co-op, with <a href="#other-routes">one of the two other ways</a>.</p>
 
-<section class="s">
-  <header><h2>Five steps to get up and&nbsp;running</h2><p>A bird’s-eye view, so you can gauge the effort. The <a href="https://docs.bonfirenetworks.org/setup.html">setup guide</a> covers every step in detail.</p></header>
+<section class="s" id="setup">
+  <header><h2>Five steps to get up and&nbsp;running</h2><p>Prepare your server, domain and email here. Then the <a href="https://docs.bonfirenetworks.org/deploy.html" target="_blank" rel="noopener">app setup guide</a> takes you through the installation, command by command.</p></header>
   <ol class="steps">
     <li>
       <h3>Get a server you control</h3>
-      <div><p>A machine you can SSH into, with about 8&nbsp;GB of RAM or more. Best of all is your own hardware, or a virtual machine run by friends, allies or a co-op you trust, keeping it close to home. A rented VPS or dedicated server works as well (Hetzner is a common choice). Wherever it runs, you hold the keys.</p></div>
+      <div><p>A machine you can SSH into, with about 8&nbsp;GB of RAM or more. Best of all is your own hardware, or a virtual machine run by friends, allies or a co-op you trust, keeping it close to home. A rented VPS or dedicated server works as well (Hetzner is a common choice). Wherever it runs, you hold the keys.</p>
+        <ul class="notes">
+          <li><b>SSH key.</b> If you don’t have one, create it on your own computer with <code>ssh-keygen</code>. Save both keys, and the passphrase if you set one, in a password manager, so you don’t get locked out.</li>
+          <li><b>Firewall.</b> Turn it on once everything works, so it can’t get in the way while you’re setting up.</li>
+          <li><b>Storage.</b> Uploads can live on your server or with <a href="https://docs.bonfirenetworks.org/Bonfire.Files.html#module-s3-object-storage-setup-in-bonfire" target="_blank" rel="noopener">any provider that supports S3</a>. You don’t need to set that up to get started.</li>
+        </ul>
+      </div>
     </li>
     <li>
       <h3>Set up a domain, email and DNS</h3>
-      <div><p>Pick a domain or subdomain. It becomes part of every username, like <code>@you@yourdomain.net</code>. Add an email service (Mailgun, SMTP or <a href="https://docs.bonfirenetworks.org/Bonfire.Mailer.html">similar</a>) for sign-ups and notifications, and set up your DNS records.</p></div>
+      <div>
+        <p>Pick a domain or subdomain. It becomes part of every username, like <code>@you@social.yourdomain.net</code>.</p>
+        <p>Then choose an email service for sign-ups and notifications: Mailgun, SMTP or <a href="https://docs.bonfirenetworks.org/Bonfire.Mailer.html" target="_blank" rel="noopener">one of the others we support</a>. Send from a different domain than the one Bonfire runs on, such as <code>email.yourdomain.net</code>. Mailgun keeps its EU and US accounts separate, so stay in the same one throughout.</p>
+        <p>Last, add these records wherever you manage your DNS. The hosts below are for <code>social.yourdomain.net</code>. If you use the whole domain, they’re <code>@</code> and <code>*</code>.</p>
+        <div class="records" tabindex="0" role="region" aria-label="DNS records">
+          <table>
+            <thead><tr><th scope="col">Type</th><th scope="col">Host</th><th scope="col">Value</th></tr></thead>
+            <tbody>
+              <tr><td>A</td><td><code>social</code></td><td>Your server’s IPv4 address</td></tr>
+              <tr><td>A</td><td><code>*.social</code></td><td>The same address</td></tr>
+              <tr><td>TXT, CNAME</td><td colspan="2">Every record your email service gives you, usually SPF, DKIM, DMARC and a CNAME. If one is missing, your emails may land in spam or not arrive.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="notes">
+          <li><b>Allow time.</b> DNS changes can take about 24 hours to spread.</li>
+          <li><b>IPv6 is optional.</b> It’s easier to start with IPv4, then add matching <code>AAAA</code> records once everything runs.</li>
+          <li><b>Receiving email</b> at your domain needs <code>MX</code> records too. Bonfire doesn’t need them to send.</li>
+        </ul>
+      </div>
     </li>
     <li>
       <h3>Choose how to run it</h3>
       <div>
-        <p>There are four ways to deploy Bonfire, from most hands-off to most hands-on.</p>
+        <p>There are six ways to deploy Bonfire, and Co-op Cloud is the most hands-off. Pick one, then follow its tab in the <a href="https://docs.bonfirenetworks.org/deploy.html#step-1-decide-how-you-want-to-deploy-and-manage-the-app" target="_blank" rel="noopener">app setup guide</a>.</p>
         <dl class="deploys">
-          <div><dt><a href="https://coopcloud.tech/">Co-op Cloud</a> <span class="status">Recommended</span></dt><dd>Tooling built by tech co-ops, with a ready-made Bonfire recipe. The easiest path, and handy if you’ll host other open source apps too.</dd></div>
-          <div><dt>Docker</dt><dd>Pull our pre-built images, or build your own to assemble a flavour from the extensions available.</dd></div>
-          <div><dt>Bare metal</dt><dd>No containers: you run Postgres, Elixir and a process supervisor yourself. Most control, most manual work.</dd></div>
-          <div><dt>Guix</dt><dd>Declarative and reproducible, through the <code>bonfire-guix</code> channel, for the infrastructure-as-code crowd.</dd></div>
+          <div><dt><a href="https://docs.bonfirenetworks.org/deploy.html?tab=co-op-cloud#step-1-decide-how-you-want-to-deploy-and-manage-the-app" target="_blank" rel="noopener">Co-op Cloud</a> <span class="status">Recommended</span></dt><dd>Tooling built <a href="https://coopcloud.tech/" target="_blank" rel="noopener">by tech co-ops</a>, with a ready-made Bonfire recipe. The easiest path, and handy if you’ll host other open source apps too.</dd></div>
+          <div><dt><a href="https://docs.bonfirenetworks.org/deploy.html?tab=docker-prebuilt-image#step-1-decide-how-you-want-to-deploy-and-manage-the-app" target="_blank" rel="noopener">Docker, prebuilt image</a></dt><dd>Run our ready-made image, with its database, search and web proxy set up alongside. The simpler Docker route, if you don’t need to change the code.</dd></div>
+          <div><dt><a href="https://docs.bonfirenetworks.org/deploy.html?tab=docker-custom-build#step-1-decide-how-you-want-to-deploy-and-manage-the-app" target="_blank" rel="noopener">Docker, custom build</a></dt><dd>Build your own image, to change the code, add your own extensions or run a flavour that has no ready-made image.</dd></div>
+          <div><dt><a href="https://docs.bonfirenetworks.org/deploy.html?tab=bare-metal-prebuilt-release#step-1-decide-how-you-want-to-deploy-and-manage-the-app" target="_blank" rel="noopener">Bare metal, prebuilt release</a></dt><dd>No containers, and nothing to build or compile. Download the release for your Linux distribution, and run Postgres yourself.</dd></div>
+          <div><dt><a href="https://docs.bonfirenetworks.org/deploy.html?tab=bare-metal-custom-build#step-1-decide-how-you-want-to-deploy-and-manage-the-app" target="_blank" rel="noopener">Bare metal, custom build</a></dt><dd>Build it on your own machine with Elixir and Postgres, for any flavour or system. Most control, most manual work.</dd></div>
+          <div><dt><a href="https://docs.bonfirenetworks.org/deploy.html?tab=guix#step-1-decide-how-you-want-to-deploy-and-manage-the-app" target="_blank" rel="noopener">Guix</a></dt><dd>Declarative and reproducible, through the <code>bonfire-guix</code> channel, for the infrastructure-as-code crowd.</dd></div>
         </dl>
       </div>
     </li>
     <li>
       <h3>Pick a flavour and configure it</h3>
-      <div><p>Community, Social and the other <a href="/apps">flavours</a> each ship a different set of features. Then fill in a <code>.env</code> file with your domain, mail keys and so on.</p></div>
+      <div><p>Community, Social and the other <a href="/apps">flavours</a> each ship a different set of features. Then <a href="https://docs.bonfirenetworks.org/deploy.html#preparing-the-config-in-env" target="_blank" rel="noopener">fill in a <code>.env</code> file</a> with your domain, mail keys and so on.</p></div>
     </li>
     <li>
       <h3>Launch and sign up</h3>
@@ -57,15 +85,24 @@ description: "Host Bonfire yourself: what it takes, the shape of the install (se
     </li>
   </ol>
   <div class="actions after-steps">
-    <a class="btn" href="https://docs.bonfirenetworks.org/setup.html">Full setup guide</a>
-    <a class="link" href="https://github.com/bonfire-networks/bonfire-app">Browse the code</a>
+    <a class="btn" href="https://docs.bonfirenetworks.org/deploy.html" target="_blank" rel="noopener">Go to the app setup guide</a>
+    <a class="link" href="https://github.com/bonfire-networks/bonfire-app" target="_blank" rel="noopener">Browse the code</a>
   </div>
+</section>
+
+<section class="s" id="after">
+  <header><h2>Once it’s running</h2><p>You’re the admin now. Most of this happens in your instance settings, without touching the server.</p></header>
+  <dl class="cols three">
+    <div><dt>Make it yours</dt><dd>Set your name and icon, choose which <a href="https://docs.bonfirenetworks.org/extensions.html" target="_blank" rel="noopener">extensions</a> are on, and pick the defaults for privacy and notifications. Members can change their own.</dd></div>
+    <div><dt>Welcome people</dt><dd>Write your <a href="https://docs.bonfirenetworks.org/instance-policies.html" target="_blank" rel="noopener">code of conduct and rules</a> before anyone arrives, then send <a href="https://docs.bonfirenetworks.org/invites.html" target="_blank" rel="noopener">invites</a>. When there’s more to look after, share the <a href="https://docs.bonfirenetworks.org/moderator-tools.html" target="_blank" rel="noopener">moderation</a>.</dd></div>
+    <div><dt>Keep it healthy</dt><dd>Install updates for security fixes and new features, and back up your data regularly. The <a href="https://docs.bonfirenetworks.org/admin-tools.html" target="_blank" rel="noopener">admin tools</a> show performance and logs.</dd></div>
+  </dl>
 </section>
 
 <section class="s" id="guided">
   <header><h2>You don’t have to go it&nbsp;alone</h2></header>
   <dl class="cols three">
-    <div><dt><a href="https://matrix.to/#/%23bonfire-tech:matrix.org">Ask the community</a></dt><dd>Free advice in the Matrix chat, the easiest place to go when you hit a snag.</dd></div>
+    <div><dt><a href="https://matrix.to/#/%23bonfire-tech:matrix.org" target="_blank" rel="noopener">Ask the community</a></dt><dd>Free advice in the Matrix chat, the easiest place to go when you hit a snag.</dd></div>
     <div><dt><a href="/contact">Set it up together</a></dt><dd>New to servers? We occasionally run community install parties, and 1-on-1 sessions for clients. We walk you through the setup, screen to screen, then hand you the keys.</dd></div>
     <div><dt><a href="/hosting">Hand it to a co-op</a></dt><dd>Decided the ops aren’t for you after all? A co-op can run the whole thing, so you have your own space without the sysadmin job.</dd></div>
   </dl>
