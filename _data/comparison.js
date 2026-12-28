@@ -40,7 +40,7 @@ const comparison = {
   },
   bonfire: { model: "Nonprofit. Free under the AGPL, no ads or VC",
     cells: {
-      openSource: ["yes"], selfHost: ["yes"], federated: ["yes", "public groups too"], atprotoAccount: ["no", "reached through a bridge"], encryption: ["soon", "with MLS"],
+      openSource: ["yes"], selfHost: ["yes"], federated: ["yes", "public groups too"], atprotoAccount: ["partial", "through a bridge, not to sign in"], encryption: ["soon", "with MLS"],
       brand: ["yes"], groups: ["yes"], crossApp: ["yes", "public ones, on the fediverse"], events: ["yes"], polls: ["yes"],
       longForm: ["yes", "articles too"], limitedAudience: ["yes", "circles and boundaries"],
       courses: ["partial", "with other open source tools"], mobile: ["yes", "web app, and Mastodon apps"], portability: ["yes"], governance: ["yes", "and shared decisions"] } },
@@ -135,17 +135,17 @@ const comparison = {
           brand: ["yes"], groups: ["yes"], events: ["partial", "with a plugin"], polls: ["partial", "with a plugin"],
           courses: ["partial", "with a course plugin"], mobile: ["partial"], portability: ["yes"], governance: ["partial"] } }
     ] },
-    // Must agree with vs-mastodon.njk. "No" for events, courses and ATmosphere accounts means Mastodon's docs describe nothing of the kind.
+    // Must agree with vs-mastodon.njk. "No" for events and courses means Mastodon's docs describe nothing of the kind.
     { id: "mastodon", name: "Mastodon", tools: [
       { name: "Mastodon", dom: "joinmastodon.org", model: "Nonprofit. Free under the AGPL, no ads or VC", checked: "2026-12-28",
         cells: {
-          openSource: ["yes"], selfHost: ["yes"], federated: ["yes"], atprotoAccount: ["no", "reached through a bridge"], encryption: ["soon", "with MLS"],
+          openSource: ["yes"], selfHost: ["yes"], federated: ["yes"], atprotoAccount: ["partial", "through a bridge, not to sign in"], encryption: ["soon", "with MLS"],
           brand: ["yes"], groups: ["no"], crossApp: ["partial", "can follow groups hosted elsewhere"], events: ["no"], polls: ["partial", "polls only"],
           longForm: ["no", "500 characters"], limitedAudience: ["yes", "followers, or people you mention"],
           courses: ["no"], mobile: ["yes", "official apps"], portability: ["partial", "exports posts, can’t import them"], governance: ["yes", "led by admins and moderators"] },
         sources: {
           openSource: "https://github.com/mastodon/mastodon", selfHost: "https://docs.joinmastodon.org/user/run-your-own/", federated: "https://docs.joinmastodon.org/",
-          atprotoAccount: "https://docs.joinmastodon.org/", encryption: "https://blog.joinmastodon.org/2026/04/sovereign-tech-agency-funding/", brand: "https://docs.joinmastodon.org/user/run-your-own/",
+          atprotoAccount: "https://fed.brid.gy/docs", encryption: "https://blog.joinmastodon.org/2026/04/sovereign-tech-agency-funding/", brand: "https://docs.joinmastodon.org/user/run-your-own/",
           groups: "https://github.com/mastodon/mastodon/issues/139", crossApp: "https://github.com/mastodon/mastodon/blob/v5.0.4/app/lib/activitypub/activity/announce.rb",
           events: "https://docs.joinmastodon.org/", polls: "https://docs.joinmastodon.org/user/posting/", longForm: "https://github.com/mastodon/mastodon/blob/v5.0.4/app/validators/status_length_validator.rb",
           limitedAudience: "https://docs.joinmastodon.org/user/posting/", courses: "https://docs.joinmastodon.org/", mobile: "https://joinmastodon.org/apps",
@@ -207,7 +207,7 @@ const comparison = {
         intro: "W Social is a European network where you need to verify your passport before you can post. Bonfire gives your community <b>a place it runs itself</b>, with its own rules, on software anyone can inspect.",
         dom: "wsocial.eu", model: "Free, run by a company, ads planned", checked: "2026-12-28",
         cells: {
-          openSource: ["no", "app code was public, now closed"], selfHost: ["partial", "can move your account out"], federated: ["yes", "over ATproto"], atprotoAccount: ["unknown"],
+          openSource: ["no"], selfHost: ["partial", "can move your account out"], federated: ["yes", "over ATproto"], atprotoAccount: ["unknown"],
           encryption: ["unknown"], brand: ["partial", "a domain as your handle"], groups: ["unknown"], crossApp: ["unknown"],
           events: ["unknown"], polls: ["unknown"], longForm: ["no", "300 characters"], limitedAudience: ["no"],
           courses: ["unknown"], mobile: ["yes"], portability: ["yes", "moving in needs an invite"], governance: ["partial", "company rules, passport needed to post"] },
