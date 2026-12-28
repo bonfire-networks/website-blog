@@ -8,8 +8,17 @@
   published: true,
   themeColor: "#000000",
   image: "/img/barrio/share.jpg", // the preview when a link is shared, 1200 × 630
-  title: "Barrio: the town square, run by your local paper",
-  description: "A community space for a town and its local paper. Article discussions, events, notices and groups, under your own name and rules.",
+  title: "Barrio: the town square, run by your community",
+  description: "A place for local news, events, notices and decisions, looked after by people the town already knows: a paper, a community centre, a group of neighbours.",
+  // Who could look after a square. All three are invented.
+  keepers: [
+    { name: "The Mill Lane Post", who: "tomas", says: "The council voted last night. What do you make of it?",
+      kind: "A local paper", text: "You already gather the news and know who to ask. The square gives readers a place to answer, and one more reason to support you." },
+    { name: "Mill Lane Community Centre", who: "rosa", says: "The hall is free on Tuesdays. Who needs a room?",
+      kind: "A community centre or association", text: "You already bring people together. The square keeps them in touch between one gathering and the next." },
+    { name: "The Old Mill Hackspace", who: "daniel", says: "Repair evening on Friday. Bring your toaster.",
+      kind: "A hackspace or a group of neighbours", text: "You already know how to run something together. Start with your own members, then open the square to the rest of the town." }
+  ],
   notices: [
     ["rosa", "Rosa", "Grey cat missing near the station"],
     ["daniel", "Daniel", "Two more hands for Saturday’s clean-up?"],
@@ -36,7 +45,7 @@
     ["Does it work with our website?", "Yes. With WordPress or Ghost, your archive comes in and new articles follow as you publish them, ready to discuss. With Ghost, your members and their subscriptions carry over too. On any other website, <a href=\"/telling/\">The Telling</a> adds comments to your pages with a script tag."],
     ["Who moderates?", "Your team, or residents you trust. Anyone can flag a post, and moderators review flags in one queue."],
     ["Who owns the data?", "The community runs on its own instance, under your terms and privacy policy. You can move it to another host."],
-    ["We’re not a newspaper. Can we start one?", "Yes, talk to us. We’re starting with local papers because they already have readers and a team. Associations and councils can take part in the same square."]
+    ["Can several groups run it together?", "Yes. Each one can have its own group, with its own members and rules, and you can share out the moderation between you."]
   ]
 }
 ---
@@ -46,8 +55,8 @@
 <main id="content">
   <div class="hero">
     <div class="hero-copy">
-      <h1>The town square, run by your local&nbsp;paper</h1>
-      <p>Barrio is a place where neighbours discuss the news, find out what’s on and organise together. It carries your paper’s name and follows your rules.</p>
+      <h1>The town square, run by your&nbsp;community</h1>
+      <p>Barrio is a place where neighbours share the news, find out what’s on and organise together. It carries the name you choose and follows the rules you agree.</p>
       <div class="actions">
         <a class="btn" href="https://cal.com/bonfire-networks/meet">Bring it to your town</a>
         <a class="link" href="#square">See what’s inside</a>
@@ -71,7 +80,7 @@
     <div class="tiles">
       <article class="tile boundaries">
         <h3>The news, and the talk about it</h3>
-        <p>Readers comment under your articles, and the conversation stays with your paper. Residents can write full articles too.</p>
+        <p>Bring in the local paper’s articles or write your own, and talk about them in the same place. Residents can write full articles too.</p>
         <div class="story" aria-hidden="true">
           <img class="snap" src="/img/home/market-flags.webp" width="1100" height="550" alt="" loading="lazy">
           <p class="says">The street market moves to Sunday.</p>
@@ -121,6 +130,20 @@
     </div>
   </section>
 
+  <section class="s" id="keepers">
+    <header><h2>Who looks after the square?</h2><p>Someone the town already trusts, to welcome people, fill the calendar and keep the conversation kind.</p></header>
+    <ul class="keepers">
+      {%- for k in keepers %}
+      <li>
+        <div class="plate" aria-hidden="true"><b>{{ k.name }}</b><p>{{ face(k.who) }}<span>{{ k.says }}</span></p></div>
+        <h3>{{ k.kind }}</h3>
+        <p>{{ k.text }}</p>
+      </li>
+      {%- endfor %}
+    </ul>
+    <p class="after">Or share it: the paper brings the news, the centre brings the people.</p>
+  </section>
+
   <section class="s" id="shops">
     <header><h2>Local shops, in front of local people</h2><p>A bookshop needs customers who live nearby. On a large social network, many of its followers may never visit the town.</p></header>
     <figure class="real shop">
@@ -143,15 +166,15 @@
   </section>
 
   <section class="s" id="money">
-    <header><h2>How can it pay for itself?</h2></header>
-    {# Three pieces of paper a local paper already knows. The paper, the shop and the event are invented. #}
+    <header><h2>How can it pay for itself?</h2><p>Looking after a square is real work. These are three ways to pay the people who do it.</p></header>
+    {# Three pieces of paper a town already knows. The paper, the shop and the event are invented. #}
     <ul class="earn">
       <li>
         <div class="desk" aria-hidden="true">
-          <div class="card"><b class="mast">The Mill Lane Post</b><p>{{ face("clara") }}<span><small>Subscriber</small><b>Clara</b></span></p></div>
+          <div class="card"><b class="mast">The Mill Lane Post</b><p>{{ face("clara") }}<span><small>Member</small><b>Clara</b></span></p></div>
         </div>
-        <h3>Subscriptions</h3>
-        <p>Offer the community, or parts of it, as a reason to subscribe. Readers pay with Stripe, into your own account.</p>
+        <h3>Memberships</h3>
+        <p>Offer parts of the community to the people who support you, or add it to your paper’s subscription. They pay with Stripe, into your own account.</p>
       </li>
       <li>
         <div class="desk" aria-hidden="true">
@@ -180,12 +203,12 @@
   </section>
 
   <section class="s" id="start">
-    <header><h2>Three ways to start</h2><p>We’re looking for three to five local papers to open the first squares with us in 2027.</p></header>
+    <header><h2>Three ways to start</h2><p>We’re looking for three to five towns to open the first squares with us in 2027.</p></header>
     <ul class="ways">
       <li class="team-up">
         <div class="art"><img src="/img/home/way-us.webp" width="828" height="690" alt="A bear adding wood to the fire" loading="lazy"></div>
         <h3>Join it to your website</h3>
-        <p>Your WordPress or Ghost articles open for discussion in the square, and we adapt it with you. Priced yearly, by number of paying readers.</p>
+        <p>For papers and magazines: your WordPress or Ghost articles open for discussion in the square, and we adapt it with you. Priced yearly, by number of paying readers.</p>
         <a class="btn" href="https://cal.com/bonfire-networks/meet">Book a call</a>
       </li>
       {# To confirm before publishing: the €100 and what it includes. No co-op has agreed to it yet. #}

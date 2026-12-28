@@ -13,7 +13,7 @@
     { id: "publishers", kind: "For publishers", screen: "/img/publishers/community-desktop.webp", w: 1282, h: 903, phone: "/img/publishers/community-phone.webp", pw: 596, ph: 1075,
       alt: "Jacobin’s community in its own red and pink, on a computer and on a phone.",
       title: "Turn your readers into a community.",
-      text: "Newsroom is for publishers: connect your website, import your archive and link subscriptions to access.",
+      text: "Newsroom connects your website to a community of your own. With Ghost, your archive and subscriptions come too.",
       state: "In use at Jacobin",
       quote: "“We wanted a platform that couldn’t be switched off by a foreign government or bought out by a billionaire.”", by: "Magdalena Berger, Jacobin DE",
       proof: "/case-studies/jacobin/", proofLabel: "Read the case study",
@@ -22,14 +22,14 @@
       alt: "A researcher’s profile on the Open Science Network, with their publications and a post sharing one of their papers.",
       title: "Give research a home its researchers run.",
       text: "Open Science is for researchers: sign in with ORCID, bring your publications and make discussions citable.",
-      state: "Taking shape with Warwick",
-      story: "Academics, students and librarians are designing a space of their own at the University of Warwick.",
-      proof: "https://bonfire.cim.warwick.ac.uk/", proofLabel: "Visit their beta",
+      state: "In beta, and running in Amsterdam",
+      story: "Students and staff at Amsterdam University College run their own Bonfire. The University of Warwick is <a href='https://bonfire.cim.warwick.ac.uk/'>designing one too</a>.",
+      proof: "https://bonfire.opentech-auc.org/", proofLabel: "Visit the Amsterdam space",
       link: "/science", label: "See Bonfire for scholars" },
     { id: "locals", kind: "For locals", screen: "/img/barrio/square-desktop.webp", w: 2080, h: 1398, phone: "/img/barrio/square-phone.webp", pw: 780, ph: 1688,
       alt: "A square for an invented paper, The Mill Lane Post, on a computer and on a phone: news about the street market, with local events beside it.",
-      title: "A town square your neighbours control.",
-      text: "Barrio is for neighbourhoods: local events, mutual aid and decisions, close to home.",
+      title: "A town square, run by your community.",
+      text: "Barrio brings local news, events and decisions together. A local paper, a community centre or a group of neighbours can look after it.",
       state: "Taking shape with Totnes Pulse",
       story: "An independent local journal is building a place for its town to share news, list events and decide together.",
       proof: "https://beta.totnespulse.co.uk/", proofLabel: "Visit their beta",
@@ -74,6 +74,7 @@
     </picture>
   </div>
   <div class="hero-copy">
+    <a class="news-pill" href="/wrapped-2026/"><b>Wrapped 2026</b><span>See our year<svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.5 8 6 4.5 9.5"/></svg></span></a>
     <h1>Build your community a&nbsp;world of its own</h1>
     <p>Bonfire is free, open source software for running your own social network, governed by your community and as connected to the open social web as you choose.</p>
     <div class="actions">
@@ -107,7 +108,7 @@
           <div class="lead"><h3>{{ h.title }}</h3><p>{{ h.text }}</p></div>
           <div class="case">
             <h4>{{ h.state }}</h4>
-            {% if h.quote %}<blockquote>{{ h.quote }}</blockquote><p>{{ h.by }}</p>{% else %}<p>{{ h.story }}</p>{% endif %}
+            {% if h.quote %}<blockquote>{{ h.quote }}</blockquote><p>{{ h.by }}</p>{% else %}<p>{{ h.story | safe }}</p>{% endif %}
             <a href="{{ h.proof }}">{{ h.proofLabel }}</a>
           </div>
           <a class="btn" href="{{ h.link }}">{{ h.label }}</a>
@@ -157,44 +158,45 @@
     </dl>
   </section>
 
-  <section class="s split" id="how">
-    <header><h2>How we build matters as much as what we build</h2><p>The tech industry likes to move fast and break things. We build slowly, listen first, and plan to be here for the long haul.</p><p><a class="link" href="/posts/slow-software-for-a-burning-world/">Read more on how we work</a></p></header>
-    <dl class="cols">
-        <div><dt><a href="/posts/matters-of-care-why-maintenance-comes-first/">Maintenance comes first</a></dt><dd>Upkeep was the first goal of our crowdfunding campaign, ahead of any extras.</dd></div>
-        <div><dt>People before releases</dt><dd>We share out the work so no one burns out, and release when it’s ready.</dd></div>
-        <div><dt><a href="/about">No one owns us</a></dt><dd>Free, open source and not for profit. No investors, no ads, and anyone can take the code and carry on without us.</dd></div>
-      </dl>
-  </section>
-
   <section class="s" id="start">
     <header><h2>Three ways to start</h2><p>Pick how much you want to run yourself.</p></header>
     <ul class="ways">
       <li class="self">
         <div class="art"><img src="/img/home/way-self.webp" width="828" height="690" alt="A marten sitting on a log, holding one of its own" loading="lazy"></div>
         <h3>Run it yourself</h3>
-        <p>Install Bonfire on your own server.</p>
+        <p>Good if you have a server and are comfortable with the command line.</p>
         <a class="btn" href="https://docs.bonfirenetworks.org/setup.html">Open the setup guide</a>
       </li>
       <li class="coop">
         <div class="art"><img src="/img/home/way-coop.webp" width="828" height="690" alt="A fox with a paw on a badger’s shoulder, beside the fire" loading="lazy"></div>
         <h3>Host it with a co-op</h3>
-        <p>You run the community, they run the server.</p>
+        <p>Good if you want your own space, with updates and backups handled for you.</p>
         <a class="btn" href="https://coquest.coop/en/#contact">Ask CoQuest for a quote</a>
       </li>
       <li class="team-up">
         <div class="art"><img src="/img/home/way-us.webp" width="828" height="690" alt="A bear adding wood to the fire" loading="lazy"></div>
         <h3>Build it with us</h3>
-        <p>We design and build your space with you.</p>
+        <p>Good if your community needs a space designed around it.</p>
         <a class="btn" href="https://cal.com/bonfire-networks/meet">Book a call</a>
       </li>
     </ul>
+    <p class="after"><a class="link" href="/start">Compare all three</a></p>
+  </section>
+
+  <section class="s split" id="how">
+    <header><h2>How we build matters as much as what we build</h2><p>The tech industry likes to move fast and break things. We build slowly, listen first, and plan to be here for the long haul.</p><p><a class="link" href="/posts/slow-software-for-a-burning-world/">Read more on how we work</a></p></header>
+    <dl class="cols">
+        <div><dt><a href="/about">No one owns us</a></dt><dd>Free, open source and not for profit. No investors, no ads, and anyone can take the code and carry on without us.</dd></div>
+        <div><dt><a href="/mosaic#commons">What one community funds, everyone inherits</a></dt><dd>Jacobin funded comments for websites. Researchers funded ORCID sign-in. Both are free for you to use.</dd></div>
+        <div><dt><a href="/posts/matters-of-care-why-maintenance-comes-first/">Maintenance comes first</a></dt><dd>Upkeep was the first goal of our crowdfunding campaign, ahead of any extras.</dd></div>
+      </dl>
   </section>
 
   <section class="end" id="join">
     <img src="/img/home/detail-far.webp" width="680" height="340" alt="Detail of the engraving: a ram and a boar at a distant fire of their own" loading="lazy">
     <h2>The door is open.<br> Bring your people home.</h2>
     <div class="actions">
-      <a class="btn" href="https://campground.bonfire.cafe/signup">Make an account on the demo</a>
+      <a class="btn" href="#start">Launch your community</a>
       <a class="link" href="/contact/">Talk to a human</a>
     </div>
   </section>
