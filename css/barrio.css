@@ -76,7 +76,7 @@
 .home .shop .event { background: var(--ember); color: #000; }
 .home .shop .event p { color: inherit; }
 
-/* Three ways to earn, as three pieces of paper on one desk: a subscriber's card, a poster, an advert. */
+/* Three ways to earn, side by side on one desk: a subscriber's card, a poster, a sponsor's post pinned above the others. */
 .home .earn { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 2.5rem; padding: 3rem 2.75rem 2.75rem; border-radius: 12px; overflow: hidden; background: var(--tint); color: #000; }
 .home .earn li { display: grid; grid-template-rows: 21rem auto 1fr; }
 .home .earn h3 { margin-top: 2.25rem; font: var(--h3); letter-spacing: -.015em; }
@@ -85,7 +85,7 @@
 .home .desk > div { box-shadow: 0 1rem 2.5rem rgb(0 0 0 / .24); }
 .home .desk :is(b, small, span) { display: block; }
 .home .desk small { font-size: .875rem; line-height: 1.35; text-wrap: balance; }
-.home .desk :is(.mast, .poster b, .advert b) { font: 800 condensed 2.25rem/.9 var(--display); font-optical-sizing: none; font-variation-settings: "opsz" 96; letter-spacing: -.005em; text-wrap: balance; }
+.home .desk :is(.mast, .poster b) { font: 800 condensed 2.25rem/.9 var(--display); font-optical-sizing: none; font-variation-settings: "opsz" 96; letter-spacing: -.005em; text-wrap: balance; }
 .home .card { display: flex; flex-direction: column; justify-content: space-between; width: min(100%, 19rem); aspect-ratio: 1.586; padding: 1.25rem; border-radius: 14px; background: #000; color: #fff; rotate: -4deg; }
 .home .card .mast { color: var(--ember); }
 .home .card p { display: flex; align-items: center; gap: .75rem; }
@@ -95,9 +95,15 @@
 .home .desk .poster b { margin: .75rem 0 .875rem; font-size: 4.25rem; line-height: .82; }
 .home .poster span { margin-bottom: 1rem; }
 .home .poster p { margin-top: auto; padding-top: .75rem; border-top: 2px solid; font-size: .875rem; }
-.home .advert { width: min(100%, 17.5rem); padding: 1.5rem 1.25rem; outline: 1px solid #000; outline-offset: -.5rem; background: #fff; text-align: center; rotate: -2deg; }
-.home .desk .advert b { margin: 1rem 0 .875rem; font-size: 3.75rem; line-height: .85; }
-.home .advert p { margin-top: 1rem; font-size: .9375rem; font-weight: 600; }
+.home .pinned { width: min(100%, 19rem); border-radius: 12px; overflow: hidden; background: #fff; rotate: -2deg; }
+.home .pinned article { padding: 0 1.25rem 1.25rem; }
+.home .pinned .pin { display: flex; align-items: center; gap: .375rem; margin: 0 -1.25rem 1.125rem; padding: .5rem 1.25rem; background: var(--ember); font-size: .875rem; font-weight: 600; }
+.home .pinned .pin svg { width: 1.125rem; height: 1.125rem; }
+.home .pinned .by { display: flex; align-items: center; gap: .75rem; }
+.home .pinned .by b { font-weight: 600; line-height: 1.25; }
+.home .pinned .face { width: 2.75rem; height: 2.75rem; }
+.home .pinned .msg { margin-top: .875rem; font-size: var(--t2); line-height: 1.35; text-wrap: pretty; }
+.home .pinned .next { padding: .875rem 1.25rem; border-top: 1px solid rgb(0 0 0 / .16); }
 @media (max-width: 1000px) {
   .home .earn { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; padding: 2.5rem 2rem; }
   .home .earn li { grid-template: auto auto / 19rem minmax(0, 1fr); align-content: center; column-gap: 2.5rem; }

@@ -3,12 +3,12 @@
   // Feature claims follow /features/ as of 27 December 2026: groups, events and decisions are in beta, offers and needs are in development.
   // Stripe covers paid memberships only (team-docs plans/valueflows/payments-extension.md): tickets are not built, so the Events caption doesn't mention them. WordPress brings articles, not members.
   layout: "layouts/home-v2.njk",
-  permalink: "/barrio/",
+  permalink: "/local/",
   flavour: "barrio", // its colour, in css/barrio.css
   published: true,
   themeColor: "#000000",
   image: "/img/barrio/share.jpg", // the preview when a link is shared, 1200 × 630
-  title: "Barrio: the town square, run by your community",
+  title: "Barrio: a town square run by your neighbours",
   description: "A place for local news, events, notices and decisions, looked after by people the town already knows: a paper, a community centre, a group of neighbours.",
   // Who could look after a square. All three are invented.
   keepers: [
@@ -16,8 +16,8 @@
       kind: "A local paper", text: "You already gather the news and know who to ask. The square gives readers a place to answer, and one more reason to support you." },
     { name: "Mill Lane Community Centre", who: "rosa", says: "The hall is free on Tuesdays. Who needs a room?",
       kind: "A community centre or association", text: "You already bring people together. The square keeps them in touch between one gathering and the next." },
-    { name: "The Old Mill Hackspace", who: "daniel", says: "Repair evening on Friday. Bring your toaster.",
-      kind: "A hackspace or a group of neighbours", text: "You already know how to run something together. Start with your own members, then open the square to the rest of the town." }
+    { name: "The Old Mill Hacklab", who: "daniel", says: "Repair evening on Friday. Bring your toaster.",
+      kind: "A makerspace, hackerspace, or group of neighbours", text: "You already know how to run something together. Start with your own members, then open the square to the rest of the town." }
   ],
   notices: [
     ["rosa", "Rosa", "Grey cat missing near the station"],
@@ -43,9 +43,9 @@
   ],
   questions: [
     ["Does it work with our website?", "Yes. With WordPress or Ghost, your archive comes in and new articles follow as you publish them, ready to discuss. With Ghost, your members and their subscriptions carry over too. On any other website, <a href=\"/telling/\">The Telling</a> adds comments to your pages with a script tag."],
-    ["Who moderates?", "Your team, or residents you trust. Anyone can flag a post, and moderators review flags in one queue."],
-    ["Who owns the data?", "The community runs on its own instance, under your terms and privacy policy. You can move it to another host."],
-    ["Can several groups run it together?", "Yes. Each one can have its own group, with its own members and rules, and you can share out the moderation between you."]
+    ["Who moderates?", "Your team, plus neighbours you trust. Anyone can flag a post, and moderators review flags in one queue."],
+    ["Who owns the data?", "The community runs on its own instance, under your terms and privacy policy. You can move it to another host any time."],
+    ["Can several organisations run it together?", "Yes. Each one can have its own group(s), with its own members and rules, and you can share the moderation between you."]
   ]
 }
 ---
@@ -55,8 +55,8 @@
 <main id="content">
   <div class="hero">
     <div class="hero-copy">
-      <h1>The town square, run by your&nbsp;community</h1>
-      <p>Barrio is a place where neighbours share the news, find out what’s on and organise together. It carries the name you choose and follows the rules you agree.</p>
+      <h1>A town square run by your neighbours</h1>
+      <p>Barrio is a place where neighbours share local news, find out what’s on, and organise together. It carries the name you choose and follows the rules you agree.</p>
       <div class="actions">
         <a class="btn" href="https://cal.com/bonfire-networks/meet">Bring it to your town</a>
         <a class="link" href="#square">See what’s inside</a>
@@ -79,7 +79,7 @@
     <header><h2>What’s in the square?</h2><p>The things a town already talks about, in one place that belongs to it.</p></header>
     <div class="tiles">
       <article class="tile boundaries">
-        <h3>The news, and the talk about it</h3>
+        <h3>Local news, and discussions around it</h3>
         <p>Bring in the local paper’s articles or write your own, and talk about them in the same place. Residents can write full articles too.</p>
         <div class="story" aria-hidden="true">
           <img class="snap" src="/img/home/market-flags.webp" width="1100" height="550" alt="" loading="lazy">
@@ -91,7 +91,7 @@
         </div>
       </article>
       <article class="tile">
-        <h3>Notices everyone can find</h3>
+        <h3>A noticeboard for important call outs</h3>
         <p>Lost cats, road closures and calls for volunteers.</p>
         <ul class="jobs" aria-hidden="true">
           {%- for n in notices %}
@@ -100,8 +100,8 @@
         </ul>
       </article>
       <article class="tile reach">
-        <h3>A room for each association</h3>
-        <p>Every club, street or school gets a group with its own members and rules.</p>
+        <h3>A room for each group</h3>
+        <p>Every club, street, charity, or school gets a group with its own members and rules.</p>
         <ul class="jobs rooms" aria-hidden="true">
           {%- for g in groups %}
           <li><b>{{ g[0] }}</b><span class="pile">{% for who in g[1] %}{{ face(who) }}{% endfor %}</span></li>
@@ -109,7 +109,7 @@
         </ul>
       </article>
       <article class="tile dates">
-        <h3>One calendar for the whole town</h3>
+        <h3>A calendar for the whole town</h3>
         <p>The paper, the band and the bookshop all add their events to the same place.</p>
         <ul class="jobs" aria-hidden="true">
           {%- for d in dates %}
@@ -145,9 +145,9 @@
   </section>
 
   <section class="s" id="shops">
-    <header><h2>Local shops, in front of local people</h2><p>A bookshop needs customers who live nearby. On a large social network, many of its followers may never visit the town.</p></header>
+    <header><h2>Local venues, in front of local people</h2><p>A bookshop needs readers who live nearby. On a large social network, many of its followers may never visit the town.</p></header>
     <figure class="real shop">
-      <figcaption><h3>A place on the square</h3><p>In Barrio, a business has its own profile, posts its news and lists its events where its neighbours already are.</p></figcaption>
+      <figcaption><h3>A place on the square</h3><p>Local venues can have their own profile, posts their news and lists events for neighbours to find.</p></figcaption>
       <div class="reply" aria-hidden="true">
         <p>{{ face("clara") }}<span><b>Clara</b>Can you order me a book for Friday?</span></p>
         <p class="ours">{{ face("kwame") }}<span><b>Fern Street Books</b>Yes! Tell us the title and we’ll keep it at the till.</span></p>
@@ -156,10 +156,10 @@
         <div>
           <p class="where">Fern Street Books</p>
           <p class="q">Books, and people to talk about them with.</p>
-          <div class="opt"><b>New this week</b><p>Six novels, two cookbooks and a map of the old mills.</p></div>
+          <div class="opt"><b>New this week</b><p>Six novels and two cookbooks.</p></div>
           <div class="opt event"><b>Reading night</b><p>Thursday at 18:30, in the shop</p></div>
           <p class="closed"><b>12 Fern Street</b> Open until 18:00</p>
-          <div class="so">{{ face("kwame") }}<p><b>Kwame</b>Bring a page you love. We have the tea.</p></div>
+          <div class="so">{{ face("kwame") }}<p><b>Kwame</b>Bring a book you love. We'll provide tea and biscuits.</p></div>
         </div>
       </div>
     </figure>
@@ -167,28 +167,34 @@
 
   <section class="s" id="money">
     <header><h2>How can it pay for itself?</h2><p>Looking after a square is real work. These are three ways to pay the people who do it.</p></header>
-    {# Three pieces of paper a town already knows. The paper, the shop and the event are invented. #}
+    {# A member’s card, a poster and a sponsor’s pinned post. The paper, the shop and the event are invented. #}
     <ul class="earn">
       <li>
         <div class="desk" aria-hidden="true">
           <div class="card"><b class="mast">The Mill Lane Post</b><p>{{ face("clara") }}<span><small>Member</small><b>Clara</b></span></p></div>
         </div>
         <h3>Memberships</h3>
-        <p>Offer parts of the community to the people who support you, or add it to your paper’s subscription. They pay with Stripe, into your own account.</p>
+        <p>Offer parts of the community to the people who support you, or bundle it with to your paper’s subscription. They pay with card or direct debit, straight into your own account.</p>
       </li>
       <li>
         <div class="desk" aria-hidden="true">
           <div class="poster"><small>Thursday, 19:00</small><b>Meet the editors</b><span>Library hall</span><p>With thanks to Riverside Bakers</p></div>
         </div>
         <h3>Events</h3>
-        <p>Announce your own events, talk about them, and find sponsors for them.</p>
+        <p>Announce events, talk about them, and find sponsors for them.</p>
       </li>
       <li>
         <div class="desk" aria-hidden="true">
-          <div class="advert"><small>This week’s listings are supported by</small><b>Fern Street Books</b><span>Order today, read by Friday.</span><p>12 Fern Street</p></div>
+          <div class="pinned">
+            <article>
+              <p class="pin"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M16 3v2h-1v6l3 3v2h-5v6h-2v-6H6v-2l3-3V5H8V3z"/></svg>Pinned post</p>
+              <p class="by">{{ face("kwame") }}<span><b>Fern Street Books</b><small>Local sponsor</small></span></p>
+              <p class="msg">Six new novels arrived. Order today, read by Friday.</p>
+            </article>
+          </div>
         </div>
         <h3>Local sponsors</h3>
-        <p>Offer businesses a presence in front of people from the area.</p>
+        <p>Pin a post from a local sponsor, clearly marked, where people from the area will see it.</p>
       </li>
     </ul>
   </section>
@@ -207,7 +213,7 @@
     <ul class="ways">
       <li class="team-up">
         <div class="art"><img src="/img/home/way-us.webp" width="828" height="690" alt="A bear adding wood to the fire" loading="lazy"></div>
-        <h3>Join it to your website</h3>
+        <h3>Link it with your website</h3>
         <p>For papers and magazines: your WordPress or Ghost articles open for discussion in the square, and we adapt it with you. Priced yearly, by number of paying readers.</p>
         <a class="btn" href="https://cal.com/bonfire-networks/meet">Book a call</a>
       </li>
@@ -215,7 +221,7 @@
       <li class="coop">
         <div class="art"><img src="/img/home/way-coop.webp" width="828" height="690" alt="A fox with a paw on a badger’s shoulder, beside the fire" loading="lazy"></div>
         <h3>Start with the basics</h3>
-        <p>A ready-made square with your name and logo, separate from your website. €100 a month, with co-op hosting, updates and email help included.</p>
+        <p>A ready-made square with your name and logo, separate from your website. Hosted by a partner co-op, with updates and email support included.</p>
         <a class="btn" href="https://cal.com/bonfire-networks/meet">Ask for the basic plan</a>
       </li>
       <li class="self">
