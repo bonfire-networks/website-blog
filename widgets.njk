@@ -1,7 +1,7 @@
 ---
 layout: layouts/home-page.njk
 title: Widgets
-description: Bring Bonfire and federated conversations to your website with The Telling comment widget and Spotlight, a carousel of your community’s highlights.
+description: Bring Bonfire and federated conversations to your website with The Telling for comments, Spotlight for pinned posts, and widgets for your events, team, groups and rules.
 permalink: /widgets/
 ---
 <div class="hero"><div class="hero-copy">
@@ -37,13 +37,44 @@ permalink: /widgets/
         <summary>Get the embed code</summary>
         <p>Replace <code>your-instance.social</code> with your Bonfire address:</p>
         <pre tabindex="0" aria-label="Spotlight embed code"><code>&lt;script
-  src="https://your-instance.social/js/pins_embed.js"
-  data-variant="carousel"
+  src="https://your-instance.social/js/widget_embed.js"
+  data-widget="instance_pinned"
+  data-width="full"
   data-theme="light"
   async
 &gt;&lt;/script&gt;</code></pre>
         <p>Choose <code>light</code> or <code>dark</code> to suit your website.</p>
       </details>
+    </div>
+  </li>
+  <li id="more">
+    <div>
+      <h2>More from your community</h2>
+      <p>The script that embeds the spotlight can show other widgets from your server too. Here are some examples, and we often add more. Admins can copy the code for each one, and customise some of them, in <b>Instance settings → Look → Widgets</b>.</p>
+      <p>Each shows what a visitor who isn’t signed in would see. Whoever runs your server first adds your website to <code>IFRAME_ALLOWED_ORIGINS</code>.</p>
+      <p><a href="https://docs.bonfirenetworks.org/embedded-widgets.html" target="_blank" rel="noopener">Read the guide to embedded widgets</a></p>
+    </div>
+    <dl>
+      {% for w in [
+        ["Upcoming events", "As an agenda, rows or picture tiles."],
+        ["Your team", "The members of a circle you choose, as names or portraits."],
+        ["Groups", "The groups people can find on your server."],
+        ["Popular topics", "What people are talking about."],
+        ["Recently joined", "The newest members."],
+        ["Community rules", "What you’ve all agreed to."],
+        ["Moderators", "Who looks after the space."],
+        ["Introduction", "How your community describes itself."],
+        ["Community links", "The links you’ve chosen to share."],
+        ["Your own text", "Anything you write in markdown."]
+      ] %}<div><dt>{{ w[0] }}</dt><dd>{{ w[1] }}</dd></div>
+      {% endfor %}
+    </dl>
+  </li>
+  <li id="custom">
+    <h2>Need a different one?</h2>
+    <div>
+      <p>We can develop new widgets with you as part of Mosaic, to highlight things from Bonfire, or from the website and apps you already use.</p>
+      <p><a href="/mosaic">How Mosaic works</a></p>
     </div>
   </li>
 </ul>
