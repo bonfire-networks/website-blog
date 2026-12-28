@@ -7,8 +7,8 @@ permalink: /integrations/
 {# Only what exists in Bonfire's own code or is already documented on this site. Parts still in beta say so.
    Each tool is a coloured piece that plugs into a Bonfire piece: css/integrations.css. #}
 {% set integrations = [
-  { name: "Any website", colour: "var(--sky)", text: "Add a comment thread to any page with one script tag, on WordPress, Drupal, a static site or plain HTML. Readers reply with a Bonfire, Mastodon or other fediverse account.",
-    link: "/telling/", label: "See The Telling" },
+  { name: "Any website", colour: "var(--sky)", text: "Add a comment thread to any page with one script tag, on WordPress, Drupal, a static site or plain HTML. Readers reply with a Bonfire, Mastodon or other fediverse account. Widgets can show your events, groups or pinned posts there too.",
+    link: "/telling/", label: "See The Telling", also: ["/widgets/", "See the widgets"] },
   { name: "Your sign-in", colour: "var(--paper)", text: "Members sign in with an account they already have, through OpenID Connect or OAuth. Your Bonfire can also sign them in to your other apps.",
     link: "https://docs.bonfirenetworks.org/Bonfire.OpenID.html", label: "Read the setup guide" },
   { name: "ORCID and Zenodo", status: "Beta", colour: "#b8adff", text: "Researchers sign in with ORCID, and archive a discussion to Zenodo with a DOI so it can be cited.",
@@ -43,7 +43,7 @@ permalink: /integrations/
     </div>
     <div class="does">
       <p>{{ x.text }}</p>
-      <p class="go"><a href="{{ x.link }}">{{ x.label }}</a></p>
+      <p class="go"><a href="{{ x.link }}">{{ x.label }}</a>{% if x.also %} <a href="{{ x.also[0] }}">{{ x.also[1] }}</a>{% endif %}</p>
     </div>
   </li>
   {% endfor %}
