@@ -6,8 +6,8 @@ eleventyExcludeFromCollections: true
 {% raw %}<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bonfire Wrapped 2026, graphics</title><meta name="robots" content="noindex">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:"Bricolage Grotesque";src:url(/fonts/BricolageGrotesque-latin.woff2) format("woff2");font-weight:200 800;font-stretch:75% 100%;font-display:swap}
 :root{--red:#e04f4b;--sun:#ffd43b;--ink:#000;--paper:#f3f4f3;--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3.4 0 0 -1.75'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='.42'/%3E%3C/svg%3E");--p:clamp(18px,3.4vw,52px)}
 *{box-sizing:border-box}
 html{scroll-snap-type:y proximity;scrollbar-width:none}
@@ -33,7 +33,7 @@ svg text{font-family:inherit}
 #open .year{font-stretch:90%}
 #open .year br{display:none}
 #open h1{font-size:clamp(46px,7.4vw,124px)}
-.year{background:url(/img/wrapped-2026/rocco.jpg) 50% 42%/112% auto;-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800;font-stretch:75%;letter-spacing:-.05em;line-height:.78;padding:.02em .04em .05em 0}
+.year{background:url(/img/wrapped-2026/rocco.avif) 50% 42%/112% auto;-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800;font-stretch:75%;letter-spacing:-.05em;line-height:.78;padding:.02em .04em .05em 0}
 #scr{display:flex;flex-direction:column;padding:0}
 #scr .field{flex:1;min-height:0;position:relative}
 #scr .nums{position:relative;height:calc(var(--sf)*.86 + var(--p) + 44px);font-weight:600;line-height:1.2}
@@ -100,6 +100,9 @@ svg text{font-family:inherit}
  #srv .say p{font-size:18px;margin-top:12px}
  #venn h2{font-size:15.2vw}
 }
+@media(min-width:761px) and (max-width:1000px){
+ #road .sign{max-width:23vw}
+}
 @media(min-width:1200px){
  .only{--p:60px}
 }
@@ -156,7 +159,7 @@ function draw(){
   const lay=w=>{[...box.children].forEach(e=>fit(e,w));return box.offsetHeight};const h=lay(w);if(h>av)lay(w*av/h)}
  // names
  {const o=[...names.keys()].sort((a,b)=>(a*17%45)-(b*17%45)).map(i=>names[i]),tot=o.join('').length,n=tall?17:8,L=Array.from({length:n},()=>[]);let c=0;o.forEach(x=>{L[Math.min(n-1,Math.floor((c+x.length/2)/tot*n))].push(x);c+=x.length});
-  const box=$('#wall');box.innerHTML=(tall?'<div class="fit">45+ people</div>':'<div class="fit">45+ people and groups</div>')+L.filter(l=>l.length).map(l=>`<div class="fit">${l.map(x=>`<span>${x}</span>`).join('')}</div>`).join('');
+  const box=$('#wall');box.innerHTML='<div class="fit">45 people and groups</div>'+L.filter(l=>l.length).map(l=>`<div class="fit">${l.map(x=>`<span>${x}</span>`).join('')}</div>`).join('');
   const lay=w=>{[...box.children].forEach(e=>fit(e,w));return box.offsetHeight},w=W-2*p,h=lay(w),av=H-2*p-14;if(h>av)lay(w*av/h)}
  // road
  {const S=[['Brussels','31 Jan, 1 Feb','FOSDEM, two talks'],['Amsterdam','14 Feb','Ada & Zangemann reading'],['Rome','9 May','Nina Festival workshop'],['Amsterdam','4 to 6 Jun','PublicSpaces Conference'],['Luxembourg','7 Oct','Open Source Conference'],['Warwick','14 Oct','Open Science workshop']];

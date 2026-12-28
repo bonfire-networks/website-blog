@@ -1,10 +1,12 @@
 ---
-layout: layouts/home.njk
+layout: layouts/home-page.njk
+title: "Bonfire: Privacy Policy"
+description: What information we collect, how we use it, and how we protect it.
 ---
-
-<div class="max-w-screen-lg mx-4 mt-12 prose prose-lg lg:mx-auto">
-
-  {% set snippet %}{% include 'privacy_policy.md' %}{% endset %}
-  {{ snippet | markdown | safe }}
-  
+{# The text lives in privacy_policy.md. Its first line is the title. #}
+{% set text %}{% include "privacy_policy.md" %}{% endset %}
+{% set parts = text | markdown | split("</h1>") %}
+<div class="hero"><div class="hero-copy"><h1>Privacy Policy</h1><p>{{ text | split("\n") | first | replace("# Privacy Policy - ", "Version ") | replace("Version v", "Version ") }}</p></div></div>
+<div class="prose">
+{{ parts[1] | safe }}
 </div>

@@ -48,6 +48,7 @@ module.exports = {
             .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') // Remove links
             .replace(/[*_~`]/g, '') // Remove formatting
             .replace(/\n+/g, ' ') // Replace newlines with spaces
+            .replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&') // Decode entities: the page escapes the text itself
             .trim();
           return plainText.substring(0, 240) + (plainText.length > 240 ? '...' : '');
         }

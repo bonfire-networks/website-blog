@@ -29,19 +29,14 @@
   { name: "UCL (University College London)", dom: "ucl.ac.uk", remoteImg: "https://cdn.ucl.ac.uk/favicons/android-chrome-192x192.png", url: "https://www.ucl.ac.uk/bartlett/", kind: "Safety research · The Bartlett",
     text: "Participating in <i>Preventing Online Violence in Digital Education Spaces</i>, a UCL-led network on technology-facilitated harassment and abuse in digital learning. We’re one of the partners in its scoping phase, helping shape the research and tools that come out of it.",
     link: "/moderation-toolkit", linktext: "Our moderation work" },
-  { name: "Niboe", dom: "niboe.info", img: "/img/niboe_logo.webp", url: "https://niboe.info", kind: "Co-design",
-    text: "Researchers and activists who use their social presence to share findings and counter disinformation. They shaped the open-science work from the beginning and co-wrote the <a href=\"/open_science/\">original proposal</a>." },
-  { name: "SciBeh", dom: "scibeh.org", img: "/img/scibeh_logo.png", url: "https://www.scibeh.org/", kind: "Research network",
-    text: "Behavioural scientists building infrastructure for crisis knowledge management: how knowledge gets made, integrated and argued over when it matters quickly. Ulrike Hahn co-authored the Open Science Network paper below." },
-  { name: "Prosocial Design Network", dom: "prosocialdesign.org", remoteImg: "https://miro.medium.com/v2/resize:fit:415/1*0cpB7gRD0Yr8VhEJBwOIcg.png", url: "https://www.prosocialdesign.org/", kind: "Design research · ongoing",
-    text: "A network cataloguing evidence-based design patterns for healthier online spaces. We built one of their patterns, labelling misleading content with links to reliable sources, as a working Bonfire extension in a matter of hours, and we’re continuing to work with them.",
-    link: "/posts/safer-social-networking-bonfire-s-recent-experiment-with-prosocial-design-patterns/", linktext: "How the first experiment went" },
+  { name: "OpenTech (AUC)", dom: "opentech-auc.org", remoteImg: "https://bonfire.opentech-auc.org/files/redir/local/data/uploads/01M4E55JEE3S405A29R6TB6SE8/instance_icons/01M5YP7QSG4RXY869P64XG299N.svg", url: "https://opentech-auc.org/", kind: "Running Bonfire · Amsterdam University College",
+    text: "Students and staff who care about open standards, free software and open data. They host their own tools, and their Bonfire server is a self-managed digital space for the college, connected to the wider fediverse.",
+    link: "https://bonfire.opentech-auc.org/", linktext: "Their Bonfire space" },
   { name: "Sciety", dom: "sciety.org", url: "https://sciety.org", kind: "Running Bonfire · open evaluation · eLife",
     text: "Sciety Discussions is a Bonfire server where researchers discuss preprints and their peer evaluations straight from a Sciety article page, with ORCID sign-in and discussions archived to Zenodo as citable, persistent objects. A pilot with early adopters, funded by NLnet.",
     link: "https://discussions.sciety.org", linktext: "Sciety Discussions" },
-  { name: "Knowledge Commons", dom: "kcommons.org", img: "/img/kcommons_logo.png", url: "https://kcommons.org/", kind: "Scholarly network",
-    text: "A network for researchers and knowledge creators across disciplines: discovering open-access scholarship and teaching materials, sharing work in the repository, and making interdisciplinary connections.",
-    link: "/posts/why-community-matters-groups-as-the-next-step-for-the-fediverse/", linktext: "Why groups matter for them" }
+  { name: "Connecting Science", dom: "connectingscience.social", img: "/img/bonfire.png", url: "https://connectingscience.social/", kind: "Running Bonfire · open science",
+    text: "A Bonfire server for researchers and the people who support them. Its groups include MESSIER, a nascent community concerned with ethical software and digital sovereignty in European research." }
   ],
 
   // Given to the Open Science Network, reused with attribution (openscience.network src/_includes/sections/testimonials.html).
@@ -97,7 +92,7 @@
   build: [
     ["Co-design and extend", "An intervention can ship as an extension and run on a live server without forking the app, in hours rather than months.", [["/posts/safer-social-networking-bonfire-s-recent-experiment-with-prosocial-design-patterns/", "One we built in an afternoon"]]],
     ["Study the mechanisms", "Governance, moderation and decision processes are explicit and adjustable, in real communities rather than lab conditions. You can change the thing you’re studying, not only observe it.", [["http://crowcards.org", "CrowCards"], ["https://doi.org/10.1145/3772318.3790855", "CHI 2026 paper"]]],
-    ["Contribute to the commons", "Whatever we build together is free software under the AGPL. What one community funds, every community inherits.", [["/extensions", "Browse the extensions"], ["https://github.com/bonfire-networks", "Browse the sources"]]]
+    ["Contribute to the commons", "Whatever we build together is free software under the AGPL. What one community funds, every community inherits.", [["https://github.com/bonfire-networks", "Browse the sources"]]]
   ],
 
   // Drawn examples, invented.
@@ -292,18 +287,3 @@
   </section>
 </main>
 {% include "home/footer.njk" %}
-<script>
-{ // Same as in v2.njk: a menu closes on a link, a click elsewhere, Escape, or when the keyboard moves past it.
-  document.querySelectorAll('.bar details').forEach((d) => {
-    const shut = (e) => { if (d.open && !d.contains(e.target)) d.open = false; };
-    document.addEventListener('pointerdown', shut);
-    document.addEventListener('focusin', shut);
-    d.addEventListener('click', (e) => { if (e.target.closest('a')) d.open = false; });
-    d.addEventListener('keydown', (e) => {
-      if (e.key !== 'Escape' || !d.open) return;
-      d.open = false;
-      d.querySelector('summary').focus();
-    });
-  });
-}
-</script>

@@ -1,0 +1,110 @@
+/* The features page (features.njk), on top of home.css and pages.css.
+   Every section reads the same way: name and heading, its blocks as cards, a picture to close. The colour ties a section to its button in the index. */
+.home .hero-copy .fx-aside { margin-top: 0; color: var(--soft); font-size: var(--t2); letter-spacing: 0; }
+.home .hero-copy .fx-aside a { color: #fff; }
+.home :is(.fx-to-post, .fx-to-shape, .fx-post, .fx-shape) { --c: var(--ember); }
+.home :is(.fx-to-feeds, .fx-to-connect, .fx-feeds, .fx-connect) { --c: var(--sky); }
+.home :is(.fx-to-boundaries, .fx-to-data, .fx-boundaries, .fx-data) { --c: #ffb39e; }
+.home :is(.fx-to-safety, .fx-to-beyond, .fx-safety, .fx-beyond) { --c: #b8adff; }
+.home .fx-index { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; width: min(52rem, 100% - 2 * var(--gut)); margin: var(--near) auto 0; }
+.home .fx-index a { padding: .625rem 1.125rem; border-radius: 99px; background: var(--c); color: #000; font-weight: 500; line-height: 1.3; text-decoration: none; }
+@media (hover: hover) { .home .fx-index a:hover { background: #fff; } }
+
+.home .fx { margin-top: clamp(5.5rem, 9vw, 8rem); }
+.home .fx > header { margin-bottom: var(--mid); }
+.home .fx > header .fx-name { margin: 0 0 1.25rem; padding: .25rem .875rem; border-radius: 99px; background: var(--c); color: #000; font-size: var(--t1); font-weight: 500; line-height: 1.5; letter-spacing: 0; }
+.home .fx h2 { font-size: var(--t7); }
+.home .fx > header .link { margin-top: .5rem; }
+
+/* The cards. Rows are cut so that none ends on a single card: six and twelve go in threes, seven as four and three, four in one row. */
+.home .fx-list { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: .875rem; }
+.home .fx-list li { grid-column: span 4; display: flex; flex-direction: column; align-items: flex-start; padding: 1.5rem; border-radius: 12px; background: var(--night); line-height: 1.5; scroll-margin-top: 6rem; }
+.home :is(.fx-4 li, .fx-7 li:nth-child(-n + 4)) { grid-column: span 3; }
+.home .fx-list h3 { font: var(--h4); letter-spacing: -.01em; text-wrap: balance; }
+.home .fx-list p { margin-top: .5rem; color: var(--read); }
+.home .fx-list a { margin-top: auto; padding-top: 1rem; font-weight: 500; }
+.home .fx-list li:target { outline: 2px solid var(--c); }
+.home .fx-status { order: -1; margin-bottom: .75rem; padding: .0625rem .75rem; border: 1px solid; border-radius: 99px; color: var(--c); font-size: var(--t1); white-space: nowrap; }
+
+/* The picture closes the section, on a sheet of its colour. */
+.home .fx-art { height: 27rem; margin-top: .875rem; padding: 3rem 3rem 0; border-radius: 12px; overflow: hidden; background: var(--c); color: #000; line-height: 1.4; }
+.home .fx-art > img { display: block; width: min(var(--w, 60rem), 100%); margin: 0 auto; border-radius: 12px 12px 0 0; box-shadow: 0 1rem 3rem rgb(0 0 0 / .25); }
+.home .fx-feeds { --w: 27rem; }
+.home .fx-data { --w: 46rem; }
+.home .fx-art b { font-weight: 600; }
+.home .fx-art .face { width: 3rem; height: 3rem; }
+
+/* Post: what you write, and a reply branching off a reply. */
+.home .fx-post .fx-art { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 2rem clamp(2rem, 5vw, 4.5rem); height: auto; min-height: 24rem; padding: 3rem clamp(1.25rem, 5vw, 4.5rem); }
+.home .fx-composer { padding: 1.5rem; border-radius: 12px; background: #fff; box-shadow: 0 1rem 3rem rgb(80 50 0 / .22); }
+.home .fx-chips { display: flex; gap: .5rem; font-size: var(--t1); font-weight: 500; }
+.home .fx-chips span { padding: .1875rem .8125rem; border: 1px solid #ccc; border-radius: 99px; }
+.home .fx-composer h3 { margin: 1.125rem 0 .375rem; font: 600 var(--t5)/1.15 var(--display); letter-spacing: -.01em; }
+.home .fx-composer mark { background: none; color: #2b45b5; font-weight: 500; }
+.home .fx-bar { display: flex; align-items: center; gap: 1.375rem; margin-top: 1.5rem; }
+.home .fx-bar em { margin-left: auto; padding: .5rem 1.375rem; border-radius: 8px; background: #000; color: #fff; font-style: normal; font-weight: 500; }
+.home .fx-thread { display: grid; gap: 1rem; }
+.home .fx-thread p { display: flex; align-items: center; gap: .75rem; }
+.home .fx-thread span { padding: .6875rem 1.125rem; border-radius: 1.25rem 1.25rem 1.25rem .25rem; background: #fff; font-weight: 500; line-height: 1.3; }
+.home .fx-thread div { position: relative; padding-left: 3.25rem; }
+.home .fx-thread div::before { content: ""; position: absolute; top: -1rem; left: 1.4375rem; width: 1.375rem; height: 2.5rem; border: solid #000; border-width: 0 0 2px 2px; border-radius: 0 0 0 .75rem; }
+
+/* Circles in a row: whoever stands where two meet belongs to both. */
+.home .fx-boundaries .fx-art { height: auto; padding: 2.5rem clamp(1rem, 6vw, 6rem); container-type: inline-size; }
+.home .fx-rings { position: relative; display: flex; }
+.home .fx-rings div { flex: none; display: grid; align-content: center; justify-items: center; gap: .75rem; width: 38cqw; aspect-ratio: 1; margin-right: -7cqw; border-radius: 50%; background: rgb(255 255 255 / .55); text-align: center; line-height: 1.05; }
+.home .fx-rings b { max-width: 7em; font: 700 clamp(.875rem, 3.2cqw, 1.75rem)/1.1 var(--display); }
+.home .fx-rings .face { width: clamp(1.625rem, 6.5cqw, 4rem); height: auto; aspect-ratio: 1; }
+.home .fx-rings p { position: absolute; top: 50%; left: 34.5cqw; translate: -50% -50%; }
+.home .fx-rings p:last-child { left: 65.5cqw; }
+
+.home .fx-safety .fx-art { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .875rem; height: auto; padding: 3.5rem 3rem; }
+.home .fx-safety .fx-art p { display: grid; justify-items: start; gap: 1.25rem; padding: 1.5rem; border-radius: 12px; background: #fff; font-size: var(--t2); }
+.home .fx-safety .fx-art .face { width: 4rem; height: 4rem; }
+
+.home .fx-shape .fx-art { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: 7rem; gap: .5rem; height: auto; padding: 3rem; }
+.home .fx-shape .fx-art span { grid-column: span 3; display: flex; align-items: end; min-width: 0; padding: .875rem 1.125rem; border-radius: 10px; background: #fff; font: var(--h4); letter-spacing: -.01em; }
+.home .fx-shape .fx-art span:nth-child(1) { grid-column: span 5; background: #000; color: #fff; }
+.home .fx-shape .fx-art span:nth-child(3) { grid-column: span 4; }
+.home .fx-shape .fx-art span:nth-child(6) { grid-column: span 4; background: #000; color: #fff; }
+.home .fx-shape .fx-art span:nth-child(7) { grid-column: span 2; display: grid; place-items: center; border: 2px dashed #000; background: none; font-size: 2rem; }
+
+.home .fx-connect .fx-art { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; height: auto; padding: 3rem 2rem; }
+.home .fx-connect .fx-art div { display: grid; align-content: center; justify-items: center; gap: .75rem; min-width: 0; text-align: center; }
+.home .fx-connect svg { width: min(100%, 15rem); fill: #000; }
+.home .fx-connect svg path { fill: none; stroke: #000; stroke-width: 1.75; }
+.home .fx-connect svg .ring { fill: #fff; stroke: #000; stroke-width: 2.5; }
+
+.home .fx-beyond .fx-art { height: auto; }
+
+.home .fx-roots { text-align: center; }
+.home .fx-roots h2 { max-width: none; font: var(--h4); letter-spacing: -.01em; word-spacing: 0; }
+.home .fx-roots ul { display: flex; flex-wrap: wrap; justify-content: center; gap: .125em .5em; max-width: 14em; margin: 1.25rem auto 0; font: 700 condensed var(--t6)/.96 var(--display); font-variation-settings: "opsz" 96; }
+
+@media (max-width: 1000px) {
+  .home .fx-list li:nth-child(n) { grid-column: span 6; }
+  .home .fx-7 li:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) {
+  .home .fx-roots ul { font-size: 1.5rem; }
+  .home .fx-index { gap: .375rem; }
+  .home .fx-index a { padding: .5rem .8125rem; font-size: var(--t1); }
+  .home .fx > header { margin-bottom: 1.75rem; }
+  .home .fx-list { gap: .625rem; }
+  .home .fx-list li:nth-child(n) { grid-column: 1 / -1; padding: 1.25rem; }
+  .home .fx-art { height: 21rem; margin-top: .625rem; padding: 1.5rem 1.25rem 0; }
+  .home .fx-post .fx-art { grid-template-columns: minmax(0, 1fr); padding: 1.25rem; }
+  .home .fx-composer { padding: 1.25rem; }
+  .home .fx-boundaries .fx-art { padding: 1.5rem .75rem; }
+  .home .fx-rings div { gap: .375rem; }
+  .home .fx-safety .fx-art { grid-template-columns: minmax(0, 1fr); gap: .5rem; padding: 1.25rem; }
+  .home .fx-safety .fx-art p { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 1rem; padding: .875rem 1rem; font-size: var(--t2); }
+  .home .fx-safety .fx-art .face { width: 2.75rem; height: 2.75rem; }
+  .home .fx-shape .fx-art { grid-auto-rows: 4.5rem; gap: .375rem; padding: 1.25rem; }
+  .home .fx-shape .fx-art span:nth-child(n) { grid-column: span 6; padding: .75rem .875rem; font-size: var(--t2); }
+  .home .fx-shape .fx-art span:nth-child(7) { grid-column: 1 / -1; padding: 0; font-size: 1.75rem; }
+  .home .fx-connect .fx-art { grid-template-columns: 1fr 1fr; gap: 1.25rem .5rem; padding: 1.5rem 1rem; font-size: var(--t1); }
+  /* Kept large enough to make out, so it runs off the right edge. */
+  .home .fx-beyond .fx-art { padding-right: 0; }
+  .home .fx-beyond .fx-art > img { width: 34rem; max-width: none; border-radius: 10px 0 0 0; }
+}

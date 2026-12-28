@@ -1,19 +1,12 @@
 ---
-layout: layouts/home.njk
+layout: layouts/home-page.njk
+title: "Bonfire: Code of Conduct"
+description: How we look after each other in Bonfire spaces, and what to do when something goes wrong.
 ---
-<style type="text/css">
-  #coc blockquote {
-  color: var(--fallback-bc,oklch(var(--bc)/0.65));
-  font-size: 0.85em;
-  }
-  #coc :where(blockquote p:first-of-type):not(:where([class~="not-prose"], [class~="not-prose"] *))::before {
-  content: ""
-  }
-</style>
-
-<div id="coc" class="max-w-screen-lg mx-4 mt-12 prose prose-lg lg:mx-auto">
-  
-  {% set snippet %}{% include 'code_of_conduct.md' %}{% endset %}
-  {{ snippet | markdown | safe }}
-  
+{# The text lives in code_of_conduct.md. Its first line is the title. #}
+{% set text %}{% include "code_of_conduct.md" %}{% endset %}
+{% set parts = text | markdown | split("</h1>") %}
+<div class="hero"><div class="hero-copy"><h1>Code of Conduct</h1><p>{{ text | split("\n") | first | replace("# Code of Conduct - ", "Version ") | replace("Version v", "Version ") }}</p></div></div>
+<div class="prose">
+{{ parts[1] | safe }}
 </div>

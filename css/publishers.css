@@ -2,45 +2,47 @@
 /* Newspaper pink. barrio.css says where a flavour's colour goes. */
 .home[data-flavour="publishers"] { --key: #ffb39e; --tint: #ffe1d8; }
 
-/* A front page: one sheet, thin rules between the stories instead of tiles. */
-.home .frontpage { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 0; padding: 1.75rem 2.25rem 2.25rem; border-radius: 4px; background: var(--tint); color: #000; line-height: 1.45; }
-.home .masthead { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1.5rem; padding-bottom: 1.125rem; border-bottom: 5px double #000; font-size: var(--t1); }
-.home .masthead b { font: 800 condensed clamp(2.75rem, 6.6vw, 5.75rem)/.85 var(--display); font-optical-sizing: none; font-variation-settings: "opsz" 96; letter-spacing: -.01em; }
-.home .masthead span:last-child { text-align: right; }
-.home .frontpage h3 { font: 800 condensed var(--t5)/.95 var(--display); font-optical-sizing: none; font-variation-settings: "opsz" 96; letter-spacing: -.005em; text-wrap: balance; }
-.home .frontpage h3 + p { margin-top: .625rem; }
-.home .frontpage li { border-top: 1px solid rgb(0 0 0 / .3); }
-.home .frontpage b { font-weight: 600; }
-.home .frontpage .splash { grid-column: span 2; grid-row: span 2; display: flex; flex-direction: column; padding-right: 2rem; }
-.home .splash h3 { font-size: clamp(2.75rem, 5vw, 4.5rem); line-height: .88; }
-.home .splash h3 + p { max-width: 34rem; font-size: var(--t3); }
-.home .splash > div { flex: 1; display: flex; flex-direction: column; margin-top: 1.5rem; }
-.home .splash img:not(.face) { flex: 1 1 18rem; width: 100%; height: 0; min-height: 16rem; object-fit: cover; object-position: 50% 60%; }
-.home .splash .says { margin: 1rem 0 1.25rem; font: 700 var(--t4)/1.2 var(--display); letter-spacing: -.01em; }
-.home .letters { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.5rem; }
-.home .letters li { display: flex; gap: .75rem; padding-top: .875rem; }
-.home .letters .face { width: 2.75rem; height: 2.75rem; }
-.home .letters b { display: block; }
-.home :is(.clubs, .listings) { padding-left: 2rem; border-left: 1px solid #000; }
-.home :is(.clubs, .listings) ul { margin-top: 1.25rem; }
-.home .clubs li { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .75rem 0; }
-.home .clubs .pile .face { width: 2.25rem; height: 2.25rem; border-color: var(--tint); }
-.home .listings li { display: grid; grid-template-columns: 6.25rem minmax(0, 1fr); padding: .75rem 0; }
-.home .listings time { grid-row: span 2; font-weight: 600; }
-/* Cut out and keep. */
-.home .coupon { display: flex; flex-direction: column; padding: 1.5rem; border: 2px dashed #000; }
-.home .coupon ul { margin-top: auto; padding-top: 1.25rem; }
-.home .coupon li { display: flex; justify-content: space-between; gap: 1rem; padding: .75rem 0; }
-.home .coupon li:last-child { padding-bottom: 0; }
-.home .coupon li span { text-align: right; }
-.home .tips { grid-column: span 2; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 2rem; margin-left: 2rem; padding: 1.5rem 1.75rem; background: #000; color: #fff; }
-.home .tips .reply { align-self: center; max-width: none; padding: 0; }
+/* The first tile runs the full width: one conversation, on the website and in the community. */
+.home .tile.article { grid-column: 1 / -1; background: var(--key); }
+.home .sync { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: stretch; margin-bottom: 1.875rem; }
+.home .place { display: flex; flex-direction: column; padding: 1.25rem 1.5rem 1.5rem; border-radius: 8px; background: #fff; }
+.home .place + .both + .place { background: #000; color: #fff; }
+.home .place .where { margin-bottom: 1rem; font-size: var(--t1); font-weight: 600; }
+.home .place b { font-weight: 600; }
+.home .place .snap { flex: 1 1 9rem; width: 100%; height: 0; min-height: 9rem; border-radius: 6px; object-fit: cover; object-position: 50% 60%; }
+.home .place .says { margin: 1rem 0 1.25rem; font: var(--h4); letter-spacing: -.01em; text-wrap: balance; }
+.home .place .group { display: flex; align-items: center; justify-content: space-between; gap: 1rem; font: var(--h4); letter-spacing: -.01em; }
+.home .place .group .face { width: 2.25rem; height: 2.25rem; border-color: #000; }
+.home .place .shared { display: flex; align-items: center; gap: 1rem; margin: 1.25rem 0; padding: .75rem; border-radius: 8px; background: var(--night); line-height: 1.3; }
+.home .place .shared img { flex: none; width: 5.5rem; height: 4rem; border-radius: 4px; object-fit: cover; object-position: 50% 60%; }
+.home .place ul { margin-top: auto; }
+.home .place li { display: flex; align-items: center; gap: .875rem; padding: .875rem 0; border-top: 1px solid rgb(128 128 128 / .4); }
+.home .place li:last-child { padding-bottom: 0; }
+.home .place li .face { width: 2.75rem; height: 2.75rem; }
+.home .place li b { display: block; }
+.home .both { z-index: 1; align-self: center; box-sizing: border-box; width: 3.5rem; min-width: 3.5rem; height: 3.5rem; margin-inline: -1.25rem; padding: .875rem; border: 4px solid var(--key); border-radius: 50%; background: #fff; color: #000; }
+[data-flavour="publishers"] .rooms .face { border-color: var(--night); }
+.home .tile.newsroom { background: var(--night); color: #fff; }
+.home .newsroom .reply { align-self: stretch; max-width: none; margin-top: auto; padding-bottom: 1.875rem; }
 
 /* Jacobin's front page, running off the bottom edge. */
 .home .front { display: block; background: var(--night); margin: 0; padding: 2.75rem 2.75rem 0; }
 .home .front figcaption { max-width: 40rem; color: #fff; }
 .home .front img { width: 100%; margin-top: 2.25rem; border-radius: 12px 12px 0 0; box-shadow: 0 1rem 3rem rgb(20 30 50 / .3); }
 .home #jacobin .after { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1.75rem; }
+
+/* What we build: the offer on the left, its four parts set large on the right. */
+.home .offer { --btn-bg: #000; --btn-fg: #fff; --btn-bg-hover: #333; display: grid; grid-template: auto 1fr / minmax(0, 1fr) minmax(0, 1fr); gap: 2rem clamp(2rem, 6vw, 6rem); padding: clamp(2rem, 4vw, 3.5rem); border-radius: 12px; background: var(--key); color: #000; }
+.home .offer h2 { max-width: 8em; font-size: var(--t7); }
+.home .offer header p { max-width: 27rem; color: inherit; }
+.home .offer dl { grid-area: 1 / 2 / span 2; }
+.home .offer dl > div { padding: 1.5rem 0; border-top: 1px solid rgb(0 0 0 / .3); }
+.home .offer dl > div:first-child { padding-top: 0; border: 0; }
+.home .offer dl > div:last-child { padding-bottom: 0; }
+.home .offer dt { font: 700 condensed var(--t6)/1 var(--display); word-spacing: .03em; }
+.home .offer dd { margin-top: .5rem; line-height: 1.5; text-wrap: balance; }
+.home .terms { align-self: end; }
+.home .terms p { max-width: 24rem; margin-top: 1rem; font-size: var(--t1); line-height: 1.5; }
 
 @media (max-width: 760px) {
   /* This phone screen is shorter than Barrio's, so the stage ends where it does. */
@@ -49,20 +51,13 @@
   .home .front figcaption { padding-right: 1.25rem; }
   /* Kept large enough to read, so it runs off the right edge too. */
   .home .front img { width: 40rem; max-width: none; margin-top: 1.75rem; border-radius: 10px 0 0 0; }
-}
-@media (max-width: 1000px) {
-  .home .frontpage { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .home .frontpage .splash { grid-row: auto; padding-right: 0; }
-  .home .clubs { padding-left: 0; padding-right: 2rem; border: 0; }
-  .home :is(.coupon, .tips) { grid-column: 1 / -1; margin: 0; }
-}
-@media (max-width: 760px) {
-  .home .frontpage { grid-template-columns: minmax(0, 1fr); padding: 1.25rem; }
-  .home .masthead { grid-template-columns: 1fr 1fr; gap: .75rem; }
-  .home .masthead b { grid-column: 1 / -1; grid-row: 1; font-size: 13.5vw; text-align: center; white-space: nowrap; }
-  .home .frontpage .splash { grid-column: auto; }
-  .home .splash img:not(.face) { flex: none; height: 13rem; min-height: 0; }
-  .home .letters { grid-template-columns: minmax(0, 1fr); gap: .875rem; }
-  .home :is(.clubs, .listings) { padding: 1.5rem 0 0; border: 0; border-top: 1px solid #000; }
-  .home .tips { grid-template-columns: minmax(0, 1fr); padding: 1.5rem 1.25rem; }
+  .home .sync { grid-template-columns: minmax(0, 1fr); margin-bottom: 1.25rem; }
+  .home .place { padding: 1.125rem; }
+  .home .place .snap { flex: none; height: 9rem; }
+  .home .both { justify-self: center; margin: -.75rem 0; rotate: 90deg; }
+  .home .newsroom .reply { padding-bottom: 1.25rem; }
+  .home .offer { grid-template: none / minmax(0, 1fr); padding: 1.75rem 1.25rem 1.5rem; }
+  .home .offer dl { grid-area: auto; }
+  .home .offer dl > div:first-child { padding-top: 1.5rem; border-top: 1px solid rgb(0 0 0 / .3); }
+  .home .terms .btn { display: block; text-align: center; }
 }

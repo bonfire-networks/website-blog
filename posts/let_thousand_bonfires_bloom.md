@@ -37,7 +37,7 @@ Social networking plays a critical role in our lives, and everyone should be abl
 
 ## How we're building it
 
-A Bonfire [app (or flavour)](/apps/) is basically a set of configurations that describes how a bunch of [extensions](/extensions) should plug and play together.
+A Bonfire [app (or flavour)](/apps/) is basically a set of configurations that describes how a bunch of extensions should plug and play together.
 
 Extensions can include new sections in an existing page (e.g. a widget that shows one's most used hashtags on a user's profile page), whole new pages (e.g. a map page that shows me where my friends are located). They can use existing data from any extension (aggregating, transforming and filtering it to create meaningful and new information for the user), or new sets of information stored in the database.
 

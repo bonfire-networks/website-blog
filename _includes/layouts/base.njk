@@ -14,9 +14,6 @@
     <meta name="description" content="{{ description or metadata.description }}">
     {% if robots %}<meta name="robots" content="{{ robots }}">{% endif %}
     
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet">
 
 
     <link rel="icon" type="image/x-icon" href="/img/favicon.ico">
@@ -40,10 +37,11 @@
     <link rel="preload" as="image" href="{{ preloadImage }}" fetchpriority="high">
     {% endif %}
     
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&amp;family=Inter:wght@400;700&amp;display=swap" rel="stylesheet">
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/BricolageGrotesque-latin.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/Inter-latin.woff2" crossorigin>
     <link
-    rel="stylesheet" href="{{ '/css/style_v2.css?v3.6' | url }}">
-    {% if '/shop' not in page.url %}<script async defer src="https://buttons.github.io/buttons.js"></script>{% endif %}
+    rel="stylesheet" href="{{ '/css/style_v2.css?v4' | url }}">
+    <link rel="stylesheet" href="/css/home.css">
     <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/intersect@3.x.x/dist/cdn.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/focus@3.x.x/dist/cdn.min.js"></script>
     <script nomodule src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
@@ -54,17 +52,15 @@
     <script defer data-domain="bonfirenetworks.org" src="https://plausible.bonfire.cafe/js/script.js"></script>
   </head>
   <body data-theme="dark" class="body-theme w-full bg-base-100 antialiased">
-  <a class="skip-link" href="#content">Skip to content</a>
-  <div class="drawer">
-    <input id="my-drawer-2" type="checkbox" class="drawer-toggle" />
-    <div class="drawer-content flex flex-col">
-      <!-- Navbar -->
-      {% include "v2/header.njk" %}
-      <main id="content">
-      {{ content | safe }}
-      </main>
-      {% include "footer.njk" %}
-    </div>
+  <div class="home shell">
+    <a class="skip" href="#content">Skip to content</a>
+    {% include "home/nav.njk" %}
+  </div>
+  <main id="content">
+  {{ content | safe }}
+  </main>
+  <div class="home shell">
+    {% include "home/footer.njk" %}
   </div>
   </body>
 </html>

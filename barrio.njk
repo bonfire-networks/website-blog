@@ -1,14 +1,13 @@
 ---js
 {
-  // DRAFT for Ivan and Mayel to rewrite in their own words. Check the Totnes Pulse wording with them before publishing.
-  // Same layout as the new homepage (v2.njk), which is noindex. Publish the two together, and drop eleventyExcludeFromCollections then.
   // Feature claims follow /features/ as of 27 December 2026: groups, events and decisions are in beta, offers and needs are in development.
   // Stripe covers paid memberships only (team-docs plans/valueflows/payments-extension.md): tickets are not built, so the Events caption doesn't mention them. WordPress brings articles, not members.
   layout: "layouts/home-v2.njk",
   permalink: "/barrio/",
   flavour: "barrio", // its colour, in css/barrio.css
-  eleventyExcludeFromCollections: true,
+  published: true,
   themeColor: "#000000",
+  image: "/img/barrio/share.jpg", // the preview when a link is shared, 1200 × 630
   title: "Barrio: the town square, run by your local paper",
   description: "A community space for a town and its local paper. Article discussions, events, notices and groups, under your own name and rules.",
   notices: [
@@ -28,7 +27,7 @@
     ["Sat", "17:00", "Open rehearsal", "Community Band"],
     ["Sun", "09:00", "Street market", "Town council"]
   ],
-  // Reactions as in Bonfire's group decisions, same names and colours as on v2.njk.
+  // Reactions as in Bonfire's group decisions, same names and colours as on the homepage.
   votes: [
     ["Market Street", [["great", "Great", 8], ["fine", "Seems fine", 3]]],
     ["The riverside park", [["great", "Great", 2], ["fine", "Seems fine", 5], ["worry", "Concerned", 4]]]
@@ -215,18 +214,3 @@
   </section>
 </main>
 {% include "home/footer.njk" %}
-<script>
-{ // Same as in v2.njk: a menu closes on a link, a click elsewhere, Escape, or when the keyboard moves past it.
-  document.querySelectorAll('.bar details').forEach((d) => {
-    const shut = (e) => { if (d.open && !d.contains(e.target)) d.open = false; };
-    document.addEventListener('pointerdown', shut);
-    document.addEventListener('focusin', shut);
-    d.addEventListener('click', (e) => { if (e.target.closest('a')) d.open = false; });
-    d.addEventListener('keydown', (e) => {
-      if (e.key !== 'Escape' || !d.open) return;
-      d.open = false;
-      d.querySelector('summary').focus();
-    });
-  });
-}
-</script>

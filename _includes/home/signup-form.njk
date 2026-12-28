@@ -1,0 +1,15 @@
+{# The newsletter form: in signup.njk and on /subscribe/. #}
+<form action="https://app.keila.io/forms/nfrm_o97Ny73p" method="post">
+  <label for="newsletter-email">Email address</label>
+  <input id="newsletter-email" name="contact[email]" type="email" autocomplete="email" inputmode="email" placeholder="you@example.org" required>
+  <label class="tick" for="newsletter-optin">
+    <input name="contact[data][newsletter_optin]" type="hidden" value="false">
+    <input id="newsletter-optin" name="contact[data][newsletter_optin]" type="checkbox" value="true" required>
+    <span>I consent to receiving a newsletter and/or occasional updates about Bonfire.</span>
+  </label>
+  <input aria-hidden="true" autocomplete="off" name="h[url]" tabindex="-1" novalidate hidden>
+  <div class="h-captcha" data-sitekey="a1c5fab7-71df-4ea4-af75-87a3d07c61de" data-theme="light"></div>
+  <script>document.currentScript.previousElementSibling.dataset.size = innerWidth < 420 ? "compact" : "normal"</script>
+  <button class="btn" type="submit">Subscribe</button>
+</form>
+<script async defer src="https://hcaptcha.com/1/api.js"></script>

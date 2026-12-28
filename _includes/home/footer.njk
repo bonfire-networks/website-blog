@@ -1,22 +1,18 @@
 {% from "home/menu.njk" import menu %}
 <footer class="foot">
-  <section class="backers" aria-labelledby="backers">
-    <h2 id="backers">Supported by organisations who believe in community-owned digital infrastructure</h2>
-    <div>
-      <a class="sponsor" href="{{ commonsSponsor.url }}" rel="sponsored"><img src="{{ commonsSponsor.logo }}" alt="" width="512" height="512" loading="lazy"><span>{{ commonsSponsor.displayName }}<small>{{ commonsSponsor.tier }}</small></span></a>
-      <a href="https://nlnet.nl"><img src="/img/w-nlnet.png" alt="NLnet" width="140" loading="lazy"></a>
-    </div>
-  </section>
+  {# Not under a sign-up form. #}
+  {% if page.url not in ["/subscribe/", "/contact/"] %}
   <div class="news">
     <div>
       <h2>News from Bonfire</h2>
       <p>Occasional updates about releases, community stories, and ways to take part.</p>
     </div>
     <div class="actions">
-      <a class="link" href="/subscribe">Get Bonfire updates</a>
+      <a class="btn" href="/subscribe">Get Bonfire updates</a>
       <a class="link" href="https://bonfire.cafe/@bonfire" rel="me">Follow @bonfire@bonfire.cafe</a>
     </div>
   </div>
+  {% endif %}
   <div class="foot-grid">
     {# The menu's groups, plus the few pages that only the footer links to. #}
     {% set also = { "Who it’s for": [["Museums", "/museums/"]], "Toolkit": [["Widgets", "/widgets/"]], "About": [["Merch", "/shop/"]] } %}
@@ -36,6 +32,13 @@
       <a href="/start">Compare all three</a>
     </nav>
   </div>
+  <section class="backers" aria-labelledby="backers">
+    <h2 id="backers">Supported by organisations who believe in community-owned digital infrastructure</h2>
+    <div>
+      <a class="sponsor" href="{{ commonsSponsor.url }}" rel="sponsored"><img src="{{ commonsSponsor.logo }}" alt="" width="512" height="512" loading="lazy"><span>{{ commonsSponsor.displayName }}<small>{{ commonsSponsor.tier }}</small></span></a>
+      <a href="https://nlnet.nl"><img src="/img/w-nlnet.png" alt="NLnet" width="140" loading="lazy"></a>
+    </div>
+  </section>
   <div class="foot-end">
     <p><a href="https://opencollective.com/bonfire-networks">Open Collective</a> <a href="https://github.com/bonfire-networks/bonfire-app">Star us on GitHub</a></p>
     <p><a href="/contact/">Contact</a> <a href="/conduct">Code&nbsp;of&nbsp;conduct</a> <a href="/privacy">Privacy</a></p>

@@ -1,20 +1,8 @@
-{# The newsletter form, same fields as keila-signup.njk. #}
+{# The newsletter box: at the end of a post, and on /contact/ with its own signupTitle and signupText. #}
 <section class="signup" aria-labelledby="signup">
   <div>
-    <h2 id="signup">Sign up to our newsletter for more stories</h2>
-    <p>Your data is private and we will use it only to send you Bonfire news. You may unsubscribe at any time.</p>
+    <h2 id="signup">{{ signupTitle or "Sign up to our newsletter for more stories" }}</h2>
+    <p>{{ signupText or "Your data is private and we will use it only to send you Bonfire news. You may unsubscribe at any time." }}</p>
   </div>
-  <form action="https://app.keila.io/forms/nfrm_o97Ny73p" method="post">
-    <label for="newsletter-email">Email address</label>
-    <input id="newsletter-email" name="contact[email]" type="email" autocomplete="email" inputmode="email" placeholder="you@example.org" required>
-    <label class="tick" for="newsletter-optin">
-      <input name="contact[data][newsletter_optin]" type="hidden" value="false">
-      <input id="newsletter-optin" name="contact[data][newsletter_optin]" type="checkbox" value="true" required>
-      <span>I consent to receiving a newsletter and/or occasional updates about Bonfire.</span>
-    </label>
-    <input aria-hidden="true" autocomplete="off" name="h[url]" tabindex="-1" novalidate hidden>
-    <div class="h-captcha" data-sitekey="a1c5fab7-71df-4ea4-af75-87a3d07c61de" data-theme="light" data-size="compact"></div>
-    <button class="btn" type="submit">Subscribe</button>
-  </form>
-  <script async defer src="https://hcaptcha.com/1/api.js"></script>
+  {% include "home/signup-form.njk" %}
 </section>

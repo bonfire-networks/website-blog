@@ -1,4 +1,4 @@
-/* The homepage (v2.njk): fonts, reset and shared pieces first, then each section in page order. */
+/* The homepage (index.njk): fonts, reset and shared pieces first, then each section in page order. */
 @font-face { font-family: "Bricolage Grotesque"; src: url(/fonts/BricolageGrotesque-latin-ext.woff2) format("woff2"); font-weight: 200 800; font-stretch: 75% 100%; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: "Inter"; src: url(/fonts/Inter-welsh.woff2) format("woff2"); font-weight: 400 600; font-display: swap; unicode-range: U+0174-0177; }
 @font-face { font-family: "Bricolage Grotesque"; src: url(/fonts/BricolageGrotesque-latin.woff2) format("woff2"); font-weight: 200 800; font-stretch: 75% 100%; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -9,57 +9,60 @@
   --ease: cubic-bezier(.23, 1, .32, 1);
   --radius: 0px;
 }
-*, *::before, *::after { box-sizing: border-box; }
-* { margin: 0; }
+:where(.home) *, :where(.home) *::before, :where(.home) *::after { box-sizing: border-box; }
+:where(.home) * { margin: 0; }
 html { -webkit-text-size-adjust: 100%; font-synthesis: none; }
-body { background: var(--bg); color: var(--fg); font: 400 1.0625rem/1.5 var(--text); -webkit-font-smoothing: antialiased; overflow-x: clip; }
-img, svg { display: block; max-width: 100%; height: auto; }
-ul { list-style: none; padding: 0; }
-a { color: inherit; }
-button, input { font: inherit; color: inherit; }
-h1, h2 { font-family: var(--display); text-wrap: balance; }
-p { text-wrap: pretty; }
-:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-.skip { position: absolute; left: -999px; z-index: 10; padding: .75rem 1rem; background: #fff; color: #000; }
-.skip:focus { left: 1rem; top: 1rem; }
+body:where(.home), div:where(.shell) { margin: 0; background: var(--bg); color: var(--fg); font: 400 1.0625rem/1.5 var(--text); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+:where(.home) img, :where(.home) svg { display: block; max-width: 100%; height: auto; }
+:where(.home) ul { list-style: none; padding: 0; }
+:where(.home) a { color: inherit; }
+:where(.home) button, :where(.home) input { font: inherit; color: inherit; }
+:where(.home) h1, :where(.home) h2 { font-family: var(--display); text-wrap: balance; }
+:where(.home) p { text-wrap: pretty; }
+:where(.home) :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+:where(.home) .skip { position: absolute; left: -999px; z-index: 10; padding: .75rem 1rem; background: #fff; color: #000; }
+:where(.home) .skip:focus { left: 1rem; top: 1rem; }
 
-.nav { position: relative; z-index: 5; display: flex; align-items: center; gap: 2rem; padding: 1.25rem var(--gut); font-size: .9375rem; }
-.nav a { text-decoration: none; }
-.brand { display: flex; align-items: center; gap: .625rem; margin-right: auto; font-weight: 500; font-size: 1.0625rem; }
-.nav-links { display: flex; gap: 1.75rem; }
-.nav-links a, .nav-menu summary { padding: .625rem 0; }
-@media (hover: hover) { .nav-links a:hover, .foot a:hover { text-decoration: underline; text-underline-offset: .25em; } }
-.nav-menu { display: none; position: relative; }
-.nav-menu summary { cursor: pointer; list-style: none; font-weight: 500; }
-.nav-menu summary::-webkit-details-marker { display: none; }
-.nav-menu nav { position: absolute; right: 0; top: 100%; min-width: 13rem; padding: .5rem 1.25rem; background: var(--menu-bg); color: var(--menu-fg); border-radius: var(--radius); }
-.nav-menu nav a { display: block; padding: .75rem 0; font-size: 1.0625rem; }
+:where(.home) .nav { position: relative; z-index: 5; display: flex; align-items: center; gap: 2rem; padding: 1.25rem var(--gut); font-size: .9375rem; }
+:where(.home) .nav a { text-decoration: none; }
+:where(.home) .brand { display: flex; align-items: center; gap: .625rem; margin-right: auto; font-weight: 500; font-size: 1.0625rem; }
+:where(.home) .nav-links { display: flex; gap: 1.75rem; }
+:where(.home) .nav-links a, :where(.home) .nav-menu summary { padding: .625rem 0; }
+@media (hover: hover) { :where(.home) .nav-links a:hover, :where(.home) .foot a:hover { text-decoration: underline; text-underline-offset: .25em; } }
+:where(.home) .nav-menu { display: none; position: relative; }
+:where(.home) .nav-menu summary { cursor: pointer; list-style: none; font-weight: 500; }
+:where(.home) .nav-menu summary::-webkit-details-marker { display: none; }
+:where(.home) .nav-menu nav { position: absolute; right: 0; top: 100%; min-width: 13rem; padding: .5rem 1.25rem; background: var(--menu-bg); color: var(--menu-fg); border-radius: var(--radius); }
+:where(.home) .nav-menu nav a { display: block; padding: .75rem 0; font-size: 1.0625rem; }
 
-.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.75rem; }
-.btn { display: inline-block; padding: .9375rem 1.5rem; border-radius: var(--btn-radius, var(--radius)); background: var(--btn-bg); color: var(--btn-fg); font-weight: 500; line-height: 1.2; text-decoration: none; transition: transform 160ms var(--ease), background-color 200ms, color 200ms; }
-.btn:active { transform: scale(.98); }
-.link { padding: .625rem 0; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .3em; }
-@media (hover: hover) { .btn:hover { background: var(--btn-bg-hover); color: var(--btn-fg-hover, var(--btn-fg)); } .link:hover { text-decoration-thickness: 2px; } }
+:where(.home) .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.75rem; }
+:where(.home) .btn { display: inline-block; padding: .9375rem 1.5rem; border-radius: var(--btn-radius, var(--radius)); background: var(--btn-bg); color: var(--btn-fg); font-weight: 500; line-height: 1.2; text-decoration: none; transition: transform 160ms var(--ease), background-color 200ms, color 200ms; }
+:where(.home) .btn:active { transform: scale(.98); }
+:where(.home) .link { padding: .625rem 0; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .3em; }
+@media (hover: hover) { :where(.home) .btn:hover { background: var(--btn-bg-hover); color: var(--btn-fg-hover, var(--btn-fg)); } :where(.home) .link:hover { text-decoration-thickness: 2px; } }
 
-.foot { padding: clamp(3.5rem, 7vw, 6rem) var(--gut) 2rem; font-size: .9375rem; }
-.foot a { text-decoration: none; }
-.foot-grid { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 2.5rem var(--gut); }
-.foot h2 { margin-bottom: .5rem; font: 500 .9375rem/1.5 var(--text); }
-.foot nav a { display: block; padding: .3125rem 0; color: var(--soft); }
-.foot-end { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem 2rem; margin-top: clamp(3rem, 6vw, 5rem); color: var(--soft); }
-.foot-end p:last-child a { margin-left: 1.25rem; }
-.foot-end p:first-child a { text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 1px; }
+:where(.home) .foot { padding: clamp(3.5rem, 7vw, 6rem) var(--gut) 2rem; font-size: .9375rem; }
+:where(.home) .foot a { text-decoration: none; }
+:where(.home) .foot-grid { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 2.5rem var(--gut); }
+:where(.home) .foot h2 { margin-bottom: .5rem; font: 500 .9375rem/1.5 var(--text); }
+:where(.home) .foot nav a { display: block; padding: .3125rem 0; color: var(--soft); }
+:where(.home) .foot-end { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem 2rem; margin-top: clamp(3rem, 6vw, 5rem); color: var(--soft); }
+:where(.home) .foot-end p:last-child a { margin-left: 1.25rem; }
+:where(.home) .foot-end p:first-child a { text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 1px; }
 
 @media (max-width: 860px) {
-  .nav-links { display: none; }
-  .nav-menu { display: block; }
-  .foot-grid { grid-template-columns: 1fr 1fr; }
-  .foot nav a { padding: .5rem 0; }
-  .foot-end p:last-child a { margin: 0 1.25rem 0 0; }
+  :where(.home) .nav-links { display: none; }
+  :where(.home) .nav-menu { display: block; }
+  :where(.home) .foot-grid { grid-template-columns: 1fr 1fr; }
+  :where(.home) .foot nav a { padding: .5rem 0; }
+  :where(.home) .foot-end p:last-child a { margin: 0 1.25rem 0 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
+  :where(.home) *, :where(.home) *::before, :where(.home) *::after { animation: none !important; transition: none !important; }
 }
+
+/* On pages that still have their own stylesheet (layouts/base.njk), .home only wraps the menu and the footer, so nothing here reaches the page between them. */
+.shell { display: contents; }
 
 /* F. One centred layout, repeated: headline, sentence, one picture, quiet columns under it. */
 .home {
@@ -68,14 +71,23 @@ p { text-wrap: pretty; }
   --radius: 8px; --btn-bg: #fff; --btn-fg: #000; --btn-bg-hover: #ffc861;
   --menu-bg: #fff; --menu-fg: #000;
 }
-.home h1, .home h2 { font-weight: 800; font-stretch: 75%; letter-spacing: -.005em; line-height: .88; }
+/* Headlines: the condensed cut, and the only place it is used for real text. Everything meant to be read is normal width. */
+.home h1, .home h2 { font-weight: 700; font-stretch: 75%; letter-spacing: 0; word-spacing: .03em; line-height: .94; }
+.home h1 { line-height: .92; }
 
 .home { --wide: min(72rem, 100% - 2 * var(--gut)); --gap: clamp(1.5rem, 3vw, 3rem);
   /* Vertical rhythm, three steps only: belongs together, same section, next section. */
   --near: 1.5rem; --mid: clamp(2.5rem, 3.4vw, 3rem); --far: clamp(6rem, 11vw, 10rem);
-  /* Type, eight steps only. The drawn apps have their own sizes, like any app would. */
-  --t1: .9375rem; --t2: 1.0625rem; --t3: 1.1875rem; --t4: 1.375rem; --t5: 2.25rem; --t6: clamp(2.5rem, 4.2vw, 3.75rem); --t7: clamp(2.75rem, 5.2vw, 5.25rem); --t8: clamp(3.5rem, 7.2vw, 7rem); }
-.home .nav, .home .foot { width: calc(100% - 2 * var(--gut)); margin-inline: auto; padding-inline: 0; }
+  /* Type. Sizes: small, body, lead, h4, h3, h2 in a card or column, h2, closing headline. The drawn apps have their own, like any app would. */
+  --t1: .9375rem; --t2: 1.0625rem; --t3: clamp(1.125rem, 1.02rem + .4vw, 1.25rem); --t4: clamp(1.25rem, 1.75vw, 1.375rem); --t5: clamp(1.5rem, 2.2vw, 1.75rem);
+  --t6: clamp(2rem, 3.6vw, 3.25rem); --t7: clamp(2.25rem, 4.6vw, 4.25rem); --t8: clamp(3.5rem, 7.2vw, 7rem);
+  /* Roles, used as `font: var(--h3)`. This also resets width and optical size. */
+  --h3: 600 var(--t5)/1.15 var(--display); --h4: 600 var(--t4)/1.25 var(--display);
+  --quote: 500 clamp(1.375rem, 2.3vw, 2rem)/1.25 var(--display); --quote-s: 500 var(--t4)/1.35 var(--display);
+  /* Running text on black and on dark cards; --soft is for credits and labels. */
+  --read: #c2c2c2; }
+.home .nav { width: calc(100% - 2 * var(--gut)); margin-inline: auto; padding-inline: 0; }
+.home .foot { width: var(--wide); margin-inline: auto; padding-inline: 0; }
 .home [id] { scroll-margin-top: 0; }
 
 /* Opening: words on black, the engraving rising out of it below. */
@@ -94,8 +106,8 @@ html:has(.home) { scroll-padding-top: 7rem; }
 .home .sheet { position: absolute; background: #fff; color: #000; border-radius: 12px; }
 .home .drop .sheet { top: calc(100% + .25rem); left: -1.5rem; width: 22rem; padding: .625rem; }
 .home .drop:nth-last-of-type(-n+2) .sheet { left: auto; right: -1.5rem; }
-.home .drop .sheet a { display: block; padding: .625rem .875rem; border-radius: 6px; color: #595959; font-size: .875rem; line-height: 1.4; }
-.home .drop .sheet b { display: block; color: #000; font-size: 1rem; font-weight: 600; }
+.home .drop .sheet a { display: block; padding: .625rem .875rem; border-radius: 6px; color: #595959; font-size: var(--t1); line-height: 1.4; }
+.home .drop .sheet b { display: block; color: #000; font-size: var(--t1); font-weight: 600; }
 .home .drop .sheet .more { margin-top: .5rem; background: var(--ember); color: #000; font-size: .9375rem; font-weight: 500; }
 .home .nav-start { padding: .625rem 1rem; border-radius: 8px; background: var(--night); font-weight: 500; line-height: 1.2; white-space: nowrap; }
 @media (hover: hover) {
@@ -107,9 +119,9 @@ html:has(.home) { scroll-padding-top: 7rem; }
 .home .nav-menu { position: static; }
 .home .nav-menu .sheet { inset: 100% 0 auto; min-width: 0; max-height: calc(100dvh - 4rem); padding: .5rem var(--gut) 1.5rem; overflow-y: auto; overscroll-behavior: contain; }
 .home .nav-menu[open] summary span:first-child, .home .nav-menu:not([open]) summary span:last-child { display: none; }
-.home .nav-menu h2 { margin: 1.25rem 0 .25rem; font: 700 1.125rem/1.2 var(--display); letter-spacing: 0; }
+.home .nav-menu h2 { margin: 1.25rem 0 .25rem; font: var(--h4); letter-spacing: 0; word-spacing: 0; }
 .home .nav-menu .sheet div { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1rem; }
-.home .nav-menu .sheet a { display: flex; align-items: center; min-height: 2.75rem; padding: .375rem 0; font-size: 1rem; line-height: 1.25; }
+.home .nav-menu .sheet a { display: flex; align-items: center; min-height: 2.75rem; padding: .375rem 0; font-size: var(--t2); line-height: 1.25; }
 @media (max-width: 860px) { .home .nav { gap: 1.25rem; } }
 @media (prefers-reduced-motion: reduce) { .home .bar summary svg { transition: none; } }
 .home .hero { overflow: hidden; }
@@ -117,7 +129,7 @@ html:has(.home) { scroll-padding-top: 7rem; }
 .home .hero-copy { order: 1; position: relative; z-index: 1; display: grid; justify-items: center; padding: clamp(1.75rem, 2.2vw, 3rem) var(--gut) 0; text-align: center; }
 .home h1 { max-width: 11em; font-size: min(3.5rem, (100vw - 2 * var(--gut)) / 7.25); }
 @media (min-width: 761px) { .home h1 { font-size: clamp(3.5rem, min(7.2vw, 11.5svh), 7rem); } }
-.home .hero-copy p { max-width: 38rem; margin: 1.5rem 0 1.75rem; font-size: 1.1875rem; line-height: 1.45; text-wrap: balance; }
+.home .hero-copy p { max-width: 34rem; margin: 1.5rem 0 1.75rem; font-size: var(--t3); line-height: 1.5; letter-spacing: -.011em; text-wrap: balance; }
 .home .hero-art { order: 2; position: relative; isolation: isolate; aspect-ratio: 2560 / 1420; width: min(100%, max(56rem, 124svh)); margin: clamp(-6rem, -9svh, -2rem) auto 0;
   mask: linear-gradient(transparent 6%, rgb(0 0 0 / .4) 20%, #000 34%, #000 86%, transparent), linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); mask-composite: intersect; }
 .home .hero-art picture { display: contents; }
@@ -133,21 +145,21 @@ html:has(.home) { scroll-padding-top: 7rem; }
 .home .outlets { max-width: 44rem; margin: var(--mid) auto 0; color: var(--soft); text-align: center; text-wrap: balance; }
 .home .seen .outlets a { color: #fff; text-decoration: underline 1px #666; text-underline-offset: .25em; white-space: nowrap; }
 @media (hover: hover) { .home .seen .outlets a:hover { text-decoration-color: currentColor; } }
-.home .seen blockquote { max-width: 25em; margin: 0; font: 700 clamp(var(--t4), 2.6vw, var(--t5))/1.18 var(--display); letter-spacing: -.02em; text-wrap: balance; }
+.home .seen blockquote { max-width: 26em; margin: 0; font: var(--quote); letter-spacing: -.015em; text-wrap: balance; }
 .home .seen a { color: inherit; text-decoration: none; }
 .home .seen figcaption { margin-top: var(--near); color: var(--soft); }
 
 /* The template. */
 .home .s { width: var(--wide); margin: var(--far) auto 0; }
 .home .s > header { display: grid; justify-items: center; margin-bottom: var(--mid); text-align: center; }
-.home .s h2 { max-width: 15em; font-size: var(--t7); line-height: .9; }
-.home .s header p { max-width: 38rem; margin-top: var(--near); font-size: 1.1875rem; line-height: 1.45; color: var(--soft); text-wrap: balance; }
+.home .s h2 { max-width: 15em; font-size: var(--t7); }
+.home .s header p { max-width: 34rem; margin-top: 1.25rem; font-size: var(--t3); line-height: 1.5; letter-spacing: -.011em; color: var(--read); text-wrap: balance; }
 .home .s a:where(:not(.btn)), .home .end a:not(.btn) { color: #fff; text-decoration-thickness: 1px; text-underline-offset: .25em; }
 .home .cols { display: grid; gap: 2.5rem var(--gap); margin-top: var(--mid); }
 .home .three { grid-template-columns: repeat(3, 1fr); }
 .home .cols dd { max-width: 33rem; margin: 0; }
-.home .cols dt { font: 700 1.375rem/1.2 var(--display); letter-spacing: -.005em; text-wrap: balance; }
-.home .cols dd { margin-top: .5rem; color: var(--soft); text-wrap: balance; }
+.home .cols dt { font: var(--h4); letter-spacing: -.01em; text-wrap: balance; }
+.home .cols dd { margin-top: .5rem; color: var(--read); text-wrap: pretty; }
 .home .cols dt a { text-decoration-color: #666; }
 @media (hover: hover) { .home .cols dt a:hover { text-decoration-color: currentColor; } }
 .home .after { margin-top: var(--mid); text-align: center; }
@@ -155,7 +167,7 @@ html:has(.home) { scroll-padding-top: 7rem; }
 @media (min-width: 761px) {
   .home .split { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap) var(--gut); }
   .home .split > header { justify-items: start; align-content: start; margin: 0; text-align: left; }
-  .home .split h2 { max-width: 8em; font-size: var(--t6); }
+  .home .split h2 { max-width: 8em; font-size: var(--t6); line-height: .96; }
   .home .split header p { max-width: 30rem; }
   .home .split .cols { margin-top: 0; }
 }
@@ -260,7 +272,7 @@ html:has(.home) { scroll-padding-top: 7rem; }
 .home { --ember: #ffc861; --sky: #93acf4; --night: #2a2d37; --paper: #f3f4f3; }
 /* A decision twice: the question in the real app, then what the group made of it. Both run off the bottom edge. */
 .home .real { display: grid; grid-template: auto 1fr / minmax(0, 1fr) 20rem; gap: 2.25rem 4rem; margin: .875rem 0 var(--mid); padding: 1.75rem 4.5rem 0 1.875rem; border-radius: 12px; overflow: hidden; background: #1f5a41; }
-.home .real figcaption { max-width: 34rem; color: #fff; line-height: 1.4; }
+.home .real figcaption { max-width: 34rem; color: #fff; line-height: 1.5; }
 .home .real figcaption p { margin: .625rem 0 0; text-wrap: pretty; }
 .home .ask { align-self: end; display: block; width: 100%; height: auto; border-radius: 12px 12px 0 0; box-shadow: 0 1.5rem 4rem rgb(0 0 0 / .28); }
 .home .phone { container: phone / inline-size; grid-area: 1 / 2 / -1; box-sizing: border-box; margin-top: 1.75rem; padding: .5rem .5rem 0; border: solid #5a5a5a; border-width: 1px 1px 0; border-radius: 2.75rem 2.75rem 0 0; background: #111; box-shadow: 0 1rem 3rem rgb(0 0 0 / .45); user-select: none; }
@@ -288,14 +300,14 @@ html:has(.home) { scroll-padding-top: 7rem; }
 .home .tile { position: relative; display: flex; flex-direction: column; padding: 1.75rem 1.875rem 0; border-radius: 12px; overflow: hidden; background: var(--paper); color: #000; line-height: 1.4; }
 .home .tile.boundaries { grid-row: span 2; background: var(--sky); }
 .home .tile.reach { background: var(--ember); }
-.home :is(.tile, .real) h3 { font: 800 condensed var(--t5)/.95 var(--display); letter-spacing: -.005em; }
+.home :is(.tile, .real) h3 { font: var(--h3); letter-spacing: -.015em; }
 .home :is(.tile, .real) h3 a { color: inherit; text-decoration: none; }
 .home .tile h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 12px; }
 .home .tile h3 { text-wrap: balance; }
 .home .tile h3 a:focus-visible { outline: 0; }
 .home .tile h3 a:focus-visible::after { outline: 3px solid currentColor; outline-offset: -7px; }
 @media (hover: hover) { .home :is(.tile, .real) h3 a:hover { text-decoration: underline 1px; text-underline-offset: .14em; } }
-.home .tile > p { max-width: 27rem; margin: .625rem 0 1.75rem; text-wrap: pretty; }
+.home .tile > p { max-width: 27rem; margin: .625rem 0 1.75rem; line-height: 1.5; text-wrap: pretty; }
 /* Drawn, not screenshots: each tile makes its point before anyone reads it. */
 .home .face { display: block; flex: none; width: 3.25rem; height: 3.25rem; border-radius: 50%; }
 /* A post and three sentences about it. Radios and :has() swap the post, no script. */
@@ -313,19 +325,17 @@ html:has(.home) { scroll-padding-top: 7rem; }
 .home .rules .by { display: flex; align-items: center; gap: .75rem; }
 .home .rules .by .face { width: 2.75rem; height: 2.75rem; }
 .home .rules b { font-weight: 600; }
-.home .rules .says { margin: 1rem 0 1.75rem; font: 700 clamp(1.75rem, 10.5cqi, 2.625rem)/1.1 var(--display); letter-spacing: -.02em; text-wrap: balance; }
-/* Words alone are set as large as the card lets them. A photo takes the room instead. */
-.home .rules .post:not(:has(.snap)) .says { font-size: clamp(2rem, 14cqi, 4.25rem); line-height: 1.02; }
+.home .rules .says { margin: 1rem 0 1.75rem; font: 600 var(--t5)/1.15 var(--display); letter-spacing: -.01em; text-wrap: balance; }
 .home .rules .snap { flex: 1 1 10rem; display: block; width: 100%; min-height: 8rem; height: 0; margin: -.5rem 0 1.25rem; border-radius: 6px; object-fit: cover; object-position: 50% 60%; }
 .home .rules ul { margin: auto 0 0; padding: 0; list-style: none; }
-.home .rules li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .875rem 0; border-top: 1px solid rgb(0 0 0 / .16); font-size: var(--t3); line-height: 1.25; }
+.home .rules li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .875rem 0; border-top: 1px solid rgb(0 0 0 / .16); font-size: var(--t2); line-height: 1.25; }
 .home .rules li:last-child { padding-bottom: 0; }
 .home .rules li b { display: block; white-space: nowrap; }
 .home .pile { display: flex; flex: none; }
 .home .pile .face { box-sizing: content-box; width: 2.5rem; height: 2.5rem; border: 2px solid #fff; }
 .home .pile .face + .face { margin-left: -.875rem; }
 .home .jobs { display: grid; margin: auto 0 0; padding: 0 0 .75rem; list-style: none; }
-.home .jobs li { display: flex; align-items: center; gap: 1rem; padding: .875rem 0; border-top: 1px solid rgb(0 0 0 / .16); font-size: var(--t3); }
+.home .jobs li { display: flex; align-items: center; gap: 1rem; padding: .875rem 0; border-top: 1px solid rgb(0 0 0 / .16); font-size: var(--t2); }
 .home .jobs b { font-weight: 600; }
 .home .talk { display: grid; gap: 1rem; margin-top: auto; padding-bottom: 1.75rem; }
 .home .talk > div { display: flex; align-items: end; gap: .75rem; }
@@ -333,7 +343,7 @@ html:has(.home) { scroll-padding-top: 7rem; }
 .home .talk p { display: grid; gap: .375rem; justify-items: start; margin: 0; }
 .home .talk .ours p { justify-items: end; }
 .home .talk small { font-size: .9375rem; }
-.home .talk span { padding: .75rem 1.125rem; border-radius: 1.25rem 1.25rem 1.25rem .25rem; background: #fff; font-size: var(--t3); font-weight: 500; line-height: 1.3; text-align: left; }
+.home .talk span { padding: .75rem 1.125rem; border-radius: 1.25rem 1.25rem 1.25rem .25rem; background: #fff; font-size: var(--t2); font-weight: 500; line-height: 1.3; text-align: left; }
 .home .talk .ours span { border-radius: 1.25rem 1.25rem .25rem 1.25rem; background: #000; color: #fff; }
 @media (max-width: 760px) {
   .home .rules { padding-bottom: 1.25rem; }
@@ -371,8 +381,8 @@ html:has(.home) { scroll-padding-top: 7rem; }
 .home .ways .art { margin-bottom: 1.375rem; position: relative; border-radius: 8px; background: #000; overflow: hidden; isolation: isolate; }
 .home .ways .art::after { content: ""; position: absolute; inset: 0; background: var(--ink, #fff); mix-blend-mode: multiply; }
 .home .ways .art img { display: block; width: 100%; height: 100%; aspect-ratio: 6 / 5; object-fit: cover; }
-.home .ways h3 { font: 800 condensed var(--t5)/.95 var(--display); font-variation-settings: "opsz" 96; letter-spacing: -.005em; }
-.home .ways p { margin: .75rem 0 1.5rem; font-size: 1.1875rem; line-height: 1.45; text-wrap: balance; }
+.home .ways h3 { font: var(--h3); letter-spacing: -.015em; }
+.home .ways p { margin: .625rem 0 1.5rem; text-wrap: balance; }
 .home .ways .btn { box-sizing: border-box; padding-inline: .5rem; font-size: 1.0625rem; text-align: center; }
 @media (max-width: 760px) {
   /* One screen is enough here, and the phone holds the question, the votes and the outcome. */
@@ -381,9 +391,9 @@ html:has(.home) { scroll-padding-top: 7rem; }
 }
 .home .ways :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 
-/* Communities: one drawn Bonfire. The layout never moves; each community only changes its variables. */
+/* Who it is for: one tab each. The layout never moves; each takes the colour and the screens of its own page. */
 .home .tabs { position: relative; display: flex; justify-content: safe center; gap: clamp(1.25rem, 2.6vw, 2.25rem); margin: calc(var(--near) - var(--mid)) 0 var(--near); overflow-x: auto; scrollbar-width: none; white-space: nowrap; }
-.home .tabs button { flex: none; padding: .5rem .125rem .75rem; border: 0; background: none; color: var(--soft); font: 600 clamp(var(--t3), 1.6vw, var(--t4))/1.2 var(--display); letter-spacing: -.005em; cursor: pointer; text-decoration: underline transparent 1px; text-underline-offset: .35em; }
+.home .tabs button { flex: none; padding: .5rem .125rem .75rem; border: 0; background: none; color: var(--soft); font: 600 clamp(var(--t2), 1.6vw, var(--t4))/1.25 var(--display); letter-spacing: -.01em; cursor: pointer; text-decoration: underline transparent 1px; text-underline-offset: .35em; }
 .home .tabs button[aria-selected="true"] { color: #fff; text-decoration-color: currentColor; }
 .home .tabs button:focus-visible { outline-offset: -2px; }
 @media (hover: hover) { .home .tabs button:hover { color: #fff; } }
@@ -393,141 +403,76 @@ html:has(.home) { scroll-padding-top: 7rem; }
   grid-area: 1 / 1; display: grid; grid-template: minmax(0, 1fr) / clamp(18rem, 32%, 23rem) minmax(0, 1fr); gap: 2.75rem; min-height: 43rem; padding: 2.75rem 0 0 2.75rem; background: var(--ground); color: var(--on); visibility: hidden; opacity: 0; }
 .home .panel.on { visibility: visible; opacity: 1; }
 .home .live .panel { transition: opacity 320ms cubic-bezier(.3, 0, .2, 1), visibility 320ms; }
-.home .panel.magazine { --ground: #f00; --on: #000; --page: #fff5f5; --key: #e00000; --line: #ffcaca; --soft2: #ffe3e3; --round: 0px; }
-.home .panel.research { --btn-bg: #fff; --btn-fg: #000; --btn-bg-hover: var(--ember); --ground: #2a2d37; --key: #a499f4; --on-key: #000; --soft2: #f1f1f3; --line: #e6e6ea; --round: 10px; }
 .home .panel.blank { --ground: #93acf4; --on: #000; --line: #dbe3fb; --round: 10px; }
-.home .panel.neighbourhood { --ground: #ffc861; --on: #000; --key: #2f5fd0; --soft2: #f4f3f0; --line: #e6e4df; --round: 8px; --pill: 6px; }
 
 /* A poster: words and one real button on the left, the app running off the right and bottom edges. */
 .home .say-so { display: grid; grid-template-rows: 1fr auto auto; justify-items: start; gap: var(--near); min-width: 0; padding-bottom: 2.75rem; }
-.home .say-so h3 { font: 800 condensed var(--t6)/.92 var(--display); letter-spacing: -.005em; text-wrap: balance; }
-.home .say-so p, .home .say-so blockquote { max-width: 27rem; margin: 0; line-height: 1.45; text-wrap: pretty; }
-.home .lead p { margin-top: 1.25rem; font-size: var(--t3); }
+.home .say-so h3 { font: 700 condensed var(--t6)/.96 var(--display); word-spacing: .03em; text-wrap: balance; }
+.home .say-so p, .home .say-so blockquote { max-width: 27rem; margin: 0; line-height: 1.5; text-wrap: pretty; }
+.home .lead p { margin-top: 1.25rem; }
 .home .case { display: grid; justify-items: start; gap: .5rem; width: 100%; padding-top: 1rem; border-top: 1px solid; }
-.home .case h4 { font: 700 1.1875rem/1.25 var(--display); letter-spacing: -.01em; }
-.home .case blockquote { font: 700 var(--t4)/1.22 var(--display); letter-spacing: -.015em; }
+.home .case h4 { font: 600 var(--t2)/1.3 var(--display); letter-spacing: 0; }
+.home .case blockquote { font: var(--quote-s); letter-spacing: -.01em; }
 .home .s .case a { color: inherit; font-weight: 500; }
-.home .say-so .btn { padding: 1.125rem 1.75rem; font-size: var(--t2); font-weight: 600; }
+.home .say-so .btn { padding: 1.125rem 1.75rem; font-size: var(--t2); }
 
-/* The window: Bonfire's real layout (sidebar, main column, widgets) as a wireframe. Bars stand for text. */
+/* The screens from each flavour's own page. The screen runs off the right and bottom edges; the phone stands on the bottom edge, in front of its menu. */
+.home .panel.publishers { --ground: #ffb39e; --on: #000; }
+.home .panel.scholars { --ground: #b8adff; --on: #000; }
+.home .panel.locals { --ground: #ffc861; --on: #000; }
+.home .screens { position: relative; min-height: 0; overflow: hidden; container-type: size; }
+.home .screens img { display: block; height: auto; }
+.home .screens > picture img { position: absolute; top: 0; left: 5cqw; width: max(118cqw, 152cqh); max-width: none; border-radius: 14px 0 0 0; }
+.home .screens .handset { position: absolute; top: 24cqh; left: 0; box-sizing: border-box; width: min(38cqw, 17rem); padding: .4375rem .4375rem 0; border-radius: 2.125rem 2.125rem 0 0; background: #111; box-shadow: 0 1rem 3rem rgb(80 50 0 / .35); }
+.home .screens .handset img { width: 100%; border-radius: 1.75rem 1.75rem 0 0; }
+/* This phone screen is shorter, so it is placed from the bottom. */
+.home .publishers .screens .handset { top: auto; bottom: 0; }
+/* Already arranged in one picture: shown whole where it fits, standing on the bottom edge. */
+.home .scholars .screens > picture img { --w: max(100cqw, 100cqh); top: max(0px, 100cqh - var(--w) * .824); left: 0; width: var(--w); border-radius: 0; }
+
+/* The empty window: Bonfire's real layout (sidebar, main column). */
 .home .app { --bar: color-mix(in srgb, var(--ink) 15%, transparent); display: grid; grid-template: minmax(0, 1fr) / 11.5rem minmax(0, 1fr); min-height: 0; border-radius: 14px 0 0 0; overflow: hidden; background: var(--page); color: var(--ink); line-height: 1.35; user-select: none; }
-.home .app :is(h4, p, ul, ol) { margin: 0; padding: 0; list-style: none; max-width: none; }
-.home .app :is(i, em) { font-style: normal; }
-.home .app b { font-weight: 600; }
-.home .app h4 { font: 800 condensed 2.125rem/.95 var(--display); letter-spacing: -.005em; }
 .home .app .ic { flex: none; width: 1.25rem; height: 1.25rem; }
 .home .app .side { display: flex; flex-direction: column; gap: 1.5rem; min-height: 0; padding: 1.75rem 1.25rem 1.5rem 1.5rem; border-right: 1px solid var(--line); overflow: hidden; }
-.home .app .side li { display: flex; align-items: center; gap: .75rem; padding: .4375rem 0; }
-.home .app .logo { font: 800 condensed 2.25rem/1 var(--display); letter-spacing: -.005em; }
-.home .app .compose { display: block; min-height: 2.25rem; padding: .4375rem 1rem; border-radius: var(--pill); background: var(--key); color: var(--on-key); font-weight: 500; text-align: center; }
-.home .app .chips i { flex: none; width: 1.25rem; height: 1.25rem; border-radius: min(var(--round), 5px); background: var(--bar); }
-.home .app .av { display: block; flex: none; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--key); }
 .home .app .main { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--face); }
-.home .app .post { flex: 1; display: flex; flex-direction: column; gap: 1.125rem; min-height: 0; padding: 1.75rem; }
-.home .app .by { display: flex; align-items: center; gap: .75rem; }
-.home .app .by span { display: grid; gap: .4375rem; width: 8rem; }
-.home .app .post p { display: grid; gap: .5rem; }
-.home .app .side :is(li, .compose) { font-size: .9375rem; }
-.home .app .side .chips li { font-size: .875rem; gap: .5rem; margin-right: -.75rem; }
-.home .app .side li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.home .app .side .here span { font-weight: 600; }
-.home .app .by small { color: var(--mute); font-size: .8125rem; }
-.home .app .by span:has(b) { display: block; width: auto; min-width: 0; }
-.home .app .by :is(b, small) { display: block; }
-.home .app .by .av { display: grid; place-items: center; color: var(--on-key); font-weight: 600; }
-.home .app .count { margin-left: 1.25rem; color: var(--mute); font-size: .875rem; white-space: nowrap; }
-.home .app .shot, .home .app .cover { position: relative; overflow: hidden; }
-.home .app .post .shot { flex: 1; min-height: 0; border-radius: var(--round); }
-.home .app .shot img, .home .app .cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.home .app .acts { display: flex; justify-content: flex-end; gap: 1.75rem; color: var(--mute); }
-.home .app .aside { display: none; flex-direction: column; gap: 1rem; min-height: 0; padding: 1.25rem; border-left: 1px solid var(--line); overflow: hidden; }
-.home .app .search { display: flex; justify-content: flex-end; padding: .5rem .75rem; border: 1px solid var(--line); border-radius: var(--pill); background: var(--face); color: var(--mute); }
-.home .app .w1 { display: grid; gap: .875rem; padding: 1.125rem; border: 1px solid var(--line); border-radius: var(--round); background: var(--face); }
-.home .app .w1 .compose { margin-top: .25rem; }
 
-/* Publication: an article, with Jacobin's wedge rules. */
-.home .magazine .app .logo { font: 800 3.25rem/.8 var(--text); color: var(--key); }
-.home .magazine .app .side { gap: 1.125rem; }
-.home .magazine .app .side .compose { width: 7rem; }
-.home .app .side u { flex: none; height: .625rem; background: var(--key); clip-path: polygon(0 0, 100% 0, 100% 18%, 0 100%); }
-.home .magazine .app .side .ic { color: var(--key); }
-.home .magazine .app .side .here { color: var(--key); }
-.home .magazine .app .chips i { border: 1.5px solid var(--key); border-radius: 50%; background: none; }
-.home .magazine .app .main { background: none; }
-.home .magazine .app .post { margin: 1.25rem 1rem 0; padding: 1.5rem; border: 1px solid var(--line); border-bottom: 0; border-radius: 10px 10px 0 0; background: #fff; }
-.home .magazine .app h4 { font: 600 2.375rem/1 var(--text); letter-spacing: -.045em; }
-.home .magazine .app .num { margin-bottom: -.5rem; color: var(--key); font: 600 4.5rem/.9 var(--text); letter-spacing: -.06em; }
-.home .magazine .app .w1 { padding: .5rem 0 0; border: 0; background: none; }
 
 /* Research: a scholar's profile. */
-.home .research .app .logo { max-width: 6rem; font-size: 1.75rem; line-height: .95; }
-.home .research .app .chips .here i { background: #4c6fc4; }
-.home .research .app .cover { flex: 0 0 14.5rem; }
-.home .app .bio { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: .625rem; padding: 2.75rem 1.75rem 1.25rem; }
-.home .app .bio > .av { position: absolute; top: -2.25rem; left: 1.75rem; width: 4.25rem; height: 4.25rem; border: 4px solid var(--face); border-radius: 14px; background: #4c6fc4; }
-.home .app .bio h4 { margin-bottom: .25rem; }
-.home .research .app .pile { align-items: center; margin-top: .5rem; }
-.home .research .app .pile .av { width: 2.25rem; height: 2.25rem; border-color: var(--face); }
-.home .research .app .pile .av:nth-child(3) { background: #4fae8f; }
-.home .research .app .pile .compose { min-width: 7.5rem; margin-left: auto; }
-.home .app .topics { display: flex; gap: .5rem; padding: 0 1.75rem 1.125rem; border-bottom: 1px solid var(--line); overflow: hidden; }
-.home .app .topics b { flex: none; padding: .3125rem .8125rem; border-radius: 99px; background: var(--soft2); font-size: .875rem; font-weight: 500; }
-.home .app .topics b:first-child { background: #000; color: #fff; }
-.home .research .app .post { padding-top: 1.25rem; }
-.home .app .w1 dl { display: grid; grid-template-columns: auto 1fr; gap: .5rem 1rem; margin: 0; font-size: .875rem; }
-.home .app .w1 dt { color: var(--mute); font-weight: 400; }
-.home .app .w1 dd { margin: 0; color: inherit; }
-/* Your community: the same layout, every piece still to be filled. */
 .home .app .slot { display: grid; place-content: center; justify-items: center; gap: .375rem; min-width: 0; padding: .5rem; border: 2px dashed #93acf4; border-radius: var(--round); background: #f3f6fe; color: #3d4663; font-size: .9375rem; font-weight: 500; text-align: center; }
 .home .blank .side { display: grid; grid-template-rows: 6rem 1.4fr 1fr; gap: .875rem; padding: 1.25rem; }
 .home .blank .main { display: grid; grid-template: 1.1fr 1fr 1fr .6fr / 1fr 1fr; gap: .875rem; padding: 1.25rem; }
 .home .blank .main .slot:is(:first-child, :last-child) { grid-column: 1 / -1; }
 .home .blank .main .slot:nth-child(3) { grid-row: span 2; }
-/* Barrio: the day's listings, one colour per kind of event, stretched to fill the window. */
-.home .app .whats-on { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 1.5rem 1.75rem 1rem; }
-.home .app .whats-on > b { font-weight: 600; }
-.home .app .agenda { flex: 1; display: grid; grid-auto-rows: 1fr; gap: .5rem; margin: 0; padding: 1rem 1.75rem 1.75rem; list-style: none; }
-.home .app .agenda li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); align-items: center; gap: 1rem; padding: .75rem 1.25rem; border-radius: var(--round); background: var(--kind); color: #000; }
-.home .app .agenda li:nth-child(1) { --kind: #8fc0d2; }
-.home .app .agenda li:nth-child(2) { --kind: #f0827c; }
-.home .app .agenda li:nth-child(3) { --kind: #f2a65a; }
-.home .app .agenda li:nth-child(4) { --kind: #2c4a57; color: #fff; }
-.home .app .agenda time { font: 800 condensed 1.75rem/1 var(--display); white-space: nowrap; }
-.home .app .agenda span { font-size: .9375rem; }
-.home .app .agenda b { display: block; font-size: 1.125rem; font-weight: 600; }
-.home .neighbourhood .app .logo { font-size: 2rem; line-height: .9; }
-.home .neighbourhood .app .logo svg { display: block; width: 7rem; margin-top: .5rem; color: #4a9ad4; }
 
-/* Neighbourhood: a group, dark. */
 
-/* Makerspace: a task board across the whole width. */
 
-/* Festival: the line-up, under a big photo. */
-.home .app .pile { display: flex; }
-.home .app .pile .av { margin-right: -.625rem; border: 3px solid var(--soft2); }
-.home .app .pile .av:nth-child(even) { background: #ffc861; }
 
 .home .end { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 1.75rem; padding: var(--far) var(--gut) var(--mid); text-align: center; }
 .home :is(.hero-copy, .end) .actions { justify-content: center; }
 .home .end img { width: min(30rem, 100%); -webkit-mask: radial-gradient(closest-side, #000 60%, transparent); mask: radial-gradient(closest-side, #000 60%, transparent); }
-.home .end h2 { font-size: var(--t8); }
-.home .backers { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem var(--gut); align-items: center; }
-.home .foot .news { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem var(--gut); align-items: center; margin-block: clamp(3rem, 5vw, 4.5rem); }
-.home .foot :is(.backers, .news) h2 { max-width: 24ch; margin: 0; font: 700 var(--t4)/1.2 var(--display); }
-.home .backers > div { display: flex; flex-wrap: wrap; align-items: center; gap: 2rem 3.5rem; }
-.home .sponsor { display: flex; align-items: center; gap: 1rem; font-weight: 500; }
-.home .sponsor img { width: 4rem; }
-.home .sponsor small { display: block; color: var(--soft); font-weight: 400; font-size: .9375rem; }
+.home .end h2 { font-size: var(--t8); max-width: 9em; }
+/* News: the one thing to do down here, on a sheet of the page's colour. */
+.home .foot .news { --btn-bg: #000; --btn-fg: #fff; --btn-bg-hover: #333; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 3rem; margin-bottom: clamp(3rem, 5vw, 4.5rem); padding: 2.25rem clamp(1.5rem, 3.5vw, 2.75rem); border-radius: 12px; background: var(--ember); color: #000; }
+.home .foot .news h2 { margin: 0; font: var(--h3); letter-spacing: -.015em; word-spacing: 0; }
+.home .news p { max-width: 26rem; margin-top: .5rem; font-size: var(--t2); line-height: 1.5; }
+.home .news .link { text-decoration: underline 1px; text-underline-offset: .3em; }
+/* Supporters: a credit line under the links. */
+.home .backers { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 3rem; margin-top: clamp(3rem, 5vw, 4.5rem); padding-block: 1.75rem; border: solid #2e2e2e; border-width: 1px 0; }
+.home .foot .backers h2 { max-width: 25rem; margin: 0; color: var(--soft); font: 400 var(--t1)/1.4 var(--text); text-wrap: balance; }
+.home .backers > div { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem 2.5rem; }
+.home .backers > div > a > img { width: auto; height: 2.5rem; }
+.home .backers .sponsor { display: flex; align-items: center; gap: .75rem; font-weight: 500; line-height: 1.4; }
+.home .sponsor img { border-radius: 8px; }
+.home .sponsor small { display: block; color: var(--soft); font-weight: 400; font-size: .8125rem; }
 .home .foot-grid { grid-template-columns: repeat(5, auto); justify-content: space-between; }
+.home .foot-end { margin-top: 1.75rem; }
 .home .foot-end a { margin: 0 1.25rem 0 0; }
 .home .foot-end p:last-child a:last-child { margin-right: 0; }
 
 /* The condensed headline cut from Wrapped 2026 keeps its largest optical size at every scale. */
-.home :is(h1, h2, .tile h3, .real h3, .say-so h3, .app h4, .app .logo, .agenda time) { font-optical-sizing: none; font-variation-settings: "opsz" 96; }
-.home .news p { max-width: 26rem; margin-top: .5rem; color: var(--soft); }
-.home .news .link { text-decoration: underline; }
+.home h1, .home h2, .home .say-so h3 { font-optical-sizing: none; font-variation-settings: "opsz" 96; }
 
-.home :is(.foot h2, .magazine .app h4, .magazine .app .logo) { font-stretch: 100%; font-variation-settings: normal; }
+.home .foot nav h2 { font: 500 var(--t1)/1.5 var(--text); word-spacing: 0; }
 @media (max-width: 1000px) {
   .home .foot-grid { grid-template-columns: repeat(3, 1fr); }
   .home .three { grid-template-columns: 1fr 1fr; }
@@ -564,6 +509,15 @@ html:has(.home) { scroll-padding-top: 7rem; }
   .home .say-so .btn { width: 100%; box-sizing: border-box; padding: 1rem; text-align: center; }
   .home .app { grid-template: minmax(0, 1fr) / minmax(0, 1fr); border-radius: 10px 0 0 0; }
   .home .app .side { display: none; }
+  .home .screens { margin-right: 1.25rem; }
+  .home .screens:has(.handset) > picture { display: none; }
+  /* One panel at a time, each as tall as its own picture. */
+  .home .panel:not(.on) { display: none; }
+  .home .panel:has(.handset) { grid-template-rows: auto min(32rem, 130vw); }
+  .home .panel.scholars { grid-template-rows: auto auto; }
+  .home .scholars .screens { container-type: normal; }
+  .home .screens .handset, .home .publishers .screens .handset { top: 0; bottom: auto; left: 50%; width: min(19.5rem, 100%); translate: -50%; }
+  .home .scholars .screens > picture img { position: static; width: 100%; }
   /* The switches sit under the window, which keeps its height so they never move under a finger. */
   .home .own { height: auto; padding: 1rem; }
   .home .real { grid-template: none / minmax(0, 1fr); gap: 1.75rem; padding: 1.5rem 1.25rem 0; }
@@ -584,31 +538,16 @@ html:has(.home) { scroll-padding-top: 7rem; }
   .home .win .top .go { flex: none; }
   .home .win .top .go { padding-inline: .875rem; }
   .home .look { position: static; width: auto; margin-top: .75rem; box-shadow: none; }
-  .home .app h4 { font-size: 1.75rem; }
-  .home .magazine .app h4 { font-size: 2rem; }
-  .home .app .post { padding: 1.25rem; }
-  .home .magazine .app .post { margin: .75rem .75rem 0; padding: 1.125rem; }
-  .home .app .bio { padding: 2.5rem 1.25rem 1.125rem; }
-  .home .app .bio > .av { left: 1.25rem; }
-  .home .research .app .cover { flex-basis: 6rem; }
-  .home .research .app .pile .av:nth-child(4) { display: none; }
-  .home .research .app .pile .compose { min-width: 0; }
-  .home .app .by small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .home .app .topics { padding: 0 1.25rem 1rem; }
-  .home .research .app .cover { flex-basis: 6rem; }
-  .home .app .whats-on { padding: 1.25rem 1.25rem .875rem; }
-  .home .app .agenda { padding: .75rem 1.25rem 1.25rem; }
-  .home .app .agenda li { grid-template-columns: 4.5rem minmax(0, 1fr); gap: .75rem; padding: .625rem .875rem; }
-  .home .app .agenda time { font-size: 1.375rem; }
-  .home .app .agenda b { font-size: 1rem; line-height: 1.25; }
-  .home .three, .home .backers, .home .foot .news { grid-template-columns: minmax(0, 1fr); }
+  .home .foot .news { padding: 1.5rem 1.25rem; }
+  .home .foot .news .actions { width: 100%; }
+  .home .foot .news .btn { width: 100%; text-align: center; }
+  .home .three { grid-template-columns: minmax(0, 1fr); }
   .home .foot-grid { grid-template-columns: 1fr 1fr; }
   .home .cols { gap: 1.75rem; }
   .home .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; overflow: visible; }
   .home .tabs button { padding: .8125rem .25rem; border-radius: 8px; background: #222; font-size: 1.125rem; text-decoration: none; }
   .home .tabs button[aria-selected="true"] { background: #fff; color: #000; }
   .home #yours .also { grid-template-columns: 1fr 1fr; gap: 1.25rem 1rem; }
-  .home .also dt { font-size: 1.125rem; }
   .home .also dd { display: none; }
   .home .split > header { justify-items: start; text-align: left; }
   .home .split .cols { margin-top: 0; }
@@ -618,7 +557,5 @@ html:has(.home) { scroll-padding-top: 7rem; }
   .home .hero-art::after { background: radial-gradient(circle at 56% 62%, #ffb53a 0, #ffc766 14%, #ffe3b0 32%, #fff 60%); }
 }
 @media (max-width: 360px) {
-  .home .research .app .pile .av:nth-child(3) { display: none; }
-  .home .app .count { margin-left: .875rem; }
   .home .win .top .tree { display: none; }
 }

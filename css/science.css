@@ -12,17 +12,17 @@
 .home .folio :is(.graph, .servers) { grid-column: span 7; }
 .home .folio .annotated { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2.5rem; background: var(--key); }
 .home .annotated .about { display: flex; flex-direction: column; }
-.home .annotated .about > p { max-width: 27rem; margin-top: .625rem; }
+.home .annotated .about > p { max-width: 27rem; margin-top: .625rem; line-height: 1.5; }
 .home .cite { margin: auto 0 1.875rem; padding-top: 1rem; border-top: 2px solid #000; }
 .home .cite b { font-weight: 600; }
 .home .cite p { margin: .25rem 0 .75rem; }
 .home .cite span { display: inline-block; padding: .25rem .625rem; border-radius: 4px; background: #000; color: #fff; font-size: var(--t1); font-weight: 600; }
 /* The page, with its margin. Grey lines stand for the text nobody needs to read here. */
 .home .preprint { display: grid; grid-template-columns: minmax(0, 1fr) 13.5rem; gap: 1.5rem; padding: 2.25rem 1.5rem 0 2.25rem; border-radius: 4px 4px 0 0; background: #fff; }
-.home .preprint .says { margin-bottom: 1.5rem; font: 700 clamp(1.75rem, 3vw, 2.375rem)/1.08 var(--display); letter-spacing: -.02em; text-wrap: balance; }
+.home .preprint .says { margin-bottom: 1.5rem; font: 600 var(--t5)/1.15 var(--display); letter-spacing: -.01em; text-wrap: balance; }
 .home .preprint .text i { display: block; height: .5rem; margin-bottom: .75rem; border-radius: 2px; background: #e4e3ea; }
 .home .preprint .text i:nth-of-type(3) { width: 72%; }
-.home .preprint .mark { width: fit-content; margin: 1.25rem 0; padding: .25rem .5rem; background: var(--key); font-size: var(--t3); font-weight: 500; line-height: 1.35; }
+.home .preprint .mark { width: fit-content; margin: 1.25rem 0; padding: .25rem .5rem; background: var(--key); font-size: var(--t2); font-weight: 500; line-height: 1.35; }
 .home .preprint ul { display: grid; gap: 1.25rem; align-content: end; padding: 0 0 2.25rem 1.25rem; border-left: 1px solid rgb(0 0 0 / .16); font-size: var(--t1); }
 .home .preprint li { display: grid; gap: .5rem; }
 .home .preprint .face { width: 2.5rem; height: 2.5rem; }
@@ -31,7 +31,7 @@
 .home .profile { margin-top: auto; padding-bottom: 1.875rem; }
 .home .profile p { display: flex; align-items: center; gap: .875rem; margin-bottom: 1.25rem; }
 .home .profile b { font-weight: 600; }
-.home .profile p b { display: block; font-size: var(--t3); }
+.home .profile p b { display: block; font-size: var(--t2); }
 .home .profile li { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr) 1.5rem; align-items: center; gap: .75rem; padding: .3125rem 0; }
 .home .profile li i { width: calc(var(--n) / 14 * 100%); height: 1rem; border-radius: 2px; background: var(--key); }
 .home .profile li b { text-align: right; }
@@ -41,7 +41,7 @@
 .home .web svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .home .web path { fill: none; stroke: #000; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
 .home .web :is(b, span) { position: absolute; translate: -50% -50%; padding: .5rem .875rem; border-radius: 99px; background: #fff; font-weight: 500; white-space: nowrap; }
-.home .web .hub { left: 50%; top: 50%; display: grid; place-items: center; width: 7rem; height: 7rem; padding: 0; border-radius: 50%; background: #000; color: #fff; font-size: var(--t3); font-weight: 600; }
+.home .web .hub { left: 50%; top: 50%; display: grid; place-items: center; width: 7rem; height: 7rem; padding: 0; border-radius: 50%; background: #000; color: #fff; font-size: var(--t2); font-weight: 600; }
 /* Three servers on one line. */
 .home .servers { background: var(--night); color: #fff; }
 .home .servers ul { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: auto 0; padding: .5rem 0 1.875rem; text-align: center; }
@@ -53,7 +53,7 @@
 .home .elements ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .375rem; margin-top: auto; padding-bottom: 1.875rem; }
 .home .elements li { padding: .75rem; background: #000; color: #fff; font-size: var(--t1); }
 .home .elements li:first-child { background: var(--key); color: #000; }
-.home .elements li b { display: block; font: 800 condensed var(--t5)/1 var(--display); }
+.home .elements li b { display: block; font: 800 condensed 2.25rem/1 var(--display); }
 .home .elements .next { grid-column: span 2; background: none; color: inherit; outline: 2px dashed #000; outline-offset: -2px; }
 
 .home #osn .after { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1.75rem; }
@@ -63,12 +63,12 @@
 .home .peers li { display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: 1.25rem; }
 .home .peers .logo { display: grid; place-items: center; width: 4rem; height: 4rem; border-radius: 8px; overflow: hidden; background: var(--night); }
 .home .peers .logo img { width: 100%; height: 100%; object-fit: contain; filter: grayscale(1); }
-.home .peers h3 { font: 700 var(--t4)/1.2 var(--display); letter-spacing: -.005em; }
+.home .peers h3 { font: var(--h4); letter-spacing: -.01em; }
 .home .peers h3 a { text-decoration-color: #666; }
-.home .peers p { margin-top: .75rem; color: var(--soft); }
+.home .peers p { margin-top: .5rem; color: var(--read); }
 .home .peers .kind { margin-top: .25rem; color: var(--key); font-size: var(--t1); }
 
-.home .split .by, .home .cols .by { font-size: var(--t1); }
+.home .split .by, .home .cols .by { font-size: var(--t1); letter-spacing: 0; }
 .home .split header .by { margin-top: .5rem; }
 .home .cols .go { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
 .home #writing dd + dd { margin-top: .75rem; }
@@ -77,7 +77,7 @@
 /* Three voices on one sheet. */
 .home .voices { display: grid; gap: 2.5rem; padding: 2.75rem; border-radius: 12px; background: var(--tint); color: #000; }
 .home .voices li { display: flex; flex-direction: column; gap: 1.75rem; }
-.home .voices blockquote { margin: 0; font: 700 var(--t4)/1.25 var(--display); letter-spacing: -.01em; text-wrap: pretty; }
+.home .voices blockquote { margin: 0; font: var(--quote-s); letter-spacing: -.01em; text-wrap: pretty; }
 .home .voices .who { display: flex; align-items: flex-start; gap: .875rem; margin-top: auto; font-size: var(--t1); line-height: 1.4; }
 .home .voices .who img { flex: none; width: 3rem; height: 3rem; border-radius: 50%; object-fit: cover; }
 .home .voices .who a { display: block; color: inherit; font-weight: 600; }

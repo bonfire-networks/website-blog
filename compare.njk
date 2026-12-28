@@ -134,7 +134,7 @@
         </tbody>
         {%- for b in bands %}
         <tbody>
-          <tr class="band"><th scope="rowgroup">{{ b.name }}</th><td class="us"></td></tr>
+          <tr class="band"><th scope="rowgroup">{{ b.name }}</th><td class="us"></td>{% for k in kinds %}{% for t in k.tools %}<td data-kind="{{ k.id }}"></td>{% endfor %}{% endfor %}</tr>
           {%- for i in b.rows %}
           <tr>
             <th scope="row">{{ axes[i] }}</th>
@@ -194,17 +194,6 @@
   window.addEventListener('hashchange', () => show(fromHash()));
   show(fromHash());
 }
-{ // Same as in v2.njk: a menu closes on a link, a click elsewhere, Escape, or when the keyboard moves past it.
-  document.querySelectorAll('.bar details').forEach((d) => {
-    const shut = (e) => { if (d.open && !d.contains(e.target)) d.open = false; };
-    document.addEventListener('pointerdown', shut);
-    document.addEventListener('focusin', shut);
-    d.addEventListener('click', (e) => { if (e.target.closest('a')) d.open = false; });
-    d.addEventListener('keydown', (e) => {
-      if (e.key !== 'Escape' || !d.open) return;
-      d.open = false;
-      d.querySelector('summary').focus();
-    });
-  });
+{
 }
 </script>

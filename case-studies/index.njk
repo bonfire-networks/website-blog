@@ -1,227 +1,99 @@
 ---
-layout: layouts/base.njk
+layout: layouts/home-page.njk
 title: Bonfire — Case studies
 description: The goal each one wanted, the space they shaped, and the iteration that got them there. Some we co-designed closely with; some we've never met.
 ---
-{# ============================================================
-   V2 · CASE STUDIES — goal-first index (Tailwind + daisyUI)
-   Ported from bonfire-v2-case-studies-redesign.html.
-   The hero rotator cycles the quotes via the script at the bottom.
-   ============================================================ #}
-{% set eyebrow = "flex items-center gap-3 font-smono text-[1rem] font-bold tracking-normal" %}
-{% set display = "mt-4 font-disp font-bold text-[clamp(1.6rem,3vw,2.3rem)] leading-[1.06] tracking-[-.02em] text-balance [font-variation-settings:'opsz'_96]" %}
-{% set bodyp = "mt-3.5 text-[1.02rem] text-ink-2 max-w-[46rem]" %}
-{% set btnfire = "btn h-auto min-h-0 rounded-full border-0 px-[1.4rem] py-[.85rem] font-smono text-[.78rem] font-bold tracking-[.05em] text-[#221302] bg-gradient-to-br from-spark via-flame to-ember hover:from-spark hover:via-flame hover:to-ember" %}
-{% set btnline = "btn btn-ghost h-auto min-h-0 rounded-full px-[1.4rem] py-[.85rem] font-smono text-[.78rem] font-bold tracking-[.05em] text-ink border border-ink/15 bg-ink/[0.03] hover:border-flame hover:text-spark hover:bg-ink/[0.03]" %}
-{% set phin = "flex items-center justify-center text-center font-smono text-[.75rem] text-ink-3 leading-[1.6] bg-[repeating-linear-gradient(135deg,transparent_0_22px,rgba(242,236,219,.022)_22px_44px)] [&_.tag]:text-flame" %}
-{% set origin = "badge h-auto rounded-full bg-transparent border-ink/15 px-[9px] py-1 font-smono text-[.75rem] tracking-[.04em] text-ink-3 whitespace-nowrap" %}
-{% set goal = "border-l-2 border-flame pl-[18px]" %}
-{% set goallab = "font-smono text-[.75rem] tracking-[.04em] text-ink-3 mb-[5px]" %}
-{% set sector = "font-smono text-[.75rem] tracking-[.04em] text-ink-3" %}
-
-<div class="relative overflow-x-clip bg-night text-ink font-body leading-[1.55] antialiased selection:bg-ember selection:text-[#160c02]">
-  <div class="v2-ambient" aria-hidden="true"></div>
-  <div class="relative z-[1]">
-
-    {# ===== hero ===== #}
-    <header class="relative overflow-hidden pt-10 pb-[46px]">
-      <div class="absolute -right-[10%] -top-[40%] w-[60%] h-[180%] bg-[radial-gradient(circle_at_center,rgba(245,195,68,.09),transparent_62%)] pointer-events-none" aria-hidden="true"></div>
-      <div class="max-w-[1180px] mx-auto px-7 relative z-[1]">
-        <p class="mb-[26px] font-smono text-[.75rem] tracking-[.08em] text-ink-3"><a class="hover:text-spark" href="/">Bonfire</a><span class="mx-2">/</span>Case studies</p>
-        <h1 class="font-disp font-bold text-[clamp(2.1rem,5vw,3.7rem)] leading-[1.05] tracking-[-.02em] max-w-[17ch] [font-variation-settings:'opsz'_96]">How communities are <span class="fire-text">using Bonfire.</span></h1>
-        <p class="mt-[18px] text-[1.05rem] text-ink-2 max-w-[56ch]">The goal each one wanted, the space they shaped, and the iteration that got them there. Some we co-designed closely with; some we've never met.</p>
-
-        {# rotating goal — the communities speak first #}
-        <div class="mt-[34px] border-l-2 border-flame pl-[22px] min-h-[118px]">
-          <p class="mb-3 font-smono text-[.75rem] tracking-[.04em] text-ink-3">What they were after</p>
-          <div class="relative min-h-[82px]" id="goals">
-            <div class="g relative inset-0 transition-[opacity,translate] duration-300 ease-[cubic-bezier(.23,1,.32,1)]">
-              <p class="font-disp font-normal text-[clamp(1.15rem,2.2vw,1.6rem)] leading-[1.28] m-0 max-w-[36ch] text-ink">“Readers who debate, organise and build solidarity, not an audience that reacts to articles and leaves.”</p>
-              <div class="mt-3 font-smono text-[.75rem] tracking-[.06em] text-ink-3"><b class="text-flame font-normal">Jacobin</b> · a magazine</div>
-            </div>
-            <div class="g absolute opacity-0 translate-y-2 pointer-events-none inset-0 transition-[opacity,translate] duration-300 ease-[cubic-bezier(.23,1,.32,1)]">
-              <p class="font-disp font-normal text-[clamp(1.15rem,2.2vw,1.6rem)] leading-[1.28] m-0 max-w-[36ch] text-ink">“Somewhere people can be honest about their mental health, without it being public, permanent, or profitable to anyone.”</p>
-              <div class="mt-3 font-smono text-[.75rem] tracking-[.06em] text-ink-3"><b class="text-flame font-normal">Mentaal</b> · a mental-health network</div>
-            </div>
-            <div class="g absolute opacity-0 translate-y-2 pointer-events-none inset-0 transition-[opacity,translate] duration-300 ease-[cubic-bezier(.23,1,.32,1)]">
-              <p class="font-disp font-normal text-[clamp(1.15rem,2.2vw,1.6rem)] leading-[1.28] m-0 max-w-[36ch] text-ink">“A town that can organise itself, without routing its neighbourhood through a global platform.”</p>
-              <div class="mt-3 font-smono text-[.75rem] tracking-[.06em] text-ink-3"><b class="text-flame font-normal">Totnes Pulse</b> · a neighbourhood</div>
-            </div>
-            <div class="g absolute opacity-0 translate-y-2 pointer-events-none inset-0 transition-[opacity,translate] duration-300 ease-[cubic-bezier(.23,1,.32,1)]">
-              <p class="font-disp font-normal text-[clamp(1.15rem,2.2vw,1.6rem)] leading-[1.28] m-0 max-w-[36ch] text-ink">“Science that stays open. Findings, arguments and data that don't evaporate into a journal's archive.”</p>
-              <div class="mt-3 font-smono text-[.75rem] tracking-[.06em] text-ink-3"><b class="text-flame font-normal">Open Science Network</b> · researchers</div>
-            </div>
-          </div>
-        </div>
-
-        {# live proof #}
-        {# <div class="flex flex-wrap items-end gap-x-[34px] gap-y-5 mt-10 pt-[26px] border-t border-ink/[0.07]">
-          <div><b class="block font-disp font-bold text-[1.8rem] leading-none tracking-[-.02em] text-flame">25</b><span class="block mt-[7px] font-smono text-[.75rem] tracking-[.09em] text-ink-3">communities running Bonfire</span></div>
-          <div><b class="block font-disp font-bold text-[1.8rem] leading-none tracking-[-.02em] text-ink">2,028</b><span class="block mt-[7px] font-smono text-[.75rem] tracking-[.09em] text-ink-3">people in them</span></div>
-          <div><b class="block font-disp font-bold text-[1.8rem] leading-none tracking-[-.02em] text-ink">most</b><span class="block mt-[7px] font-smono text-[.75rem] tracking-[.09em] text-ink-3">we've never met</span></div>
-          <div><b class="block font-disp font-bold text-[1.8rem] leading-none tracking-[-.02em] text-ink">100%</b><span class="block mt-[7px] font-smono text-[.75rem] tracking-[.09em] text-ink-3">theirs to keep</span></div>
-          <span class="ml-auto self-end font-smono text-[.75rem] text-ink-3 max-[640px]:ml-0 max-[640px]:w-full">◼ live from <a class="text-corn hover:underline" href="https://fedidb.org/software/bonfire">FediDB</a></span>
-        </div> #}
-      </div>
-    </header>
-
-    {# ===== featured — Jacobin, told as their story ===== #}
-    <section class="py-[60px] border-t border-ink/[0.07]">
-    <div class="max-w-[1180px] mx-auto px-7">
-      <p class="{{ eyebrow }} text-flame">The full story</p>
-
-      <article class="rounded-xl overflow-hidden border border-ink/15 bg-night-2 mt-[26px]">
-        <a class="{{ phin }} aspect-[16/10] min-h-[320px] border-b border-ink/15 group" href="/case-studies/jacobin/">
-          <img class="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.02]" src="/img/jacobin/jacobin-social.png" alt="Jacobin Social, a federated comment section for the German edition of Jacobin magazine" />
-        </a>
-        <div class="grid grid-cols-1 min-[901px]:grid-cols-[1.4fr_.6fr]">
-          <div class="px-[30px] py-8">
-            <div class="flex items-center gap-2.5 flex-wrap mb-3">
-              <span class="font-smono text-[.75rem] tracking-[.04em] text-flame">A magazine · Independent media</span>
-              <span class="{{ origin }}">◼ Co-designed with us</span>
-            </div>
-            <h2 class="font-disp font-bold text-[clamp(1.5rem,2.8vw,2.1rem)] leading-[1.06] mb-4"><a class="hover:text-spark" href="/case-studies/jacobin/">Jacobin: From audience to community</a></h2>
-
-            <div class="{{ goal }} mb-[18px]">
-              <div class="{{ goallab }}">What they were after</div>
-              <p class="m-0 font-disp font-normal text-[1.18rem] leading-[1.3]">Readers who debate, organise and build solidarity together, not just an audience that reads an article and then leaves.</p>
-            </div>
-
-            <p class="text-ink-2 text-base m-0">A comment section wasn't going to be enough, and neither was sending readers to a platform someone else owns. So they kept publishing articles on Ghost while giving their community <b class="text-ink font-bold">a home for real conversations</b>: federated, in their own hands, organised with the groups, topics, and boundaries their community actually needed. <!-- Six months later, its readers have a space that answers to them. --></p>
-
-            <div class="flex flex-wrap gap-3 mt-6">
-              <a class="{{ btnfire }}" href="/case-studies/jacobin/">Read the full story</a>
-              <a class="{{ btnline }}" href="https://jacobin.social" target="_blank" rel="noopener noreferrer">Visit jacobin.social ↗</a>
-            </div>
-          </div>
-          <aside class="px-7 py-8 bg-night-3 border-t border-ink/15 min-[901px]:border-t-0 min-[901px]:border-l">
-            <div class="grid gap-[13px]">
-              <div class="border-b border-ink/[0.07] pb-[11px]"><div class="{{ goallab }} mb-0">Community</div><div class="text-[.96rem] mt-1"><b class="font-disp font-bold">Jacobin</b>, German edition</div></div>
-              <div class="border-b border-ink/[0.07] pb-[11px]"><div class="{{ goallab }} mb-0">Live since</div><div class="text-[.96rem] mt-1">July 2026</div></div>
-              <div>
-                <div class="{{ goallab }} mb-0">How they use Bonfire</div>
-                <div class="flex flex-wrap gap-1.5 mt-[9px]">
-                  <span class="font-smono text-[.75rem] text-corn-2 border border-corn-2/40 rounded-[7px] px-2 py-[5px]">federated comments</span>
-                  <span class="font-smono text-[.75rem] text-corn-2 border border-corn-2/40 rounded-[7px] px-2 py-[5px]">Ghost integration</span>
-                  <span class="font-smono text-[.75rem] text-corn-2 border border-corn-2/40 rounded-[7px] px-2 py-[5px]">membership sync</span>
-                  <span class="font-smono text-[.75rem] text-ink-2 border border-ink/15 rounded-[7px] px-2 py-[5px]">groups &amp; topics</span>
-                  <span class="font-smono text-[.75rem] text-ink-2 border border-ink/15 rounded-[7px] px-2 py-[5px]">their own branding</span>
-                </div>
-              </div>
-            </div>
-          </aside>
-        </div>
-      </article>
-    </div></section>
-
-    {# ===== more communities — goal-first ===== #}
-    <section id="more" class="py-[60px] border-t border-ink/[0.07] scroll-mt-[70px]">
-    <div class="max-w-[1180px] mx-auto px-7">
-      <p class="{{ eyebrow }} text-corn">More communities</p>
-      <h2 class="{{ display }} max-w-[26ch]">Different goals. <span class="font-normal">Same foundation.</span></h2>
-      <p class="{{ bodyp }}">Some of these we co-designed closely with the team. Others took Bonfire's building blocks and assembled it themselves.</p>
-
-      {% set ccard = "card overflow-hidden rounded-xl border border-ink/15 bg-night-2" %}
-      {% set cshot = "w-full aspect-video border-b border-dashed border-ink/15 flex items-center justify-center text-center font-smono text-[.75rem] text-ink-3 p-[18px] leading-[1.6] bg-[repeating-linear-gradient(135deg,transparent_0_22px,rgba(242,236,219,.022)_22px_44px)] [&_.tag]:text-flame" %}
-      {% set cbody = "flex flex-col gap-2.5 flex-1 px-6 py-[26px]" %}
-      {% set cmeta = "font-smono text-[.75rem] tracking-[.04em] text-ink-3" %}
-      {% set cgoal = "m-0 font-disp font-normal text-[1.12rem] leading-[1.35] text-ink" %}
-      {% set chow = "text-ink-2 text-[.92rem] m-0" %}
-      {% set cfoot = "mt-auto pt-3 border-t border-ink/[0.07] flex items-center gap-2.5 flex-wrap font-smono text-[.75rem] text-ink-3" %}
-      <div class="grid grid-cols-1 min-[861px]:grid-cols-2 gap-4 mt-[26px]">
-
-        {# <div class="{{ ccard }}">
-          <div class="{{ cshot }}"><span><span class="tag">[ SHOT ]</span><br>Mentaal — a private, invite-only group with careful boundaries</span></div>
-          <div class="{{ cbody }}">
-            <span class="{{ cmeta }}">Mental health · co-designed with us</span>
-            <h3 class="font-disp font-bold text-[1.3rem] leading-[1.1]">Mentaal</h3>
-            <p class="{{ cgoal }}">“An archipelago of places where people can be honest about their mental health, without it being public, permanent, or profitable to anyone.”</p>
-            <p class="{{ chow }}">Private by default and governed by the people it serves, with safety designed in rather than switched on afterwards. Co-designed with Ypsilon.</p>
-            <div class="{{ cfoot }}"><span>◼ In co-design</span></div>
-          </div>
-        </div> #}
-
-        <div class="{{ ccard }}">
-          <div class="w-full aspect-video border-b border-ink/15 overflow-hidden bg-night-3"><img class="w-full h-full object-cover" src="/img/osn22.png" alt="The Open Science Network, a Bonfire flavour connecting research communities" loading="lazy"></div>
-          <div class="{{ cbody }}">
-            <span class="{{ cmeta }}">Research · <span class="text-spark">co-designed together</span></span>
-            <h3 class="font-disp font-bold text-[1.3rem] leading-[1.1]">Open Science Network</h3>
-            <p class="{{ cgoal }}">“Scholarly conversations that don't evaporate. Findings, arguments and data that stay open, citable and out of the journals' hands.”</p>
-            <p class="{{ chow }}">Researchers shaped Bonfire around how science actually works: sign in with ORCID, publications on your profile, papers that unfold with their DOI.</p>
-            <div class="{{ cfoot }}"><span>◼ In development</span><a class="ml-auto text-spark hover:underline" href="/science">Bonfire for research →</a><a class="text-spark hover:underline" href="https://openscience.network" target="_blank" rel="noopener noreferrer">openscience.network ↗</a></div>
-          </div>
-        </div>
-
-        <div class="{{ ccard }}">
-          <div class="w-full aspect-video border-b border-ink/15 overflow-hidden bg-night-3"><img class="w-full h-full object-cover" src="/img/totnes.png" alt="Totnes Pulse, a neighbourhood community on Bonfire" loading="lazy"></div>
-          <div class="{{ cbody }}">
-            <span class="{{ cmeta }}">Neighbourhood network · co-designed with us</span>
-            <h3 class="font-disp font-bold text-[1.3rem] leading-[1.1]">Totnes Pulse</h3>
-            <p class="{{ cgoal }}">“A town that can organise itself, with local infrastructure rather than depending on a global platform.”</p>
-            <p class="{{ chow }}">Small, local, and specific: the kind of community the big platforms are worst at serving, and the kind Bonfire was built for.</p>
-            <div class="{{ cfoot }}"><span>◼ Planned</span></div>
-          </div>
-        </div>
-
-        
-
-        {# placeholder — needs real copy #}
-        {# <div class="{{ ccard }} border-dashed">
-          <div class="w-full aspect-video border-b border-dashed border-ink/15 overflow-hidden bg-night-3"><img class="w-full h-full object-cover" src="/img/v2/recipes/festival.jpg" alt="Fondazione Cineteca dell'Etna, a film archive community on Bonfire" loading="lazy"></div>
-          <div class="{{ cbody }}">
-            <span class="{{ cmeta }}">Cinema · <span class="text-spark">built independently</span></span>
-            <h3 class="font-disp font-bold text-[1.3rem] leading-[1.1]">Fondazione Cineteca dell'Etna</h3>
-            <p class="{{ cgoal }}">“[ One line: the goal they're chasing — to fill ]”</p>
-            <p class="{{ chow }}">[ One or two lines: how they're using Bonfire to get there — to fill ]</p>
-            <div class="{{ cfoot }}"><span class="text-flame">◼ Placeholder — needs your copy</span></div>
-          </div>
-        </div> #}
-
-      </div>
-
-    </div></section>
-
-    {# ===== invitation ===== #}
-    <section id="next" class="py-[60px] border-t border-ink/[0.07] scroll-mt-[70px]">
-    <div class="max-w-[1180px] mx-auto px-7">
-      <p class="{{ eyebrow }} text-flame">What's next</p>
-      <h2 class="{{ display }} max-w-[22ch]">The next story here <span class="font-normal">could be yours.</span></h2>
-
-      <div class="grid grid-cols-1 min-[821px]:grid-cols-2 gap-4 mt-[26px]">
-        <div class="card rounded-xl border border-flame/40 bg-flame/[0.04] px-[26px] py-7 gap-2.5">
-          <h3 class="font-disp font-bold text-[1.3rem]">Already running Bonfire?</h3>
-          <p class="text-ink-2 text-[.97rem] m-0">Then you have a story worth telling, however small. A book club, a union local, a fan community. The ones that matter most aren't the big ones; they're the ones that look like the reader.</p>
-          <a class="mt-auto pt-3.5 font-smono text-[.75rem] tracking-[.05em] text-spark hover:underline" href="mailto:team@bonfire.cafe">Tell us your story →</a>
-        </div>
-        <div class="card rounded-xl border border-ink/15 px-[26px] py-7 gap-2.5">
-          <h3 class="font-disp font-bold text-[1.3rem]">Want a hand building it?</h3>
-          <p class="text-ink-2 text-[.97rem] m-0">If your community needs something that doesn't exist yet, we can research and design it with you, and whatever we build together contributes to the commons.</p>
-          <a class="mt-auto pt-3.5 font-smono text-[.75rem] tracking-[.05em] text-spark hover:underline" href="/mosaic">How Mosaic works →</a>
-        </div>
-      </div>
-
-      <p class="{{ bodyp }} mt-8">Curious what each of them actually switched on? <a class="text-spark hover:underline" href="/features">See the feature matrix</a> · <a class="text-spark hover:underline" href="/compare">how Bonfire compares to the alternatives →</a></p>
-    </div></section>
-
+{# Each community keeps one colour, from its quote at the top to its story below (css/case-studies.css). #}
+{# Real quotes only, word for word. Sources: Berger, case-studies/jacobin.njk; Stavenuiter, posts/for_the_things_we_can_only_do_together.md; Hahn, science.njk.
+   TODO: Totnes Pulse. Add text and who, and the placeholder goes away. #}
+{% set voices = [
+  { key: "jacobin", who: "Magdalena Berger", org: "Jacobin DE", link: "#jacobin", text: "We wanted a platform that couldn’t be switched off by a foreign government or bought out by a billionaire." },
+  { key: "mentaal", who: "Bert Stavenuiter", org: "Ypsilon", rest: ", building Mentaal.nl", link: "https://www.ypsilon.org/", text: "Bonfire enables each of our organisations to run its own community, while connecting peers, families and care workers across all of them." },
+  { key: "totnes", org: "Totnes Pulse", link: "#totnes" },
+  { key: "science", who: "Prof. Ulrike Hahn", org: "Open Science Network", link: "#science", text: "Science needs digital infrastructure for scientific discourse that is scholar-owned and scholar-led." }
+] %}
+{% set stories = [
+  { key: "science", name: "Open Science Network", what: "Research · co-designed together", img: "/img/osn22.png", alt: "The Open Science Network, a Bonfire flavour connecting research communities",
+    goal: "Scholarly conversations that don’t evaporate. Findings, arguments and data that stay open, citable and out of the journals’ hands.",
+    how: "Researchers shaped Bonfire around how science actually works: sign in with ORCID, publications on your profile, papers that unfold with their DOI.",
+    status: "In development", links: [["/science", "Bonfire for research"], ["https://openscience.network", "openscience.network"]] },
+  { key: "totnes", name: "Totnes Pulse", what: "Neighbourhood network · co-designed with us", img: "/img/totnes.png", alt: "Totnes Pulse, a neighbourhood community on Bonfire",
+    goal: "A town that can organise itself, with local infrastructure rather than depending on a global platform.",
+    how: "Small, local, and specific: the kind of community the big platforms are worst at serving, and the kind Bonfire was built for.",
+    status: "Planned", links: [] }
+] %}
+{# Not shown yet; add to the list above when ready:
+   Mentaal (key "mentaal") — Mental health · co-designed with us. In co-design.
+     Goal: "An archipelago of places where people can be honest about their mental health, without it being public, permanent, or profitable to anyone."
+     How: Private by default and governed by the people it serves, with safety designed in rather than switched on afterwards. Co-designed with Ypsilon.
+   Fondazione Cineteca dell'Etna — Cinema · built independently. The goal and the how still need writing. #}
+<link rel="stylesheet" href="/css/case-studies.css">
+<div class="hero">
+  <div class="hero-copy">
+    <p class="cs-eyebrow">Case studies</p>
+    <h1>How communities are using&nbsp;Bonfire.</h1>
+    <p>The goal each one wanted, the space they shaped, and the iteration that got them there. Some we co-designed closely with; some we’ve never met.</p>
   </div>
 </div>
 
-<script>
-(function(){
-"use strict";
-/* hero: cycle through what each community was actually after */
-var wrap=document.getElementById('goals');
-if(!wrap)return;
-var goals=[].slice.call(wrap.querySelectorAll('.g'));
-if(goals.length<2)return;
-if(window.matchMedia('(prefers-reduced-motion:reduce)').matches)return; /* leave the first one up */
-function show(el){el.classList.remove('absolute','opacity-0','translate-y-2','pointer-events-none');el.classList.add('relative');}
-function hide(el){el.classList.remove('relative');el.classList.add('absolute','opacity-0','translate-y-2','pointer-events-none');}
-var i=0;
-setInterval(function(){
-  hide(goals[i]);
-  i=(i+1)%goals.length;
-  show(goals[i]);
-},4200);
-})();
-</script>
+<section class="cs-goals" aria-labelledby="voices">
+  <h2 id="voices">In their own words</h2>
+  <ul>
+    {% for v in voices %}
+    <li class="cs-{{ v.key }}{{ " cs-soon" if not v.text }}">
+      <figure>
+        {% if v.text %}<blockquote>“{{ v.text }}”</blockquote>{% else %}<p>Quote to come</p>{% endif %}
+        <figcaption>{% if v.who %}<b>{{ v.who }}</b>, {% endif %}<a href="{{ v.link }}">{{ v.org }}</a>{{ v.rest }}</figcaption>
+      </figure>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="s cs-full" id="jacobin">
+  <p class="cs-eyebrow">The full story</p>
+  <article class="cs-sheet cs-jacobin">
+    <a class="cs-pic" href="/case-studies/jacobin/" tabindex="-1" aria-hidden="true"><img src="/img/jacobin/jacobin-social.png" width="1122" height="700" alt=""></a>
+    <div class="cs-text">
+      <p class="cs-what">A magazine · Independent media <span>Co-designed with us</span></p>
+      <h2><a href="/case-studies/jacobin/">Jacobin: From audience to community</a></h2>
+      <div class="cs-after"><h3>What they were after</h3><p>Readers who debate, organise and build solidarity together, not just an audience that reads an article and then leaves.</p></div>
+      <p>A comment section wasn’t going to be enough, and neither was sending readers to a platform someone else owns. So they kept publishing articles on Ghost while giving their community <b>a home for real conversations</b>: federated, in their own hands, organised with the groups, topics, and boundaries their community actually needed.</p>
+      <div class="actions">
+        <a class="btn" href="/case-studies/jacobin/">Read the full story</a>
+        <a class="link" href="https://jacobin.social">Visit jacobin.social</a>
+      </div>
+    </div>
+    <dl class="cs-facts">
+      <div><dt>Community</dt><dd><b>Jacobin</b>, German edition</dd></div>
+      <div><dt>Live since</dt><dd>July 2026</dd></div>
+      <div><dt>How they use Bonfire</dt><dd><ul>{% for x in ["federated comments", "Ghost integration", "membership sync", "groups & topics", "their own branding"] %}<li>{{ x }}</li>{% endfor %}</ul></dd></div>
+    </dl>
+  </article>
+</section>
+
+<section class="s" id="more">
+  <header><p class="cs-eyebrow">More communities</p><h2>Different goals. Same&nbsp;foundation.</h2><p>Some of these we co-designed closely with the team. Others took Bonfire’s building blocks and assembled it themselves.</p></header>
+  <div class="cs-more">
+    {% for x in stories %}
+    <article class="cs-sheet cs-{{ x.key }}" id="{{ x.key }}">
+      <div class="cs-pic"><img src="{{ x.img }}" width="1545" height="1032" alt="{{ x.alt }}" loading="lazy"></div>
+      <div class="cs-text">
+        <p class="cs-what">{{ x.what }}</p>
+        <h3>{{ x.name }}</h3>
+        <p class="cs-goal">{{ x.goal }}</p>
+        <p>{{ x.how }}</p>
+        <p class="cs-foot"><span>{{ x.status }}</span>{% for l in x.links %} <a href="{{ l[0] }}">{{ l[1] }}</a>{% endfor %}</p>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="s split" id="next">
+  <header><p class="cs-eyebrow">What’s next</p><h2>The next story here could be&nbsp;yours.</h2><p>Curious what each of them actually switched on? <a href="/features">See the feature matrix</a> · <a href="/compare">how Bonfire compares to the alternatives</a></p></header>
+  <dl class="cols">
+    <div><dt>Already running Bonfire?</dt><dd>Then you have a story worth telling, however small. A book club, a union local, a fan community. The ones that matter most aren’t the big ones; they’re the ones that look like the reader.</dd><dd><a class="link" href="mailto:team@bonfire.cafe">Tell us your story</a></dd></div>
+    <div><dt>Want a hand building it?</dt><dd>If your community needs something that doesn’t exist yet, we can research and design it with you, and whatever we build together contributes to the commons.</dd><dd><a class="link" href="/mosaic">How Mosaic works</a></dd></div>
+  </dl>
+</section>

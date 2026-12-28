@@ -45,6 +45,10 @@
 }
 ---
 {%- macro face(who) %}<img class="face" src="/img/home/person-{{ who }}.webp" width="192" height="192" alt="" loading="lazy">{% endmacro -%}
+{%- macro thread() %}<ul>
+              <li>{{ face("lena") }}<span><b>Lena</b>I worked there. Can I send you photos?</span></li>
+              <li>{{ face("daniel") }}<span><b>Daniel, editor</b>Please do! We’re planning a follow-up.</span></li>
+            </ul>{% endmacro -%}
 {# barrio.css holds the drawings the two pages share. publishers.css only adds what differs. #}
 <link rel="stylesheet" href="/css/barrio.css">
 <link rel="stylesheet" href="/css/publishers.css">
@@ -75,53 +79,57 @@
 
   <section class="s" id="inside">
     <header><h2>More than a comment section</h2><p>For readers who want to do more than read, and a newsroom that wants to take part.</p></header>
-    {# The features, laid out as the front page of an invented paper. #}
-    <div class="frontpage">
-      <p class="masthead" aria-hidden="true"><span>Issue 12</span><b>The Quarry Review</b><span>Written with its readers</span></p>
-      <article class="splash">
+    <div class="tiles">
+      <article class="tile article">
         <h3>Articles and conversations together</h3>
         <p>Bring in your archive, and connect the comments on your website with the discussions in your community.</p>
-        <div aria-hidden="true">
-          <img src="/img/home/seedling.webp" alt="" loading="lazy">
-          <p class="says">What grows back after the quarry closes?</p>
-          <ul class="letters">
-            <li>{{ face("lena") }}<span><b>Lena</b>I worked there. Can I send you photos?</span></li>
-            <li>{{ face("daniel") }}<span><b>Daniel, editor</b>Please do! We’re planning a follow-up.</span></li>
-          </ul>
+        {# The same article and the same two comments, on the website and in the community. #}
+        <div class="sync" aria-hidden="true">
+          <div class="place">
+            <p class="where">On your website</p>
+            <img class="snap" src="/img/home/seedling.webp" alt="" loading="lazy">
+            <p class="says">What grows back after the quarry closes?</p>
+            {{ thread() }}
+          </div>
+          <svg class="both" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h15l-4-4M20 15H5l4 4"/></svg>
+          <div class="place">
+            <p class="where">In your community</p>
+            <p class="group"><b>Climate and land</b><span class="pile">{{ face("kwame") }}{{ face("lena") }}{{ face("clara") }}</span></p>
+            <p class="shared"><img src="/img/home/seedling.webp" alt="" loading="lazy"><b>What grows back after the quarry closes?</b></p>
+            {{ thread() }}
+          </div>
         </div>
       </article>
-      <article class="clubs">
+      <article class="tile reach">
         <h3>Places to return to</h3>
         <p>Groups and topics keep people talking about a subject, long after a single article.</p>
-        <ul aria-hidden="true">
+        <ul class="jobs rooms" aria-hidden="true">
           {%- for g in groups %}
           <li><b>{{ g[0] }}</b><span class="pile">{% for who in g[1] %}{{ face(who) }}{% endfor %}</span></li>
           {%- endfor %}
         </ul>
       </article>
-      <article class="listings">
-        <h3>From one event to the next</h3>
-        <p>People who meet at your gatherings have somewhere to stay in touch.</p>
-        <ul aria-hidden="true">
-          {%- for d in dates %}
-          <li><time>{{ d[0] }} {{ d[1] }}</time><b>{{ d[2] }}</b><span>{{ d[3] }}</span></li>
-          {%- endfor %}
-        </ul>
-      </article>
-      <article class="coupon">
+      <article class="tile">
         <h3>Memberships that open doors</h3>
         <p>Readers sign in with the account they have, and their membership decides which spaces they can enter.</p>
-        <ul aria-hidden="true">
+        <ul class="jobs rooms" aria-hidden="true">
           {%- for a in access %}
           <li><b>{{ a[0] }}</b><span>{{ a[1] }}</span></li>
           {%- endfor %}
         </ul>
       </article>
-      <article class="tips">
-        <div>
-          <h3>A newsroom within reach</h3>
-          <p>Readers bring story ideas and see behind the scenes. Journalists and editors take part directly.</p>
-        </div>
+      <article class="tile dates">
+        <h3>From one event to the next</h3>
+        <p>People who meet at your gatherings have somewhere to stay in touch.</p>
+        <ul class="jobs" aria-hidden="true">
+          {%- for d in dates %}
+          <li><time>{{ d[0] }}<small>{{ d[1] }}</small></time><span><b>{{ d[2] }}</b>{{ d[3] }}</span></li>
+          {%- endfor %}
+        </ul>
+      </article>
+      <article class="tile newsroom">
+        <h3>A newsroom within reach</h3>
+        <p>Readers bring story ideas and see behind the scenes. Journalists and editors take part directly.</p>
         <div class="reply" aria-hidden="true">
           <p>{{ face("amara") }}<span><b>Amara</b>Has anyone looked at the new bus contract?</span></p>
           <p class="ours">{{ face("kwame") }}<span><b>Kwame, reporter</b>I’m on it. What have you noticed?</span></p>
@@ -142,13 +150,19 @@
     <p class="after"><a class="link" href="/case-studies/jacobin/">Explore the case study</a> <a class="link" href="https://jacobin.de/social/">Read why Jacobin built it</a></p>
   </section>
 
-  <section class="s split" id="scope">
-    <header><h2>What if you’d like us to build it?</h2><p>We take your community from first setup to launch, and agree the requirements, scope and price with you before work begins.</p><p>This is what a project with our Ghost integration includes. We quote hosting, ongoing support and anything else separately.</p></header>
-    <dl class="cols">
-      {%- for i in scope %}
-      <div><dt>{{ i[0] }}</dt><dd>{{ i[1] }}</dd></div>
-      {%- endfor %}
-    </dl>
+  <section class="s" id="scope">
+    <div class="offer">
+      <header><h2>What if you’d like us to build it?</h2><p>We take your community from first setup to launch, and agree the requirements, scope and price with you before work begins.</p></header>
+      <dl>
+        {%- for i in scope %}
+        <div><dt>{{ i[0] }}</dt><dd>{{ i[1] }}</dd></div>
+        {%- endfor %}
+      </dl>
+      <div class="terms">
+        <a class="btn" href="https://cal.com/bonfire-networks/meet">Discuss your project</a>
+        <p>We quote hosting, ongoing support and anything else separately.</p>
+      </div>
+    </div>
   </section>
 
   <section class="s" id="questions">
@@ -194,18 +208,3 @@
   </section>
 </main>
 {% include "home/footer.njk" %}
-<script>
-{ // Same as in v2.njk: a menu closes on a link, a click elsewhere, Escape, or when the keyboard moves past it.
-  document.querySelectorAll('.bar details').forEach((d) => {
-    const shut = (e) => { if (d.open && !d.contains(e.target)) d.open = false; };
-    document.addEventListener('pointerdown', shut);
-    document.addEventListener('focusin', shut);
-    d.addEventListener('click', (e) => { if (e.target.closest('a')) d.open = false; });
-    d.addEventListener('keydown', (e) => {
-      if (e.key !== 'Escape' || !d.open) return;
-      d.open = false;
-      d.querySelector('summary').focus();
-    });
-  });
-}
-</script>

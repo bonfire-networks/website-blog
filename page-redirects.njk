@@ -1,0 +1,100 @@
+---
+# Pages that are gone, and where their address now leads. GitHub Pages has no redirect
+# config, so each one is a small HTML stub, like the ones post-redirects.11ty.js makes for posts.
+moved:
+  - from: /extensions/
+    to: /features/
+    title: Extensions
+  - from: /joinus/
+    to: /contact/
+    title: Contact Bonfire
+  - from: /newsletter/
+    to: /subscribe/
+    title: Subscribe
+  - from: /v2/
+    to: /
+    title: Bonfire
+  - from: /building_blocks/
+    to: /features/
+    title: Features
+  - from: /cta/
+    to: /start/
+    title: Get started
+  - from: /developers/
+    to: https://docs.bonfirenetworks.org/
+    title: Documentation
+  - from: /general_intro/
+    to: /about/
+    title: About Bonfire
+  - from: /getting_started/
+    to: /start/
+    title: Get started
+  - from: /hero/
+    to: /
+    title: Bonfire
+  - from: /our_apps/
+    to: /apps/
+    title: Flavours
+  - from: /plugins/
+    to: /features/
+    title: Features
+  - from: /postshome/
+    to: /blog/
+    title: Blog
+  - from: /posts/
+    to: /blog/
+    title: Blog
+  - from: /case_studies/
+    to: /case-studies/
+    title: Case studies
+  - from: /presskit/
+    to: /press-kit/
+    title: Press kit
+  - from: /docs/privacy/
+    to: /privacy/
+    title: Privacy Policy
+  - from: /docs/conduct/
+    to: /conduct/
+    title: Code of Conduct
+  - from: /docs/faq/
+    to: /faq/
+    title: Bonfire FAQs
+  - from: /docs/courses/
+    to: /courses/
+    title: Tutorials
+  - from: /code_of_conduct/
+    to: /conduct/
+    title: Code of Conduct
+  - from: /privacy_policy/
+    to: /privacy/
+    title: Privacy Policy
+  - from: /how_design/
+    to: /design/
+    title: Design with Bonfire
+  - from: /oscars_grant/
+    to: /oscars/
+    title: Open Science Network
+  - from: /support_footer/
+    to: /contribute/
+    title: Support Bonfire
+pagination:
+  data: moved
+  size: 1
+  alias: redirect
+permalink: "{{ redirect.from }}index.html"
+eleventyExcludeFromCollections: true
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ redirect.title }}</title>
+<link rel="canonical" href="{{ redirect.to | url | absoluteUrl(metadata.url) }}">
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url={{ redirect.to }}">
+<script>location.replace("{{ redirect.to }}" + location.search + location.hash);</script>
+</head>
+<body>
+<p>This page has moved to <a href="{{ redirect.to }}">{{ redirect.to | url | absoluteUrl(metadata.url) }}</a>.</p>
+</body>
+</html>
