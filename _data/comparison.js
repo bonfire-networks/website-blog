@@ -179,7 +179,7 @@ const comparison = {
     // "No" can mean the project's code or docs show nothing of the kind. Courses are left unknown for all of these: nobody claims them, and the row then hides.
     { id: "bluesky", name: "Bluesky and similar", tools: [
       { name: "Bluesky",
-        intro: "Bluesky is a good place to be heard. Bonfire gives your community <b>somewhere to live</b>, with groups, events and decisions, and a bridge keeps you connected to people on Bluesky.",
+        intro: "Bluesky noisy \"global town square\". Bonfire gives your community <b>somewhere to live</b>, with groups, events and decisions, and a bridge keeps you connected to people on Bluesky.",
         dom: "bsky.app", model: "Free", checked: "2026-12-28",
         cells: {
           runBy: ["no", "Company", "benefit corporation"], adFree: ["partial", "Not ruled out"],
