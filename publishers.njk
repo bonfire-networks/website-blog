@@ -26,6 +26,11 @@
     ["Thu", "18:30", "Reading night", "Sunday reading group"],
     ["Sat", "11:00", "Walk to the old quarry", "Climate and land"]
   ],
+  network: [
+    ["rosa", "Rosa", "Follows you from Mastodon"],
+    ["tomas", "Tomas", "Replies from another Bonfire community"],
+    ["mei", "Mei", "Reads you on Bluesky, through a bridge"]
+  ],
   scope: [
     ["Community structure", "Groups, topics and access rules."],
     ["Your publishing platform", "Integration, membership configuration and article import."],
@@ -36,9 +41,10 @@
     ["Do we need the full integration?", "No. Once Bonfire is running, <a href=\"/telling/\">The Telling</a> adds a comment thread to any page of your site with one script tag. Readers reply from Bonfire, Mastodon or elsewhere on the fediverse, and the conversation lives on your server. Memberships and article import can follow later."],
     ["Do we have to use Ghost?", "No. <a href=\"/ghost/\">Ghost</a> is the integration we’ve already built and used with Jacobin. If you use another CMS or membership system, tell us about it: we’ll assess it and agree the scope and cost.", "other-cms"],
     ["Who controls the data?", "You do. The community runs on your instance, under your own terms and privacy policy. You can transfer it to another provider, or host it yourself, whenever you want. Members can see what is stored about them, export it, delete their account, or move to another server with their profile, content and followers."],
-    ["Who moderates?", "Your team leads participation and moderation, and decides who can join each space and who looks after it."],
+    ["Who moderates?", "Your team does. You write the rules, decide who can join each space and choose who looks after it. A platform’s policy change doesn’t rewrite them."],
     ["Who hosts it?", "Our cooperative hosting partner can run the instance, or you can choose your own provider. We settle who is responsible for what before launch."],
     ["What happens after launch?", "We can provide maintenance and technical support, and coordinate new releases with your host. We agree the capacity and cost with you."],
+    ["Will it be as big as our Facebook or Instagram following?", "Probably not at first. But you can reach the people who join without paying for ads or depending on a platform’s algorithm. Start with your most engaged readers and grow from there."],
     ["Can we start small?", "Yes. We can open access to a first group of readers, and plan a wider rollout with your team as the community develops."],
     ["Can we leave, or work with another developer?", "Yes. Bonfire is open source: keep running it, adapt it, and work with the technical partner you choose."]
   ]
@@ -57,7 +63,7 @@
   <div class="hero">
     <div class="hero-copy">
       <h1>Give your readers a&nbsp;place to belong</h1>
-      <p>Bonfire gives your readers and your newsroom a community of their own, connected to your articles and memberships. It carries your look throughout, on infrastructure you control.</p>
+      <p>Bonfire gives your readers and your newsroom a community of their own, connected to your articles and memberships. It carries your look, runs on infrastructure you control, and no platform stands between you and your readers.</p>
       <div class="actions">
         <a class="btn" href="https://cal.com/bonfire-networks/meet">Discuss your project</a>
         <a class="link" href="#inside">See what’s inside</a>
@@ -75,6 +81,15 @@
       <blockquote>“We wanted a platform that couldn’t be switched off by a foreign government or bought out by a billionaire.”</blockquote>
       <figcaption>Magdalena Berger, Jacobin DE</figcaption>
     </figure>
+  </section>
+
+  {# Figure: the report's one-year finding, for all Canadian outlets on Facebook and Instagram together. #}
+  <section class="s" id="why">
+    <header>
+      <h2>Your readers are still there. The platforms stand in between.</h2>
+      <p>In August 2023, Meta blocked news in Canada rather than pay publishers for it. A year later, Canadian outlets had <a href="https://mediatechdemocracy.com/en/publications/meta-news-ban_2024/">lost 85% of their engagement</a> on Facebook and Instagram. Most Canadians were still using one or the other.</p>
+      <p>A following built over ten years can become unreachable overnight. In a community of your own, that relationship stays with you.</p>
+    </header>
   </section>
 
   <section class="s" id="inside">
@@ -134,6 +149,17 @@
           <p>{{ face("amara") }}<span><b>Amara</b>Has anyone looked at the new bus contract?</span></p>
           <p class="ours">{{ face("kwame") }}<span><b>Kwame, reporter</b>I’m on it. What have you noticed?</span></p>
         </div>
+      </article>
+      <article class="tile network">
+        <div>
+          <h3>Open to the wider network</h3>
+          <p>People on Mastodon and other fediverse apps can follow and reply without a new account. A bridge reaches Bluesky too. It’s extra reach, on top of the community you host.</p>
+        </div>
+        <ul class="jobs" aria-hidden="true">
+          {%- for n in network %}
+          <li>{{ face(n[0]) }}<span><b>{{ n[1] }}</b>{{ n[2] }}</span></li>
+          {%- endfor %}
+        </ul>
       </article>
     </div>
   </section>

@@ -24,6 +24,12 @@
 [data-flavour="publishers"] .rooms .face { border-color: var(--night); }
 .home .tile.newsroom { background: var(--night); color: #fff; }
 .home .newsroom .reply { align-self: stretch; max-width: none; margin-top: auto; padding-bottom: 1.875rem; }
+/* The last tile runs the full width too: the text on the left, people from other networks on the right. */
+.home .tile.network { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 3.75rem; background: var(--tint); }
+.home .network p { max-width: 27rem; margin: .625rem 0 1.75rem; line-height: 1.5; }
+.home .network .jobs { margin: 0; }
+.home .network li:first-child { border-top: 0; padding-top: 0; }
+.home .network li b { display: block; }
 
 /* Jacobin's front page, running off the bottom edge. */
 .home .front { display: block; background: var(--night); margin: 0; padding: 2.75rem 2.75rem 0; }
@@ -56,6 +62,7 @@
   .home .place .snap { flex: none; height: 9rem; }
   .home .both { justify-self: center; margin: -.75rem 0; rotate: 90deg; }
   .home .newsroom .reply { padding-bottom: 1.25rem; }
+  .home .tile.network { grid-template-columns: minmax(0, 1fr); }
   .home .offer { grid-template: none / minmax(0, 1fr); padding: 1.75rem 1.25rem 1.5rem; }
   .home .offer dl { grid-area: auto; }
   .home .offer dl > div:first-child { padding-top: 1.5rem; border-top: 1px solid rgb(0 0 0 / .3); }
