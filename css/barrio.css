@@ -76,7 +76,7 @@
 .home .shop .event { background: var(--ember); color: #000; }
 .home .shop .event p { color: inherit; }
 
-/* Three ways to earn, side by side on one desk: a subscriber's card, a poster, a sponsor's post pinned above the others. */
+/* Three ways to earn, side by side on one desk: a subscriber's card, a poster, a sponsor's pinned post and a boosted event. */
 .home .earn { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 2.5rem; padding: 3rem 2.75rem 2.75rem; border-radius: 12px; overflow: hidden; background: var(--tint); color: #000; }
 .home .earn li { display: grid; grid-template-rows: 21rem auto 1fr; }
 .home .earn h3 { margin-top: 2.25rem; font: var(--h3); letter-spacing: -.015em; }
@@ -103,7 +103,12 @@
 .home .pinned .by b { font-weight: 600; line-height: 1.25; }
 .home .pinned .face { width: 2.75rem; height: 2.75rem; }
 .home .pinned .msg { margin-top: .875rem; font-size: var(--t2); line-height: 1.35; text-wrap: pretty; }
-.home .pinned .next { padding: .875rem 1.25rem; border-top: 1px solid rgb(0 0 0 / .16); }
+.home .desk.posts { align-content: center; gap: 1.125rem; }
+.home .boosted { rotate: 1.5deg; }
+.home .boosted article { padding-bottom: 1rem; }
+.home .boosted .pin { margin-bottom: 0; padding-block: .75rem .5rem; background: none; }
+.home .pinned time { flex: none; min-width: 2.75rem; font: 800 condensed 1.75rem/.9 var(--display); font-variation-settings: "opsz" 96; }
+.home .pinned time small { margin-top: .1875rem; font: 500 .875rem/1.2 var(--text); }
 @media (max-width: 1000px) {
   .home .earn { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; padding: 2.5rem 2rem; }
   .home .earn li { grid-template: auto auto / 19rem minmax(0, 1fr); align-content: center; column-gap: 2.5rem; }
