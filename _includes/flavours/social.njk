@@ -1,37 +1,5 @@
 {% include "home/deploy.njk" %}
-<section class="s">
-  <header><h2>What is included</h2></header>
-  <ul class="parts">
-    {% for part in [
-      ["customfeeds", "Custom feeds", "Build ad-hoc feeds with a simple interface: filter and sort by content type, circle, date, engagement, source instance, and more. Save presets and arrange them however you like."],
-      ["circlehome", "Circles", "Circles are lists of people (e.g., “local friends”, “team”, “mutual aid crew”). Each circle has its own feed with posts from members."],
-      ["bound", "Boundaries", "Choose who can see, reply, quote, or even edit a post. For example: make a post public but accept replies only from a specific circle. Boundaries are compatible with GoToSocial interaction controls and Mastodon quote authorisations."],
-      ["import", "Your data, your freedom", "Moving between instances shouldn’t mean starting from scratch. <strong>Bring your posts, follows, circles, blocks and bookmarks</strong> from another Bonfire or from Mastodon: upload the archive, choose what to import, and watch its progress."],
-      ["federate", "Connect beyond boundaries", "<strong>Join a network of millions</strong> across Mastodon, PeerTube, Mobilizon, and the wider fediverse using ActivityPub. Protocol bridges also connect you with Bluesky and beyond, breaking down walls between social platforms."]
-    ] %}
-    <li>{% if part[0] == "import" %}{% include "home/import-status.njk" %}{% else %}<img src="/img/{{ part[0] }}.png" alt="" width="934" height="812" loading="lazy">{% endif %}<div><h3>{{ part[1] }}</h3><p>{{ part[2] | safe }}</p></div></li>
-    {% endfor %}
-  </ul>
-</section>
-<section class="s">
-  <header><h2>Also in the box</h2></header>
-  <dl class="cols three">
-    {% for more in [
-      ["Articles and threads", "Write a short update or a long article with images inside the text. Replies can branch, and busy branches fold into a summary."],
-      ["Scheduled posts", "Write now, publish later."],
-      ["Polls", "Ask a question with one or several answers. People on Mastodon and elsewhere can vote too."],
-      ["Translation", "Translate a post with one click, in Chrome or through LibreTranslate or DeepL."],
-      ["Keyword filters", "Hide posts with certain words, phrases or hashtags, or keep them behind a warning."],
-      ["Your dashboard", "Start from widgets you choose, and drag them where you want them."],
-      ["Notifications on your terms", "Choose who can reach you, about what, and how: in the app, as a push notification, or in an email digest."],
-      ["Mastodon apps", "Sign in from several Mastodon apps on iPhone and Android. This is in beta, and Bonfire’s own features don’t appear there."],
-      ["Install it like an app", "Add Bonfire to your phone or computer from the browser, no app store needed."]
-    ] %}
-    <div><dt>{{ more[0] }}</dt><dd>{{ more[1] }}</dd></div>
-    {% endfor %}
-  </dl>
-  <p class="after"><a class="link" href="/features/">See all features</a></p>
-</section>
+{% include "home/flavour-features.njk" %}
 
 {# <div class="max-w-screen-lg my-40 px-4 lg:mx-auto">
   <div class="text-5xl leading-[70px] text-center serif-bold mt-4">By people, for people</div>

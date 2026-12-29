@@ -13,53 +13,8 @@
 .home .toll a { white-space: nowrap; }
 .home #why + .seen { margin-top: var(--far); }
 
-/* The first tile runs the full width: one conversation, on the website and in the community. */
-.home .tile.article { grid-column: 1 / -1; background: var(--key); }
-.home .sync { display: grid; grid-template: minmax(0, 1fr) auto / repeat(2, minmax(0, 1fr)); margin-bottom: 1.875rem; border-radius: 8px; overflow: hidden; background: #000; }
-.home .place { grid-row: 1 / 3; display: flex; flex-direction: column; padding: 1.5rem 1.75rem 0; }
-.home .site { grid-column: 1; overflow: hidden; background: #fff; }
-.home .room { grid-column: 2; background: #000; color: #fff; }
-.home .place .where { margin-bottom: 1rem; font-size: var(--t1); font-weight: 600; }
-.home .place .says { font: 800 condensed clamp(2.25rem, 4vw, 3.25rem)/.92 var(--display); font-variation-settings: "opsz" 96; letter-spacing: -.005em; text-wrap: balance; }
-/* The photo runs to the edges of the page and on under the conversation, enlarged so the seedling stands clear of it. */
-.home .site .snap { display: block; flex: none; width: 171%; max-width: none; height: 21rem; margin: 1.5rem 0 0 -61%; object-fit: cover; object-position: 50% 95%; }
-.home .room .pile { margin-top: 1.25rem; }
-.home .room .pile .face { border-color: #000; }
-.home .room .shared { display: flex; align-items: center; gap: 1rem; margin-top: 1.5rem; padding: .75rem; border-radius: 8px; background: var(--night); line-height: 1.3; }
-.home .room .shared b { font-weight: 600; }
-.home .room .shared img { flex: none; width: 5.5rem; height: 4rem; border-radius: 4px; object-fit: cover; object-position: 50% 60%; }
-/* One panel over the seam: the same comments belong to both sides. */
-.home .shared-talk { z-index: 1; grid-area: 2 / 1 / 3 / 3; justify-self: center; box-sizing: border-box; width: min(36rem, 100% - 3.5rem); margin-bottom: 1.75rem; padding: .375rem 1.5rem; border-radius: 12px; background: var(--key); color: #000; }
-.home .shared-talk li { display: flex; align-items: center; gap: 1rem; padding: 1rem 0; font-size: var(--t2); line-height: 1.35; }
-.home .shared-talk li + li { border-top: 1px solid rgb(0 0 0 / .2); }
-.home .shared-talk b { display: block; font-weight: 600; }
 
-/* Groups as a stack of cards, the last one running off the bottom edge. */
-.home .stack { display: grid; margin-top: auto; }
-.home .stack li { --card: var(--key); display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.5rem 1.25rem 2.5rem; border-radius: 12px 12px 0 0; background: var(--card); color: #000; font-size: var(--t1); line-height: 1.35; }
-.home .stack li + li { margin-top: -1rem; }
-.home .stack li:nth-child(2) { --card: var(--tint); }
-.home .stack li:nth-child(3) { --card: #fff; padding-bottom: 1.75rem; }
-.home .stack b { display: block; margin-bottom: .3125rem; font: 800 condensed 1.875rem/.95 var(--display); font-variation-settings: "opsz" 96; text-wrap: balance; }
-.home .stack .pile .face { border-color: var(--card); }
 
-/* Memberships as doors, each standing open for its own readers. */
-.home .doors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin-top: auto; padding-bottom: 1.75rem; font-size: var(--t1); line-height: 1.35; }
-.home .doors b { display: block; margin-top: .875rem; font-size: var(--t2); font-weight: 600; }
-.home .door { position: relative; }
-.home .door svg { display: block; width: 100%; }
-.home .door .way { fill: var(--key); }
-.home .door .leaf { fill: #000; }
-.home .door .knob { fill: var(--key); }
-.home .door .face { position: absolute; right: 7%; bottom: 8%; width: 56%; height: auto; }
-.home .tile.newsroom { background: var(--night); color: #fff; }
-.home .newsroom .reply { align-self: stretch; max-width: none; margin-top: auto; padding-bottom: 1.875rem; }
-/* The last tile runs the full width too: the text on the left, people from other networks on the right. */
-.home .tile.network { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 3.75rem; background: var(--tint); }
-.home .network p { max-width: 27rem; margin: .625rem 0 1.75rem; line-height: 1.5; }
-.home .network .jobs { margin: 0; }
-.home .network li:first-child { border-top: 0; padding-top: 0; }
-.home .network li b { display: block; }
 
 /* The Jacobin case study, on a panel in this page's pale pink. Their red stays in the drawing and in their own screens. */
 .home #jacobin { --pad: clamp(1.25rem, 4.5vw, 3.5rem); --read: #40312d; --btn-bg: #000; --btn-fg: #fff; --btn-bg-hover: #333; box-sizing: border-box; padding: var(--pad); border-radius: 12px; overflow: hidden; background: var(--tint); color: #000; }
@@ -109,14 +64,6 @@
 .home .terms p { max-width: 24rem; margin-top: 1rem; font-size: var(--t1); line-height: 1.5; }
 
 @media (max-width: 1000px) {
-  /* The seam turns horizontal: website above, community below, the conversation over both. */
-  .home .sync { grid-template: none / minmax(0, 1fr); }
-  .home :is(.place, .shared-talk) { grid-area: auto; }
-  .home .place { padding: 1.25rem 1.125rem 0; }
-  .home .site .snap { width: calc(100% + 2.25rem); height: 14rem; margin: 1.25rem -1.125rem 0; object-position: 50% 60%; }
-  .home .shared-talk { width: calc(100% - 1.5rem); margin: -4rem 0 0; padding: .25rem 1rem; }
-  .home .shared-talk li { gap: .75rem; padding: .875rem 0; }
-  .home .room { padding: 1.5rem 1.125rem 1.125rem; }
   .home .rooms-list { padding-inline: 1rem; }
   .home .rooms-list li { gap: .75rem; }
   /* Too narrow for two drawings side by side. */
@@ -139,14 +86,6 @@
   .home .paper { margin-right: calc(-1 * var(--pad)); border-radius: 10px 0 0 10px; }
   .home .paper img { width: 40rem; max-width: none; }
   .home .built { grid-template-columns: minmax(0, 1fr); }
-  .home .sync { margin-bottom: 1.25rem; }
-  .home .stack li { padding-inline: 1rem; }
-  .home .stack b { font-size: 1.625rem; }
-  .home .doors { gap: .75rem; padding-bottom: 1.25rem; }
-  .home .doors b { font-size: var(--t1); }
-  .home .stack li { padding-block: 1.125rem 2.125rem; }
-  .home .newsroom .reply { padding-bottom: 1.25rem; }
-  .home .tile.network { grid-template-columns: minmax(0, 1fr); }
   .home .offer { grid-template: none / minmax(0, 1fr); padding: 1.75rem 1.25rem 1.5rem; }
   .home .offer dl { grid-area: auto; }
   .home .offer dl > div:first-child { padding-top: 1.5rem; border-top: 1px solid rgb(0 0 0 / .3); }

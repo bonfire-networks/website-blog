@@ -1,0 +1,7 @@
+{# What a feature block says, for /features/ and the flavour pages. `c` is a block from _data/featureBlocks.js. #}
+{%- macro card(c) %}
+      <h3>{{ c.name }}</h3>
+      <p>{{ c.text }}</p>
+      {% if c.link %}<a href="{{ c.link }}"{% if c.link.indexOf("http") == 0 %} target="_blank" rel="noopener"{% endif %}>{{ c.linktext }}</a>{% endif %}
+      {% if c.status %}<span class="fx-status">{{ c.status }}</span>{% endif %}
+    {% endmacro -%}

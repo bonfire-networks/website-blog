@@ -485,69 +485,7 @@ ogType: article
   </div>
 </main>
 
-<script>
-  (() => {
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    document.querySelectorAll('[data-carousel]').forEach((carousel) => {
-      const viewport = carousel.querySelector('[data-carousel-viewport]');
-      const slides = Array.from(viewport.children);
-      const previousButton = carousel.querySelector('[data-carousel-prev]');
-      const nextButton = carousel.querySelector('[data-carousel-next]');
-      const status = carousel.querySelector('[data-carousel-status]');
-      let activeIndex = 0;
-      let frameRequested = false;
-
-      const slidePosition = (slide) => slide.offsetLeft - slides[0].offsetLeft;
-
-      const update = () => {
-        const closestSlide = slides.reduce((closest, slide, index) => {
-          const distance = Math.abs(viewport.scrollLeft - slidePosition(slide));
-          return distance < closest.distance ? { index, distance } : closest;
-        }, { index: 0, distance: Infinity });
-
-        activeIndex = closestSlide.index;
-        status.textContent = `${activeIndex + 1} / ${slides.length}`;
-        previousButton.disabled = activeIndex === 0;
-        nextButton.disabled = activeIndex === slides.length - 1;
-        slides.forEach((slide, index) => {
-          if (index === activeIndex) {
-            slide.setAttribute('aria-current', 'true');
-          } else {
-            slide.removeAttribute('aria-current');
-          }
-        });
-        frameRequested = false;
-      };
-
-      const showSlide = (index) => {
-        const nextIndex = Math.max(0, Math.min(index, slides.length - 1));
-        viewport.scrollTo({
-          left: slidePosition(slides[nextIndex]),
-          behavior: reducedMotion ? 'auto' : 'smooth'
-        });
-      };
-
-      previousButton.addEventListener('click', () => showSlide(activeIndex - 1));
-      nextButton.addEventListener('click', () => showSlide(activeIndex + 1));
-
-      viewport.addEventListener('keydown', (event) => {
-        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
-        event.preventDefault();
-        showSlide(activeIndex + (event.key === 'ArrowRight' ? 1 : -1));
-      });
-
-      viewport.addEventListener('scroll', () => {
-        if (frameRequested) return;
-        frameRequested = true;
-        window.requestAnimationFrame(update);
-      }, { passive: true });
-
-      window.addEventListener('resize', update, { passive: true });
-      update();
-    });
-  })();
-</script>
+{% include "carousel-script.njk" %}
 
 <script type="application/ld+json">
 {

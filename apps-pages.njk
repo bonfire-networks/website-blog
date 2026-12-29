@@ -32,7 +32,23 @@
     {% endif %}
   </div>
 </div>
+{% if apps.screenshots %}
+<section class="slides" data-carousel aria-label="Screenshots of {{ apps.name }}">
+  <ol data-carousel-viewport tabindex="0" role="region" aria-roledescription="carousel" aria-label="Screenshots">
+    {% for x in apps.screenshots %}
+    <li><figure><img src="{{ x.src }}" alt="" width="{{ x.width }}" height="{{ x.height }}"{% if not loop.first %} loading="lazy"{% endif %}><figcaption>{{ x.caption }}</figcaption></figure></li>
+    {% endfor %}
+  </ol>
+  <div class="slides-nav">
+    <span data-carousel-status aria-live="polite">1 / {{ apps.screenshots.length }}</span>
+    <button type="button" data-carousel-prev aria-label="Previous screenshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" data-carousel-next aria-label="Next screenshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+</section>
+{% include "carousel-script.njk" %}
+{% else %}
 <img class="flavour-shot" src="{{ apps.screenshot }}" alt="">
+{% endif %}
 
 <div class="prose">
   {% for para in apps.long_description.split("\n\n") %}<p>{{ para }}</p>

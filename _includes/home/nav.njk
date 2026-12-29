@@ -9,7 +9,7 @@
         <summary>{{ group.name }}<svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>
         <div class="sheet">
           {% for link in group.links %}<a href="{{ link[1] }}"><b>{{ link[0] }}</b>{{ link[2] }}</a>
-          {% endfor %}{% if group.more %}<a class="more" href="{{ group.more[1] }}">{{ group.more[0] }}</a>{% endif %}
+          {% endfor %}{% if group.more %}<p class="more">{% for link in group.more %}<a href="{{ link[1] }}">{{ link[0] }}</a>{% endfor %}</p>{% endif %}
         </div>
       </details>
       {% endfor %}
@@ -20,7 +20,7 @@
       <nav class="sheet" aria-label="Menu">
         {% for group in menu %}
         <h2>{{ group.name }}</h2>
-        <div>{% for link in group.links %}<a href="{{ link[1] }}">{{ link[0] }}</a>{% endfor %}{% if group.more %}<a href="{{ group.more[1] }}">{{ group.more[0] }}</a>{% endif %}</div>
+        <div>{% for link in group.links %}<a href="{{ link[1] }}">{{ link[0] }}</a>{% endfor %}{% for link in group.more %}<a href="{{ link[1] }}">{{ link[0] }}</a>{% endfor %}</div>
         {% endfor %}
       </nav>
     </details>

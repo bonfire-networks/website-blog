@@ -16,17 +16,18 @@
   <div class="foot-grid">
     {# The menu's groups, plus the few pages that only the footer links to. #}
     {% set also = { "Toolkit": [["Widgets", "/widgets/"]], "About": [["Merch", "/shop/"]] } %}
-    {# The footer lists every flavour on /apps/; the menu only has some. Each goes before the menu link named here. #}
+    {# Flavours that only the footer lists, each before the menu link named here. Coordination and Cooperation are left to /apps/ until they are ready. #}
     {% set before = {
-      "/publishers/": [["For communities", "/app/community/"]],
-      "/apps": [["For Gaia", "/gaia/"], ["For individuals", "/app/social/"], ["For projects", "/app/coordination/"], ["For co-ops", "/app/cooperation/"]]
+      "/apps": [["For Gaia", "/gaia/"]]
     } %}
     {% for group in menu %}
     <nav aria-label="{{ group.name }}">
       <h2>{{ group.name }}</h2>
       {# Comments are on the App integrations page. #}{% for link in group.links %}{% for extra in before[link[1]] %}<a href="{{ extra[1] }}">{{ extra[0] }}</a>
       {% endfor %}{% if link[1] != "/telling" %}<a href="{{ link[1] }}">{{ link[0] }}</a>
-      {% endif %}{% endfor %}{% if group.more %}<a href="{{ group.more[1] }}">{{ group.more[0] }}</a>{% endif %}
+      {% endif %}{% endfor %}{% for link in group.more %}{% for extra in before[link[1]] %}<a href="{{ extra[1] }}">{{ extra[0] }}</a>
+      {% endfor %}<a href="{{ link[1] }}">{{ link[0] }}</a>
+      {% endfor %}
       {% for link in also[group.name] %}<a href="{{ link[1] }}">{{ link[0] }}</a>{% endfor %}
     </nav>
     {% endfor %}

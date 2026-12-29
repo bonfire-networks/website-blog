@@ -1,0 +1,38 @@
+{# A section of feature blocks, for /features/ and the /app/ pages: name and heading, illustrated blocks, cards, then an illustration or a screenshot.
+   `s` is a section of _data/featureBlocks.js. `x` says what to show of it, as blocks: tiles, cards, wide (ids), then ("art" or a block with a picture), continued (no heading). #}
+{% from "home/feature-card.njk" import card %}
+{% from "home/feature-tile.njk" import tile %}
+{% from "home/section-art.njk" import art %}
+{%- macro section(s, x) %}
+<section class="s fx fx-{{ s.id }}{% if x.continued %} fx-on{% endif %}"{% if not x.continued %} id="{{ s.id }}"{% endif %}>
+  {% if not x.continued %}
+  <header>
+    <p class="fx-name">{{ s.eyebrow }}</p>
+    <h2>{{ s.head }}</h2>
+    <p>{{ s.intro }}</p>
+    {% if s.link %}<a class="link" href="{{ s.link }}">{{ s.linktext }}</a>{% endif %}
+  </header>
+  {% endif %}
+  {% if x.tiles.length %}
+  <div class="tiles">
+    {% for b in x.tiles %}{{ tile(b, null, true, b.id in x.wide) }}{% endfor %}
+  </div>
+  {% endif %}
+  {% if x.cards.length %}
+  <ul class="fx-list fx-{{ x.cards.length }}">
+    {% for c in x.cards %}
+    <li id="{{ c.id }}">{{ card(c) }}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  {% for t in x.then %}
+  {% if t == "art" %}{{ art(s) }}
+  {% else %}
+  <div class="parts fx-shot" id="{{ t.id }}">
+    <img src="{{ t.picture.src }}" alt="" width="{{ t.picture.width }}" height="{{ t.picture.height }}" loading="lazy">
+    <div>{{ card(t) }}</div>
+  </div>
+  {% endif %}
+  {% endfor %}
+</section>
+{% endmacro -%}

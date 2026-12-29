@@ -1,0 +1,14 @@
+{# One illustrated feature block. `b` is a block from _data/featureBlocks.js, `examples` what its drawing shows. `generic` adds the block's id, link and status, for /features/ and the /app/ pages. #}
+{% import "home/drawings.njk" as drawings %}
+{%- set kinds = { sync: "article", story: "boundaries", stack: "reach", rooms: "reach", doors: "members", dates: "dates", ballot: "decide", reply: "newsroom", network: "network", access: "access", profile: "identity" } -%}
+{%- macro tile(b, examples, generic, wide) %}
+      {%- set split = wide or b.drawing == "network" or b.drawing == "access" %}
+      <article class="tile {{ kinds[b.drawing] }}{% if wide %} wide{% endif %}"{% if generic %} id="{{ b.id }}"{% endif %}>
+        {% if split %}<div>{% endif %}
+        {% if generic and b.status %}<span class="fx-status">{{ b.status }}</span>{% endif %}
+        <h3>{{ b.name }}</h3>
+        <p>{{ b.text }}{% if generic and b.link %} <a href="{{ b.link }}">{{ b.linktext }}</a>{% endif %}</p>
+        {% if split %}</div>{% endif %}
+        {{ drawings[b.drawing](examples or b.examples) }}
+      </article>
+{% endmacro -%}

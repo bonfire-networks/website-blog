@@ -10,28 +10,24 @@
   title: "Bonfire for publishers: give your readers a place to belong",
   description: "Your publication can be a place people belong. Explore what we built with Jacobin, and build a community connected to your articles, memberships and identity.",
   image: "/img/jacobin/article.png",
-  // An invented publication: who gets into which space, and who stands in the doorway.
-  access: [
-    ["Free readers", "Open discussions", "elif"],
-    ["Subscribers", "Reading groups", "clara"],
-    ["Supporters", "Behind the scenes", "mei"]
-  ],
-  // Groups that outlived the piece they began with.
-  groups: [
-    ["Sunday book club", "Began with a review in March", ["rosa", "elif", "tomas"]],
-    ["Climate change support group", "Began with an article in May", ["kwame", "lena", "clara"]],
-    ["Letters to the editors", "Began with a column in June", ["amara", "daniel", "mei"]]
-  ],
-  dates: [
-    ["Tue", "19:00", "Issue 12 launch", "With the editors"],
-    ["Thu", "18:30", "Reading night", "Sunday book club"],
-    ["Sat", "11:00", "Walk to the old quarry", "Climate change support group"]
-  ],
-  network: [
-    ["rosa", "Rosa", "Follows you from Mastodon"],
-    ["tomas", "Tomas", "Replies from another Bonfire community"],
-    ["mei", "Mei", "Reads you on Bluesky, through a bridge"]
-  ],
+  // What the drawings show here. The others use the examples in _data/featureBlocks.js.
+  examples: {
+    // Groups that outlived the piece they began with.
+    topics: [
+      ["Sunday book club", "Began with a review in March", ["rosa", "elif", "tomas"]],
+      ["Climate change support group", "Began with an article in May", ["kwame", "lena", "clara"]],
+      ["Letters to the editors", "Began with a column in June", ["amara", "daniel", "mei"]]
+    ],
+    events: [
+      ["Tue", "19:00", "Issue 12 launch", "With the editors"],
+      ["Thu", "18:30", "Reading night", "Sunday book club"],
+      ["Sat", "11:00", "Walk to the old quarry", "Climate change support group"]
+    ],
+    newsroom: [
+      ["amara", "Amara", "Has anyone looked at the new bus contract?"],
+      ["kwame", "Kwame, reporter", "I’m on it. What have you noticed?"]
+    ]
+  },
   // Real newsrooms: say what each one is and state the connection plainly. Never imply an endorsement that hasn't been given.
   // `kind` starts with where they are with Bonfire. Only Jacobin is running it; Totnes Pulse has a beta.
   partners: [
@@ -71,7 +67,9 @@
 ---
 {%- macro face(who) %}<img class="face" src="/img/home/person-{{ who }}.webp" width="192" height="192" alt="" loading="lazy">{% endmacro -%}
 {# barrio.css holds the drawings the two pages share. publishers.css only adds what differs. #}
+<link rel="stylesheet" href="/css/drawings.css">
 <link rel="stylesheet" href="/css/barrio.css">
+{% from "home/feature-tile.njk" import tile %}
 <link rel="stylesheet" href="/css/publishers.css">
 {% include "home/nav.njk" %}
 <main id="content">
@@ -114,81 +112,9 @@
 
   <section class="s" id="inside">
     <header><h2>More than a comment section</h2><p>For readers who want to do more than read, and a newsroom that wants to take part.</p></header>
+    {# The blocks and their texts are in _data/featureBlocks.js. #}
     <div class="tiles">
-      <article class="tile article">
-        <h3>Articles and conversations together</h3>
-        <p>Bring in your archive, and connect the comments on your website with the discussions in your community.</p>
-        {# The website and the community meet at a seam, and one conversation lies across both. On phones it lies between them. #}
-        <div class="sync" aria-hidden="true">
-          <div class="place site">
-            <p class="where">On your website</p>
-            <p class="says">What grows back after the quarry closes?</p>
-            <img class="snap" src="/img/home/seedling.webp" alt="" loading="lazy">
-          </div>
-          <ul class="shared-talk">
-            <li>{{ face("lena") }}<span><b>Lena</b>I worked there. Can I send you photos?</span></li>
-            <li>{{ face("daniel") }}<span><b>Daniel, editor</b>Please do! We’re planning a follow-up.</span></li>
-          </ul>
-          <div class="place room">
-            <p class="where">In your community</p>
-            <p class="says">Climate and land</p>
-            <span class="pile">{% for who in ["kwame", "lena", "clara", "daniel", "rosa"] %}{{ face(who) }}{% endfor %}</span>
-            <p class="shared"><img src="/img/home/seedling.webp" alt="" loading="lazy"><b>What grows back after the quarry closes?</b></p>
-          </div>
-        </div>
-      </article>
-      <article class="tile reach">
-        <h3>Places to return to</h3>
-        <p>Groups and topics keep people talking about a subject, long after a single article.</p>
-        <ul class="stack" aria-hidden="true">
-          {%- for g in groups %}
-          <li><span><b>{{ g[0] }}</b>{{ g[1] }}</span><span class="pile">{% for who in g[2] %}{{ face(who) }}{% endfor %}</span></li>
-          {%- endfor %}
-        </ul>
-      </article>
-      <article class="tile members">
-        <h3>Memberships that open doors</h3>
-        <p>Readers sign in with the account they have, and their membership decides which spaces they can enter.</p>
-        <ul class="doors" aria-hidden="true">
-          {%- for a in access %}
-          <li>
-            <div class="door">
-              <svg viewBox="0 0 120 170"><path class="way" d="M0 170V60a60 60 0 0 1 120 0v110z"/><path class="leaf" d="M0 170V60C0 27 8 4 18 8c12 5 20 28 20 56v94z"/><circle class="knob" cx="31" cy="104" r="2.75"/></svg>
-              {{ face(a[2]) }}
-            </div>
-            <b>{{ a[1] }}</b>{{ a[0] }}
-          </li>
-          {%- endfor %}
-        </ul>
-      </article>
-      <article class="tile dates">
-        <h3>From one event to the next</h3>
-        <p>People who meet at your gatherings have somewhere to stay in touch.</p>
-        <ul class="jobs" aria-hidden="true">
-          {%- for d in dates %}
-          <li><time>{{ d[0] }}<small>{{ d[1] }}</small></time><span><b>{{ d[2] }}</b>{{ d[3] }}</span></li>
-          {%- endfor %}
-        </ul>
-      </article>
-      <article class="tile newsroom">
-        <h3>A newsroom within reach</h3>
-        <p>Readers bring story ideas and see behind the scenes. Journalists and editors take part directly.</p>
-        <div class="reply" aria-hidden="true">
-          <p>{{ face("amara") }}<span><b>Amara</b>Has anyone looked at the new bus contract?</span></p>
-          <p class="ours">{{ face("kwame") }}<span><b>Kwame, reporter</b>I’m on it. What have you noticed?</span></p>
-        </div>
-      </article>
-      <article class="tile network">
-        <div>
-          <h3>Open to the wider network</h3>
-          <p>People on Mastodon and other fediverse apps can follow and reply without a new account. A bridge reaches the ATmosphere/Bluesky too. It’s extra reach, on top of the community you host.</p>
-        </div>
-        <ul class="jobs" aria-hidden="true">
-          {%- for n in network %}
-          <li>{{ face(n[0]) }}<span><b>{{ n[1] }}</b>{{ n[2] }}</span></li>
-          {%- endfor %}
-        </ul>
-      </article>
+      {% for id in featureBlocks.flavours.publishers[0].tiles %}{{ tile(featureBlocks.pick(id, "publishers"), examples[id]) }}{% endfor %}
     </div>
   </section>
 

@@ -4,8 +4,6 @@
    The other names are home.css's own, so shared pieces (tiles, cards, menu, buttons) follow. */
 .home[data-flavour="barrio"] { --key: #ffc861; --tint: #ffedcc; }
 .home[data-flavour] { --ember: var(--key); --sky: var(--key); --night: #26262a; --btn-bg-hover: var(--key); }
-.home .tile.reach { background: var(--night); color: #fff; }
-.home .reach li { border-color: rgb(255 255 255 / .2); }
 .home .ways .coop { --ink: #fff; background: var(--paper); }
 
 /* Opening: real screens stand where the homepage has its engraving. Sizes follow the stage, so the phone always covers the menu of the screen behind it, below its logo and button. */
@@ -16,41 +14,12 @@
 .home .square .handset img { width: 100%; border-radius: 2.6cqw 2.6cqw 0 0; }
 .home .statement { max-width: 25em; font: var(--quote); letter-spacing: -.015em; word-spacing: 0; }
 
-/* An article with its first comments. */
-.home .story { flex: 1; display: flex; flex-direction: column; margin-bottom: 1.875rem; padding: 1.5rem; border-radius: 8px; background: #fff; }
-.home .story .snap { flex: 1 1 12rem; width: 100%; height: 0; min-height: 11rem; border-radius: 6px; object-fit: cover; object-position: 50% 60%; }
-.home .story .says { margin: 1.25rem 0 1.5rem; font: 600 var(--t5)/1.15 var(--display); letter-spacing: -.01em; text-wrap: balance; }
-.home .story li { display: flex; align-items: center; gap: .875rem; padding: .875rem 0; border-top: 1px solid rgb(0 0 0 / .16); }
-.home .story li:last-child { padding-bottom: 0; }
-.home .story .face { width: 2.75rem; height: 2.75rem; }
-.home .story b { display: block; font-weight: 600; }
-.home .rooms li { justify-content: space-between; min-height: 4.75rem; }
-.home .rooms .face { border-color: var(--ember); }
 
 /* A post or reply attached to a picture, on the archives and Gaia pages. */
 .home .note { display: flex; align-items: center; gap: .75rem; padding: .875rem 1.125rem .875rem .875rem; border-radius: 12px; background: #fff; color: #000; font-size: var(--t2); line-height: 1.35; }
 .home .note .face { width: 2.75rem; height: 2.75rem; }
 .home .note b { display: block; font-weight: 600; }
 
-/* One calendar: the day large, who hosts it under the title. */
-.home .dates { background: var(--tint); }
-.home .dates time { flex: none; width: 5.5rem; font: 800 condensed 2.25rem/.9 var(--display); font-variation-settings: "opsz" 96; }
-.home .dates small { display: block; margin-top: .3125rem; font: 500 .9375rem/1.2 var(--text); }
-.home .dates b { display: block; }
-.home .dates li span { font-size: var(--t2); line-height: 1.35; }
-.home .dates li b { font-size: var(--t2); }
-/* A decision with its reactions counted. */
-.home .decide { --great: #4fae6d; --fine: #a5d8b4; --worry: #f2c14e; background: var(--night); color: #fff; }
-.home .ballot { display: grid; gap: .5rem; margin-top: auto; padding-bottom: 1.875rem; }
-.home .ballot .ask-town { margin-bottom: .75rem; font: 600 var(--t4)/1.25 var(--display); letter-spacing: -.01em; text-wrap: balance; }
-.home .ballot > div { padding: .875rem 1rem; border-radius: 8px; background: #000; }
-.home .ballot b { font-weight: 600; }
-.home .ballot .mix { display: flex; gap: 2px; height: .75rem; margin: .5625rem 0 .5rem; border-radius: 99px; overflow: hidden; }
-.home .ballot .mix i { flex: var(--n) 0 0; background: var(--tone); }
-.home .ballot .sum { display: flex; flex-wrap: wrap; gap: .125rem 1rem; color: #c4c4c4; font-size: .9375rem; }
-.home .ballot .sum span { white-space: nowrap; }
-.home .ballot .sum span::before { content: ""; display: inline-block; width: .5rem; height: .5rem; margin-right: .375rem; border-radius: 2px; background: var(--tone); }
-.home .ballot .great { --tone: var(--great); } .home .ballot .fine { --tone: var(--fine); } .home .ballot .worry { --tone: var(--worry); }
 
 /* Who looks after the square: three cards, each with a first post. */
 .home .keepers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 .875rem; }
@@ -70,12 +39,6 @@
 
 /* A shop: a question and its answer on the left, the profile on the phone. */
 .home .shop { margin-bottom: 0; background: var(--night); }
-.home .reply { align-self: end; display: grid; gap: 1rem; max-width: 34rem; padding-bottom: 1.875rem; }
-.home .reply p { display: flex; align-items: end; gap: .75rem; }
-.home .reply .ours { flex-direction: row-reverse; }
-.home .reply span { padding: .75rem 1.125rem; border-radius: 1.25rem 1.25rem 1.25rem .25rem; background: #fff; color: #000; font-size: var(--t2); line-height: 1.35; }
-.home .reply .ours span { border-radius: 1.25rem 1.25rem .25rem 1.25rem; background: var(--key); }
-.home .reply b { display: block; font-size: var(--t1); font-weight: 600; }
 .home .shop .opt p { margin-top: .25rem; color: #c4c4c4; font-size: .9375rem; }
 .home .shop .event { background: var(--ember); color: #000; }
 .home .shop .event p { color: inherit; }
@@ -127,8 +90,6 @@
   .home .square .screen { display: none; }
   .home .square .handset { position: static; justify-self: center; width: min(19.5rem, 100% - 2.5rem); margin-top: 1.5rem; padding: .5rem .5rem 0; border-radius: 2.5rem 2.5rem 0 0; }
   .home .square .handset img { border-radius: 2rem 2rem 0 0; }
-  .home .story { padding: 1.125rem; margin-bottom: 1.25rem; }
-  .home .reply { padding-bottom: 0; }
   .home .earn { gap: 3rem; padding: 2rem 1.25rem; }
   .home .earn li { grid-template: none / minmax(0, 1fr); }
   .home .earn .desk { grid-row: auto; }

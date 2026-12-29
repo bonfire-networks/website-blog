@@ -9,22 +9,29 @@
   title: "Bonfire for archives: let people follow what’s in your archive",
   description: "Bring your collection to the open social web. For film archives, museums, city archives, sound archives, libraries, newspapers and community archives.",
   // Everything drawn on this page is invented, except Matisse’s painting.
-  follows: [
-    ["An artist", "Henri Matisse"],
-    ["A place", "Mill Street"],
-    ["A subject", "Shipbuilding"]
-  ],
-  groups: [
-    ["Matisse 1905", ["clara", "kwame", "mei"]],
-    ["Mill Street in photographs", ["rosa", "daniel", "elif"]],
-    ["Voices from the shipyard", ["tomas", "amara", "lena"]]
-  ],
-  access: [
-    ["Public-domain works", "Anyone, anywhere"],
-    ["Images under copyright", "Only on your website"],
-    ["Interviews given in confidence", "Approved researchers"],
-    ["A school project", "Class 4b"]
-  ],
+  // What the illustrated blocks show.
+  examples: {
+    "item-replies": {
+      image: "/img/museums/green-stripe.jpg", width: 960, height: 1199, says: "Matisse, The Green Stripe, 1905",
+      talk: [["mei", "Mei", "Why does a green line split her face?"], ["kwame", "Kwame, curator", "It stands in for the shadow. Look at each side of it."]]
+    },
+    "follow-subjects": [
+      ["An artist", "Henri Matisse"],
+      ["A place", "Mill Street"],
+      ["A subject", "Shipbuilding"]
+    ],
+    groups: [
+      ["Matisse 1905", ["clara", "kwame", "mei"]],
+      ["Mill Street in photographs", ["rosa", "daniel", "elif"]],
+      ["Voices from the shipyard", ["tomas", "amara", "lena"]]
+    ],
+    "collection-access": [
+      ["Public-domain works", "Anyone, anywhere"],
+      ["Images under copyright", "Only on your website"],
+      ["Interviews given in confidence", "Approved researchers"],
+      ["A school project", "Class 4b"]
+    ]
+  },
   kinds: [
     // Film comes first because the first archive we worked with is one (posts/mosaic.md). The film drawn here is invented.
     { id: "film", kind: "Film archives", title: "Videos with a memory of their own",
@@ -68,7 +75,9 @@
 {%- macro note(who, name, says, cls) %}<p class="note {{ cls }}">{{ face(who) }}<span><b>{{ name }}</b>{{ says }}</span></p>{% endmacro -%}
 {%- macro bridge() %}<svg viewBox="0 0 600 220" fill="none" stroke="currentColor" stroke-width="5"><path stroke-width="2.5" opacity=".55" d="M0 182h210M250 192h160M440 180h160M60 204h190M330 208h230"/><path d="M0 92h600M0 106h600"/><path d="M40 160C130 6 470 6 560 160"/><path stroke-width="3" d="M150 72V92M200 56V92M250 47V92M300 44V92M350 47V92M400 56V92M450 72V92"/><path fill="currentColor" d="M22 106h34v84H22zM544 106h34v84h-34z"/></svg>{% endmacro -%}
 {%- macro wave(from, to) %}{% set h = [8, 20, 36, 16, 28, 44, 24, 12, 32, 48, 28, 16, 8, 24, 40, 18, 30, 12] %}{% for i in range(from, to) %}M{{ i * 10 + 4 }} {{ 26 - h[(i * 5 + (i // 7)) % 18] / 2 }}v{{ h[(i * 5 + (i // 7)) % 18] }}{% endfor %}{% endmacro -%}
+<link rel="stylesheet" href="/css/drawings.css">
 <link rel="stylesheet" href="/css/barrio.css">
+{% from "home/feature-tile.njk" import tile %}
 <link rel="stylesheet" href="/css/archives.css">
 {% include "home/nav.njk" %}
 <main id="content">
@@ -101,48 +110,9 @@
 
   <section class="s" id="open">
     <header><h2>More than an account that posts</h2><p>Your collection itself becomes something people can take part in.</p></header>
+    {# The blocks and their texts are in _data/featureBlocks.js. #}
     <div class="tiles">
-      <article class="tile boundaries">
-        <h3>Every item can hold a conversation</h3>
-        <p>Replies stay with the item, whether they were written on your website or in someone’s own app.</p>
-        <div class="story" aria-hidden="true">
-          <img class="snap" src="/img/museums/green-stripe.jpg" width="960" height="1199" alt="" loading="lazy">
-          <p class="says">Matisse, The Green Stripe, 1905</p>
-          <ul>
-            <li>{{ face("mei") }}<span><b>Mei</b>Why does a green line split her face?</span></li>
-            <li>{{ face("kwame") }}<span><b>Kwame, curator</b>It stands in for the shadow. Look at each side of it.</span></li>
-          </ul>
-        </div>
-      </article>
-      <article class="tile">
-        <h3>People follow what they care about</h3>
-        <p>New items reach them as you publish them.</p>
-        <ul class="jobs follows" aria-hidden="true">
-          {%- for f in follows %}
-          <li><span>{{ f[0] }}<b>{{ f[1] }}</b></span><i>Follow</i></li>
-          {%- endfor %}
-        </ul>
-      </article>
-      <article class="tile reach">
-        <h3>A group for each collection</h3>
-        <p>An exhibition, a donated box or a series of interviews gets a place of its own.</p>
-        <ul class="jobs rooms" aria-hidden="true">
-          {%- for g in groups %}
-          <li><b>{{ g[0] }}</b><span class="pile">{% for who in g[1] %}{{ face(who) }}{% endfor %}</span></li>
-          {%- endfor %}
-        </ul>
-      </article>
-      <article class="tile access">
-        <div>
-          <h3>You decide what opens, and to whom</h3>
-          <p>Some things belong to everyone. Others were given to you in trust. Set who can see each collection, and change it when you need to.</p>
-        </div>
-        <dl>
-          {%- for a in access %}
-          <div><dt>{{ a[0] }}</dt><dd>{{ a[1] }}</dd></div>
-          {%- endfor %}
-        </dl>
-      </article>
+      {% for id in featureBlocks.flavours.archives[0].tiles %}{{ tile(featureBlocks.pick(id, "archives"), examples[id]) }}{% endfor %}
     </div>
   </section>
 

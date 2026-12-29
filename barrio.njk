@@ -19,28 +19,38 @@
     { kind: "Makerspace or group of neighbours", who: "daniel", says: "Repair evening on Friday. Bring your toaster.",
       text: "You already know how to run something together. Start with your own members, then open the square to the rest of the town." }
   ],
-  notices: [
-    ["rosa", "Rosa", "Grey cat missing near the station"],
-    ["daniel", "Daniel", "Two more hands for Saturday’s clean-up?"],
-    ["mei", "Mei", "Mill Lane is closed until Thursday"]
-  ],
-  groups: [
-    ["Riverside Bakers", ["rosa", "elif", "tomas"]],
-    ["Community Band", ["kwame", "lena", "clara"]],
-    ["School parents", ["amara", "daniel", "mei"]]
-  ],
-  // One calendar, four different hosts. The market is the one in the news tile. The shop and the paper are the invented ones further down the page.
-  dates: [
-    ["Thu", "18:30", "Reading night", "Fern Street Books"],
-    ["Thu", "19:00", "Meet the editors", "The Mill Lane Post"],
-    ["Sat", "17:00", "Open rehearsal", "Community Band"],
-    ["Sun", "09:00", "Street market", "Town council"]
-  ],
-  // Reactions as in Bonfire's group decisions, same names and colours as on the homepage.
-  votes: [
-    ["Market Street", [["great", "Great", 8], ["fine", "Seems fine", 3]]],
-    ["The riverside park", [["great", "Great", 2], ["fine", "Seems fine", 5], ["worry", "Concerned", 4]]]
-  ],
+  // What the drawings show.
+  examples: {
+    "ghost-wordpress": {
+      image: "/img/home/market-flags.webp", width: 1100, height: 550, says: "The street market moves to Sunday.",
+      talk: [["tomas", "Tomás", "Will the bakers still be there?"], ["elif", "Elif", "We will! Come early for the rye."]]
+    },
+    noticeboard: [
+      ["rosa", "Rosa", "Grey cat missing near the station"],
+      ["daniel", "Daniel", "Two more hands for Saturday’s clean-up?"],
+      ["mei", "Mei", "Mill Lane is closed until Thursday"]
+    ],
+    groups: [
+      ["Riverside Bakers", ["rosa", "elif", "tomas"]],
+      ["Community Band", ["kwame", "lena", "clara"]],
+      ["School parents", ["amara", "daniel", "mei"]]
+    ],
+    // One calendar, four different hosts. The market is the one in the news tile. The shop and the paper are the invented ones further down the page.
+    events: [
+      ["Thu", "18:30", "Reading night", "Fern Street Books"],
+      ["Thu", "19:00", "Meet the editors", "The Mill Lane Post"],
+      ["Sat", "17:00", "Open rehearsal", "Community Band"],
+      ["Sun", "09:00", "Street market", "Town council"]
+    ],
+    // Reactions as in Bonfire's group decisions, same names and colours as on the homepage.
+    decisions: {
+      ask: "Where should the Christmas market go?",
+      options: [
+        ["Market Street", [["great", "Great", 8], ["fine", "Seems fine", 3]]],
+        ["The riverside park", [["great", "Great", 2], ["fine", "Seems fine", 5], ["worry", "Concerned", 4]]]
+      ]
+    }
+  },
   questions: [
     ["Does it work with our website?", "Yes. With WordPress or Ghost, your archive comes in and new articles follow as you publish them, ready to discuss. With Ghost, your members and their subscriptions carry over too. On any other website, <a href=\"/telling/\">The Telling</a> adds comments to your pages with a script tag."],
     ["Who moderates?", "Your team, plus neighbours you trust. Anyone can flag a post, and moderators review flags in one queue."],
@@ -50,7 +60,9 @@
 }
 ---
 {%- macro face(who) %}<img class="face" src="/img/home/person-{{ who }}.webp" width="192" height="192" alt="" loading="lazy">{% endmacro -%}
+<link rel="stylesheet" href="/css/drawings.css">
 <link rel="stylesheet" href="/css/barrio.css">
+{% from "home/feature-tile.njk" import tile %}
 {% include "home/nav.njk" %}
 <main id="content">
   <div class="hero">
@@ -77,56 +89,9 @@
 
   <section class="s" id="square">
     <header><h2>What’s in the square?</h2><p>The things a town already talks about, in one place that belongs to it.</p></header>
+    {# The blocks and their texts are in _data/featureBlocks.js. #}
     <div class="tiles">
-      <article class="tile boundaries">
-        <h3>Local news, and discussions around it</h3>
-        <p>Bring in the local paper’s articles or write your own, and talk about them in the same place. Residents can write full articles too.</p>
-        <div class="story" aria-hidden="true">
-          <img class="snap" src="/img/home/market-flags.webp" width="1100" height="550" alt="" loading="lazy">
-          <p class="says">The street market moves to Sunday.</p>
-          <ul>
-            <li>{{ face("tomas") }}<span><b>Tomás</b>Will the bakers still be there?</span></li>
-            <li>{{ face("elif") }}<span><b>Elif</b>We will! Come early for the rye.</span></li>
-          </ul>
-        </div>
-      </article>
-      <article class="tile">
-        <h3>A noticeboard for important call outs</h3>
-        <p>Lost cats, road closures and calls for volunteers.</p>
-        <ul class="jobs" aria-hidden="true">
-          {%- for n in notices %}
-          <li>{{ face(n[0]) }}<span><b>{{ n[1] }}</b> {{ n[2] }}</span></li>
-          {%- endfor %}
-        </ul>
-      </article>
-      <article class="tile reach">
-        <h3>A room for each group</h3>
-        <p>Every club, street, charity, or school gets a group with its own members and rules.</p>
-        <ul class="jobs rooms" aria-hidden="true">
-          {%- for g in groups %}
-          <li><b>{{ g[0] }}</b><span class="pile">{% for who in g[1] %}{{ face(who) }}{% endfor %}</span></li>
-          {%- endfor %}
-        </ul>
-      </article>
-      <article class="tile dates">
-        <h3>A calendar for the whole town</h3>
-        <p>The paper, the band and the bookshop all add their events to the same place.</p>
-        <ul class="jobs" aria-hidden="true">
-          {%- for d in dates %}
-          <li><time>{{ d[0] }}<small>{{ d[1] }}</small></time><span><b>{{ d[2] }}</b>{{ d[3] }}</span></li>
-          {%- endfor %}
-        </ul>
-      </article>
-      <article class="tile decide">
-        <h3>Decide things together</h3>
-        <p>Put the options to the group, see how people feel about each one, and keep the outcome with the discussion.</p>
-        <div class="ballot" aria-hidden="true">
-          <p class="ask-town">Where should the Christmas market go?</p>
-          {%- for o in votes %}
-          <div><b>{{ o[0] }}</b><p class="mix">{% for v in o[1] %}<i class="{{ v[0] }}" style="--n: {{ v[2] }}"></i>{% endfor %}</p><p class="sum">{% for v in o[1] %}<span class="{{ v[0] }}">{{ v[1] }} {{ v[2] }}</span>{% endfor %}</p></div>
-          {%- endfor %}
-        </div>
-      </article>
+      {% for id in featureBlocks.flavours.barrio[0].tiles %}{{ tile(featureBlocks.pick(id, "barrio"), examples[id]) }}{% endfor %}
     </div>
   </section>
 

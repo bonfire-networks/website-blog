@@ -1,0 +1,151 @@
+{# The drawings of the illustrated feature blocks. Each takes its examples as an argument: the defaults are in _data/featureBlocks.js, and a page can bring its own. Styles are in css/drawings.css. #}
+{%- macro face(who) %}<img class="face" src="/img/home/person-{{ who }}.webp" width="192" height="192" alt="" loading="lazy">{% endmacro -%}
+{%- macro pile(people) %}<span class="pile">{% for who in people %}{{ face(who) }}{% endfor %}</span>{% endmacro -%}
+
+{# The comments on an article: the same ones show on the website and in the community. #}
+{%- macro comments(talk) %}
+            <ul class="shared-talk">
+              {%- for t in talk %}
+              <li>{{ face(t[0]) }}<span><b>{{ t[1] }}</b>{{ t[2] }}</span></li>
+              {%- endfor %}
+            </ul>
+{% endmacro -%}
+
+{# An article on a website, with its comments under it, and the same conversation in the community. #}
+{%- macro sync(x) %}
+        <div class="sync" aria-hidden="true">
+          <div class="place site">
+            <p class="where">On your website</p>
+            <p class="says">{{ x.title }}</p>
+            <img class="snap" src="{{ x.image }}" alt="" loading="lazy">
+            {{ comments(x.talk) }}
+          </div>
+          <div class="place room">
+            <p class="where">In your community</p>
+            <p class="says">{{ x.group }}</p>
+            {{ pile(x.members) }}
+            <p class="shared"><img src="{{ x.image }}" alt="" loading="lazy"><b>{{ x.title }}</b></p>
+            {{ comments(x.talk) }}
+          </div>
+        </div>
+{% endmacro -%}
+
+{# A post with its first replies. #}
+{%- macro story(x) %}
+        <div class="story" aria-hidden="true">
+          <img class="snap" src="{{ x.image }}" width="{{ x.width }}" height="{{ x.height }}" alt="" loading="lazy">
+          <p class="says">{{ x.says }}</p>
+          <ul>
+            {%- for t in x.talk %}
+            <li>{{ face(t[0]) }}<span><b>{{ t[1] }}</b>{{ t[2] }}</span></li>
+            {%- endfor %}
+          </ul>
+        </div>
+{% endmacro -%}
+
+{# Groups, each with its people. #}
+{%- macro rooms(x) %}
+        <ul class="jobs rooms" aria-hidden="true">
+          {%- for g in x %}
+          <li><b>{{ g[0] }}</b>{{ pile(g[1]) }}</li>
+          {%- endfor %}
+        </ul>
+{% endmacro -%}
+
+{# Topics as a stack of cards. #}
+{%- macro stack(x) %}
+        <ul class="stack" aria-hidden="true">
+          {%- for g in x %}
+          <li><span><b>{{ g[0] }}</b>{{ g[1] }}</span>{{ pile(g[2]) }}</li>
+          {%- endfor %}
+        </ul>
+{% endmacro -%}
+
+{# Memberships as doors, each standing open for its own people. #}
+{%- macro doors(x) %}
+        <ul class="doors" aria-hidden="true">
+          {%- for a in x %}
+          <li>
+            <div class="door">
+              <svg viewBox="0 0 120 170"><path class="way" d="M0 170V60a60 60 0 0 1 120 0v110z"/><path class="leaf" d="M0 170V60C0 27 8 4 18 8c12 5 20 28 20 56v94z"/><circle class="knob" cx="31" cy="104" r="2.75"/></svg>
+              {{ face(a[2]) }}
+            </div>
+            <b>{{ a[1] }}</b>{{ a[0] }}
+          </li>
+          {%- endfor %}
+        </ul>
+{% endmacro -%}
+
+{%- macro dates(x) %}
+        <ul class="jobs" aria-hidden="true">
+          {%- for d in x %}
+          <li><time>{{ d[0] }}<small>{{ d[1] }}</small></time><span><b>{{ d[2] }}</b>{{ d[3] }}</span></li>
+          {%- endfor %}
+        </ul>
+{% endmacro -%}
+
+{# A decision with its reactions counted, in the names and colours of Bonfire's group decisions. #}
+{%- macro ballot(x) %}
+        <div class="ballot" aria-hidden="true">
+          <p class="ask-town">{{ x.ask }}</p>
+          {%- for o in x.options %}
+          <div><b>{{ o[0] }}</b><p class="mix">{% for v in o[1] %}<i class="{{ v[0] }}" style="--n: {{ v[2] }}"></i>{% endfor %}</p><p class="sum">{% for v in o[1] %}<span class="{{ v[0] }}">{{ v[1] }} {{ v[2] }}</span>{% endfor %}</p></div>
+          {%- endfor %}
+        </div>
+{% endmacro -%}
+
+{# A question from a reader, and an answer from the team. #}
+{%- macro reply(x) %}
+        <div class="reply" aria-hidden="true">
+          {%- for t in x %}
+          <p{% if loop.index is even %} class="ours"{% endif %}>{{ face(t[0]) }}<span><b>{{ t[1] }}</b>{{ t[2] }}</span></p>
+          {%- endfor %}
+        </div>
+{% endmacro -%}
+
+{# People from other networks. #}
+{%- macro network(x) %}
+        <ul class="jobs" aria-hidden="true">
+          {%- for n in x %}
+          <li>{{ face(n[0]) }}<span><b>{{ n[1] }}</b>{{ n[2] }}</span></li>
+          {%- endfor %}
+        </ul>
+{% endmacro -%}
+
+{%- macro notices(x) %}
+        <ul class="jobs" aria-hidden="true">
+          {%- for n in x %}
+          <li>{{ face(n[0]) }}<span><b>{{ n[1] }}</b> {{ n[2] }}</span></li>
+          {%- endfor %}
+        </ul>
+{% endmacro -%}
+
+{# Who or what to follow. #}
+{%- macro follows(x) %}
+        <ul class="jobs follows" aria-hidden="true">
+          {%- for f in x %}
+          <li><span>{{ f[0] }}<b>{{ f[1] }}</b></span><i>Follow</i></li>
+          {%- endfor %}
+        </ul>
+{% endmacro -%}
+
+{# Who sees what. #}
+{%- macro access(x) %}
+        <dl>
+          {%- for a in x %}
+          <div><dt>{{ a[0] }}</dt><dd>{{ a[1] }}</dd></div>
+          {%- endfor %}
+        </dl>
+{% endmacro -%}
+
+{# A researcher's profile, counted by kind of work. #}
+{%- macro profile(x) %}
+        <div class="profile" aria-hidden="true">
+          <p>{{ face(x.face) }}<span><b>{{ x.name }}</b>{{ x.says }}</span></p>
+          <ul>
+            {%- for w in x.works %}
+            <li style="--n: {{ w[1] }}"><span>{{ w[0] }}</span><i></i><b>{{ w[1] }}</b></li>
+            {%- endfor %}
+          </ul>
+        </div>
+{% endmacro -%}

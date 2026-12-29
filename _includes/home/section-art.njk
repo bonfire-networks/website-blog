@@ -1,0 +1,63 @@
+{# The illustration that closes a section of feature blocks, by section id. Styles are in css/features.css. #}
+{%- macro face(who) %}<img class="face" src="/img/home/person-{{ who }}.webp" width="192" height="192" alt="" loading="lazy">{% endmacro -%}
+{%- macro dots(points) %}{% for p in points %}<circle cx="{{ p[0] }}" cy="{{ p[1] }}" r="{{ p[2] or 5 }}"/>{% endfor %}{% endmacro -%}
+
+{%- macro art(s) %}
+  {% if s.id == "post" %}
+  {# Drawn after Bonfire's composer and threads, with the people of the 1.1 demo. #}
+  <div class="fx-art" role="img" aria-label="Writing a post with a title, bold text and a mention. Below it, a reply has branched into a conversation of its own.">
+    <div class="fx-composer">
+      <p class="fx-chips"><span>Article</span><span>Public</span></p>
+      <h3>Rain plan for Saturday</h3>
+      <p>We have <b>three options</b>, and <mark>@tomas</mark> knows who holds the keys to the hall.</p>
+      <p class="fx-bar"><b>B</b><i>I</i><span>@</span><span>#</span><em>Post</em></p>
+    </div>
+    <div class="fx-thread">
+      <p>{{ face("rosa") }}<span>Could we put tents up on the street?</span></p>
+      <div><p>{{ face("kwame") }}<span>The bakery has six gazebos.</span></p></div>
+      <p>{{ face("daniel") }}<span>The library hall is free too.</span></p>
+    </div>
+  </div>
+  {% elif s.id == "feeds" %}
+  <div class="fx-art"><img src="/img/features/feed-builder.webp" width="644" height="968" alt="The custom feed builder: start from everything, focus, most replied or most boosted, then switch on only people I follow, group activities, or hide replies and boosts." loading="lazy"></div>
+  {% elif s.id == "boundaries" %}
+  <div class="fx-art" role="img" aria-label="Three overlapping circles of people: local friends, your squad, and mutual aid crew. Two people belong to more than one.">
+    <div class="fx-rings">
+      <div><b>Local friends</b>{{ face("rosa") }}</div>
+      <div><b>The squad</b>{{ face("mei") }}</div>
+      <div><b>Mutual aid crew</b>{{ face("kwame") }}</div>
+      <p>{{ face("clara") }}</p>
+      <p>{{ face("amara") }}</p>
+    </div>
+  </div>
+  {% elif s.id == "safety" %}
+  <div class="fx-art" role="img" aria-label="Three people sharing the work: Amara welcomed Clara, Tomás handled a report, Mei imported a blocklist.">
+    <p>{{ face("amara") }}<span><b>Amara</b> welcomed Clara</span></p>
+    <p>{{ face("tomas") }}<span><b>Tomás</b> handled a report</span></p>
+    <p>{{ face("mei") }}<span><b>Mei</b> imported a blocklist</span></p>
+  </div>
+  {% elif s.id == "shape" %}
+  <div class="fx-art" role="img" aria-label="A wall of building blocks: groups, events, topics, polls, messages and rules, with room for one more.">
+    {% for b in ["Groups", "Events", "Topics", "Polls", "Messages", "Rules", "+"] %}<span>{{ b }}</span>{% endfor %}
+  </div>
+  {% elif s.id == "connect" %}
+  {# From closed to open: a ring of people, then rings that know each other, then a mesh with no centre and lines running off the edge, then a bridge to another network. #}
+  <div class="fx-art" aria-hidden="true">
+    {% for c in s.cards %}
+    <div>
+      <svg viewBox="0 0 240 180" aria-hidden="true">
+        {% if loop.index == 1 %}<circle class="ring" cx="120" cy="90" r="44"/>{{ dots([[104, 78], [134, 74], [120, 98], [98, 104], [142, 104]]) }}
+        {% elif loop.index == 2 %}<path d="M84 62 156 62M76 84 108 122M164 84 132 122"/><circle class="ring" cx="66" cy="60" r="26"/><circle class="ring" cx="174" cy="60" r="26"/><circle class="ring" cx="120" cy="136" r="26"/>{{ dots([[58, 54], [74, 66], [166, 66], [182, 54], [112, 132], [128, 142]]) }}
+        {% elif loop.index == 3 %}<path d="M58 44 134 32M134 32 198 72M198 72 172 142M172 142 96 146M96 146 32 108M32 108 58 44M58 44 198 72M58 44 172 142M134 32 96 146M134 32 32 108M198 72 96 146M172 142 32 108M58 44 18 8M134 32 158 0M198 72 240 52M172 142 212 176M96 146 76 180M32 108 0 122"/><circle class="ring" cx="58" cy="44" r="17"/><circle class="ring" cx="134" cy="32" r="14"/><circle class="ring" cx="198" cy="72" r="17"/><circle class="ring" cx="172" cy="142" r="14"/><circle class="ring" cx="96" cy="146" r="17"/><circle class="ring" cx="32" cy="108" r="14"/>{{ dots([[52, 40, 4], [64, 48, 4], [134, 32, 4], [192, 76, 4], [204, 68, 4], [172, 142, 4], [90, 142, 4], [102, 150, 4], [32, 108, 4]]) }}
+        {% else %}<path d="M86 106C104 70 136 70 154 106M103 85V106M120 79V106M137 85V106M86 106H154"/><circle class="ring" cx="50" cy="106" r="36"/><rect class="ring" x="154" y="70" width="72" height="72" rx="10"/>{{ dots([[38, 96], [62, 98], [48, 120]]) }}<ellipse cx="190" cy="91" rx="4.5" ry="10"/><ellipse cx="173" cy="121" rx="9" ry="4.5"/><ellipse cx="207" cy="121" rx="9" ry="4.5"/>{% endif %}
+      </svg>
+      <b>{{ c.name }}</b>
+    </div>
+    {% endfor %}
+  </div>
+  {% elif s.id == "data" %}
+  <div class="fx-art">{% include "home/import-status.njk" %}</div>
+  {% elif s.id == "beyond" %}
+  <div class="fx-art"><img src="/img/features/group.webp" width="1576" height="926" alt="A group in Bonfire: the Abbenay Climate Hub, with its topics, rules and moderators" loading="lazy"></div>
+  {% endif %}
+{% endmacro -%}

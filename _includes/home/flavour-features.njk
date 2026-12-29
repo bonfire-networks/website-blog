@@ -1,0 +1,10 @@
+{# The feature blocks of one flavour, for the current /app/ page (`apps`). The texts, and what each flavour shows, are in _data/featureBlocks.js. #}
+{% from "home/feature-section.njk" import section %}
+<link rel="stylesheet" href="/css/drawings.css">
+<link rel="stylesheet" href="/css/features.css">
+{# What it shares with another flavour, said before the blocks, because they only show what is particular to this one. #}
+{% if apps.includes %}<p class="s fx-includes">{{ apps.includes | safe }}</p>{% endif %}
+{% for x in featureBlocks.flavourParts(apps.flavour) %}
+{{ section(x.section, x) }}
+{% endfor %}
+<p class="s fx-links"><a class="link" href="/features/">See all features</a>{% for l in apps.links %} <a class="link" href="{{ l[0] }}">{{ l[1] }}</a>{% endfor %}</p>

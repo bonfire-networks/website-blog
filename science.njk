@@ -96,14 +96,15 @@
   ],
 
   // Drawn examples, invented.
-  works: [["Articles", 14], ["Preprints", 6], ["Datasets", 3]],
   servers: [["University", "lena"], ["Learned society", "kwame"], ["Lab", "mei"]],
   elements: [["Or", "ORCID"], ["Oa", "OpenAlex"], ["Ze", "Zenodo"], ["Cr", "Crossref"]]
 }
 ---
 {%- macro face(who) %}<img class="face" src="/img/home/person-{{ who }}.webp" width="192" height="192" alt="" loading="lazy">{% endmacro -%}
 {# barrio.css holds the drawings the flavour pages share. science.css only adds what differs. #}
+<link rel="stylesheet" href="/css/drawings.css">
 <link rel="stylesheet" href="/css/barrio.css">
+{% import "home/drawings.njk" as drawings %}
 <link rel="stylesheet" href="/css/science.css">
 {% include "home/nav.njk" %}
 <main id="content">
@@ -160,14 +161,7 @@
       <article class="tile identity">
         <h3>{{ osn.included[0].name }}</h3>
         <p>{{ osn.included[0].text | replace("'", "’") }}</p>
-        <div class="profile" aria-hidden="true">
-          <p>{{ face("clara") }}<span><b>Clara</b>Signed in with ORCID</span></p>
-          <ul>
-            {%- for w in works %}
-            <li style="--n: {{ w[1] }}"><span>{{ w[0] }}</span><i></i><b>{{ w[1] }}</b></li>
-            {%- endfor %}
-          </ul>
-        </div>
+        {{ drawings.profile(featureBlocks.byId["open-science"].examples) }}
       </article>
       <article class="tile graph">
         <h3>{{ osn.included[3].name }}</h3>
