@@ -130,11 +130,12 @@ html:has(.home) { scroll-padding-top: 7rem; }
 .home h1 { max-width: 11em; font-size: min(3.5rem, (100vw - 2 * var(--gut)) / 7.25); }
 @media (min-width: 761px) { .home h1 { font-size: clamp(3.5rem, min(7.2vw, 11.5svh), 7rem); } }
 .home .hero-copy p { max-width: 40rem; margin: 1.5rem 0 1.75rem; font-size: clamp(1.1875rem, 1.05rem + .5vw, 1.5rem); line-height: 1.45; letter-spacing: -.014em; text-wrap: balance; }
-/* A small link to something new, above the headline. */
-.home .news-pill { display: inline-flex; align-items: center; gap: .75rem; min-height: 2.75rem; margin-bottom: 1.25rem; padding: .3125rem 1rem .3125rem .3125rem; border-radius: 99px; background: var(--night); font-size: var(--t1); line-height: 1.2; text-decoration: none; }
+/* A small link to something new, above the headline. It glows from fire yellow to blue: a hairline rim, and the same gradient blurred behind it. */
+.home .news-pill { --fill: var(--night); --glow: linear-gradient(100deg, var(--ember), #ff7d5c 45%, var(--sky)); position: relative; display: inline-flex; align-items: center; gap: .75rem; min-height: 2.75rem; margin-bottom: 1.25rem; padding: .3125rem 1rem .3125rem .3125rem; border: 1px solid transparent; border-radius: 99px; background: linear-gradient(var(--fill), var(--fill)) padding-box, var(--glow) border-box; font-size: var(--t1); line-height: 1.2; text-decoration: none; }
+.home .news-pill::before { content: ""; position: absolute; z-index: -1; inset: -.125rem; border-radius: inherit; background: var(--glow); filter: blur(1rem); opacity: .5; transition: opacity 200ms; }
 .home .news-pill b { padding: .5rem .875rem; border-radius: 99px; background: var(--ember); color: #000; font-weight: 600; }
 .home .news-pill span { display: inline-flex; align-items: center; gap: .375rem; }
-@media (hover: hover) { .home .news-pill:hover { background: #fff; color: #000; } }
+@media (hover: hover) { .home .news-pill:hover { --fill: #fff; color: #000; } .home .news-pill:hover::before { opacity: .75; } }
 .home .hero-art { order: 2; position: relative; isolation: isolate; aspect-ratio: 2560 / 1420; width: min(100%, max(56rem, 124svh)); margin: clamp(-6rem, -9svh, -2rem) auto 0;
   mask: linear-gradient(transparent 6%, rgb(0 0 0 / .4) 20%, #000 34%, #000 86%, transparent), linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); mask-composite: intersect;
   clip-path: inset(1% 0 0); /* the masked edge can show as a hairline when it falls between two pixels */ }

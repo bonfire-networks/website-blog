@@ -15,24 +15,43 @@
 
 /* The first tile runs the full width: one conversation, on the website and in the community. */
 .home .tile.article { grid-column: 1 / -1; background: var(--key); }
-.home .sync { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: stretch; margin-bottom: 1.875rem; }
-.home .place { display: flex; flex-direction: column; padding: 1.25rem 1.5rem 1.5rem; border-radius: 8px; background: #fff; }
-.home .place + .both + .place { background: #000; color: #fff; }
+.home .sync { display: grid; grid-template: minmax(0, 1fr) auto / repeat(2, minmax(0, 1fr)); margin-bottom: 1.875rem; border-radius: 8px; overflow: hidden; background: #000; }
+.home .place { grid-row: 1 / 3; display: flex; flex-direction: column; padding: 1.5rem 1.75rem 0; }
+.home .site { grid-column: 1; overflow: hidden; background: #fff; }
+.home .room { grid-column: 2; background: #000; color: #fff; }
 .home .place .where { margin-bottom: 1rem; font-size: var(--t1); font-weight: 600; }
-.home .place b { font-weight: 600; }
-.home .place .snap { flex: 1 1 9rem; width: 100%; height: 0; min-height: 9rem; border-radius: 6px; object-fit: cover; object-position: 50% 60%; }
-.home .place .says { margin: 1rem 0 1.25rem; font: var(--h4); letter-spacing: -.01em; text-wrap: balance; }
-.home .place .group { display: flex; align-items: center; justify-content: space-between; gap: 1rem; font: var(--h4); letter-spacing: -.01em; }
-.home .place .group .face { width: 2.25rem; height: 2.25rem; border-color: #000; }
-.home .place .shared { display: flex; align-items: center; gap: 1rem; margin: 1.25rem 0; padding: .75rem; border-radius: 8px; background: var(--night); line-height: 1.3; }
-.home .place .shared img { flex: none; width: 5.5rem; height: 4rem; border-radius: 4px; object-fit: cover; object-position: 50% 60%; }
-.home .place ul { margin-top: auto; }
-.home .place li { display: flex; align-items: center; gap: .875rem; padding: .875rem 0; border-top: 1px solid rgb(128 128 128 / .4); }
-.home .place li:last-child { padding-bottom: 0; }
-.home .place li .face { width: 2.75rem; height: 2.75rem; }
-.home .place li b { display: block; }
-.home .both { z-index: 1; align-self: center; box-sizing: border-box; width: 3.5rem; min-width: 3.5rem; height: 3.5rem; margin-inline: -1.25rem; padding: .875rem; border: 4px solid var(--key); border-radius: 50%; background: #fff; color: #000; }
-[data-flavour="publishers"] .rooms .face { border-color: var(--night); }
+.home .place .says { font: 800 condensed clamp(2.25rem, 4vw, 3.25rem)/.92 var(--display); font-variation-settings: "opsz" 96; letter-spacing: -.005em; text-wrap: balance; }
+/* The photo runs to the edges of the page and on under the conversation, enlarged so the seedling stands clear of it. */
+.home .site .snap { display: block; flex: none; width: 171%; max-width: none; height: 21rem; margin: 1.5rem 0 0 -61%; object-fit: cover; object-position: 50% 95%; }
+.home .room .pile { margin-top: 1.25rem; }
+.home .room .pile .face { border-color: #000; }
+.home .room .shared { display: flex; align-items: center; gap: 1rem; margin-top: 1.5rem; padding: .75rem; border-radius: 8px; background: var(--night); line-height: 1.3; }
+.home .room .shared b { font-weight: 600; }
+.home .room .shared img { flex: none; width: 5.5rem; height: 4rem; border-radius: 4px; object-fit: cover; object-position: 50% 60%; }
+/* One panel over the seam: the same comments belong to both sides. */
+.home .shared-talk { z-index: 1; grid-area: 2 / 1 / 3 / 3; justify-self: center; box-sizing: border-box; width: min(36rem, 100% - 3.5rem); margin-bottom: 1.75rem; padding: .375rem 1.5rem; border-radius: 12px; background: var(--key); color: #000; }
+.home .shared-talk li { display: flex; align-items: center; gap: 1rem; padding: 1rem 0; font-size: var(--t2); line-height: 1.35; }
+.home .shared-talk li + li { border-top: 1px solid rgb(0 0 0 / .2); }
+.home .shared-talk b { display: block; font-weight: 600; }
+
+/* Groups as a stack of cards, the last one running off the bottom edge. */
+.home .stack { display: grid; margin-top: auto; }
+.home .stack li { --card: var(--key); display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.5rem 1.25rem 2.5rem; border-radius: 12px 12px 0 0; background: var(--card); color: #000; font-size: var(--t1); line-height: 1.35; }
+.home .stack li + li { margin-top: -1rem; }
+.home .stack li:nth-child(2) { --card: var(--tint); }
+.home .stack li:nth-child(3) { --card: #fff; padding-bottom: 1.75rem; }
+.home .stack b { display: block; margin-bottom: .3125rem; font: 800 condensed 1.875rem/.95 var(--display); font-variation-settings: "opsz" 96; text-wrap: balance; }
+.home .stack .pile .face { border-color: var(--card); }
+
+/* Memberships as doors, each standing open for its own readers. */
+.home .doors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin-top: auto; padding-bottom: 1.75rem; font-size: var(--t1); line-height: 1.35; }
+.home .doors b { display: block; margin-top: .875rem; font-size: var(--t2); font-weight: 600; }
+.home .door { position: relative; }
+.home .door svg { display: block; width: 100%; }
+.home .door .way { fill: var(--key); }
+.home .door .leaf { fill: #000; }
+.home .door .knob { fill: var(--key); }
+.home .door .face { position: absolute; right: 7%; bottom: 8%; width: 56%; height: auto; }
 .home .tile.newsroom { background: var(--night); color: #fff; }
 .home .newsroom .reply { align-self: stretch; max-width: none; margin-top: auto; padding-bottom: 1.875rem; }
 /* The last tile runs the full width too: the text on the left, people from other networks on the right. */
@@ -42,11 +61,39 @@
 .home .network li:first-child { border-top: 0; padding-top: 0; }
 .home .network li b { display: block; }
 
-/* Jacobin's front page, running off the bottom edge. */
-.home .front { display: block; background: var(--night); margin: 0; padding: 2.75rem 2.75rem 0; }
-.home .front figcaption { max-width: 40rem; color: #fff; }
-.home .front img { width: 100%; margin-top: 2.25rem; border-radius: 12px 12px 0 0; box-shadow: 0 1rem 3rem rgb(20 30 50 / .3); }
-.home #jacobin .after { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1.75rem; }
+/* The Jacobin case study, on a panel in this page's pale pink. Their red stays in the drawing and in their own screens. */
+.home #jacobin { --pad: clamp(1.25rem, 4.5vw, 3.5rem); --read: #40312d; --btn-bg: #000; --btn-fg: #fff; --btn-bg-hover: #333; box-sizing: border-box; padding: var(--pad); border-radius: 12px; overflow: hidden; background: var(--tint); color: #000; }
+.home #jacobin .link { color: inherit; }
+.home .lede { display: grid; grid-template-columns: minmax(0, 1fr) clamp(16rem, 30vw, 24rem); gap: clamp(2rem, 6vw, 6rem); }
+.home .lede h2 { max-width: 8em; font-size: clamp(2.75rem, 6.2vw, 5.5rem); line-height: .92; }
+.home .lede p { max-width: 33rem; margin-top: 1.75rem; font-size: var(--t3); line-height: 1.5; letter-spacing: -.011em; color: var(--read); text-wrap: pretty; }
+.home .lede .actions { justify-content: start; margin: 2rem 0 3.5rem; }
+/* The drawing stands on the top edge of the front page. */
+.home .lede > img { display: block; align-self: end; width: 100%; height: auto; }
+.home .paper { border-radius: 12px; overflow: hidden; }
+.home .paper img { display: block; width: 100%; height: auto; aspect-ratio: 1580 / 772; object-fit: cover; object-position: top; }
+.home .built { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem 1.75rem; margin-top: 1.75rem; }
+/* Three pieces of Jacobin.social in one frame: same size, same white, nothing cut off. */
+.home .shot { box-sizing: border-box; height: 18rem; margin: 0; border-radius: 8px; overflow: hidden; background: #fff; }
+.home .shot img { display: block; }
+.home .shot b { font-weight: 600; }
+.home .built .shot p { max-width: none; margin: 0; color: #000; line-height: 1.35; }
+.home .cover { display: flex; flex-direction: column; }
+.home .cover img { flex: 1; width: 100%; height: 0; min-height: 0; object-fit: cover; }
+.home .built .cover p { padding: 1rem 1.25rem 1.125rem; font-size: var(--t1); }
+.home .cover b { display: block; font-size: var(--t4); letter-spacing: -.02em; line-height: 1.2; }
+.home .entry { display: grid; align-content: center; justify-items: center; gap: .75rem; padding: 1.25rem 1.5rem; text-align: center; }
+.home .entry img { width: 5rem; height: 5rem; }
+.home .built .entry .field { box-sizing: border-box; width: 100%; max-width: 17rem; padding: .625rem 1.125rem; border: 1px solid #ffb3b3; border-radius: 99px; color: #6b6b6b; font-size: var(--t1); text-align: left; }
+.home .built .entry .go { padding: .5rem 1.5rem; border-radius: 99px; background: #f00; color: #fff; font-weight: 600; }
+.home .rooms-list { display: grid; grid-template-rows: repeat(4, minmax(0, 1fr)); padding: .375rem 1.25rem; }
+.home .rooms-list li { display: flex; align-items: center; gap: 1.125rem; font-size: var(--t2); }
+.home .rooms-list li + li { border-top: 1px solid #ffd0d0; }
+.home .rooms-list img { width: 3rem; height: 3rem; }
+.home .built h3 { margin-top: 1.25rem; font: var(--h3); letter-spacing: -.015em; text-wrap: balance; }
+.home .built p { max-width: 26rem; margin-top: .625rem; line-height: 1.5; color: var(--read); text-wrap: pretty; }
+.home .next { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 3rem; margin-top: var(--mid); padding-top: 2rem; border-top: 1px solid rgb(0 0 0 / .3); }
+.home .next p { max-width: 24em; font: var(--h3); letter-spacing: -.015em; text-wrap: balance; }
 
 /* What we build: the offer on the left, its four parts set large on the right. */
 .home .offer { --btn-bg: #000; --btn-fg: #fff; --btn-bg-hover: #333; display: grid; grid-template: auto 1fr / minmax(0, 1fr) minmax(0, 1fr); gap: 2rem clamp(2rem, 6vw, 6rem); padding: clamp(2rem, 4vw, 3.5rem); border-radius: 12px; background: var(--key); color: #000; }
@@ -61,6 +108,21 @@
 .home .terms { align-self: end; }
 .home .terms p { max-width: 24rem; margin-top: 1rem; font-size: var(--t1); line-height: 1.5; }
 
+@media (max-width: 1000px) {
+  /* The seam turns horizontal: website above, community below, the conversation over both. */
+  .home .sync { grid-template: none / minmax(0, 1fr); }
+  .home :is(.place, .shared-talk) { grid-area: auto; }
+  .home .place { padding: 1.25rem 1.125rem 0; }
+  .home .site .snap { width: calc(100% + 2.25rem); height: 14rem; margin: 1.25rem -1.125rem 0; object-position: 50% 60%; }
+  .home .shared-talk { width: calc(100% - 1.5rem); margin: -4rem 0 0; padding: .25rem 1rem; }
+  .home .shared-talk li { gap: .75rem; padding: .875rem 0; }
+  .home .room { padding: 1.5rem 1.125rem 1.125rem; }
+  .home .rooms-list { padding-inline: 1rem; }
+  .home .rooms-list li { gap: .75rem; }
+  /* Too narrow for two drawings side by side. */
+  .home .tile:is(.reach, .members) { grid-column: 1 / -1; }
+}
+
 @media (max-width: 760px) {
   /* One column: the number comes between the problem and the answer. */
   .home #why { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
@@ -70,14 +132,19 @@
   .home .why-copy .turn { order: 1; margin: 0; }
   /* This phone screen is shorter than Barrio's, so the stage ends where it does. */
   [data-flavour="publishers"] .square { height: auto; }
-  .home .front { padding: 1.5rem 0 0 1.25rem; }
-  .home .front figcaption { padding-right: 1.25rem; }
-  /* Kept large enough to read, so it runs off the right edge too. */
-  .home .front img { width: 40rem; max-width: none; margin-top: 1.75rem; border-radius: 10px 0 0 0; }
-  .home .sync { grid-template-columns: minmax(0, 1fr); margin-bottom: 1.25rem; }
-  .home .place { padding: 1.125rem; }
-  .home .place .snap { flex: none; height: 9rem; }
-  .home .both { justify-self: center; margin: -.75rem 0; rotate: 90deg; }
+  .home .lede { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .home .lede .actions { margin-bottom: 2rem; }
+  .home .lede > img { width: 13rem; justify-self: center; }
+  /* Kept large enough to read, so it runs off the right edge. */
+  .home .paper { margin-right: calc(-1 * var(--pad)); border-radius: 10px 0 0 10px; }
+  .home .paper img { width: 40rem; max-width: none; }
+  .home .built { grid-template-columns: minmax(0, 1fr); }
+  .home .sync { margin-bottom: 1.25rem; }
+  .home .stack li { padding-inline: 1rem; }
+  .home .stack b { font-size: 1.625rem; }
+  .home .doors { gap: .75rem; padding-bottom: 1.25rem; }
+  .home .doors b { font-size: var(--t1); }
+  .home .stack li { padding-block: 1.125rem 2.125rem; }
   .home .newsroom .reply { padding-bottom: 1.25rem; }
   .home .tile.network { grid-template-columns: minmax(0, 1fr); }
   .home .offer { grid-template: none / minmax(0, 1fr); padding: 1.75rem 1.25rem 1.5rem; }

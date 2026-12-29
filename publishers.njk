@@ -10,16 +10,17 @@
   title: "Bonfire for publishers: give your readers a place to belong",
   description: "Your publication can be a place people belong. Explore what we built with Jacobin, and build a community connected to your articles, memberships and identity.",
   image: "/img/jacobin/article.png",
-  // An invented publication: who gets into which space.
+  // An invented publication: who gets into which space, and who stands in the doorway.
   access: [
-    ["Free readers", "Open discussions"],
-    ["Subscribers", "Reading groups"],
-    ["Supporters", "Behind the scenes"]
+    ["Free readers", "Open discussions", "elif"],
+    ["Subscribers", "Reading groups", "clara"],
+    ["Supporters", "Behind the scenes", "mei"]
   ],
+  // Groups that outlived the piece they began with.
   groups: [
-    ["Sunday book club", ["rosa", "elif", "tomas"]],
-    ["Climate change support group", ["kwame", "lena", "clara"]],
-    ["Letters to the editors", ["amara", "daniel", "mei"]]
+    ["Sunday book club", "Began with a review in March", ["rosa", "elif", "tomas"]],
+    ["Climate change support group", "Began with an article in May", ["kwame", "lena", "clara"]],
+    ["Letters to the editors", "Began with a column in June", ["amara", "daniel", "mei"]]
   ],
   dates: [
     ["Tue", "19:00", "Issue 12 launch", "With the editors"],
@@ -69,10 +70,6 @@
 }
 ---
 {%- macro face(who) %}<img class="face" src="/img/home/person-{{ who }}.webp" width="192" height="192" alt="" loading="lazy">{% endmacro -%}
-{%- macro thread() %}<ul>
-              <li>{{ face("lena") }}<span><b>Lena</b>I worked there. Can I send you photos?</span></li>
-              <li>{{ face("daniel") }}<span><b>Daniel, editor</b>Please do! We’re planning a follow-up.</span></li>
-            </ul>{% endmacro -%}
 {# barrio.css holds the drawings the two pages share. publishers.css only adds what differs. #}
 <link rel="stylesheet" href="/css/barrio.css">
 <link rel="stylesheet" href="/css/publishers.css">
@@ -121,38 +118,46 @@
       <article class="tile article">
         <h3>Articles and conversations together</h3>
         <p>Bring in your archive, and connect the comments on your website with the discussions in your community.</p>
-        {# The same article and the same two comments, on the website and in the community. #}
+        {# The website and the community meet at a seam, and one conversation lies across both. On phones it lies between them. #}
         <div class="sync" aria-hidden="true">
-          <div class="place">
+          <div class="place site">
             <p class="where">On your website</p>
-            <img class="snap" src="/img/home/seedling.webp" alt="" loading="lazy">
             <p class="says">What grows back after the quarry closes?</p>
-            {{ thread() }}
+            <img class="snap" src="/img/home/seedling.webp" alt="" loading="lazy">
           </div>
-          <svg class="both" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h15l-4-4M20 15H5l4 4"/></svg>
-          <div class="place">
+          <ul class="shared-talk">
+            <li>{{ face("lena") }}<span><b>Lena</b>I worked there. Can I send you photos?</span></li>
+            <li>{{ face("daniel") }}<span><b>Daniel, editor</b>Please do! We’re planning a follow-up.</span></li>
+          </ul>
+          <div class="place room">
             <p class="where">In your community</p>
-            <p class="group"><b>Climate and land</b><span class="pile">{{ face("kwame") }}{{ face("lena") }}{{ face("clara") }}</span></p>
+            <p class="says">Climate and land</p>
+            <span class="pile">{% for who in ["kwame", "lena", "clara", "daniel", "rosa"] %}{{ face(who) }}{% endfor %}</span>
             <p class="shared"><img src="/img/home/seedling.webp" alt="" loading="lazy"><b>What grows back after the quarry closes?</b></p>
-            {{ thread() }}
           </div>
         </div>
       </article>
       <article class="tile reach">
         <h3>Places to return to</h3>
         <p>Groups and topics keep people talking about a subject, long after a single article.</p>
-        <ul class="jobs rooms" aria-hidden="true">
+        <ul class="stack" aria-hidden="true">
           {%- for g in groups %}
-          <li><b>{{ g[0] }}</b><span class="pile">{% for who in g[1] %}{{ face(who) }}{% endfor %}</span></li>
+          <li><span><b>{{ g[0] }}</b>{{ g[1] }}</span><span class="pile">{% for who in g[2] %}{{ face(who) }}{% endfor %}</span></li>
           {%- endfor %}
         </ul>
       </article>
-      <article class="tile">
+      <article class="tile members">
         <h3>Memberships that open doors</h3>
         <p>Readers sign in with the account they have, and their membership decides which spaces they can enter.</p>
-        <ul class="jobs rooms" aria-hidden="true">
+        <ul class="doors" aria-hidden="true">
           {%- for a in access %}
-          <li><b>{{ a[0] }}</b><span>{{ a[1] }}</span></li>
+          <li>
+            <div class="door">
+              <svg viewBox="0 0 120 170"><path class="way" d="M0 170V60a60 60 0 0 1 120 0v110z"/><path class="leaf" d="M0 170V60C0 27 8 4 18 8c12 5 20 28 20 56v94z"/><circle class="knob" cx="31" cy="104" r="2.75"/></svg>
+              {{ face(a[2]) }}
+            </div>
+            <b>{{ a[1] }}</b>{{ a[0] }}
+          </li>
           {%- endfor %}
         </ul>
       </article>
@@ -187,16 +192,54 @@
     </div>
   </section>
 
+  {# The case study that brings publishers to us, with Jacobin's own drawing and screens. Claims follow case-studies/jacobin. #}
   <section class="s" id="jacobin">
-    <header><h2>Built with publishers, for publishers</h2><p>Jacobin’s readers asked for a dedicated place to discuss the news, bring story ideas to the newsroom, and see behind the scenes.</p></header>
-    <figure class="real front">
-      <figcaption>
-        <h3>One publication, website and community</h3>
-        <p>We connected Jacobin’s website to Bonfire, imported the archive, matched subscriptions to access and designed the interface with them. Conversations from the community can appear on the front page.</p>
-      </figcaption>
-      <img src="/img/publishers/website.webp" width="1580" height="944" alt="Jacobin’s website. A row of posts from Jacobin.social, its community, runs above the politics articles." loading="lazy">
-    </figure>
-    <p class="after"><a class="link" href="/case-studies/jacobin/">Explore the case study</a> <a class="link" href="https://jacobin.de/social/">Read why Jacobin built it</a></p>
+    <div class="lede">
+      <div>
+        <h2>How Jacobin turned its audience into a&nbsp;community</h2>
+        <p>The magazine’s German readers backed a crowdfunding campaign with a clear demand: a place of their own to debate and organise together. We designed and built Jacobin.social with them, and it’s live.</p>
+        <div class="actions">
+          <a class="btn" href="/case-studies/jacobin/">Read the case study</a>
+          <a class="link" href="https://jacobin.de/social/">Why Jacobin built it</a>
+        </div>
+      </div>
+      <img src="/img/publishers/jacobin-marx.webp" width="800" height="1035" alt="" loading="lazy">
+    </div>
+    <div class="paper"><img src="/img/publishers/website.webp" width="1580" height="944" alt="Jacobin’s website. A row of posts from Jacobin.social, its community, runs above the politics articles." loading="lazy"></div>
+    {# Set in type around Jacobin's own art, with the wording of their interface. #}
+    <ul class="built">
+      <li>
+        <div class="shot cover" aria-hidden="true">
+          <img src="/img/publishers/jacobin-cover.webp" width="506" height="336" alt="" loading="lazy">
+          <p><b>JACOBIN N°16 Release</b>Am 22. März in Berlin</p>
+        </div>
+        <h3>Every article opens into the community</h3>
+        <p>We connected Bonfire to Jacobin’s Ghost website. The archive and each new article arrive on their own, ready to discuss.</p>
+      </li>
+      <li>
+        <div class="shot entry" aria-hidden="true">
+          <img src="/img/publishers/jacobin-helmet.webp" width="156" height="156" alt="" loading="lazy">
+          <p>Schon registriert?<br>Logge dich jetzt ein:</p>
+          <p class="field">E-Mail-Adresse</p>
+          <p class="go">Login</p>
+        </div>
+        <h3>One membership for both</h3>
+        <p>Readers sign in with the email address Jacobin already knows, without a second password. Their membership decides what they can open.</p>
+      </li>
+      <li>
+        <ul class="shot rooms-list" aria-hidden="true">
+          {%- for r in [["reading", "Lesegruppen"], ["debate", "Debatte"], ["backstage", "Backstage"], ["praxis", "Praxis"]] %}
+          <li><img src="/img/publishers/jacobin-{{ r[0] }}.webp" width="156" height="156" alt="" loading="lazy"><b>{{ r[1] }}</b></li>
+          {%- endfor %}
+        </ul>
+        <h3>Groups instead of a noisy feed</h3>
+        <p>Reading circles, debates and a look backstage each have their own space, organised by the people in it.</p>
+      </li>
+    </ul>
+    <div class="next">
+      <p>Everything we built for Jacobin is free software. Your publication can start from it.</p>
+      <a class="btn" href="https://cal.com/bonfire-networks/meet">Discuss your project</a>
+    </div>
   </section>
 
   <section class="s" id="who">

@@ -10,14 +10,14 @@
   image: "/img/barrio/share.jpg", // the preview when a link is shared, 1200 × 630
   title: "Barrio: a town square run by your neighbours",
   description: "A place for local news, events, notices and decisions, looked after by people the town already knows: a paper, a community centre, a group of neighbours.",
-  // Who could look after a square. All three are invented.
+  // Who could look after a square, each with an example first post.
   keepers: [
-    { name: "The Mill Lane Post", who: "tomas", says: "The council voted last night. What do you make of it?",
-      kind: "A local paper", text: "You already gather the news and know who to ask. The square gives readers a place to answer, and one more reason to support you." },
-    { name: "Mill Lane Community Centre", who: "rosa", says: "The hall is free on Tuesdays. Who needs a room?",
-      kind: "A community centre or association", text: "You already bring people together. The square keeps them in touch between one gathering and the next." },
-    { name: "The Old Mill Hacklab", who: "daniel", says: "Repair evening on Friday. Bring your toaster.",
-      kind: "A makerspace, hackerspace, or group of neighbours", text: "You already know how to run something together. Start with your own members, then open the square to the rest of the town." }
+    { kind: "Local paper", who: "tomas", says: "The council voted last night. What do you make of it?",
+      text: "You already gather the news and know who to ask. The square gives readers a place to answer, and one more reason to support you." },
+    { kind: "Community centre or association", who: "rosa", says: "The hall is free on Tuesdays. Who needs a room?",
+      text: "You already bring people together. The square keeps them in touch between one gathering and the next." },
+    { kind: "Makerspace or group of neighbours", who: "daniel", says: "Repair evening on Friday. Bring your toaster.",
+      text: "You already know how to run something together. Start with your own members, then open the square to the rest of the town." }
   ],
   notices: [
     ["rosa", "Rosa", "Grey cat missing near the station"],
@@ -135,8 +135,7 @@
     <ul class="keepers">
       {%- for k in keepers %}
       <li>
-        <div class="plate" aria-hidden="true"><b>{{ k.name }}</b><p>{{ face(k.who) }}<span>{{ k.says }}</span></p></div>
-        <h3>{{ k.kind }}</h3>
+        <div class="plate"><h3>{{ k.kind }}</h3><p aria-hidden="true">{{ face(k.who) }}<span>{{ k.says }}</span></p></div>
         <p>{{ k.text }}</p>
       </li>
       {%- endfor %}
