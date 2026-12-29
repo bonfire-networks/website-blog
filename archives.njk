@@ -1,0 +1,287 @@
+---js
+{
+  layout: "layouts/home-v2.njk",
+  permalink: "/archives/",
+  flavour: "archives", // its colour, in css/archives.css
+  published: true,
+  themeColor: "#000000",
+  image: "/img/museums/green-stripe.jpg",
+  title: "Bonfire for archives: let people follow what’s in your archive",
+  description: "Bring your collection to the open social web. For museums, city archives, sound archives, libraries, newspapers and community archives.",
+  // Everything drawn on this page is invented, except Matisse’s painting.
+  follows: [
+    ["An artist", "Henri Matisse"],
+    ["A place", "Mill Street"],
+    ["A subject", "Shipbuilding"]
+  ],
+  groups: [
+    ["Matisse 1905", ["clara", "kwame", "mei"]],
+    ["Mill Street in photographs", ["rosa", "daniel", "elif"]],
+    ["Voices from the shipyard", ["tomas", "amara", "lena"]]
+  ],
+  access: [
+    ["Public-domain works", "Anyone, anywhere"],
+    ["Images under copyright", "Only on your website"],
+    ["Interviews given in confidence", "Approved researchers"],
+    ["A school project", "Class 4b"]
+  ],
+  kinds: [
+    { id: "museum", kind: "Museums", title: "An exhibition people join",
+      text: "Visitors meet before the doors open and stay in touch after they close. In between, they talk about the works, and schools share their own.",
+      moment: "A student in Lisbon follows Matisse. She hears that The Green Stripe is going on loan, and plans a trip to see it." },
+    { id: "city", kind: "City archives", title: "A street with a memory",
+      text: "Residents follow the street they grew up on, and help you work out who, where and when.",
+      moment: "Nobody had noted what this photograph from 1958 shows. Rosa moved away forty years ago, still follows Mill Street, and remembers the day." },
+    { id: "sound", kind: "Oral history", title: "Recordings that jog memories",
+      text: "Each interview gathers what other people remember, next to the moment that reminded them.",
+      moment: "A former shipyard worker explains the whistle in the background. A school class asks him about the night shift." },
+    { id: "library", kind: "Libraries", title: "Difficult hands, read together",
+      text: "Letters and manuscripts become reading groups, where readers and researchers puzzle over the same page.",
+      moment: "One word in a letter has been marked as unclear for years. A reader who knows the family suggests what it says." },
+    { id: "press", kind: "Newspapers", title: "Old news, back when it matters",
+      text: "Follow a title, a town or a subject, and its front pages and footage return with the discussion beside them.",
+      moment: "The council wants to replace the bridge. The front page from its opening day is back in people’s feeds." },
+    { id: "community", kind: "Community archives", title: "Decided by the people in it",
+      text: "The people a collection is about look after it together, and agree what is public and what stays among them.",
+      moment: "Before the photographs of the 1979 march go online, the people who marched decide who can see them." }
+  ],
+  years: [["1912", "14"], ["1934", "32"], ["1958", "212"], ["1987", "96"]],
+  votes: [
+    ["Open them to everyone", [["great", "Great", 3], ["fine", "Seems fine", 4], ["worry", "Concerned", 5]]],
+    ["Members first, then ask each person", [["great", "Great", 9], ["fine", "Seems fine", 3]]]
+  ],
+  questions: [
+    ["Do we have to open everything?", "No. Start with one collection and choose who can see it. The rest of your archive stays as it is."],
+    ["Does it replace our catalogue?", "No. Your catalogue stays where it is and remains the record. In a pilot, we work out with you how to connect it to Bonfire."],
+    ["Can a reply change a record?", "Only if you decide so. Replies stay beside the item, and your staff choose what goes into the catalogue."],
+    ["Do people need a new account?", "Not if they already use Mastodon or another fediverse app. They can follow and reply from there."],
+    ["Who moderates?", "Your team, plus people you trust. Anyone can flag a post, and moderators review flags in one queue."],
+    ["Who owns the data?", "You do. The community runs on its own instance, under your terms and privacy policy, and you can move it to another host any time."]
+  ]
+}
+---
+{%- macro face(who) %}<img class="face" src="/img/home/person-{{ who }}.webp" width="192" height="192" alt="" loading="lazy">{% endmacro -%}
+{%- macro note(who, name, says, cls) %}<p class="note {{ cls }}">{{ face(who) }}<span><b>{{ name }}</b>{{ says }}</span></p>{% endmacro -%}
+{%- macro bridge() %}<svg viewBox="0 0 600 220" fill="none" stroke="currentColor" stroke-width="5"><path stroke-width="2.5" opacity=".55" d="M0 182h210M250 192h160M440 180h160M60 204h190M330 208h230"/><path d="M0 92h600M0 106h600"/><path d="M40 160C130 6 470 6 560 160"/><path stroke-width="3" d="M150 72V92M200 56V92M250 47V92M300 44V92M350 47V92M400 56V92M450 72V92"/><path fill="currentColor" d="M22 106h34v84H22zM544 106h34v84h-34z"/></svg>{% endmacro -%}
+{%- macro wave(from, to) %}{% set h = [8, 20, 36, 16, 28, 44, 24, 12, 32, 48, 28, 16, 8, 24, 40, 18, 30, 12] %}{% for i in range(from, to) %}M{{ i * 10 + 4 }} {{ 26 - h[(i * 5 + (i // 7)) % 18] / 2 }}v{{ h[(i * 5 + (i // 7)) % 18] }}{% endfor %}{% endmacro -%}
+<link rel="stylesheet" href="/css/barrio.css">
+<link rel="stylesheet" href="/css/archives.css">
+{% include "home/nav.njk" %}
+<main id="content">
+  <div class="hero">
+    <div class="hero-copy">
+      <h1>Let people follow what’s in your archive</h1>
+      <p>Bonfire brings your collection to the open social web, where people can follow it, talk about it and add what they know.</p>
+      <div class="actions">
+        <a class="btn" href="https://cal.com/bonfire-networks/meet">Discuss a pilot</a>
+        <a class="link" href="#kinds">Find your kind of archive</a>
+      </div>
+    </div>
+    {# One table, four archives: a photograph, a painting, a tape and a front page, each with a reply. #}
+    <div class="table" role="img" aria-label="Drawing of a table with a street photograph, Matisse’s The Green Stripe, a cassette and an old front page. People’s replies are attached to them.">
+      <div class="print"><img src="/img/home/market-flags.webp" width="1100" height="550" alt=""><b>Mill Street, 1958</b></div>
+      <div class="sheet-news"><b>The bridge<br> is open</b>{{ bridge() }}<i></i></div>
+      <img class="canvas" src="/img/museums/green-stripe.jpg" width="960" height="1199" alt="" fetchpriority="high">
+      <div class="tape"><p><b>Night shift at the shipyard</b><span>Side A</span></p><i></i></div>
+      {{ note("rosa", "Rosa", "My aunt hung those flags!", "n1") }}
+      {{ note("mei", "Mei", "Why the green line?", "n2") }}
+      {{ note("tomas", "Tomás", "I worked that shift.", "n3") }}
+    </div>
+  </div>
+
+  <section class="seen" aria-labelledby="iae">
+    <figure>
+      <h2 class="statement" id="iae">Internet Archive Europe has <a href="https://www.internetarchive.eu/2026/11/25/bringing-our-posts-with-us-internet-archive-europe-moves-to-bonfire/">moved its fediverse home to Bonfire</a></h2>
+    </figure>
+  </section>
+
+  <section class="s" id="open">
+    <header><h2>More than an account that posts</h2><p>Your collection itself becomes something people can take part in.</p></header>
+    <div class="tiles">
+      <article class="tile boundaries">
+        <h3>Every item can hold a conversation</h3>
+        <p>Replies stay with the item, whether they were written on your website or in someone’s own app.</p>
+        <div class="story" aria-hidden="true">
+          <img class="snap" src="/img/museums/green-stripe.jpg" width="960" height="1199" alt="" loading="lazy">
+          <p class="says">Matisse, The Green Stripe, 1905</p>
+          <ul>
+            <li>{{ face("mei") }}<span><b>Mei</b>Why does a green line split her face?</span></li>
+            <li>{{ face("kwame") }}<span><b>Kwame, curator</b>It stands in for the shadow. Look at each side of it.</span></li>
+          </ul>
+        </div>
+      </article>
+      <article class="tile">
+        <h3>People follow what they care about</h3>
+        <p>New items reach them as you publish them.</p>
+        <ul class="jobs follows" aria-hidden="true">
+          {%- for f in follows %}
+          <li><span>{{ f[0] }}<b>{{ f[1] }}</b></span><i>Follow</i></li>
+          {%- endfor %}
+        </ul>
+      </article>
+      <article class="tile reach">
+        <h3>A group for each collection</h3>
+        <p>An exhibition, a donated box or a series of interviews gets a place of its own.</p>
+        <ul class="jobs rooms" aria-hidden="true">
+          {%- for g in groups %}
+          <li><b>{{ g[0] }}</b><span class="pile">{% for who in g[1] %}{{ face(who) }}{% endfor %}</span></li>
+          {%- endfor %}
+        </ul>
+      </article>
+      <article class="tile access">
+        <div>
+          <h3>You decide what opens, and to whom</h3>
+          <p>Some things belong to everyone. Others were given to you in trust. Set who can see each collection, and change it when you need to.</p>
+        </div>
+        <dl>
+          {%- for a in access %}
+          <div><dt>{{ a[0] }}</dt><dd>{{ a[1] }}</dd></div>
+          {%- endfor %}
+        </dl>
+      </article>
+    </div>
+  </section>
+
+  <section class="s" id="kinds">
+    <header><h2>What’s in your archive?</h2><p>A few examples of what we could build with you.</p></header>
+    <div class="tabs" role="tablist" aria-label="Kinds of archive">
+      {%- for k in kinds %}
+      <button type="button" role="tab" id="tab-{{ k.id }}" aria-controls="kind-{{ k.id }}" aria-selected="{{ 'true' if loop.first else 'false' }}"{% if not loop.first %} tabindex="-1"{% endif %}>{{ k.kind }}</button>
+      {%- endfor %}
+    </div>
+    <div class="stage">
+      {%- for k in kinds %}
+      <article class="panel {{ k.id }}{% if loop.first %} on{% endif %}" role="tabpanel" id="kind-{{ k.id }}" aria-labelledby="tab-{{ k.id }}">
+        <div class="say-so">
+          <div class="lead"><h3>{{ k.title }}</h3><p>{{ k.text }}</p></div>
+          <div class="case"><h4>Imagine</h4><p>{{ k.moment }}</p></div>
+        </div>
+        <div class="scene" aria-hidden="true">
+          {%- if k.id == "museum" %}
+          <img class="shot" src="/img/museums/matisse2.png" width="1138" height="829" alt="" loading="lazy">
+          {%- elif k.id == "city" %}
+          <div class="window">
+            <p class="title"><b>Mill Street</b><i>Follow</i></p>
+            <img class="old" src="/img/home/market-flags.webp" width="1100" height="550" alt="" loading="lazy">
+            <ul class="years">{% for y in years %}<li{% if y[0] == "1958" %} class="here"{% endif %}><b>{{ y[0] }}</b>{{ y[1] }} photos</li>{% endfor %}</ul>
+            {{ note("rosa", "Rosa", "That’s the summer street party. My aunt Elsa hung those flags.") }}
+            {{ note("daniel", "Daniel, archivist", "Thank you! I’ve added it to the record.") }}
+          </div>
+          {%- elif k.id == "sound" %}
+          <div class="player">
+            <p class="title"><b>Night shift at the shipyard</b><span>48 minutes</span></p>
+            <div class="track">
+              <svg viewBox="0 0 600 52" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="{{ wave(0, 22) }}"/><path opacity=".35" d="{{ wave(22, 60) }}"/></svg>
+              <i style="left: 36.5%"></i>
+            </div>
+            <p class="at">17:20</p>
+            {{ note("tomas", "Tomás", "That whistle was the end of the shift. You could hear it across the river.") }}
+            {{ note("amara", "Amara, class 4b", "What did you eat at night?") }}
+          </div>
+          {%- elif k.id == "library" %}
+          <div class="letter">
+            <svg viewBox="0 0 520 200" fill="none" stroke="#27306b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="196" y="100" width="116" height="50" rx="6" fill="#9fd8bd" stroke="none"/>
+              {%- for l in [[10, 180], [10, 470], [10, 180], [330, 490], [10, 420]] %}
+              {%- set y = [30, 80, 130, 130, 180][loop.index0] %}
+              <path d="M{{ l[0] }} {{ y }}{% for i in range(0, (l[1] - l[0]) // 10) %}{% set s = (i * 7 + loop.index0 * 3 + y) % 11 %}{% if s == 4 %}m8 0{% elif s == 0 or s == 7 %}c5 -4 9 -26 5 -26s-3 26 5 26{% elif s == 2 %}c4 -10 8 -10 6 2s-7 18 -5 14s6 -12 9 -16{% else %}c3 -12 7 -12 5 -2s2 6 5 2{% endif %}{% endfor %}"/>
+              {%- endfor %}
+              <path stroke-width="3" d="M208 134c8-8 10-32 5-32s-6 32-3 32 5-15 9-14-1 14 5 13 6-14 12-14-6 16 1 15 6-12 7-15-3 16 3 15 5-13 8-15 0 5 3 5-6 12 1 10 5-16 10-15-7 15 1 15 7-14 12-15-10 6-5 9-4 9 0 7 9-20 10-27-8 30 2 28"/>
+            </svg>
+          </div>
+          <div class="pinned-notes">
+            {{ note("lena", "Lena", "I read “harvest”, not “harbour”. They had no boats.") }}
+            {{ note("kwame", "Kwame, librarian", "That makes sense of the next line. Thank you!") }}
+          </div>
+          {%- elif k.id == "press" %}
+          <div class="front-page">
+            <p class="mast"><b>The Mill Lane Post</b><span>3 May 1958</span></p>
+            <p class="head">The bridge is open</p>
+            {{ bridge() }}
+            <div class="ink"></div>
+          </div>
+          <div class="pinned-notes">{{ note("elif", "Elif", "My grandfather is in the crowd. Is there film of it too?") }}</div>
+          {%- else %}
+          <div class="ballot">
+            <p class="ask-town">Who can see the photographs of the 1979 march?</p>
+            {%- for o in votes %}
+            <div><b>{{ o[0] }}</b><p class="mix">{% for v in o[1] %}<i class="{{ v[0] }}" style="--n: {{ v[2] }}"></i>{% endfor %}</p><p class="sum">{% for v in o[1] %}<span class="{{ v[0] }}">{{ v[1] }} {{ v[2] }}</span>{% endfor %}</p></div>
+            {%- endfor %}
+            {{ note("clara", "Clara", "I’m in some of these. I’d like to be asked first.") }}
+          </div>
+          {%- endif %}
+        </div>
+      </article>
+      {%- endfor %}
+    </div>
+  </section>
+
+  <section class="s" id="questions">
+    <header><h2>Practical questions</h2></header>
+    <dl class="cols pairs">
+      {%- for q in questions %}
+      <div><dt>{{ q[0] }}</dt><dd>{{ q[1] }}</dd></div>
+      {%- endfor %}
+    </dl>
+  </section>
+
+  <section class="s" id="start">
+    <header><h2>Three ways to start</h2><p>The software and all its integrations are free to use, whichever you choose.</p></header>
+    <ul class="ways">
+      <li class="team-up">
+        <div class="art"><img src="/img/home/way-us.webp" width="828" height="690" alt="A bear adding wood to the fire" loading="lazy"></div>
+        <h3>Design a pilot with us</h3>
+        <p>Start with one exhibition, one box of photographs or one series of interviews.</p>
+        <a class="btn" href="https://cal.com/bonfire-networks/meet">Discuss a pilot</a>
+      </li>
+      <li class="coop">
+        <div class="art"><img src="/img/home/way-coop.webp" width="828" height="690" alt="A fox with a paw on a badger’s shoulder, beside the fire" loading="lazy"></div>
+        <h3>Host it with a co-op</h3>
+        <p>Your team runs the community, and our cooperative hosting partner runs the server.</p>
+        <a class="btn" href="https://coquest.coop/en/#contact">Ask CoQuest for a quote</a>
+      </li>
+      <li class="self">
+        <div class="art"><img src="/img/home/way-self.webp" width="828" height="690" alt="A marten sitting on a log, holding one of its own" loading="lazy"></div>
+        <h3>Run it yourself</h3>
+        <p>Install, customise and run Bonfire with your own team or technical partner.</p>
+        <a class="btn" href="/self-hosting/">Explore self-hosting</a>
+      </li>
+    </ul>
+  </section>
+
+  <section class="end" id="join">
+    <img src="/img/home/detail-far.webp" width="680" height="340" alt="Detail of the engraving: a ram and a boar at a distant fire of their own" loading="lazy">
+    <h2>Tell us about<br> your archive.</h2>
+    <div class="actions">
+      <a class="btn" href="https://cal.com/bonfire-networks/meet">Book a call</a>
+      <a class="link" href="/contact/">Write to us</a>
+    </div>
+  </section>
+</main>
+{% include "home/footer.njk" %}
+<script>
+{ // The same tabs as on the homepage. A block, so the dev server can run this again.
+  const kinds = document.querySelector('#kinds');
+  const tabs = [...kinds.querySelectorAll('[role=tab]')];
+  const pick = (tab) => {
+    kinds.classList.add('live');
+    tabs.forEach(t => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', on);
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).classList.toggle('on', on);
+    });
+  };
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => pick(tab));
+    tab.addEventListener('keydown', (e) => {
+      const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (to === undefined) return;
+      e.preventDefault();
+      const next = tabs[(to + tabs.length) % tabs.length];
+      next.focus({ preventScroll: true });
+      pick(next);
+    });
+  });
+}
+</script>
