@@ -6,11 +6,6 @@
 .home .old { filter: grayscale(1) sepia(.25) contrast(1.05); }
 [data-flavour="archives"] .rooms .face { border-color: var(--night); }
 
-/* A reply, wherever it is attached. */
-.home .note { display: flex; align-items: center; gap: .75rem; padding: .875rem 1.125rem .875rem .875rem; border-radius: 12px; background: #fff; color: #000; font-size: var(--t2); line-height: 1.35; }
-.home .note .face { width: 2.75rem; height: 2.75rem; }
-.home .note b { display: block; font-weight: 600; }
-
 /* Opening: things from four archives on one table, sized with it. Some run off its edges. */
 .home .table { order: 2; position: relative; width: var(--wide); aspect-ratio: 9 / 5; margin: var(--mid) auto 0; border-radius: 12px; overflow: hidden; container-type: inline-size; background: var(--key); color: #000; }
 .home .table > * { position: absolute; }
@@ -54,7 +49,7 @@
 /* Kinds of archive: the homepage's tabs, each with its own scene. */
 .home #kinds .panel { --ground: #9fd8bd; --on: #000; min-height: 40rem; }
 .home #kinds .panel:is(.city, .press) { --ground: var(--tint); }
-.home #kinds .panel:is(.sound, .community) { --ground: var(--night); --on: #fff; }
+.home #kinds .panel:is(.film, .sound, .community) { --ground: var(--night); --on: #fff; }
 .home #kinds .say-so { grid-template-rows: 1fr auto; }
 /* It reaches past its column, so tilted paper and its shadow are not cut there. */
 .home .scene { position: relative; min-width: 0; margin: -2.75rem 0 0 -2.75rem; padding: 2.75rem 0 0 2.75rem; overflow: hidden; }
@@ -78,6 +73,9 @@
 .home .track { position: relative; margin-top: 2.5rem; color: #9fd8bd; }
 .home .track svg { width: 100%; }
 .home .track i { position: absolute; top: -.75rem; bottom: -1.5rem; width: 2px; background: #fff; }
+/* A film: the picture, then a plain bar to scrub along. */
+.home .film .still { display: grid; align-items: end; height: clamp(9rem, 20vw, 14rem); margin-top: 1.5rem; padding: 0 14%; border-radius: 6px; overflow: hidden; background: radial-gradient(circle at 50% 40%, #e9ebe6, #a9ada6); color: #26262a; }
+.home .film .track { height: .375rem; margin-top: 1.25rem; border-radius: 99px; background: linear-gradient(90deg, currentColor 36.5%, rgb(255 255 255 / .25) 0); }
 .home .player .at { margin: 1.5rem 0 .625rem 36.5%; font-weight: 600; }
 .home .player .note { max-width: 27rem; margin-left: 36.5%; }
 .home .player .note + .note { margin-top: .625rem; }
@@ -107,6 +105,7 @@
   .home .scene > :is(.window, .player, .ballot) { margin-right: 2rem; }
 }
 @media (max-width: 760px) {
+  .home #kinds .tabs button:last-child:nth-child(odd) { grid-column: 1 / -1; }
   /* The painting, the photograph and the tape. The front page would not fit. */
   .home .table { aspect-ratio: 4 / 5; }
   .home .sheet-news, .home .n3 { display: none; }

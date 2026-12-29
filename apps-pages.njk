@@ -21,10 +21,13 @@
     <p class="crumb"><a href="/apps">Apps</a> <span class="status">{{ apps.status }}</span></p>
     <h1>{{ apps.name }}</h1>
     <p>{{ apps.description }}</p>
-    {% if apps.website or apps.sandbox %}
+    {# /features/ describes what these two include; the others are still in development. #}
+    {% set hasFeatures = apps.flavour in ["social", "community"] %}
+    {% if apps.website or apps.sandbox or hasFeatures %}
     <div class="actions">
       {% if apps.website %}<a class="btn" href="{{ apps.website }}">Visit {{ apps.website | replace("https://", "") }}</a>{% endif %}
       {% if apps.sandbox %}<a class="{{ 'link' if apps.website else 'btn' }}" href="{{ apps.sandbox }}">Try the demo</a>{% endif %}
+      {% if hasFeatures %}<a class="{{ 'link' if apps.website or apps.sandbox else 'btn' }}" href="/features/">See all features</a>{% endif %}
     </div>
     {% endif %}
   </div>
@@ -36,6 +39,8 @@
   {% endfor %}
 </div>
 
+{# extension.njk makes a page for each GitHub repository with the "extension" topic (_data/repos.js). The others link to GitHub. #}
+{% set withPage = [] %}{% for repo in repos %}{% if withPage.push(repo.name) %}{% endif %}{% endfor %}
 <section class="s slab facts flavour-facts">
   <div>
     <h2>At a&nbsp;glance</h2>
@@ -45,7 +50,7 @@
     </div>
   </div>
   <dl>
-    <div><dt>Version</dt><dd>{{ apps.status }}</dd></div>
+    <div><dt>Version</dt><dd>{{ apps.version or apps.status }}</dd></div>
     {% if apps.website %}<div><dt>Website</dt><dd><a href="{{ apps.website }}">{{ apps.website | replace("https://", "") }}</a></dd></div>{% endif %}
     {% if apps.sandbox %}<div><dt>Demo</dt><dd><a href="{{ apps.sandbox }}">{{ apps.sandbox | replace("https://", "") }}</a></dd></div>{% endif %}
     <div><dt>License</dt><dd>{{ apps.license }}</dd></div>
@@ -55,7 +60,7 @@
     {% if apps.communities.length %}<div><dt>Communities involved</dt><dd>{{ links(apps.communities) }}</dd></div>{% endif %}
     {% if apps.supported_by.length %}<div><dt>Supported by</dt><dd>{{ links(apps.supported_by) }}</dd></div>{% endif %}
     {% if apps.translations %}<div><dt>Translations</dt><dd>{{ apps.translations | join(", ") }}</dd></div>{% endif %}
-    <div><dt>Extensions included</dt><dd>{% for item in apps.extensions %}<a href="/{{ 'app' if item.type == 'flavour' else 'extension' }}/{{ item.repo_name }}/">{{ item.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</dd></div>
+    <div><dt>Extensions included</dt><dd>{% for item in apps.extensions %}<a href="{% if item.type == 'flavour' %}/app/{{ item.repo_name }}/{% elif item.repo_name in withPage %}/extension/{{ item.repo_name }}/{% else %}https://github.com/bonfire-networks/{{ item.repo_name }}{% endif %}">{{ item.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</dd></div>
   </dl>
 </section>
 

@@ -230,7 +230,14 @@ module.exports = function(eleventyConfig) {
   );
 
   eleventyConfig.addAsyncShortcode("remote_markdown", async function (url) {
-    const res = await fetchRemoteMarkdown(url);
+    let res;
+    try {
+      res = await fetchRemoteMarkdown(url);
+    } catch (error) {
+      // One extension without a readme must not stop the whole site from building.
+      console.warn(`No readme from ${url}: ${error.message}`);
+      return "<p>This readme isn’t available. The code is on GitHub.</p>";
+    }
     // console.log(res)
     if (!res || !(typeof res === 'string' || res instanceof String)) {
       return "";

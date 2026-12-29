@@ -7,7 +7,7 @@
   themeColor: "#000000",
   image: "/img/museums/green-stripe.jpg",
   title: "Bonfire for archives: let people follow what’s in your archive",
-  description: "Bring your collection to the open social web. For museums, city archives, sound archives, libraries, newspapers and community archives.",
+  description: "Bring your collection to the open social web. For film archives, museums, city archives, sound archives, libraries, newspapers and community archives.",
   // Everything drawn on this page is invented, except Matisse’s painting.
   follows: [
     ["An artist", "Henri Matisse"],
@@ -26,16 +26,20 @@
     ["A school project", "Class 4b"]
   ],
   kinds: [
+    // Film comes first because the first archive we worked with is one (posts/mosaic.md). The film drawn here is invented.
+    { id: "film", kind: "Film archives", title: "Videos with a memory of their own",
+      text: "Viewers attach what they know to a moment in the film, and follow the people, places and subjects they care about.",
+      moment: "A reel has sat in the archive without a place or a date. Elif recognises the bridge, and the next viewer knows the year." },
     { id: "museum", kind: "Museums", title: "An exhibition people join",
       text: "Visitors meet before the doors open and stay in touch after they close. In between, they talk about the works, and schools share their own.",
       moment: "A student in Lisbon follows Matisse. She hears that The Green Stripe is going on loan, and plans a trip to see it." },
-    { id: "city", kind: "City archives", title: "A street with a memory",
+    { id: "city", kind: "Towns", title: "A street with a memory",
       text: "Residents follow the street they grew up on, and help you work out who, where and when.",
       moment: "Nobody had noted what this photograph from 1958 shows. Rosa moved away forty years ago, still follows Mill Street, and remembers the day." },
     { id: "sound", kind: "Oral history", title: "Recordings that jog memories",
       text: "Each interview gathers what other people remember, next to the moment that reminded them.",
       moment: "A former shipyard worker explains the whistle in the background. A school class asks him about the night shift." },
-    { id: "library", kind: "Libraries", title: "Difficult hands, read together",
+    { id: "library", kind: "Libraries", title: "Old handwriting, read together",
       text: "Letters and manuscripts become reading groups, where readers and researchers puzzle over the same page.",
       moment: "One word in a letter has been marked as unclear for years. A reader who knows the family suggests what it says." },
     { id: "press", kind: "Newspapers", title: "Old news, back when it matters",
@@ -157,7 +161,16 @@
           <div class="case"><h4>Imagine</h4><p>{{ k.moment }}</p></div>
         </div>
         <div class="scene" aria-hidden="true">
-          {%- if k.id == "museum" %}
+          {%- if k.id == "film" %}
+          <div class="player">
+            <p class="title"><b>Opening day at the bridge</b><span>12 minutes</span></p>
+            <div class="still">{{ bridge() }}</div>
+            <div class="track"><i style="left: 36.5%"></i></div>
+            <p class="at">4:23</p>
+            {{ note("elif", "Elif", "That’s our bridge! My grandfather helped build it.") }}
+            {{ note("kwame", "Kwame, archivist", "Thank you! Which year was that?") }}
+          </div>
+          {%- elif k.id == "museum" %}
           <img class="shot" src="/img/museums/matisse2.png" width="1138" height="829" alt="" loading="lazy">
           {%- elif k.id == "city" %}
           <div class="window">

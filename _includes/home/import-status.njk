@@ -1,0 +1,19 @@
+{# Drawn after Bonfire's import dashboard, with invented numbers. Used on /features/ and /app/social/. #}
+<svg class="import-status" viewBox="0 0 934 712" role="img" aria-label="Drawing of the import dashboard: 1,718 of 1,790 items have arrived from another instance, among them posts, follows, bookmarks and circles." font-family="Inter, system-ui, sans-serif" font-size="24" fill="#111a2b">
+  <rect width="934" height="712" fill="#fff"/>
+  <text x="48" y="82" font-size="34" font-weight="600">Import status</text>
+  <g fill="none" stroke="#e3e6ec" stroke-width="2"><rect x="49" y="121" width="407" height="204" rx="16"/><rect x="478" y="121" width="407" height="204" rx="16"/><path d="M48 418h838M48 494h838M48 570h838M48 646h838"/></g>
+  <text x="78" y="170">Total progress</text>
+  <text x="78" y="224" font-size="44" font-weight="600">1,718 / 1,790</text>
+  <rect x="78" y="250" width="349" height="12" rx="6" fill="#e3e6ec"/><rect x="78" y="250" width="335" height="12" rx="6" fill="#2ba84a"/>
+  <text x="78" y="296" font-size="21" fill="#5d6678">96% complete</text>
+  <text x="507" y="170">Still to come</text>
+  <text x="507" y="224" font-size="44" font-weight="600" fill="#a86a00">72</text>
+  <text x="507" y="296" font-size="21" fill="#5d6678">Running and queued</text>
+  {%- for row in [["Posts", "1,128", 94], ["Follows", "418", 100], ["Bookmarks", "146", 100], ["Circles", "26", 100]] %}
+  {%- set y = 388 + loop.index0 * 76 %}
+  <text x="52" y="{{ y }}" font-weight="600">{{ row[0] }}</text>
+  <rect x="276" y="{{ y - 14 }}" width="472" height="12" rx="6" fill="#e3e6ec"/><rect x="276" y="{{ y - 14 }}" width="{{ 4.72 * row[2] }}" height="12" rx="6" fill="#2473f2"/>
+  <text x="882" y="{{ y }}" text-anchor="end" fill="#5d6678">{{ row[1] }}</text>
+  {%- endfor %}
+</svg>

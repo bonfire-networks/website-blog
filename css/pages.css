@@ -274,6 +274,7 @@
 .home .crumb .status { padding: .1875rem .75rem; border-radius: 99px; background: var(--night); color: #fff; }
 .home .crumb { display: flex; align-items: center; justify-content: center; gap: .875rem; margin: 0; font-size: var(--t1); }
 .home .flavour-shot { display: block; width: var(--wide); max-height: 36rem; margin: var(--mid) auto 0; border-radius: 12px; object-fit: cover; }
+.home .parts + .after { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1.75rem; }
 .home .flavour-facts > div:first-child { align-content: start; grid-column: auto; grid-template-columns: minmax(0, 1fr); margin: 0; }
 .home .flavour-facts dl { min-width: 0; overflow-wrap: anywhere; }
 .home .slab .link { color: inherit; }
@@ -284,11 +285,11 @@
 @media (min-width: 861px) { .home .hosts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .home .parts { display: grid; gap: var(--mid); }
 .home .parts li { display: grid; gap: 1.5rem var(--gut); align-items: center; }
-.home .parts img { width: 100%; height: auto; border-radius: 12px; }
+.home .parts :is(img, .import-status) { width: 100%; height: auto; border-radius: 12px; }
 .home .parts h3 { font: var(--h3); letter-spacing: -.015em; }
 .home .parts p { max-width: 32rem; margin-top: .625rem; color: var(--read); }
 .home .parts strong { color: #fff; font-weight: 600; }
-@media (min-width: 761px) { .home .parts li { grid-template-columns: 1fr 1fr; } .home .parts li:nth-child(even) img { order: 1; } }
+@media (min-width: 761px) { .home .parts li { grid-template-columns: 1fr 1fr; } .home .parts li:nth-child(even) :is(img, .import-status) { order: 1; } }
 
 /* A grid of blocks (Mosaic, hosting, the Telling) */
 .home .bricks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr)); gap: .875rem; }
