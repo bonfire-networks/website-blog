@@ -1,0 +1,24 @@
+{# Drawing for "Works with your tools" on /features/: a website with comments, a membership card and a calendar, each connected to one Bonfire. #}
+<svg viewBox="0 0 960 420" role="img" aria-label="Drawing of a Bonfire connected to three tools: a website with comments under an article, a membership card, and a calendar.">
+  <path d="M372 210H396M520 190C590 190 580 105 660 105M520 230C590 230 580 315 660 315" fill="none" stroke="#000" stroke-width="3" stroke-dasharray="2 11" stroke-linecap="round"/>
+  <rect x="30" y="40" width="330" height="340" rx="16" fill="#fff"/>
+  <path d="M30 84V56a16 16 0 0 1 16-16H344a16 16 0 0 1 16 16V84z"/>
+  <g fill="#b8adff"><circle cx="56" cy="62" r="6"/><circle cx="78" cy="62" r="6"/><circle cx="100" cy="62" r="6"/></g>
+  <rect x="58" y="110" width="210" height="18" rx="4"/>
+  <g fill="#c9c9d1"><rect x="58" y="144" width="274" height="9" rx="4.5"/><rect x="58" y="164" width="274" height="9" rx="4.5"/><rect x="58" y="184" width="170" height="9" rx="4.5"/></g>
+  <path d="M58 218H332" stroke="#c9c9d1" stroke-width="2"/>
+  <circle cx="76" cy="257" r="18" fill="#ffc861"/><rect x="106" y="238" width="190" height="38" rx="19" fill="#ece9ff"/><rect x="124" y="253" width="130" height="8" rx="4"/>
+  <circle cx="112" cy="321" r="18" fill="#ffb39e"/><rect x="142" y="302" width="160" height="38" rx="19" fill="#ece9ff"/><rect x="160" y="317" width="96" height="8" rx="4"/>
+  <circle cx="480" cy="210" r="78" fill="#000"/>
+  <image href="/img/bonfire-icon.svg" x="428" y="154" width="104" height="104"/>
+  <rect x="660" y="35" width="250" height="150" rx="16" fill="#000"/>
+  <circle cx="708" cy="85" r="24" fill="#ffc861"/><rect x="748" y="68" width="112" height="12" rx="6" fill="#fff"/><rect x="748" y="92" width="72" height="9" rx="4.5" fill="#8e8e9c"/>
+  <path d="M684 150h16M710 150h16M736 150h16" stroke="#8e8e9c" stroke-width="8" stroke-linecap="round"/>
+  <path d="M852 146l10 10 20-22" fill="none" stroke="#ffc861" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="660" y="225" width="250" height="170" rx="16" fill="#fff"/>
+  <path d="M660 265V241a16 16 0 0 1 16-16H894a16 16 0 0 1 16 16V265z"/>
+  <path d="M715 213v24M855 213v24" stroke="#000" stroke-width="9" stroke-linecap="round"/>
+  {%- for row in range(0, 3) %}{% for col in range(0, 6) %}{% set day = row * 6 + col %}
+  <rect x="{{ 682 + col * 35 }}" y="{{ 282 + row * 34 }}" width="27" height="25" rx="6" fill="{{ '#ffc861' if day == 9 else ('#ffb39e' if day == 4 or day == 14 else '#e6e6ec') }}"/>
+  {%- endfor %}{% endfor %}
+</svg>

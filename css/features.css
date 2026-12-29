@@ -2,10 +2,10 @@
    Every section reads the same way: name and heading, its blocks as cards, a picture to close. The colour ties a section to its button in the index. */
 .home .hero-copy .fx-aside { margin-top: 0; color: var(--soft); font-size: var(--t2); letter-spacing: 0; }
 .home .hero-copy .fx-aside a { color: #fff; }
-.home :is(.fx-to-post, .fx-to-shape, .fx-post, .fx-shape) { --c: var(--ember); }
+.home :is(.fx-to-post, .fx-to-safety, .fx-to-shape, .fx-post, .fx-safety, .fx-shape) { --c: var(--ember); }
 .home :is(.fx-to-feeds, .fx-to-connect, .fx-feeds, .fx-connect) { --c: var(--sky); }
 .home :is(.fx-to-boundaries, .fx-to-data, .fx-boundaries, .fx-data) { --c: #ffb39e; }
-.home :is(.fx-to-safety, .fx-to-beyond, .fx-safety, .fx-beyond) { --c: #b8adff; }
+.home :is(.fx-to-beyond, .fx-to-tools, .fx-beyond, .fx-tools) { --c: #b8adff; }
 .home .fx-index { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; width: min(52rem, 100% - 2 * var(--gut)); margin: var(--near) auto 0; }
 .home .fx-index a { padding: .625rem 1.125rem; border-radius: 99px; background: var(--c); color: #000; font-weight: 500; line-height: 1.3; text-decoration: none; }
 @media (hover: hover) { .home .fx-index a:hover { background: #fff; } }
@@ -16,7 +16,7 @@
 .home .fx h2 { font-size: var(--t7); }
 .home .fx > header .link { margin-top: .5rem; }
 
-/* The cards. Rows are cut so that none ends on a single card: six and twelve go in threes, seven as four and three, four in one row. */
+/* The cards. Rows are cut so that none ends on a single card: six and nine go in threes, seven as four and three, four in one row. */
 .home .fx-list { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: .875rem; }
 .home .fx-list li { grid-column: span 4; display: flex; flex-direction: column; align-items: flex-start; padding: 1.5rem; border-radius: 12px; background: var(--night); line-height: 1.5; scroll-margin-top: 6rem; }
 .home :is(.fx-4 li, .fx-7 li:nth-child(-n + 4)) { grid-column: span 3; }
@@ -77,13 +77,16 @@
 
 .home .fx-beyond .fx-art { height: auto; }
 
+.home .fx-tools .fx-art { height: auto; padding: 3rem; }
+.home .fx-tools svg { display: block; width: min(60rem, 100%); margin: 0 auto; }
+
 .home .fx-roots { text-align: center; }
 .home .fx-roots h2 { max-width: none; font: var(--h4); letter-spacing: -.01em; word-spacing: 0; }
 .home .fx-roots ul { display: flex; flex-wrap: wrap; justify-content: center; gap: .125em .5em; max-width: 14em; margin: 1.25rem auto 0; font: 700 condensed var(--t6)/.96 var(--display); font-variation-settings: "opsz" 96; }
 
 @media (max-width: 1000px) {
   .home .fx-list li:nth-child(n) { grid-column: span 6; }
-  .home .fx-7 li:last-child { grid-column: 1 / -1; }
+  .home :is(.fx-7, .fx-9) li:last-child { grid-column: 1 / -1; }
 }
 @media (max-width: 760px) {
   .home .fx-roots ul { font-size: 1.5rem; }
@@ -106,6 +109,7 @@
   .home .fx-connect .fx-art { grid-template-columns: 1fr 1fr; gap: 1.25rem .5rem; padding: 1.5rem 1rem; font-size: var(--t1); }
   /* Kept large enough to make out, so it runs off the right edge. */
   .home .fx-data .fx-art { height: auto; }
+  .home .fx-tools .fx-art { padding: 1.25rem .75rem; }
   .home .fx-beyond .fx-art { padding-right: 0; }
   .home .fx-beyond .fx-art > img { width: 34rem; max-width: none; border-radius: 10px 0 0 0; }
 }
