@@ -1,0 +1,89 @@
+/* The scholars page (science.njk), on top of home.css and the drawings in barrio.css. */
+/* Lavender. barrio.css says where a flavour's colour goes. */
+.home[data-flavour="science"] { --key: #b8adff; --tint: #e7e3ff; }
+
+/* The screens are already arranged in one picture, which runs off the bottom edge. */
+[data-flavour="science"] .square picture { display: contents; }
+[data-flavour="science"] .square img { width: 70cqw; margin: 3.25cqw auto 0; filter: drop-shadow(0 1rem 2rem rgb(40 20 110 / .22)); }
+
+/* A paper read together, then what gathers around it. */
+.home .folio { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.home .folio :is(.identity, .elements) { grid-column: span 5; }
+.home .folio :is(.graph, .servers) { grid-column: span 7; }
+.home .folio .annotated { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2.5rem; background: var(--key); }
+.home .annotated .about { display: flex; flex-direction: column; }
+.home .annotated .about > p { max-width: 27rem; margin-top: .625rem; line-height: 1.5; }
+.home .cite { margin: auto 0 1.875rem; padding-top: 1rem; border-top: 2px solid #000; }
+.home .cite b { font-weight: 600; }
+.home .cite p { margin: .25rem 0 .75rem; }
+.home .cite span { display: inline-block; padding: .25rem .625rem; border-radius: 4px; background: #000; color: #fff; font-size: var(--t1); font-weight: 600; }
+/* The page, with its margin. Grey lines stand for the text nobody needs to read here. */
+.home .preprint { display: grid; grid-template-columns: minmax(0, 1fr) 13.5rem; gap: 1.5rem; padding: 2.25rem 1.5rem 0 2.25rem; border-radius: 4px 4px 0 0; background: #fff; }
+.home .preprint .says { margin-bottom: 1.5rem; font: 600 var(--t5)/1.15 var(--display); letter-spacing: -.01em; text-wrap: balance; }
+.home .preprint .text i { display: block; height: .5rem; margin-bottom: .75rem; border-radius: 2px; background: #e4e3ea; }
+.home .preprint .text i:nth-of-type(3) { width: 72%; }
+.home .preprint .mark { width: fit-content; margin: 1.25rem 0; padding: .25rem .5rem; background: var(--key); font-size: var(--t2); font-weight: 500; line-height: 1.35; }
+.home .preprint ul { display: grid; gap: 1.25rem; align-content: end; padding: 0 0 2.25rem 1.25rem; border-left: 1px solid rgb(0 0 0 / .16); font-size: var(--t1); }
+.home .preprint li { display: grid; gap: .5rem; }
+.home .preprint .face { width: 2.5rem; height: 2.5rem; }
+.home .preprint li b { display: block; font-weight: 600; }
+/* One paper and the works it leads to. */
+.home .graph { background: var(--tint); }
+.home .web { position: relative; flex: 1; min-height: 15rem; margin-bottom: 1.875rem; }
+.home .web svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.home .web path { fill: none; stroke: #000; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.home .web :is(b, span) { position: absolute; translate: -50% -50%; padding: .5rem .875rem; border-radius: 99px; background: #fff; font-weight: 500; white-space: nowrap; }
+.home .web .hub { left: 50%; top: 50%; display: grid; place-items: center; width: 7rem; height: 7rem; padding: 0; border-radius: 50%; background: #000; color: #fff; font-size: var(--t2); font-weight: 600; }
+/* Three servers on one line. */
+.home .servers { background: var(--night); color: #fff; }
+.home .servers ul { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: auto 0; padding: .5rem 0 1.875rem; text-align: center; }
+.home .servers ul::before { content: ""; position: absolute; top: 4.5rem; left: 16.6%; right: 16.6%; border-top: 2px dashed var(--key); }
+.home .servers li { position: relative; display: grid; justify-items: center; gap: .75rem; }
+.home .servers .face { width: 8rem; height: 8rem; border: 3px solid var(--key); outline: .625rem solid var(--night); outline-offset: 0; }
+.home .servers b { font-weight: 600; }
+/* Extensions, as a periodic table. */
+.home .elements ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .375rem; margin-top: auto; padding-bottom: 1.875rem; }
+.home .elements li { padding: .75rem; background: #000; color: #fff; font-size: var(--t1); }
+.home .elements li:first-child { background: var(--key); color: #000; }
+.home .elements li b { display: block; font: 800 condensed 2.25rem/1 var(--display); }
+.home .elements .next { grid-column: span 2; background: none; color: inherit; outline: 2px dashed #000; outline-offset: -2px; }
+
+.home #osn .after { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1.75rem; }
+
+.home .split .by, .home .cols .by { font-size: var(--t1); letter-spacing: 0; }
+.home .split header .by { margin-top: .5rem; }
+.home .cols .go { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
+.home #writing dd + dd { margin-top: .75rem; }
+.home #writing .by { color: var(--key); }
+
+/* Three voices on one sheet. */
+.home .voices { display: grid; gap: 2.5rem; padding: 2.75rem; border-radius: 12px; background: var(--tint); color: #000; }
+.home .voices li { display: flex; flex-direction: column; gap: 1.75rem; }
+.home .voices blockquote { margin: 0; font: var(--quote-s); letter-spacing: -.01em; text-wrap: pretty; }
+.home .voices .who { display: flex; align-items: flex-start; gap: .875rem; margin-top: auto; font-size: var(--t1); line-height: 1.4; }
+.home .voices .who img { flex: none; width: 3rem; height: 3rem; border-radius: 50%; object-fit: cover; }
+.home .voices .who a { display: block; color: inherit; font-weight: 600; }
+.home .ways p a { color: inherit; }
+
+@media (min-width: 1001px) { .home .voices { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  [data-flavour="science"] .square { height: auto; }
+  [data-flavour="science"] .square img { width: calc(100% - 2.5rem); margin: 1.25rem auto; border-radius: 14px; }
+  .home .voices { padding: 1.75rem 1.25rem; }
+}
+@media (max-width: 1000px) {
+  .home .folio .tile { grid-column: 1 / -1; }
+  .home .folio .annotated { grid-template-columns: minmax(0, 1fr); }
+  .home .cite { margin: 1.5rem 0 0; }
+}
+@media (max-width: 760px) {
+  .home .preprint { grid-template-columns: minmax(0, 1fr); padding: 1.5rem 1.25rem 0; }
+  .home .preprint .text i:nth-of-type(n + 4) { display: none; }
+  .home .preprint ul { padding: 1.25rem 0 1.5rem; border: 0; border-top: 1px solid rgb(0 0 0 / .16); }
+  .home .preprint li { grid-template-columns: 2.5rem minmax(0, 1fr); gap: .75rem; }
+  .home .web .hub { width: 5rem; height: 5rem; }
+  .home .web span { padding: .375rem .625rem; font-size: var(--t1); }
+  .home .servers .face { width: 4.75rem; height: 4.75rem; outline-width: .375rem; }
+  .home .servers ul::before { top: 2.875rem; }
+  .home .servers b { font-size: var(--t1); }
+}

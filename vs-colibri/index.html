@@ -1,0 +1,769 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <title>Colibri vs Bonfire: features, protocols and the bridge between them</title>
+  <meta name="description" content="Colibri and Bonfire side by side, how ATproto and ActivityPub differ, and how the bridge between the two networks works.">
+  <meta name="theme-color" content="#000000">
+  
+  <meta property="og:title" content="Colibri vs Bonfire: features, protocols and the bridge between them">
+  <meta property="og:description" content="Colibri and Bonfire side by side, how ATproto and ActivityPub differ, and how the bridge between the two networks works.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bonfirenetworks.org/vs-colibri/">
+  <meta property="og:image" content="https://bonfirenetworks.org/img/bonfire-1.1-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <script defer data-domain="bonfirenetworks.org" src="https://plausible.bonfire.cafe/js/script.js"></script>
+  
+  <link rel="alternate" href="/feed/feed.xml" type="application/atom+xml" title="Bonfire">
+  
+  <link rel="icon" type="image/x-icon" href="/img/favicon.ico">
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/BricolageGrotesque-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/Inter-latin.woff2" crossorigin>
+  <link rel="stylesheet" href="/css/home.css">
+</head>
+<body class="home">
+  <a class="skip" href="#content">Skip to content</a>
+  <link rel="stylesheet" href="/css/pages.css">
+
+
+<div class="bar">
+  <header class="nav">
+    <a class="brand" href="/"><img src="/img/home/flame.webp" alt="" width="26" height="33"><span>Bonfire</span></a>
+    <nav class="nav-links" aria-label="Main">
+      
+      <details class="drop" name="menu">
+        <summary>Who it’s for<svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>
+        <div class="sheet">
+          <a href="/app/community/"><b>For communities</b>Organise with groups, topics and events.</a>
+          <a href="/publishers/"><b>For publishers</b>Give your readers a place to gather.</a>
+          <a href="/science"><b>For scholars</b>Open science, run by its researchers.</a>
+          <a href="/local/"><b>For neighbours</b>Barrio, a town square for neighbours.</a>
+          <p class="more"><a href="/apps">All flavours</a><a href="/case-studies">Case studies</a></p>
+        </div>
+      </details>
+      
+      <details class="drop" name="menu">
+        <summary>Toolkit<svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>
+        <div class="sheet">
+          <a href="/features"><b>Features</b>Building blocks you can combine.</a>
+          <a href="/integrations/"><b>App integrations</b>Ghost, single sign-on, calendars and more.</a>
+          <a href="/widgets/"><b>Widgets</b>Your events, groups or posts on any site.</a>
+          <a href="/telling"><b>Website comments</b>With replies from Mastodon and beyond.</a>
+          <a href="/compare"><b>How it compares</b>Next to other community platforms.</a>
+          <p class="more"><a href="https://campground.bonfire.cafe">Try the demo</a><a href="/start">Set up an instance</a></p>
+        </div>
+      </details>
+      
+      <details class="drop" name="menu">
+        <summary>Community<svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>
+        <div class="sheet">
+          <a href="/community"><b>Get involved</b>Contribute, or help sustain the commons.</a>
+          <a href="/roadmap/"><b>Roadmap</b>What we’re working on, and what’s next.</a>
+          <a href="https://docs.bonfirenetworks.org"><b>Documentation</b>Setup guides and technical reference.</a>
+          <a href="/faq"><b>FAQs</b>Licensing, federation and privacy.</a>
+          <p class="more"><a href="https://github.com/bonfire-networks">Source code</a><a href="/shop/bonfire-poster/">Merch</a></p>
+        </div>
+      </details>
+      
+      <details class="drop" name="menu">
+        <summary>About<svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>
+        <div class="sheet">
+          <a href="/about"><b>About Bonfire</b>The project, principles, and people behind it.</a>
+          <a href="/blog"><b>Blog</b>Releases, stories, and notes from the team.</a>
+          <a href="/press/"><b>Press</b>What people have written about Bonfire.</a>
+          <p class="more"><a href="/contact/">Contact</a><a href="/press-kit/">Press kit</a></p>
+        </div>
+      </details>
+      
+    </nav>
+    <a class="nav-start" href="/start">Get started</a>
+    <details class="nav-menu">
+      <summary><span>Menu</span><span>Close</span></summary>
+      <nav class="sheet" aria-label="Menu">
+        
+        <h2>Who it’s for</h2>
+        <div><a href="/app/community/">For communities</a><a href="/publishers/">For publishers</a><a href="/science">For scholars</a><a href="/local/">For neighbours</a><a href="/apps">All flavours</a><a href="/case-studies">Case studies</a></div>
+        
+        <h2>Toolkit</h2>
+        <div><a href="/features">Features</a><a href="/integrations/">App integrations</a><a href="/widgets/">Widgets</a><a href="/telling">Website comments</a><a href="/compare">How it compares</a><a href="https://campground.bonfire.cafe">Try the demo</a><a href="/start">Set up an instance</a></div>
+        
+        <h2>Community</h2>
+        <div><a href="/community">Get involved</a><a href="/roadmap/">Roadmap</a><a href="https://docs.bonfirenetworks.org">Documentation</a><a href="/faq">FAQs</a><a href="https://github.com/bonfire-networks">Source code</a><a href="/shop/bonfire-poster/">Merch</a></div>
+        
+        <h2>About</h2>
+        <div><a href="/about">About Bonfire</a><a href="/blog">Blog</a><a href="/press/">Press</a><a href="/contact/">Contact</a><a href="/press-kit/">Press kit</a></div>
+        
+      </nav>
+    </details>
+  </header>
+</div>
+<script>
+{ // A block, so the dev server can run this again when it live-updates the page.
+  // A menu closes on a link, a click elsewhere, Escape, or when the keyboard moves past it.
+  document.querySelectorAll('.bar details').forEach((d) => {
+    const shut = (e) => { if (d.open && !d.contains(e.target)) d.open = false; };
+    document.addEventListener('pointerdown', shut);
+    document.addEventListener('focusin', shut);
+    d.addEventListener('click', (e) => { if (e.target.closest('a')) d.open = false; });
+    d.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || !d.open) return;
+      d.open = false;
+      d.querySelector('summary').focus();
+    });
+  });
+}
+</script>
+
+<main id="content">
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="/css/features.css">
+<link rel="stylesheet" href="/css/compare.css">
+<link rel="stylesheet" href="/css/vs-mastodon.css">
+<div class="hero">
+  <div class="hero-copy">
+    <h1>How Bonfire compares to&nbsp;Colibri</h1>
+    <p>Colibri is community chat on ATproto. Bonfire is built around <b>longer conversations</b>, with groups, events and decisions.</p>
+  </div>
+</div>
+<nav class="fx-index" aria-label="Jump to a section">
+  <a class="vm-to-gaps" href="#versus">Compare the apps</a>
+  <a style="--c: #ffb39e" href="#apps">Beyond yes and no</a>
+  <a style="--c: var(--sky)" href="#protocols">The protocols</a>
+  <a style="--c: #b8adff" href="#groups">Groups</a>
+  <a style="--c: var(--ember)" href="#bridge">The bridge</a>
+  <a style="--c: #ffb39e" href="#ecosystem">The ecosystem</a>
+  <a class="vm-to-gaps" href="#gaps">What Bonfire doesn’t do</a>
+</nav>
+
+<section class="versus vm-glance" aria-labelledby="versus">
+  <h2 id="versus">Colibri and Bonfire, side by side</h2>
+  
+
+
+
+<div class="chart" data-first="" role="region" aria-label="Comparison table" tabindex="0">
+  <table>
+    <thead>
+      <tr>
+        <td></td>
+        <th scope="col" class="us"><img src="/img/bonfire.png" alt="" width="36" height="36">Bonfire</th>
+        
+        <th scope="col" data-kind="atproto"><img src="data:image/png;base64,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" alt="" width="36" height="36">Colibri</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="band" data-hide=""><th scope="rowgroup">Cost and ownership</th><td class="us"></td><td data-kind="atproto"></td></tr>
+      <tr class="model">
+        <th scope="row">What it costs</th>
+        <td class="us">Free, plus hosting</td><td data-kind="atproto">Free, funded by donations</td>
+      </tr>
+      <tr data-hide="">
+        <th scope="row">Who runs it</th>
+        <td class="us"><span class="yes">Not-for-profit</span></td><td data-kind="atproto"><span class="partial">Personal project</span></td>
+      </tr>
+      <tr data-hide="atproto all">
+        <th scope="row">Ad-free</th>
+        <td class="us"><span class="yes">Yes</span></td><td data-kind="atproto"><span class="yes">Yes</span></td>
+      </tr>
+      <tr data-hide="atproto all">
+        <th scope="row">Open source</th>
+        <td class="us"><span class="yes">Yes</span></td><td data-kind="atproto"><span class="yes">Yes</span></td>
+      </tr>
+    </tbody>
+    <tbody>
+      <tr class="band" data-hide=""><th scope="rowgroup">Control over your space</th><td class="us"></td><td data-kind="atproto"></td></tr>
+      <tr data-hide="atproto all">
+        <th scope="row">Self-host</th>
+        <td class="us"><span class="yes">Yes</span></td><td data-kind="atproto"><span class="yes">Yes</span></td>
+      </tr>
+      <tr data-hide="">
+        <th scope="row">Your brand and domain</th>
+        <td class="us"><span class="yes">Yes</span></td><td data-kind="atproto"><span class="partial">Partly</span><small>icon and banner</small></td>
+      </tr>
+      <tr data-hide="">
+        <th scope="row">Extensions</th>
+        <td class="us"><span class="yes">Yes</span><small>each person can switch them on or off</small></td><td data-kind="atproto"><span class="yes">Yes</span><small>bots, experimental</small></td>
+      </tr>
+      <tr data-hide="atproto all">
+        <th scope="row">Settings without a server admin</th>
+        <td class="us"><span class="yes">Yes</span></td><td data-kind="atproto"><span class="yes">Yes</span></td>
+      </tr>
+      <tr data-hide="">
+        <th scope="row">Sign-in for your other tools</th>
+        <td class="us"><span class="yes">Yes</span><small>OpenID Connect</small></td><td data-kind="atproto"><span class="no">No</span></td>
+      </tr>
+    </tbody>
+    <tbody>
+      <tr class="band" data-hide=""><th scope="rowgroup">Privacy and audience</th><td class="us"></td><td data-kind="atproto"></td></tr>
+      <tr data-hide="">
+        <th scope="row">End-to-end encryption</th>
+        <td class="us"><span class="soon">Coming</span><small>with MLS</small></td><td data-kind="atproto"><span class="no">No</span></td>
+      </tr>
+      <tr data-hide="">
+        <th scope="row">Choose who sees each post</th>
+        <td class="us"><span class="yes">Yes</span><small>circles and boundaries</small></td><td data-kind="atproto"><span class="yes">Yes</span><small>private spaces and channels</small></td>
+      </tr>
+      <tr data-hide="">
+        <th scope="row">Choose who can reply or quote</th>
+        <td class="us"><span class="yes">Yes</span></td><td data-kind="atproto"><span class="partial">Partly</span><small>by channel</small></td>
+      </tr>
+      <tr data-hide="">
+        <th scope="row">Several or shared profiles</th>
+        <td class="us"><span class="yes">Yes</span></td><td data-kind="atproto"><span class="no">No</span></td>
+      </tr>
+      <tr data-hide="">
+        <th scope="row">Posts not used to train AI</th>
+        <td class="us"><span class="partial">Partly</span><small>up to whoever runs it</small></td><td data-kind="atproto"><span class="yes">Yes</span></td>
+      </tr>
+    </tbody>
+    <tbody>
+      <tr class="band" data-hide=""><th scope="rowgroup">Posting and reading</th><td class="us"></td><td data-kind="atproto"></td></tr>
+      <tr data-hide="">
+        <th scope="row">Long, formatted posts</th>
+        <td class="us"><span class="yes">Yes</span><small>articles too</small></td><td data-kind="atproto"><span class="partial">Partly</span><small>2,048 characters, with headings</small></td>
+      </tr>
+      <tr data-hide="atproto all">
+        <th scope="row">Edit posts</th>
+        <td class="us"><span class="yes">Yes</span></td><td data-kind="atproto"><span class="yes">Yes</span></td>
+      </tr>
+      <tr data-hide="">
+        <th scope="row">Write posts together</th>
+        <td class="us"><span class="yes">Yes</span><small>one person at a time</small></td><td data-kind="atproto"><span class="no">No</span></td>
+      </tr>
+      <tr data-hide="">
+        <th scope="row">Branching threads</th>
+        <td class="us"><span class="yes">Yes</span></td><td data-kind="atproto"><span class="partial">Partly</span><small>threads off a channel</small></td>
+      </tr>
+      <tr data-hide="">
+        <th scope="row">Custom feeds</th>
+        <td class="us"><span class="yes">Yes</span></td><td data-kind="atproto"><span class="no">No</span></td>
+      </tr>
+      <tr data-hide="">
+        <th scope="row">Full-text search</th>
+        <td class="us"><span class="yes">Yes</span></td><td data-kind="atproto"><span class="no">No</span><small>requested</small></td>
+      </tr>
+      <tr data-hide="">
+        <th scope="row">Hide counts and infinite scroll</th>
+        <td class="us"><span class="yes">Yes</span></td><td data-kind="atproto"><span class="no">No</span></td>
+      </tr>
+    </tbody>
+    <tbody>
+      <tr class="band" data-hide=""><th scope="rowgroup">Groups and decisions</th><td class="us"></td><td data-kind="atproto"></td></tr>
+      <tr data-hide="">
+        <th scope="row">Groups</th>
+        <td class="us"><span class="yes">Yes</span></td><td data-kind="atproto"><span class="yes">Yes</span><small>chat spaces</small></td>
+      </tr>
+      <tr data-hide="atproto all">
+        <th scope="row">Rules and topics per group</th>
+        <td class="us"><span class="yes">Yes</span></td><td data-kind="atproto"><span class="yes">Yes</span></td>
+      </tr>
+      <tr data-hide="">
+        <th scope="row">Events</th>
+        <td class="us"><span class="yes">Yes</span></td><td data-kind="atproto"><span class="no">No</span></td>
+      </tr>
+      <tr data-hide="">
+        <th scope="row">Polls</th>
+        <td class="us"><span class="yes">Yes</span></td><td data-kind="atproto"><span class="no">No</span></td>
+      </tr>
+      <tr data-hide="">
+        <th scope="row">Proposals and consensus</th>
+        <td class="us"><span class="yes">Yes</span><small>with score voting</small></td><td data-kind="atproto"><span class="no">No</span></td>
+      </tr>
+      <tr data-hide="atproto all">
+        <th scope="row">Courses</th>
+        <td class="us"><span class="partial">Partly</span><small>with other open source tools</small></td><td data-kind="atproto"><span class="unknown">Unknown</span></td>
+      </tr>
+    </tbody>
+    <tbody>
+      <tr class="band" data-hide=""><th scope="rowgroup">Moderation</th><td class="us"></td><td data-kind="atproto"></td></tr>
+      <tr data-hide="">
+        <th scope="row">Synced blocklists</th>
+        <td class="us"><span class="yes">Yes</span></td><td data-kind="atproto"><span class="no">No</span></td>
+      </tr>
+      <tr data-hide="">
+        <th scope="row">Labels from others</th>
+        <td class="us"><span class="no">No</span></td><td data-kind="atproto"><span class="partial">Partly</span><small>chosen by the space</small></td>
+      </tr>
+    </tbody>
+    <tbody>
+      <tr class="band" data-hide=""><th scope="rowgroup">Connections</th><td class="us"></td><td data-kind="atproto"></td></tr>
+      <tr data-hide="">
+        <th scope="row">Federated</th>
+        <td class="us"><span class="yes">Yes</span><small>public groups too</small></td><td data-kind="atproto"><span class="yes">Yes</span><small>over ATproto</small></td>
+      </tr>
+      <tr data-hide="">
+        <th scope="row">Works with any ATmosphere account</th>
+        <td class="us"><span class="partial">Partly</span><small>through a bridge, not to sign in</small></td><td data-kind="atproto"><span class="yes">Yes</span></td>
+      </tr>
+      <tr data-hide="">
+        <th scope="row">Groups that work across apps</th>
+        <td class="us"><span class="yes">Yes</span><small>public ones, on the fediverse</small></td><td data-kind="atproto"><span class="no">No</span></td>
+      </tr>
+      <tr data-hide="">
+        <th scope="row">Federate only with chosen servers</th>
+        <td class="us"><span class="yes">Yes</span></td><td data-kind="atproto"><span class="partial">Partly</span><small>set by the server operator</small></td>
+      </tr>
+      <tr data-hide="">
+        <th scope="row">Comments and widgets on your website</th>
+        <td class="us"><span class="yes">Yes</span></td><td data-kind="atproto"><span class="no">No</span></td>
+      </tr>
+    </tbody>
+    <tbody>
+      <tr class="band" data-hide=""><th scope="rowgroup">Moving in and out</th><td class="us"></td><td data-kind="atproto"></td></tr>
+      <tr data-hide="">
+        <th scope="row">Export everything</th>
+        <td class="us"><span class="yes">Yes</span></td><td data-kind="atproto"><span class="partial">Partly</span><small>your own messages</small></td>
+      </tr>
+      <tr data-hide="">
+        <th scope="row">Import past posts</th>
+        <td class="us"><span class="yes">Yes</span></td><td data-kind="atproto"><span class="partial">Partly</span><small>chat history, over a bridge</small></td>
+      </tr>
+      <tr data-hide="">
+        <th scope="row">Keep your followers and address when you move</th>
+        <td class="us"><span class="partial">Partly</span><small>followers, not the address</small></td><td data-kind="atproto"><span class="yes">Yes</span><small>a space can change provider</small></td>
+      </tr>
+    </tbody>
+    <tbody>
+      <tr class="band" data-hide=""><th scope="rowgroup">Apps</th><td class="us"></td><td data-kind="atproto"></td></tr>
+      <tr data-hide="">
+        <th scope="row">Official native app</th>
+        <td class="us"><span class="no">No</span><small>web app</small></td><td data-kind="atproto"><span class="yes">Yes</span></td>
+      </tr>
+      <tr data-hide="">
+        <th scope="row">Works with other apps</th>
+        <td class="us"><span class="yes">Yes</span><small>many Mastodon apps</small></td><td data-kind="atproto"><span class="yes">Yes</span></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<nav class="versus-links" aria-label="Compare Bonfire with one tool">
+  <p><b>Compare Bonfire with</b>
+    <a href="/vs-acorn/">Acorn</a> <a href="/vs-roundabout/">Roundabout</a> <a href="/vs-atmo-rsvp/">atmo.rsvp</a> <a href="/vs-leaflet/">Leaflet</a> 
+    <a href="/compare/">All of them</a></p>
+  
+</nav>
+<script>
+{ // One kind of tool at a time. The address keeps the choice, so /compare/#chat can be shared.
+  const chart = document.querySelector('.chart');
+  const buttons = [...document.querySelectorAll('.kinds button')];
+  const cells = chart.querySelectorAll('[data-kind]');
+  const rows = chart.querySelectorAll('[data-hide]');
+  const show = (kind) => {
+    cells.forEach((c) => { c.hidden = kind !== '' && c.dataset.kind !== kind; });
+    rows.forEach((r) => { r.hidden = r.dataset.hide.split(' ').includes(kind || 'all'); });
+    buttons.forEach((b) => b.setAttribute('aria-pressed', b.dataset.kind === kind));
+    chart.style.setProperty('--n', chart.querySelectorAll('thead [data-kind]:not([hidden])').length + 1);
+    chart.scrollLeft = 0;
+    const on = buttons.find((b) => b.dataset.kind === kind);
+    if (on) on.parentElement.scrollLeft = on.offsetLeft - (on.parentElement.clientWidth - on.offsetWidth) / 2;
+  };
+  const fromHash = () => {
+    const id = location.hash.slice(1);
+    return id && chart.querySelector(`thead [data-kind="${CSS.escape(id)}"]`) ? id : chart.dataset.first;
+  };
+  if (buttons.length) buttons[0].parentElement.hidden = false;
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    show(b.dataset.kind);
+    history.replaceState(null, '', b.dataset.kind ? '#' + b.dataset.kind : location.pathname);
+  }));
+  window.addEventListener('hashchange', () => show(fromHash()));
+  show(fromHash());
+}
+</script>
+
+
+  <p class="fine">Checked in December 2026 against each project’s own site, docs or code. “Unknown” means we couldn’t find an answer, not that the answer is no. Spotted something wrong? <a href="/contact/">Tell us and we’ll fix it</a>. Logos from <a href="https://logo.dev">Logo.dev</a>.</p>
+</section>
+
+
+
+<section class="s fx" id="apps" style="--c: #ffb39e">
+  <header>
+    <p class="fx-name">Beyond yes and no</p>
+    <h2>What a table can’t show</h2>
+    <p>Bluesky is built for talking in public. Bonfire is built for a community that also needs to talk among itself, plan and decide.</p>
+    
+  </header>
+  <ul class="fx-list fx-4">
+    
+    <li>
+      <h3>An audience for every post</h3>
+      <p>On Bluesky you choose who can reply and whether people can quote you, but everyone can see the post. On Bonfire you also choose who sees it, and who can edit it.</p>
+      <a href="/docs/boundaries/">How boundaries work</a>
+      
+    </li>
+    
+    <li>
+      <h3>Room to write</h3>
+      <p>Bluesky posts stop at 300 characters, and longer writing lives in other apps. On Bonfire a short note and a formatted article are written in the same place.</p>
+      <a href="/features/#post">More about posts</a>
+      
+    </li>
+    
+    <li>
+      <h3>Groups with their own rules</h3>
+      <p>Each group has its own members, topics, rules and moderators, and decides who can join, read and post.</p>
+      <a href="/posts/bonfire-for-communities/#groups-and-topics">How groups work</a>
+      
+    </li>
+    
+    <li>
+      <h3>Deciding together</h3>
+      <p>Proposals, consensus checks and score voting, next to the conversation that led to them.</p>
+      <a href="/posts/for-the-things-we-can-only-do-together/#deciding-together">How groups decide</a>
+      
+    </li>
+    
+  </ul>
+  
+  <div class="vm-same"><h3>Same as Bluesky</h3><p>Custom feeds, lists, reply controls and quote controls exist on both. Shared circles work like starter packs: anyone who can see the circle can read its feed and follow all its members at once, and a <a href="/widgets/">widget</a> can show them on your website. Custom feeds can’t be shared on Bonfire yet, while on Bluesky anyone can publish one.</p></div>
+  
+</section>
+
+<section class="s fx" id="protocols" style="--c: var(--sky)">
+  <header>
+    <p class="fx-name">The protocols</p>
+    <h2>Two ways to build an open network</h2>
+    <p>Bluesky, Blacksky and the rest of the ATmosphere run on ATproto. Bonfire, Mastodon and the rest of the fediverse run on ActivityPub. Both let people on different servers talk to each other, and each makes different things easy.</p>
+    
+  </header>
+  <ul class="fx-list fx-4">
+    
+    <li>
+      <h3>Where your account lives</h3>
+      <p>On ATproto your account sits on a data server, and any app can use it. On ActivityPub it belongs to a server, usually your community’s, which is also the app you use.</p>
+      
+      
+    </li>
+    
+    <li>
+      <h3>Moving somewhere else</h3>
+      <p>ATproto makes this easier: your identity, followers and posts come with you. On ActivityPub your followers are redirected, but posts often stay behind. Bonfire can import them.</p>
+      
+      
+    </li>
+    
+    <li>
+      <h3>Who runs it</h3>
+      <p>ATproto relies on a few large services that gather posts from everywhere, and most accounts are still on Bluesky’s own servers. On ActivityPub each server gathers what its own people need, so a small community can run all of it.</p>
+      
+      
+    </li>
+    
+    <li>
+      <h3>What can stay private</h3>
+      <p>Posts on Bluesky are public. ATproto’s answer, Spaces, limits who can read something, and is in public beta. ActivityPub servers can already send a post only to some people. Neither is the same as encryption.</p>
+      
+      
+    </li>
+    
+  </ul>
+  
+  
+  
+</section>
+
+<section class="s fx" id="groups" style="--c: #b8adff">
+  <header>
+    <p class="fx-name">Groups</p>
+    <h2>Both networks are building shared groups</h2>
+    <p>A group shouldn’t belong to one app or one company. People on both sides are working on that, and they started from different ends.</p>
+    
+  </header>
+  <ul class="fx-list fx-5">
+    
+    <li>
+      <h3>On Bluesky itself</h3>
+      <p>Group chats of up to 100 people. Its team has announced Communities, but they weren’t out when we last checked, so for now a community needs another app.</p>
+      
+      
+    </li>
+    
+    <li>
+      <h3>Atmosphere Groups</h3>
+      <p>An open spec, in beta. The group has its own account, can move to another host, and stays the same group in every app that supports it. Grain, redthat, Zeens and atmo.rsvp are among the first.</p>
+      <a href="https://atmospheregroups.org/" target="_blank" rel="noopener">Read about the spec</a>
+      
+    </li>
+    
+    <li>
+      <h3>Acorn</h3>
+      <p>Blacksky’s toolkit for other communities: spaces with their own feeds, groups and moderation. It’s the ATmosphere project closest to Bonfire.</p>
+      <a href="https://acorn.blacksky.community/" target="_blank" rel="noopener">Visit Acorn</a>
+      
+    </li>
+    
+    <li>
+      <h3>Groups on the fediverse</h3>
+      <p>People can already join a public Bonfire group from another Bonfire, Mastodon, Lemmy or PieFed. We’re helping to write the shared standard at the W3C.</p>
+      <a href="https://github.com/swicg/groups/issues" target="_blank" rel="noopener">Follow the W3C task force</a>
+      
+    </li>
+    
+    <li>
+      <h3>Where theirs is ahead</h3>
+      <p>Moving a group to another host, and private groups with members on different servers. Private Bonfire groups stay on one server for now. We’re working on both.</p>
+      <a href="/posts/for-the-things-we-can-only-do-together/">What we’re working on</a>
+      
+    </li>
+    
+  </ul>
+  
+  <div class="vm-same"><h3>Between the two</h3><p>Groups don’t cross the bridge yet. We’re talking with bridge builders, and with Blacksky’s Acorn, about making them work together.</p></div>
+  
+</section>
+
+<section class="s fx" id="bridge" style="--c: var(--ember)">
+  <header>
+    <p class="fx-name">The bridge</p>
+    <h2>Reach people on Bluesky from Bonfire</h2>
+    <p>The bridge is opt-in: each person chooses whether to turn it on. Once you do, Bridgy Fed carries your public posts across, so people on Bluesky, Blacksky or Eurosky can follow you while your community keeps its own space.</p>
+    <a class="link" href="https://fed.brid.gy/docs">Read Bridgy Fed’s guide</a>
+  </header>
+  <ul class="fx-list fx-6">
+    
+    <li>
+      <h3>Turn it on from Bonfire</h3>
+      <p>Follow <code>@bsky.brid.gy@bsky.brid.gy</code>, and accept when it follows you back. You need a profile picture, and the account may need to be a week old. People can then find you on Bluesky.</p>
+      
+      
+    </li>
+    
+    <li>
+      <h3>Turn it on from Bluesky</h3>
+      <p>Follow <code>@ap.brid.gy</code>. People on Bonfire, Mastodon and the rest of the fediverse can then follow you, and see your replies.</p>
+      
+      
+    </li>
+    
+    <li>
+      <h3>What crosses</h3>
+      <p>Public posts, replies, likes, boosts, quotes, pictures and videos, from the day you turn it on. Long posts are cut short, with a link to the rest.</p>
+      
+      
+    </li>
+    
+    <li>
+      <h3>What doesn’t</h3>
+      <p>Anything that isn’t public, direct messages, polls, groups, and later edits to a Bonfire post. Replies from people who haven’t turned the bridge on don’t show up either.</p>
+      
+      
+    </li>
+    
+    <li>
+      <h3>What’s planned</h3>
+      <p>Bridging only some circles or posts, and moving an ATmosphere account to Bonfire. We’re partnering with the people behind the bridge on both.</p>
+      <a href="https://blog.anew.social/bonfire-a-new-social/" target="_blank" rel="noopener">Read their announcement</a>
+      <span class="fx-status">Planned</span>
+    </li>
+    
+    <li>
+      <h3>Who runs it</h3>
+      <p>A New Social, a non-profit. The bridge is open source and mostly volunteer work, and donations don’t yet cover its hosting.</p>
+      <a href="https://anew.social/" target="_blank" rel="noopener">Support A New Social</a>
+      
+    </li>
+    
+  </ul>
+  
+  
+  
+</section>
+
+<section class="s fx" id="ecosystem" style="--c: #ffb39e">
+  <header>
+    <p class="fx-name">The ecosystem</p>
+    <h2>Blacksky shows what a community can run for itself</h2>
+    <p>Blacksky is “a protected digital space built by Black people, for Black people”. It runs its own app, servers and moderation, funded by its community. It’s the closest thing in the ATmosphere to what we hope every community can have, and we love what they’re doing.</p>
+    <a class="link" href="https://blackskyweb.xyz/">Visit Blacksky</a>
+  </header>
+  <ul class="fx-list fx-5">
+    
+    <li>
+      <h3>Its own infrastructure</h3>
+      <p>Blacksky built its own versions of the services most ATmosphere apps borrow from Bluesky, and publishes the code. Others already build on it: Northsky’s app reads from Blacksky’s servers.</p>
+      <a href="https://github.com/blacksky-algorithms" target="_blank" rel="noopener">See the code</a>
+      
+    </li>
+    
+    <li>
+      <h3>People’s Assemblies</h3>
+      <p>Members shape the guidelines together, and Blacksky’s own moderators apply them.</p>
+      <a href="https://docs.blacksky.community/blacksky-community-guidelines" target="_blank" rel="noopener">Read the guidelines</a>
+      
+    </li>
+    
+    <li>
+      <h3>Northsky</h3>
+      <p>A Canadian co-op, owned by its members, for queer and trans people and others pushed to the margins. Accounts are by invitation for now.</p>
+      <a href="https://northskysocial.ca/" target="_blank" rel="noopener">Visit Northsky</a>
+      
+    </li>
+    
+    <li>
+      <h3>Eurosky</h3>
+      <p>A European nonprofit project that hosts accounts on its own servers and runs the Mu app.</p>
+      <a href="https://eurosky.tech/" target="_blank" rel="noopener">Visit Eurosky</a>
+      
+    </li>
+    
+    <li>
+      <h3>Apps for one thing</h3>
+      <p>One account works in many apps: atmo.rsvp for events, Leaflet for writing, Colibri for chat, Germ for encrypted messages.</p>
+      <a href="https://portal.eurosky.tech/apps" target="_blank" rel="noopener">Browse Eurosky’s list of apps</a>
+      
+    </li>
+    
+  </ul>
+  
+  <div class="vm-same"><h3>Closed source</h3><p>Two other regional networks use ATproto, but their apps aren’t open source. Gander, in Canada, says it will open its code over time. W Social, in Europe, published its app’s code and then <a href="https://wsocial.news/faq" target="_blank" rel="noopener">made it private</a>. You need a passport check to post there, and since September 2026 it has <a href="https://www.heise.de/en/news/Personal-data-from-verification-process-public-W-Social-downplays-11487855.html" target="_blank" rel="noopener">made public</a> the nationality and approximate age of people it verified.</p></div>
+  
+</section>
+
+
+
+<section class="versus vm-layers" aria-labelledby="layers">
+  <h2 id="layers">Who runs what</h2>
+  <div class="chart" role="region" aria-labelledby="layers" tabindex="0" style="--n: 3">
+    <table>
+      <thead><tr><td></td><th scope="col">The app</th><th scope="col">The service that gathers posts</th><th scope="col">Where accounts live</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Bluesky</th><td>Its own</td><td>Its own</td><td>Its own servers, or any other</td></tr>
+        <tr><th scope="row">Blacksky</th><td>Based on Bluesky’s</td><td>Its own</td><td>Its own servers, or any other</td></tr>
+        <tr><th scope="row">Northsky</th><td>Based on Bluesky’s</td><td>Blacksky’s, for its own members</td><td>Its own servers, by invitation</td></tr>
+        <tr><th scope="row">Mu, by Eurosky</th><td>Based on Bluesky’s</td><td>Bluesky’s, while it tests its own</td><td>Eurosky’s servers, or any other</td></tr>
+        
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="s split" id="gaps">
+  <header>
+    <h2>What Bonfire doesn’t&nbsp;do</h2>
+    <p>The ATmosphere does some things better, and some things we chose to do differently.</p>
+    <p class="vm-checked">Last checked December 2026. Both networks change fast. Spotted something wrong or out of date? <a href="/contact/">Tell us and we’ll fix it.</a></p>
+  </header>
+  
+<dl class="cols">
+  <div><dt>You can’t sign in with a Bluesky account</dt><dd>Bonfire doesn’t speak ATproto itself. You need an account on a Bonfire, and the bridge connects the two.</dd></div>
+  <div><dt>Your identity is tied to a server</dt><dd>You can use your own domain on both. But if you move to someone else’s server, your followers are redirected and your address changes. On ATproto you can keep the same address wherever your account is hosted.</dd></div>
+  <div><dt>No labelling services to subscribe to</dt><dd>You can import someone else’s blocklist and keep it in sync. But on Bluesky you can also subscribe to labels that someone else puts on posts and accounts, and choose what each label does.</dd></div>
+  <div><dt>No official native mobile app</dt><dd>Instead you get a choice. Bonfire works with apps made for Mastodon, and there are dozens, on iOS, Android, desktop and the web. Groups and other things Mastodon doesn’t have are in Bonfire’s web app, which you can install from your browser.</dd></div>
+  <div><dt>There’s more to set up <span class="vm-choice">By choice</span></dt><dd>Bluesky takes a minute to join. A Bonfire is a place your community sets up, or has hosted, and then looks after.</dd></div>
+  
+</dl>
+
+</section>
+
+<section class="end">
+  <img src="/img/home/detail-far.webp" width="680" height="340" alt="Detail of the engraving: a ram and a boar at a distant fire of their own" loading="lazy">
+  <h2>Two networks. One&nbsp;community.</h2>
+  <p>Keep your account on Bluesky or Blacksky, and give your community a place to gather.</p>
+  <div class="actions">
+    <a class="btn" href="/start">Get started</a>
+    <a class="link" href="https://campground.bonfire.cafe" target="_blank" rel="noopener">Wander the demo</a>
+    <a class="link" href="/compare/">Compare other tools</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  
+  
+  <div class="news">
+    <div>
+      <h2>News from Bonfire</h2>
+      <p>Occasional updates about releases, community stories, and ways to take part.</p>
+    </div>
+    <div class="actions">
+      <a class="btn" href="/subscribe">Get Bonfire updates</a>
+      <a class="link" href="https://bonfire.cafe/@bonfire" rel="me">Follow @bonfire@bonfire.cafe</a>
+    </div>
+  </div>
+  
+  <div class="foot-grid">
+    
+    
+    
+    <nav aria-label="Who it’s for">
+      <h2>Who it’s for</h2>
+      <a href="/app/social/">For individuals</a>
+      <a href="/app/community/">For communities</a>
+      <a href="/publishers/">For publishers</a>
+      <a href="/science">For scholars</a>
+      <a href="/local/">For neighbours</a>
+      <a href="/archives/">For archives</a>
+      <a href="/gaia/">For Gaia</a>
+      <a href="/apps">All flavours</a>
+      <a href="/case-studies">Case studies</a>
+      
+    </nav>
+    
+    <nav aria-label="Toolkit">
+      <h2>Toolkit</h2>
+      <a href="/features">Features</a>
+      <a href="/integrations/">App integrations</a>
+      <a href="/widgets/">Widgets</a>
+      <a href="/compare">How it compares</a>
+      <a href="https://campground.bonfire.cafe">Try the demo</a>
+      
+    </nav>
+    
+    <nav aria-label="Community">
+      <h2>Community</h2>
+      <a href="/community">Get involved</a>
+      <a href="/roadmap/">Roadmap</a>
+      <a href="https://docs.bonfirenetworks.org">Documentation</a>
+      <a href="/faq">FAQs</a>
+      <a href="https://github.com/bonfire-networks">Source code</a>
+      <a href="/shop/bonfire-poster/">Merch</a>
+      
+    </nav>
+    
+    <nav aria-label="About">
+      <h2>About</h2>
+      <a href="/about">About Bonfire</a>
+      <a href="/blog">Blog</a>
+      <a href="/press/">Press</a>
+      <a href="/press-kit/">Press kit</a>
+      
+    </nav>
+    
+    <nav aria-label="Get started">
+      <h2>Get started</h2>
+      <a href="/self-hosting">Run it yourself</a>
+      <a href="/hosting">Host it with a co-op</a>
+      <a href="/mosaic">Build it with us</a>
+      <a href="/start">Compare all three</a>
+    </nav>
+  </div>
+  <section class="backers" aria-labelledby="backers">
+    <h2 id="backers">Supported by organisations who believe in community-owned digital infrastructure</h2>
+    <div>
+      <a class="sponsor" href="https://croeso.toot.wales" rel="sponsored"><img src="/img/sponsors/toot-wales.webp" alt="" width="512" height="512" loading="lazy"><span>Tŵt Cymru / Toot Wales<small>Commons Sponsor</small></span></a>
+      <a href="https://nlnet.nl"><img src="/img/w-nlnet.png" alt="NLnet" width="140" loading="lazy"></a>
+    </div>
+  </section>
+  <div class="foot-end">
+    <p><a href="https://opencollective.com/bonfire-networks">Open Collective</a> <a href="https://github.com/bonfire-networks/bonfire-app">Star us on GitHub</a></p>
+    <p><a href="/contact/">Contact</a> <a href="/conduct">Code&nbsp;of&nbsp;conduct</a> <a href="/privacy">Privacy</a></p>
+  </div>
+</footer>
+
+
+</body>
+</html>

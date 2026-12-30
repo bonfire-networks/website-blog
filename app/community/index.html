@@ -1,629 +1,772 @@
 <!doctype html>
-<html data-theme="dark" class="bg-base-100 w-full antialiased" lang="en">
-  <head>
-    <meta charset="utf-8">
-    <link rel="alternate" href="/feed/feed.xml" type="application/atom+xml" title="Bonfire">
-    
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bonfire</title>
-    <meta name="description" content="A federated social network for individuals and communities to design, operate and control their own digital lives.">
-    
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet">
-
-
-    <link rel="icon" type="image/x-icon" href="/img/favicon.ico">
-
-    <!-- OpenGraph meta tags for social sharing -->
-    <meta property="og:title" content="Bonfire">
-    <meta property="og:description" content="A federated social network for individuals and communities to design, operate and control their own digital lives.">
-    <meta property="og:type" content="article">
-    <meta property="og:url" content="https://bonfirenetworks.org//app/community/">
-    
-    <!-- Twitter card tags -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Bonfire">
-    <meta name="twitter:description" content="A federated social network for individuals and communities to design, operate and control their own digital lives.">
-    
-    
-    
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&amp;family=Inter:wght@400;700&amp;display=swap" rel="stylesheet">
-    <link
-    rel="stylesheet" href="/css/style_v2.css?v3.6">
-    <script async defer src="https://buttons.github.io/buttons.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/intersect@3.x.x/dist/cdn.min.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/focus@3.x.x/dist/cdn.min.js"></script>
-    <script nomodule src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
-    
-    <script src="//unpkg.com/alpinejs" defer></script>
-    <link href="https://unpkg.com/prismjs@1.20.0/themes/prism-okaidia.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/duotone/style.css">
-    <script defer data-domain="bonfirenetworks.org" src="https://plausible.bonfire.cafe/js/script.js"></script>
-  </head>
-  <body data-theme="dark" class="body-theme w-full bg-base-100 antialiased">
-  <a class="skip-link" href="#content">Skip to content</a>
-  <div class="drawer">
-    <input id="my-drawer-2" type="checkbox" class="drawer-toggle" />
-    <div class="drawer-content flex flex-col">
-      <!-- Navbar -->
-      
-
-
-
-
-
-
-
-
-
-
-
-
-
-<nav class="sticky top-0 z-[70] bg-night/80 backdrop-blur-md border-b border-ink/[0.07] font-body" aria-label="Main">
-<div class="max-w-[1140px] mx-auto px-7 flex items-center h-16 gap-1.5">
-  <a class="flex items-center gap-2.5 flex-none text-ink" href="/" aria-label="Bonfire Networks home">
-    <div class="bg-center bg-no-repeat bg-cover w-[30px] h-10" style="background-image:url(/img/bonfire.png)"></div>
-    
-  </a>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   
-  <div class="hidden lg:flex items-center gap-0.5 ml-auto self-stretch">
-    
-    <div class="dropdown place-content-center dropdown-hover ">
-      <div tabindex="0" role="button" class="px-[13px] py-2 rounded-md text-[.92rem] text-ink-2 whitespace-nowrap transition-colors duration-150 hover:text-ink hover:bg-ink/5 flex items-center gap-1.5 cursor-pointer ">Explore <svg class="size-[.7em] text-ink-3" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></div>
-      <div class="dropdown-content z-[80] pt-2">
-        <div tabindex="0" class="w-[460px] rounded-xl border border-ink/15 bg-night-2/95 p-2 backdrop-blur-md shadow-[0_22px_54px_-20px_rgba(0,0,0,.88)]">
-          <div class="p-2">
-            <p class="font-disp text-[1.08rem] font-bold leading-tight text-ink">Explore what your community could build.</p>
-          </div>
-          <ul>
-            <li>
-              <a class="group/setup flex items-start gap-4 rounded-lg p-2 text-left transition-colors hover:bg-ink/[0.055] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70 " href="/features">
-                <span class="mt-0.5 flex w-[4.75rem] flex-none justify-center rounded-md border border-flame/25 bg-flame/[0.07] px-1.5 py-1.5 font-smono text-[.6875rem] font-bold tracking-[.06em] text-spark">BUILD</span>
-                <span class="min-w-0 flex-1">
-                  <span class="font-disp text-[1.02rem] font-bold leading-tight text-ink">Features</span>
-                  <span class="block text-[.84rem] leading-[1.45] text-ink-3">Explore the building blocks your community can combine.</span>
-                </span>
-                <span class="mt-1 text-ink-3 transition-[translate,color] duration-200 ease-[cubic-bezier(.23,1,.32,1)] group-hover/setup:translate-x-1 group-hover/setup:text-spark" aria-hidden="true">→</span>
-              </a>
-            </li>
-            <li>
-              <a class="group/setup flex items-start gap-4 rounded-lg p-2 text-left transition-colors hover:bg-ink/[0.055] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70 " href="/case-studies">
-                <span class="mt-0.5 flex w-[4.75rem] flex-none justify-center rounded-md border border-leaf/25 bg-leaf/[0.07] px-1.5 py-1.5 font-smono text-[.6875rem] font-bold tracking-[.06em] text-leaf">STORIES</span>
-                <span class="min-w-0 flex-1">
-                  <span class="font-disp text-[1.02rem] font-bold leading-tight text-ink">Case studies</span>
-                  <span class="block text-[.84rem] leading-[1.45] text-ink-3">See how communities are shaping Bonfire for their needs.</span>
-                </span>
-                <span class="mt-1 text-ink-3 transition-[translate,color] duration-200 ease-[cubic-bezier(.23,1,.32,1)] group-hover/setup:translate-x-1 group-hover/setup:text-leaf" aria-hidden="true">→</span>
-              </a>
-            </li>
-            <li>
-              <a class="group/setup flex items-start gap-4 rounded-lg p-2 text-left transition-colors hover:bg-ink/[0.055] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70 " href="/compare">
-                <span class="mt-0.5 flex w-[4.75rem] flex-none justify-center rounded-md border border-corn/25 bg-corn/[0.07] px-1.5 py-1.5 font-smono text-[.6875rem] font-bold tracking-[.06em] text-corn-2">COMPARE</span>
-                <span class="min-w-0 flex-1">
-                  <span class="font-disp text-[1.02rem] font-bold leading-tight text-ink">How Bonfire is different</span>
-                  <span class="block text-[.84rem] leading-[1.45] text-ink-3">See how Bonfire compares to other community platforms.</span>
-                </span>
-                <span class="mt-1 text-ink-3 transition-[translate,color] duration-200 ease-[cubic-bezier(.23,1,.32,1)] group-hover/setup:translate-x-1 group-hover/setup:text-corn-2" aria-hidden="true">→</span>
-              </a>
-            </li>
-            <li>
-              <a class="group/setup flex items-start gap-4 rounded-lg p-2 text-left transition-colors hover:bg-ink/[0.055] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70 " href="/about">
-                <span class="mt-0.5 flex w-[4.75rem] flex-none justify-center rounded-md border border-ink/15 bg-ink/[0.04] px-1.5 py-1.5 font-smono text-[.6875rem] font-bold tracking-[.06em] text-ink-2">ABOUT</span>
-                <span class="min-w-0 flex-1">
-                  <span class="font-disp text-[1.02rem] font-bold leading-tight text-ink">About Bonfire</span>
-                  <span class="block text-[.84rem] leading-[1.45] text-ink-3">Meet the project, principles, and people behind it.</span>
-                </span>
-                <span class="mt-1 text-ink-3 transition-[translate,color] duration-200 ease-[cubic-bezier(.23,1,.32,1)] group-hover/setup:translate-x-1 group-hover/setup:text-ink" aria-hidden="true">→</span>
-              </a>
-            </li>
-          </ul>
-          <a class="mt-1 flex items-center justify-between rounded-lg border-t border-ink/[0.09] px-4 py-3 font-smono text-[.75rem] tracking-[.04em] text-spark hover:bg-ink/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70" href="https://campground.bonfire.cafe" target="_blank" rel="noopener noreferrer">
-            <span><b class="font-bold">Want to look around?</b> Try Bonfire at the campground.</span>
-            <span aria-hidden="true">↗</span>
-          </a>
-        </div>
-      </div>
-    </div>
-	    <div class="dropdown place-content-center dropdown-hover ">
-	      <div tabindex="0" role="button" class="px-[13px] py-2 rounded-md text-[.92rem] text-ink-2 whitespace-nowrap transition-colors duration-150 hover:text-ink hover:bg-ink/5 flex items-center gap-1.5 cursor-pointer ">Launch your Bonfire <svg class="size-[.7em] text-ink-3" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></div>
-	      <div class="dropdown-content z-[80] pt-2">
-	        <div tabindex="0" class="w-[460px] rounded-xl border border-ink/15 bg-night-2/95 p-2 backdrop-blur-md shadow-[0_22px_54px_-20px_rgba(0,0,0,.88)]">
-	          <div class="p-2">
-	            <p class="font-disp text-[1.08rem] font-bold leading-tight text-ink">Choose how much you want to run yourself.</p>
-	            
-	          </div>
-	          <ul>
-	            <li>
-	              <a class="group/setup flex items-start gap-4 rounded-lg p-2 text-left transition-colors hover:bg-ink/[0.055] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70 " href="/self-hosting">
-	                <span class="mt-0.5 flex w-[4.75rem] flex-none justify-center rounded-md border border-flame/25 bg-flame/[0.07] px-1.5 py-1.5 font-smono text-[.6875rem] font-bold tracking-[.06em] text-spark">DIY</span>
-	                <span class="min-w-0 flex-1">
-	                  <span class="font-disp text-[1.02rem] font-bold leading-tight text-ink">Self-host</span>
-	                  <span class="block text-[.84rem] leading-[1.45] text-ink-3">Install Bonfire on your own infrastructure.
-	                      
-	                    </span>
-		                </span>
-	                <span class="mt-1 text-ink-3 transition-[translate,color] duration-200 ease-[cubic-bezier(.23,1,.32,1)] group-hover/setup:translate-x-1 group-hover/setup:text-spark" aria-hidden="true">→</span>
-	              </a>
-	            </li>
-	            <li>
-	              <a class="group/setup flex items-start gap-4 rounded-lg p-2 text-left transition-colors hover:bg-ink/[0.055] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70 " href="/hosting">
-	                <span class="mt-0.5 flex w-[4.75rem] flex-none justify-center rounded-md border border-corn/25 bg-corn/[0.07] px-1.5 py-1.5 font-smono text-[.6875rem] font-bold tracking-[.06em] text-corn-2">HOSTED</span>
-	                <span class="min-w-0 flex-1">
-	                  <span class="font-disp text-[1.02rem] font-bold leading-tight text-ink">Cooperative hosting</span>
-	                  <span class="block text-[.84rem] leading-[1.45] text-ink-3">We handle updates, backups and infrastructure with you. 
-                      
-                    </span>
-	                </span>
-	                <span class="mt-1 text-ink-3 transition-[translate,color] duration-200 ease-[cubic-bezier(.23,1,.32,1)] group-hover/setup:translate-x-1 group-hover/setup:text-corn-2" aria-hidden="true">→</span>
-	              </a>
-	            </li>
-	            <li>
-	              <a class="group/setup flex items-start gap-4 rounded-lg p-2 text-left transition-colors hover:bg-ink/[0.055] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70 " href="/mosaic">
-	                <span class="mt-0.5 flex w-[4.75rem] flex-none justify-center rounded-md border border-leaf/25 bg-leaf/[0.07] px-1.5 py-1.5 font-smono text-[.6875rem] font-bold tracking-[.06em] text-leaf">MOSAIC</span>
-	                <span class="min-w-0 flex-1">
-	                  <span class="font-disp text-[1.02rem] font-bold leading-tight text-ink">Co-design with us</span>
-	                  <span class="block text-[.84rem] leading-[1.45] text-ink-3">Shape a tailored digital space with the Bonfire team. 
-                      
-                    </span>
-	                </span>
-	                <span class="mt-1 text-ink-3 transition-[translate,color] duration-200 ease-[cubic-bezier(.23,1,.32,1)] group-hover/setup:translate-x-1 group-hover/setup:text-leaf" aria-hidden="true">→</span>
-	              </a>
-	            </li>
-	          </ul>
-	          <a class="mt-1 flex items-center justify-between rounded-lg border-t border-ink/[0.09] px-4 py-3 font-smono text-[.75rem] tracking-[.04em] text-spark hover:bg-ink/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70" href="/start">
-	            <span><b class="font-bold">Not sure yet?</b> Compare all three routes.</span>
-	            <span aria-hidden="true">→</span>
-	          </a>
-	        </div>
-	      </div>
-	    </div>
-    <div class="dropdown dropdown-end place-content-center dropdown-hover self-stretch">
-      <div tabindex="0" role="button" class="px-[13px] py-2 rounded-md text-[.92rem] text-ink-2 whitespace-nowrap transition-colors duration-150 hover:text-ink hover:bg-ink/5 flex items-center gap-1.5 cursor-pointer relative self-stretch inline-flex items-center !text-ink font-bold after:content-[&#39;&#39;] after:absolute after:left-[13px] after:right-[13px] after:bottom-0 after:h-[2px] after:bg-gradient-to-r after:from-spark after:to-ember">Ecosystem <svg class="size-[.7em] text-ink-3" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></div>
-      <div class="dropdown-content z-[80] pt-2">
-        <div tabindex="0" class="w-[460px] rounded-xl border border-ink/15 bg-night-2/95 p-2 backdrop-blur-md shadow-[0_22px_54px_-20px_rgba(0,0,0,.88)]">
-          <div class="p-2">
-            <p class="font-disp text-[1.08rem] font-bold leading-tight text-ink">Find people, answers, and tools around Bonfire.</p>
-          </div>
-          <ul>
-            <li>
-              <a class="group/setup flex items-start gap-4 rounded-lg p-2 text-left transition-colors hover:bg-ink/[0.055] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70 bg-ink/[0.055]" href="/community">
-                <span class="mt-0.5 flex w-[4.75rem] flex-none justify-center rounded-md border border-leaf/25 bg-leaf/[0.07] px-1.5 py-1.5 font-smono text-[.6875rem] font-bold tracking-[.06em] text-leaf">JOIN</span>
-                <span class="min-w-0 flex-1">
-                  <span class="font-disp text-[1.02rem] font-bold leading-tight text-ink">Participate</span>
-                  <span class="block text-[.84rem] leading-[1.45] text-ink-3">Contribute, collaborate, or help sustain the commons.</span>
-                </span>
-                <span class="mt-1 text-ink-3 transition-[translate,color] duration-200 ease-[cubic-bezier(.23,1,.32,1)] group-hover/setup:translate-x-1 group-hover/setup:text-leaf" aria-hidden="true">→</span>
-              </a>
-            </li>
-            <li>
-              <a class="group/setup flex items-start gap-4 rounded-lg p-2 text-left transition-colors hover:bg-ink/[0.055] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70 " href="/faq">
-                <span class="mt-0.5 flex w-[4.75rem] flex-none justify-center rounded-md border border-flame/25 bg-flame/[0.07] px-1.5 py-1.5 font-smono text-[.6875rem] font-bold tracking-[.06em] text-spark">ASK</span>
-                <span class="min-w-0 flex-1">
-                  <span class="font-disp text-[1.02rem] font-bold leading-tight text-ink">FAQs</span>
-                  <span class="block text-[.84rem] leading-[1.45] text-ink-3">Answers about licensing, federation, privacy, and governance.</span>
-                </span>
-                <span class="mt-1 text-ink-3 transition-[translate,color] duration-200 ease-[cubic-bezier(.23,1,.32,1)] group-hover/setup:translate-x-1 group-hover/setup:text-spark" aria-hidden="true">→</span>
-              </a>
-            </li>
-            <li>
-              <a class="group/setup flex items-start gap-4 rounded-lg p-2 text-left transition-colors hover:bg-ink/[0.055] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70" href="https://docs.bonfirenetworks.org" target="_blank" rel="noopener noreferrer">
-                <span class="mt-0.5 flex w-[4.75rem] flex-none justify-center rounded-md border border-corn/25 bg-corn/[0.07] px-1.5 py-1.5 font-smono text-[.6875rem] font-bold tracking-[.06em] text-corn-2">DOCS</span>
-                <span class="min-w-0 flex-1">
-                  <span class="font-disp text-[1.02rem] font-bold leading-tight text-ink">Documentation</span>
-                  <span class="block text-[.84rem] leading-[1.45] text-ink-3">Setup guides and technical reference for hosts and builders.</span>
-                </span>
-                <span class="mt-1 text-ink-3 transition-[translate,color] duration-200 ease-[cubic-bezier(.23,1,.32,1)] group-hover/setup:translate-x-1 group-hover/setup:text-corn-2" aria-hidden="true">↗</span>
-              </a>
-            </li>
-          </ul>
-          <a class="mt-1 flex items-center justify-between rounded-lg border-t border-ink/[0.09] px-4 py-3 font-smono text-[.75rem] tracking-[.04em] text-spark hover:bg-ink/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70" href="https://github.com/bonfire-networks" target="_blank" rel="noopener noreferrer">
-            <span><b class="font-bold">Want to build with us?</b> Browse the source code.</span>
-            <span aria-hidden="true">↗</span>
-          </a>
-        </div>
-      </div>
-    </div>
-     <a class="px-[13px] py-2 rounded-md text-[.92rem] text-ink-2 whitespace-nowrap transition-colors duration-150 hover:text-ink hover:bg-ink/5 " href="/blog">Blog</a>
-    <a class="px-[13px] py-2 rounded-md text-[.92rem] text-ink-2 whitespace-nowrap transition-colors duration-150 hover:text-ink hover:bg-ink/5 " href="/shop/">Merch</a>
-    <a class="v2-press ml-2.5 px-4 py-[9px] rounded-full font-smono text-[.8rem] font-bold tracking-[.02em] text-[#221302] bg-flame hover:bg-spark" href="/start">Get started</a>
-  </div>
-  <button type="button" class="v2-press lg:hidden ml-auto grid size-11 place-items-center rounded-md border border-ink/15 text-ink cursor-pointer" id="burger" aria-label="Menu" aria-controls="v2drawer" aria-expanded="false"><svg class="size-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
-</div></nav>
+  <title>Bonfire for Communities</title>
+  <meta name="description" content="The default Bonfire: groups, topics, decisions and events, for communities who want to organise together.">
+  <meta name="theme-color" content="#000000">
+  
+  <meta property="og:title" content="Bonfire for Communities">
+  <meta property="og:description" content="The default Bonfire: groups, topics, decisions and events, for communities who want to organise together.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bonfirenetworks.org/app/community/">
+  
+  <meta name="twitter:card" content="summary_large_image">
+  <script defer data-domain="bonfirenetworks.org" src="https://plausible.bonfire.cafe/js/script.js"></script>
+  
+  <link rel="alternate" href="/feed/feed.xml" type="application/atom+xml" title="Bonfire">
+  
+  <link rel="icon" type="image/x-icon" href="/img/favicon.ico">
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/BricolageGrotesque-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/Inter-latin.woff2" crossorigin>
+  <link rel="stylesheet" href="/css/home.css">
+</head>
+<body class="home">
+  <a class="skip" href="#content">Skip to content</a>
+  <link rel="stylesheet" href="/css/pages.css">
 
-<div class="hidden sticky top-16 z-[69] max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain bg-night-2 border-b border-ink/15 lg:!hidden" id="v2drawer">
-  <span class="block px-7 pt-[15px] pb-1.5 border-t border-ink/[0.07] font-smono text-[.75rem] tracking-[.04em] text-ink-3">Explore</span>
-  <p class="px-7 pb-3 text-[.84rem] leading-[1.45] text-ink-3">Explore what your community could build.</p>
-  <a class="block border-t border-ink/[0.07] px-7 py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-flame/70 " href="/features">
-    <span class="flex items-center justify-between gap-3"><b class="font-disp text-[1.02rem] text-ink">Features</b><span class="font-smono text-[.75rem] tracking-[.08em] text-spark">BUILD</span></span>
-    <span class="mt-1 block text-[.84rem] leading-[1.45] text-ink-3">Building blocks your community can combine.</span>
-  </a>
-  <a class="block border-t border-ink/[0.07] px-7 py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-flame/70 " href="/compare">
-    <span class="flex items-center justify-between gap-3"><b class="font-disp text-[1.02rem] text-ink">Comparison table</b><span class="font-smono text-[.75rem] tracking-[.08em] text-corn-2">COMPARE</span></span>
-    <span class="mt-1 block text-[.84rem] leading-[1.45] text-ink-3">How Bonfire differs from other community platforms.</span>
-  </a>
-  <a class="block border-t border-ink/[0.07] px-7 py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-flame/70 " href="/case-studies">
-    <span class="flex items-center justify-between gap-3"><b class="font-disp text-[1.02rem] text-ink">Case studies</b><span class="font-smono text-[.75rem] tracking-[.08em] text-leaf">STORIES</span></span>
-    <span class="mt-1 block text-[.84rem] leading-[1.45] text-ink-3">How communities are shaping Bonfire for their needs.</span>
-  </a>
-  <a class="block border-t border-ink/[0.07] px-7 py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-flame/70 " href="/about">
-    <span class="flex items-center justify-between gap-3"><b class="font-disp text-[1.02rem] text-ink">About Bonfire</b><span class="font-smono text-[.75rem] tracking-[.08em] text-ink-2">ABOUT</span></span>
-    <span class="mt-1 block text-[.84rem] leading-[1.45] text-ink-3">The project, principles, and people behind it.</span>
-  </a>
-  <a class="block px-7 py-[15px] border-t border-ink/[0.07] text-ink-2 text-[.96rem] font-smono text-[.75rem] tracking-[.04em] !text-spark" href="https://campground.bonfire.cafe" target="_blank" rel="noopener noreferrer">Try Bonfire at the campground ↗</a>
-	  <span class="block border-t border-ink/[0.07] px-7 pb-1.5 pt-[15px] font-smono text-[.75rem] tracking-[.04em] text-ink-3">Launch your Bonfire</span>
-	  <p class="px-7 pb-3 text-[.84rem] leading-[1.45] text-ink-3">Choose how much you want to run yourself.</p>
-	  <a class="block border-t border-ink/[0.07] px-7 py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-flame/70 " href="/self-hosting">
-	    <span class="flex items-center justify-between gap-3"><b class="font-disp text-[1.02rem] text-ink">Self-host</b><span class="font-smono text-[.75rem] tracking-[.08em] text-spark">DIY</span></span>
-	    <span class="mt-1 block text-[.84rem] leading-[1.45] text-ink-3">Your infrastructure and some sysadmin comfort.</span>
-	  </a>
-	  <a class="block border-t border-ink/[0.07] px-7 py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-flame/70 " href="/hosting">
-	    <span class="flex items-center justify-between gap-3"><b class="font-disp text-[1.02rem] text-ink">Cooperative hosting</b><span class="font-smono text-[.75rem] tracking-[.08em] text-corn-2">HOST</span></span>
-	    <span class="mt-1 block text-[.84rem] leading-[1.45] text-ink-3">Your own space without a sysadmin job.</span>
-	  </a>
-	  <a class="block border-t border-ink/[0.07] px-7 py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-flame/70 " href="/mosaic">
-	    <span class="flex items-center justify-between gap-3"><b class="font-disp text-[1.02rem] text-ink">Co-design with us</b><span class="font-smono text-[.75rem] tracking-[.08em] text-leaf">WITH</span></span>
-	    <span class="mt-1 block text-[.84rem] leading-[1.45] text-ink-3">For communities, organisations and funders with specific needs.</span>
-	  </a>
-	  <a class="block px-7 py-[15px] border-t border-ink/[0.07] text-ink-2 text-[.96rem] font-smono text-[.75rem] tracking-[.04em] !text-spark" href="/start">Compare all three routes →</a>
-  <span class="block px-7 pt-[15px] pb-1.5 border-t border-ink/[0.07] font-smono text-[.75rem] tracking-[.04em] text-ink-3">Ecosystem</span>
-  <p class="px-7 pb-3 text-[.84rem] leading-[1.45] text-ink-3">Find people, answers, and tools around Bonfire.</p>
-  <a class="block border-t border-ink/[0.07] px-7 py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-flame/70 !text-spark font-bold" href="/community">
-    <span class="flex items-center justify-between gap-3"><b class="font-disp text-[1.02rem] text-ink">Participate</b><span class="font-smono text-[.75rem] tracking-[.08em] text-leaf">JOIN</span></span>
-    <span class="mt-1 block text-[.84rem] leading-[1.45] text-ink-3">Contribute, collaborate, or help sustain the commons.</span>
-  </a>
-  <a class="block border-t border-ink/[0.07] px-7 py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-flame/70 " href="/faq">
-    <span class="flex items-center justify-between gap-3"><b class="font-disp text-[1.02rem] text-ink">FAQs</b><span class="font-smono text-[.75rem] tracking-[.08em] text-spark">ASK</span></span>
-    <span class="mt-1 block text-[.84rem] leading-[1.45] text-ink-3">Licensing, federation, privacy, and governance.</span>
-  </a>
-  <a class="block border-t border-ink/[0.07] px-7 py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-flame/70" href="https://docs.bonfirenetworks.org" target="_blank" rel="noopener noreferrer">
-    <span class="flex items-center justify-between gap-3"><b class="font-disp text-[1.02rem] text-ink">Documentation</b><span class="font-smono text-[.75rem] tracking-[.08em] text-corn-2">DOCS</span></span>
-    <span class="mt-1 block text-[.84rem] leading-[1.45] text-ink-3">Setup guides and technical reference for hosts and builders.</span>
-  </a>
-  <a class="block px-7 py-[15px] border-t border-ink/[0.07] text-ink-2 text-[.96rem] font-smono text-[.75rem] tracking-[.04em] !text-spark" href="https://github.com/bonfire-networks" target="_blank" rel="noopener noreferrer">Browse the source code ↗</a>
-  <a class="block px-7 py-[15px] border-t border-ink/[0.07] text-ink-2 text-[.96rem] " href="/blog">Blog</a>
-  <a class="block px-7 py-[15px] border-t border-ink/[0.07] text-ink-2 text-[.96rem] " href="/shop/">Merch</a>
-  <a class="block px-7 py-[15px] border-t border-ink/[0.07] text-ink-2 text-[.96rem] font-smono text-[.78rem] tracking-[.06em] !text-spark" href="/start">Get started</a>
+
+<div class="bar">
+  <header class="nav">
+    <a class="brand" href="/"><img src="/img/home/flame.webp" alt="" width="26" height="33"><span>Bonfire</span></a>
+    <nav class="nav-links" aria-label="Main">
+      
+      <details class="drop" name="menu">
+        <summary>Who it’s for<svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>
+        <div class="sheet">
+          <a href="/app/community/"><b>For communities</b>Organise with groups, topics and events.</a>
+          <a href="/publishers/"><b>For publishers</b>Give your readers a place to gather.</a>
+          <a href="/science"><b>For scholars</b>Open science, run by its researchers.</a>
+          <a href="/local/"><b>For neighbours</b>Barrio, a town square for neighbours.</a>
+          <p class="more"><a href="/apps">All flavours</a><a href="/case-studies">Case studies</a></p>
+        </div>
+      </details>
+      
+      <details class="drop" name="menu">
+        <summary>Toolkit<svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>
+        <div class="sheet">
+          <a href="/features"><b>Features</b>Building blocks you can combine.</a>
+          <a href="/integrations/"><b>App integrations</b>Ghost, single sign-on, calendars and more.</a>
+          <a href="/widgets/"><b>Widgets</b>Your events, groups or posts on any site.</a>
+          <a href="/telling"><b>Website comments</b>With replies from Mastodon and beyond.</a>
+          <a href="/compare"><b>How it compares</b>Next to other community platforms.</a>
+          <p class="more"><a href="https://campground.bonfire.cafe">Try the demo</a><a href="/start">Set up an instance</a></p>
+        </div>
+      </details>
+      
+      <details class="drop" name="menu">
+        <summary>Community<svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>
+        <div class="sheet">
+          <a href="/community"><b>Get involved</b>Contribute, or help sustain the commons.</a>
+          <a href="/roadmap/"><b>Roadmap</b>What we’re working on, and what’s next.</a>
+          <a href="https://docs.bonfirenetworks.org"><b>Documentation</b>Setup guides and technical reference.</a>
+          <a href="/faq"><b>FAQs</b>Licensing, federation and privacy.</a>
+          <p class="more"><a href="https://github.com/bonfire-networks">Source code</a><a href="/shop/bonfire-poster/">Merch</a></p>
+        </div>
+      </details>
+      
+      <details class="drop" name="menu">
+        <summary>About<svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>
+        <div class="sheet">
+          <a href="/about"><b>About Bonfire</b>The project, principles, and people behind it.</a>
+          <a href="/blog"><b>Blog</b>Releases, stories, and notes from the team.</a>
+          <a href="/press/"><b>Press</b>What people have written about Bonfire.</a>
+          <p class="more"><a href="/contact/">Contact</a><a href="/press-kit/">Press kit</a></p>
+        </div>
+      </details>
+      
+    </nav>
+    <a class="nav-start" href="/start">Get started</a>
+    <details class="nav-menu">
+      <summary><span>Menu</span><span>Close</span></summary>
+      <nav class="sheet" aria-label="Menu">
+        
+        <h2>Who it’s for</h2>
+        <div><a href="/app/community/">For communities</a><a href="/publishers/">For publishers</a><a href="/science">For scholars</a><a href="/local/">For neighbours</a><a href="/apps">All flavours</a><a href="/case-studies">Case studies</a></div>
+        
+        <h2>Toolkit</h2>
+        <div><a href="/features">Features</a><a href="/integrations/">App integrations</a><a href="/widgets/">Widgets</a><a href="/telling">Website comments</a><a href="/compare">How it compares</a><a href="https://campground.bonfire.cafe">Try the demo</a><a href="/start">Set up an instance</a></div>
+        
+        <h2>Community</h2>
+        <div><a href="/community">Get involved</a><a href="/roadmap/">Roadmap</a><a href="https://docs.bonfirenetworks.org">Documentation</a><a href="/faq">FAQs</a><a href="https://github.com/bonfire-networks">Source code</a><a href="/shop/bonfire-poster/">Merch</a></div>
+        
+        <h2>About</h2>
+        <div><a href="/about">About Bonfire</a><a href="/blog">Blog</a><a href="/press/">Press</a><a href="/contact/">Contact</a><a href="/press-kit/">Press kit</a></div>
+        
+      </nav>
+    </details>
+  </header>
 </div>
-
 <script>
-(function(){
-"use strict";
-var b=document.getElementById('burger'),d=document.getElementById('v2drawer');
-if(b&&d)b.addEventListener('click',function(){var hidden=d.classList.toggle('hidden');b.setAttribute('aria-expanded',!hidden);});
-})();
+{ // A block, so the dev server can run this again when it live-updates the page.
+  // A menu closes on a link, a click elsewhere, Escape, or when the keyboard moves past it.
+  document.querySelectorAll('.bar details').forEach((d) => {
+    const shut = (e) => { if (d.open && !d.contains(e.target)) d.open = false; };
+    document.addEventListener('pointerdown', shut);
+    document.addEventListener('focusin', shut);
+    d.addEventListener('click', (e) => { if (e.target.closest('a')) d.open = false; });
+    d.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || !d.open) return;
+      d.open = false;
+      d.querySelector('summary').focus();
+    });
+  });
+}
 </script>
 
-      <main id="content">
+<main id="content">
+
+<div class="hero">
+  <div class="hero-copy">
+    <h1>Bonfire for Communities</h1>
+    <p>The default Bonfire: groups, topics, decisions and events, for communities who want to organise together.</p>
+    
+    
+    
+    <div class="actions">
       
-<div class="max-w-screen-lg my-12 px-4 lg:px-0  lg:mx-auto">
-<div class="text-sm breadcrumbs">
-  <ul>
-    <li><a href="/apps">Apps</a></li> 
-    <li>Bonfire for Communities</li>
-  </ul>
-</div>
-<h1 class="text-4xl font-bold text-base-content  ">Bonfire for Communities</h1>
-<div class="grid mt-4 grid-cols-5  items-start gap-4">
-  <div class="col-span-5 order-last lg:order-first lg:col-span-3">
-      <img src="/img/jacobin/j09-group-topics.png" class="object-contain rounded-box border border-base-content/10 max-h-[470px] w-full">
-
-      <div class="prose prose-lg mt-6 max-w-full">Bonfire for Communities is crafted for groups seeking expanded online interaction. It facilitates coordinated activities, topical discussions, and more nuanced governance structures. Key features include &#39;Groups&#39; for flexible discussions and &#39;Topics&#39; for organized conversation, promoting clarity and focus in community, along with the flexibility to set specific visibility and permission levels.</div>
-
-      
-  </div>
-  <div class="col-span-5 lg:col-span-2 gap-4 flex flex-col ">
-    <div class="rounded-lg bg-base-content/10 p-4 gap-3 flex flex-col ">
-
-      <div class="gap-2 flex flex-col divide divide-y divide-base-300">
-        <div style="padding-bottom: 16px" class="flex justify-between items-center text-sm"><span class="font-normal">Version</span> <span class="badge badge-info">Alpha</span></div>
-         
-         
-        
-        <div style="padding-bottom: 16px" class="pt-2 flex justify-between items-center text-sm"><span class="font-normal">License</span> <span class="font-bold">AGPL</span></div>
-        <div style="padding-bottom: 16px" class="pt-2 flex justify-between items-center text-sm"><span class="font-normal">Code Repository</span> <a class="font-bold underline" href="https://github.com/bonfire-networks/community">community</a></div>
-        
-      </div>
+      <a class="btn" href="https://campground.bonfire.cafe">Try the demo</a>
+      <a class="link" href="/features/">See all features</a>
     </div>
+    
+  </div>
+</div>
 
-    <div class="rounded-lg bg-base-content/10 p-4 gap-3 flex flex-col">
-      <div class="gap-2 flex flex-col divide divide-y divide-base-200">
-        <div style="padding-bottom: 16px" class="flex justify-between items-center text-sm">
-          <span class="font-normal">Maintaned by</span>  
-          <div class="flex items-center gap-3">
-            
-              <a href="https://bonfirenetworks.org" target="_blank">
-                <span class="font-bold link">
-                  Bonfire
-                </span>
-              </a>
-            
-            <a href="https://github.com/bonfire-networks/community" target="_blank">
-              <span class="btn btn-sm btn-outline rounded-full border-base-content/30">
-                Participate
-              </span>
-            </a>
-          </div>
-        </div>
+<section class="slides" data-carousel aria-label="Screenshots of Bonfire for Communities">
+  <ol data-carousel-viewport tabindex="0" role="region" aria-roledescription="carousel" aria-label="Screenshots">
+    
+    <li><figure><img src="/img/bonfire-1.1-hub-red.webp" alt="" width="1920" height="1080"><figcaption>The home of a community</figcaption></figure></li>
+    
+    <li><figure><img src="/img/press/screenshots/groups_profile.jpg" alt="" width="1920" height="1080" loading="lazy"><figcaption>A group and its topics</figcaption></figure></li>
+    
+    <li><figure><img src="/img/bonfire-1.1-topic-red.webp" alt="" width="1920" height="1080" loading="lazy"><figcaption>A topic inside a group</figcaption></figure></li>
+    
+    <li><figure><img src="/img/bonfire-1.1-poll-red.webp" alt="" width="1920" height="1080" loading="lazy"><figcaption>A group decision</figcaption></figure></li>
+    
+    <li><figure><img src="/img/event.png" alt="" width="1570" height="975" loading="lazy"><figcaption>An event</figcaption></figure></li>
+    
+  </ol>
+  <div class="slides-nav">
+    <span data-carousel-status aria-live="polite">1 / 5</span>
+    <button type="button" data-carousel-prev aria-label="Previous screenshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" data-carousel-next aria-label="Next screenshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+</section>
 
-        
-        <div style="padding-bottom: 16px" class="pt-2 flex flex-col text-sm">
-          <span class="font-normal">Communities involved</span>  
-          <div class="flex items-center mt-2 flex-wrap gap-2">
-             
-              <a href="https://hci.princeton.edu/" class="btn btn-sm btn-outline rounded-full border-base-content/30" target="_blank">
-                <span class="font-normal">
-                  Princeton HCI
-                </span>
-              </a>
-            
-              <a href="https://scibeh.org" class="btn btn-sm btn-outline rounded-full border-base-content/30" target="_blank">
-                <span class="font-normal">
-                  SciBeh
-                </span>
-              </a>
-            
-              <a href="https://wedistribute.org/" class="btn btn-sm btn-outline rounded-full border-base-content/30" target="_blank">
-                <span class="font-normal">
-                  WeDistribute
-                </span>
-              </a>
-            
-            <a href="https://github.com/bonfire-networks/community" target="_blank">
-              <span class="link">
-                Participate
-              </span>
-            </a>
-          </div>
-        </div>
-        
+<script>
+  (() => {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        <div class="pt-2 flex justify-between items-center text-sm">
-          <span class="font-normal">Supported by</span>  
-          <div class="flex items-center gap-3">
-             
-              <a href="https://nlnet.nl/project/Bonfire/" target="_blank">
-                <span class="font-bold link">
-                NlNet
-              </span></a>
-              
-              <a href="/contribute/">
-                <span class="btn btn-sm btn-outline rounded-full border-base-content/30">
-                  Support the project
-                </span>
-              </a>
-          </div>
-        </div>
-        </div>  
-      </div>
+    document.querySelectorAll('[data-carousel]').forEach((carousel) => {
+      const viewport = carousel.querySelector('[data-carousel-viewport]');
+      const slides = Array.from(viewport.children);
+      const previousButton = carousel.querySelector('[data-carousel-prev]');
+      const nextButton = carousel.querySelector('[data-carousel-next]');
+      const status = carousel.querySelector('[data-carousel-status]');
+      let activeIndex = 0;
+      let frameRequested = false;
 
+      const slidePosition = (slide) => slide.offsetLeft - slides[0].offsetLeft;
 
-        <div class="rounded-lg bg-base-content/10 p-4 gap-3 flex flex-col">
-          <span class="font-bold text-lg">Extensions included</span>  
-          <div class="flex flex-wrap items-center gap-2 ">
+      const update = () => {
+        const closestSlide = slides.reduce((closest, slide, index) => {
+          const distance = Math.abs(viewport.scrollLeft - slidePosition(slide));
+          return distance < closest.distance ? { index, distance } : closest;
+        }, { index: 0, distance: Infinity });
 
-             
-<a href="/app/social">
-                <span class="badge">
-                Social
-              </span> 
-              </a>
-              
-<a href="/extension/bonfire_ui_groups">
-                <span class="badge">
-                UI.Groups
-              </span> 
-              </a>
-              
-<a href="/extension/bonfire_tag">
-                <span class="badge">
-                Tag
-              </span> 
-              </a>
-              
-<a href="/extension/bonfire_classify">
-                <span class="badge">
-                Classify
-              </span> 
-              </a>
-              
-<a href="/extension/bonfire_geolocate">
-                <span class="badge">
-                Geolocate
-              </span> 
-              </a>
-              
-          </div>   
-        </div>
+        activeIndex = closestSlide.index;
+        status.textContent = `${activeIndex + 1} / ${slides.length}`;
+        previousButton.disabled = activeIndex === 0;
+        nextButton.disabled = activeIndex === slides.length - 1;
+        slides.forEach((slide, index) => {
+          if (index === activeIndex) {
+            slide.setAttribute('aria-current', 'true');
+          } else {
+            slide.removeAttribute('aria-current');
+          }
+        });
+        frameRequested = false;
+      };
+
+      const showSlide = (index) => {
+        const nextIndex = Math.max(0, Math.min(index, slides.length - 1));
+        viewport.scrollTo({
+          left: slidePosition(slides[nextIndex]),
+          behavior: reducedMotion ? 'auto' : 'smooth'
+        });
+      };
+
+      previousButton.addEventListener('click', () => showSlide(activeIndex - 1));
+      nextButton.addEventListener('click', () => showSlide(activeIndex + 1));
+
+      viewport.addEventListener('keydown', (event) => {
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        event.preventDefault();
+        showSlide(activeIndex + (event.key === 'ArrowRight' ? 1 : -1));
+      });
+
+      viewport.addEventListener('scroll', () => {
+        if (frameRequested) return;
+        frameRequested = true;
+        window.requestAnimationFrame(update);
+      }, { passive: true });
+
+      window.addEventListener('resize', update, { passive: true });
+      update();
+    });
+  })();
+</script>
 
 
+
+
+
+<section class="s slab facts flavour-facts">
+  <div>
+    <h2>At a&nbsp;glance</h2>
+    <div class="about">
+      <p>Bonfire for Communities is where most communities should start. It has everything in Bonfire Social, plus the tools a group needs to organise: spaces with their own members and rules, topics that keep conversations findable, ways to decide together, and a calendar.</p>
+      <p>Public groups can be joined from other Bonfire servers and from fediverse apps like Mastodon, Lemmy or PieFed, so nobody has to move to take part. Private groups stay on your own server.</p>
+      <p>It’s ready to use as it is. Switch off what you don’t need, or reshape it into a flavour of your own.</p>
       
     </div>
-  
+    <div class="actions">
+      <a class="btn" href="https://github.com/bonfire-networks/community">Participate</a>
+      <a class="link" href="/contribute/">Support the project</a>
+    </div>
   </div>
-
-
-<!-- Tabs -->
-
-
-
- <section class="mt-20">
-
-<div class="flex flex-col gap-6">
-
-<div class="flex items-center gap-8 ">
-  <div class="bg-cover bg-no-repeat h-[180px] w-[180px] min-w-[180px] bg-[url('/img/1a.jpg')]"></div>
-  <div class="">
-    <h2 class="text-2xl font-bold tracking-wide text-base-content">
-      Create public and private groups
-    </h2>
-    <p class="mt-1  text-base-content/90">
-      This feature allows users to form open groups for wide-reaching discussions or private groups for confidential, selective conversations. This flexibility supports both inclusive community engagement and controlled, private interactions.</p>
-  </div>
-</div>
-  
-<div class="flex items-center gap-8 ">
-  <div class="bg-cover bg-no-repeat h-[180px] w-[180px] min-w-[180px] bg-[url('/img/4a.jpg')]"></div>
-  <div class="">
-    <h2 class="text-2xl font-bold tracking-wide text-base-content">Organize your discussions in topics</h2>
-    <p class="mt-1  text-base-content/90">
-      Users can streamline their conversations by creating topics. This functionality allows for the categorization of discussions into distinct topics, fostering focused dialogue and easier navigation through group interactions.</p>
-  </div>
-</div>
-
-
-
-<div class="flex items-center gap-8 ">
-  <div class="bg-cover bg-no-repeat h-[180px] w-[180px] min-w-[180px] bg-[url('/img/3a.jpg')]"></div>
-  <div class="">
-    <h2 class="text-2xl font-bold tracking-wide text-base-content">
-      Create and assign custom roles 
-    </h2>
-    <p class="mt-1  text-base-content/90">
-      Users can create and assign multiple roles in groups. This feature allows for personalized management of group dynamics and responsibilities. This flexibility in role assignment enables tailored governance structures within communities, enhancing both organization and user engagement.</p>
-  </div>
-</div>
-
-
-
-
-
-
-</div>
+  <dl>
+    <div><dt>Version</dt><dd>1.1</dd></div>
+    
+    <div><dt>Demo</dt><dd><a href="https://campground.bonfire.cafe">campground.bonfire.cafe</a></dd></div>
+    <div><dt>License</dt><dd>AGPL</dd></div>
+    <div><dt>Code repository</dt><dd><a href="https://github.com/bonfire-networks/community">community</a></dd></div>
+    <div><dt>Latest release</dt><dd><a href="https://hub.docker.com/r/bonfirenetworks/bonfire/tags?name=latest-community">Bonfire for Communities</a></dd></div>
+    <div><dt>Maintained by</dt><dd><a href="https://bonfirenetworks.org">Bonfire</a></dd></div>
+    <div><dt>Communities involved</dt><dd><a href="https://hci.princeton.edu/">Princeton HCI</a>, <a href="https://scibeh.org">SciBeh</a>, <a href="https://wedistribute.org/">WeDistribute</a></dd></div>
+    <div><dt>Supported by</dt><dd><a href="https://nlnet.nl/project/Bonfire/">NlNet</a></dd></div>
+    
+    <div><dt>Extensions included</dt><dd><a href="/app/social/">Social</a>, <a href="/extension/bonfire_ui_groups/">UI.Groups</a>, <a href="/extension/bonfire_ui_topics/">UI.Topics</a>, <a href="/extension/bonfire_gatherings/">Gatherings</a>, <a href="/extension/bonfire_label/">Label</a>, <a href="/extension/bonfire_ghost/">Ghost</a>, <a href="/extension/bonfire_wordpress/">WordPress</a>, <a href="/extension/bonfire_ui_console/">UI.Console</a></dd></div>
+  </dl>
 </section>
 
 
-</div>
 
-      </main>
-      
-
-
-
-<div class="bg-night text-ink font-body border-t border-ink/[0.07]">
-  <section class="border-b border-ink/[0.07]" aria-labelledby="supporters-heading">
+<section class="s">
+  <header><h2>Set up a new Bonfire for Communities server</h2></header>
+  <ul class="hosts">
     
-    <div class="mx-auto flex items-center justify-center px-7 py-8">
-      <div class="flex items-center gap-3">
-        <h2 id="supporters-heading" class="text-ink-3">Supported by</h2>
-        <a class="ml-4" href="https://nlnet.nl">
-          <img src="/img/b-nlnet.png" alt="NLnet" width="140" loading="lazy" class="light-img">
-          <img src="/img/w-nlnet.png" alt="NLnet" width="140" loading="lazy" class="dark-img hidden">
-        </a>
-      </div>
-    </div>
+    <li><a href="/self-hosting"><img src="/img/coopcloud1.png" alt="" width="238" height="238" loading="lazy">Co-op Cloud</a></li>
     
-  </section>
-
-  <div class="mx-auto flex max-w-[1140px] flex-col gap-5 px-7 py-7 sm:flex-row sm:items-center sm:justify-between">
-    <a class="group flex items-center gap-3 text-ink focus-visible:rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70" href="/" aria-label="Bonfire Networks home">
-      <span class="block h-10 w-[30px] bg-cover bg-center bg-no-repeat" style="background-image: url(/img/bonfire.png)"></span>
-      <span>
-        <span class="block font-disp text-[1.05rem] font-bold">Bonfire Networks</span>
-      </span>
-    </a>
-    <div class="flex items-center gap-3">
-      <a class="github-button" href="https://github.com/bonfire-networks/bonfire-app" data-color-scheme="no-preference: dark_dimmed; light: light; dark: dark;" data-icon="octicon-star" data-size="large" data-show-count="true" aria-label="Star bonfire-networks/bonfire-app on GitHub">Star</a>
+    <li><a href="/self-hosting"><img src="/img/docker.png" alt="" width="238" height="238" loading="lazy">Docker</a></li>
+    
+    <li><a href="/self-hosting"><img src="/img/guix.png" alt="" width="238" height="238" loading="lazy">GUIX</a></li>
+    
+  </ul>
+</section>
+<section class="s slab kit">
+  <h2>Do you need help with installation?</h2>
+  <div>
+    <p>Contact us for cooperative hosting and support services.</p>
+    <div class="actions">
+      <a class="btn" href="https://cal.com/bonfire-networks/meet">Book a call</a>
+      <a class="link" href="/contact/">Write to us</a>
     </div>
   </div>
+</section>
 
-  <footer class="border-t border-ink/[0.07]">
-    <div class="mx-auto grid max-w-[1140px] grid-cols-2 gap-x-7 gap-y-10 px-7 py-10 sm:grid-cols-4 lg:grid-cols-[1fr_1.15fr_1fr_1fr_1.65fr] lg:py-12">
-      <nav class="flex flex-col items-start gap-1.5" aria-labelledby="footer-explore">
-        <h2 id="footer-explore" class="mb-3 font-smono text-[.75rem] font-bold tracking-[.04em] text-ink-3">Explore</h2>
-        <a href="/features" class="text-[.92rem] leading-6 text-ink-2 transition-colors hover:text-spark focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70">Features</a>
-        <a href="/compare" class="text-[.92rem] leading-6 text-ink-2 transition-colors hover:text-spark focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70">Comparison table</a>
-        <a href="/case-studies" class="text-[.92rem] leading-6 text-ink-2 transition-colors hover:text-spark focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70">Case studies</a>
-        <a href="/about" class="text-[.92rem] leading-6 text-ink-2 transition-colors hover:text-spark focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70">About Bonfire</a>
-        <a href="/press/" class="text-[.92rem] leading-6 text-ink-2 transition-colors hover:text-spark focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70">Press</a>
-        <a href="https://campground.bonfire.cafe" target="_blank" rel="noopener noreferrer" class="text-[.92rem] leading-6 text-ink-2 transition-colors hover:text-spark focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70">Try the campground <span aria-hidden="true">↗</span></a>
-      </nav>
 
-      <nav class="flex flex-col items-start gap-1.5" aria-labelledby="footer-launch">
-        <h2 id="footer-launch" class="mb-3 font-smono text-[.75rem] font-bold tracking-[.04em] text-ink-3">Launch your Bonfire</h2>
-        <a href="/self-hosting" class="text-[.92rem] leading-6 text-ink-2 transition-colors hover:text-spark focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70">Self-host</a>
-        <a href="/hosting" class="text-[.92rem] leading-6 text-ink-2 transition-colors hover:text-spark focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70">Cooperative hosting</a>
-        <a href="/mosaic" class="text-[.92rem] leading-6 text-ink-2 transition-colors hover:text-spark focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70">Co-design with us</a>
-        <a href="/start" class="text-[.92rem] leading-6 text-ink-2 transition-colors hover:text-spark focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70">Compare all three routes</a>
-      </nav>
 
-      <nav class="flex flex-col items-start gap-1.5" aria-labelledby="footer-ecosystem">
-        <h2 id="footer-ecosystem" class="mb-3 font-smono text-[.75rem] font-bold tracking-[.04em] text-ink-3">Ecosystem</h2>
-        <a href="/community" class="text-[.92rem] leading-6 text-ink-2 transition-colors hover:text-spark focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70">Participate</a>
-        <a href="/faq" class="text-[.92rem] leading-6 text-ink-2 transition-colors hover:text-spark focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70">FAQs</a>
-        <a href="https://docs.bonfirenetworks.org/" target="_blank" rel="noopener noreferrer" class="text-[.92rem] leading-6 text-ink-2 transition-colors hover:text-spark focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70">Documentation <span aria-hidden="true">↗</span></a>
-        <a href="https://github.com/bonfire-networks" target="_blank" rel="noopener noreferrer" class="text-[.92rem] leading-6 text-ink-2 transition-colors hover:text-spark focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70">Browse the source code <span aria-hidden="true">↗</span></a>
-        <a href="/blog" class="text-[.92rem] leading-6 text-ink-2 transition-colors hover:text-spark focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70">Blog</a>
-        <a href="/shop/" class="text-[.92rem] leading-6 text-ink-2 transition-colors hover:text-spark focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70">Merch</a>
-      </nav>
+<link rel="stylesheet" href="/css/drawings.css">
+<link rel="stylesheet" href="/css/features.css">
 
-      <nav class="flex flex-col items-start gap-1.5" aria-labelledby="footer-integration">
-        <h2 id="footer-integration" class="mb-3 font-smono text-[.75rem] font-bold tracking-[.04em] text-ink-3">Integration</h2>
-        <a href="/widgets/" class="text-[.92rem] leading-6 text-ink-2 transition-colors hover:text-spark focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70">Widgets</a>
-        <a href="/telling" class="text-[.92rem] leading-6 text-ink-2 transition-colors hover:text-spark focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70">Telling</a>
-        <a href="/ghost" class="text-[.92rem] leading-6 text-ink-2 transition-colors hover:text-spark focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70">Ghost</a>
-        <a href="/publishers/" class="text-[.92rem] leading-6 text-ink-2 transition-colors hover:text-spark focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70">For publishers</a>
-        <a href="/museums/" class="text-[.92rem] leading-6 text-ink-2 transition-colors hover:text-spark focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70">For museums</a>
-      </nav>
 
-      <div class="col-span-2 sm:col-span-3 lg:col-span-1">
-        <h2 class="mb-3 font-smono text-[.75rem] font-bold tracking-[.04em] text-ink-3">News from Bonfire</h2>
-        <p class="mb-4 max-w-[34ch] text-[.88rem] leading-6 text-ink-2">Occasional updates about releases, community stories, and ways to take part.</p>
-        <a
-          href="/subscribe"
-          class="inline-flex items-center gap-2 border-b border-spark/35 pb-1 font-smono text-[.75rem] font-bold tracking-[.04em] text-spark transition-colors duration-150 hover:border-spark focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70"
-        >
-          Get Bonfire updates <span aria-hidden="true">→</span>
-        </a>
-      </div>
+
+
+<section class="s fx fx-beyond" id="beyond">
+  
+  <header>
+    <p class="fx-name">Organise together</p>
+    <h2>Talking is only the start</h2>
+    <p>Building blocks to create a collaborative place where things get organised, decided, made, and preserved. Several are still being built.</p>
+    <a class="link" href="/apps">See what communities assembled</a>
+  </header>
+  
+  
+  <div class="tiles">
+    
+      <article class="tile reach" id="groups">
+        
+        
+        <h3>Groups</h3>
+        <p>Every group has its own members, moderators and rules. Choose who can find it, read it, join it and post in it. People can join public groups from other Bonfire servers, and from fediverse apps like Mastodon, Lemmy or PieFed. For now, private groups are only for people on your own server.</p>
+        
+        
+        <ul class="jobs rooms" aria-hidden="true">
+          <li><b>Climate Hub</b><span class="pile"><img class="face" src="/img/home/person-kwame.webp" width="192" height="192" alt="" loading="lazy"><img class="face" src="/img/home/person-amara.webp" width="192" height="192" alt="" loading="lazy"><img class="face" src="/img/home/person-tomas.webp" width="192" height="192" alt="" loading="lazy"></span></li>
+          <li><b>Riverside Bakers</b><span class="pile"><img class="face" src="/img/home/person-rosa.webp" width="192" height="192" alt="" loading="lazy"><img class="face" src="/img/home/person-elif.webp" width="192" height="192" alt="" loading="lazy"><img class="face" src="/img/home/person-mei.webp" width="192" height="192" alt="" loading="lazy"></span></li>
+          <li><b>Community Band</b><span class="pile"><img class="face" src="/img/home/person-lena.webp" width="192" height="192" alt="" loading="lazy"><img class="face" src="/img/home/person-daniel.webp" width="192" height="192" alt="" loading="lazy"><img class="face" src="/img/home/person-clara.webp" width="192" height="192" alt="" loading="lazy"></span></li>
+        </ul>
+
+      </article>
+
+      <article class="tile reach" id="topics">
+        
+        
+        <h3>Topics</h3>
+        <p>A room for every project, question or team inside a group. Follow the whole group, or only the topics you care about.</p>
+        
+        
+        <ul class="stack" aria-hidden="true">
+          <li><span><b>Street trees</b>In Climate Hub</span><span class="pile"><img class="face" src="/img/home/person-rosa.webp" width="192" height="192" alt="" loading="lazy"><img class="face" src="/img/home/person-elif.webp" width="192" height="192" alt="" loading="lazy"><img class="face" src="/img/home/person-tomas.webp" width="192" height="192" alt="" loading="lazy"></span></li>
+          <li><span><b>Heatwave plan</b>In Climate Hub</span><span class="pile"><img class="face" src="/img/home/person-kwame.webp" width="192" height="192" alt="" loading="lazy"><img class="face" src="/img/home/person-lena.webp" width="192" height="192" alt="" loading="lazy"><img class="face" src="/img/home/person-clara.webp" width="192" height="192" alt="" loading="lazy"></span></li>
+          <li><span><b>Repairs</b>In Climate Hub</span><span class="pile"><img class="face" src="/img/home/person-amara.webp" width="192" height="192" alt="" loading="lazy"><img class="face" src="/img/home/person-daniel.webp" width="192" height="192" alt="" loading="lazy"><img class="face" src="/img/home/person-mei.webp" width="192" height="192" alt="" loading="lazy"></span></li>
+        </ul>
+
+      </article>
+
+      <article class="tile dates" id="events">
+        
+        
+        <h3>Events</h3>
+        <p>Organise a gathering, and let people say they’re coming. See what’s on in a calendar or a list, including events shared from other community calendars.</p>
+        
+        
+        <ul class="jobs" aria-hidden="true">
+          <li><time>Thu<small>18:30</small></time><span><b>Reading night</b>Riverside Bakers</span></li>
+          <li><time>Sat<small>17:00</small></time><span><b>Open rehearsal</b>Community Band</span></li>
+          <li><time>Sun<small>10:00</small></time><span><b>Planting day</b>Climate Hub</span></li>
+        </ul>
+
+      </article>
+
+      <article class="tile decide" id="decisions">
+        
+        
+        <h3>Decisions &amp; consensus</h3>
+        <p>Take a quick poll, score the options in a group decision, or run a consensus check that shows where you agree and where you don’t, with blocks for serious objections. The outcome stays with the discussion.</p>
+        
+        
+        <div class="ballot" aria-hidden="true">
+          <p class="ask-town">Where do we plant next?</p>
+          <div><b>School yard</b><p class="mix"><i class="great" style="--n: 8"></i><i class="fine" style="--n: 3"></i></p><p class="sum"><span class="great">Great 8</span><span class="fine">Seems fine 3</span></p></div>
+          <div><b>Market Street</b><p class="mix"><i class="great" style="--n: 2"></i><i class="fine" style="--n: 5"></i><i class="worry" style="--n: 4"></i></p><p class="sum"><span class="great">Great 2</span><span class="fine">Seems fine 5</span><span class="worry">Concerned 4</span></p></div>
+        </div>
+
+      </article>
+
+  </div>
+  
+  
+  <ul class="fx-list fx-3">
+    
+    <li id="community-rules">
+      <h3>Community rules</h3>
+      <p>Shared expectations for an instance or a group, so newcomers know the space they’re entering and moderators have something concrete to point to.</p>
+      
+      
+    </li>
+    
+    <li id="announcements">
+      <h3>Announcements</h3>
+      <p>Broadcast to every member: a call to action, an urgent update, or a downtime warning lands in notifications and as a push, rather than hoping it surfaces in the feed.</p>
+      
+      
+    </li>
+    
+    <li id="direct-messages">
+      <h3>Direct messages</h3>
+      <p>Private conversations, one to one or with a group.</p>
+      
+      
+    </li>
+    
+  </ul>
+  
+  
+  
+  <div class="parts fx-shot" id="shared-profiles">
+    <div class="fx-draw">
+        <div class="team" aria-hidden="true">
+          <img class="cover" src="/img/home/market-flags.webp" width="1100" height="550" alt="" loading="lazy">
+          <div class="who"><i>MS</i><p><b>Market Street Fair</b>@marketstreet</p><em>Cooperative</em></div>
+          <div class="crew">
+            <p>Team members</p>
+            <ul>
+              <li><img class="face" src="/img/home/person-amara.webp" width="192" height="192" alt="" loading="lazy">Amara</li>
+              <li><img class="face" src="/img/home/person-kwame.webp" width="192" height="192" alt="" loading="lazy">Kwame</li>
+              <li><img class="face" src="/img/home/person-rosa.webp" width="192" height="192" alt="" loading="lazy">Rosa</li>
+            </ul>
+          </div>
+        </div>
+</div>
+    
+    <div>
+      <h3>Shared profiles</h3>
+      <p>Give an organisation, a magazine or a working group its own profile, run by several people without sharing a password.</p>
+      
+      
     </div>
-  </footer>
+  </div>
+  
+  
+</section>
 
-  <div class="mx-auto flex max-w-[1140px] flex-col items-center justify-center gap-6 px-7 py-8 sm:flex-row sm:justify-between">
-    <div class="flex items-center gap-8">
-      <a href="https://opencollective.com/bonfire-networks" target="_blank" rel="noopener noreferrer"><img src="/img/oc.svg" alt="Open Collective" width="34" height="34" loading="lazy"></a>
-      <a href="https://github.com/bonfire-networks" target="_blank" rel="noopener noreferrer"><img src="/img/opensource.svg" alt="Open source" width="89" height="34" loading="lazy"></a>
+
+
+<section class="s fx fx-tools" id="tools">
+  
+  <header>
+    <p class="fx-name">Works with your tools</p>
+    <h2>Plug in the tools you already use</h2>
+    <p>Your website, your members and their data can be connected with your community instead of starting over.</p>
+    <a class="link" href="/integrations/">See all integrations</a>
+  </header>
+  
+  
+  <div class="tiles">
+    
+      <article class="tile article" id="ghost-wordpress">
+        
+        
+        <h3>Ghost and WordPress</h3>
+        <p>Bring in your archive, and new articles follow as you publish them, ready to discuss. With the Telling or Ghost integration, the discussion can also appear under the article on your website. <a href="/integrations/">See the integrations</a></p>
+        
+        
+        <div class="sync" aria-hidden="true">
+          <div class="place site">
+            <p class="where">On your website</p>
+            <p class="says">What grows back after the quarry closes?</p>
+            <img class="snap" src="/img/home/seedling.webp" alt="" loading="lazy">
+            
+            <ul class="shared-talk">
+              <li><img class="face" src="/img/home/person-lena.webp" width="192" height="192" alt="" loading="lazy"><span><b>Lena</b>I worked there. Can I send you photos?</span></li>
+              <li><img class="face" src="/img/home/person-daniel.webp" width="192" height="192" alt="" loading="lazy"><span><b>Daniel, editor</b>Please do! We’re planning a follow-up.</span></li>
+            </ul>
+
+          </div>
+          <div class="place room">
+            <p class="where">In your community</p>
+            <p class="says">Climate and land</p>
+            <span class="pile"><img class="face" src="/img/home/person-kwame.webp" width="192" height="192" alt="" loading="lazy"><img class="face" src="/img/home/person-lena.webp" width="192" height="192" alt="" loading="lazy"><img class="face" src="/img/home/person-clara.webp" width="192" height="192" alt="" loading="lazy"><img class="face" src="/img/home/person-daniel.webp" width="192" height="192" alt="" loading="lazy"><img class="face" src="/img/home/person-rosa.webp" width="192" height="192" alt="" loading="lazy"></span>
+            <p class="shared"><img src="/img/home/seedling.webp" alt="" loading="lazy"><b>What grows back after the quarry closes?</b></p>
+            
+            <ul class="shared-talk">
+              <li><img class="face" src="/img/home/person-lena.webp" width="192" height="192" alt="" loading="lazy"><span><b>Lena</b>I worked there. Can I send you photos?</span></li>
+              <li><img class="face" src="/img/home/person-daniel.webp" width="192" height="192" alt="" loading="lazy"><span><b>Daniel, editor</b>Please do! We’re planning a follow-up.</span></li>
+            </ul>
+
+          </div>
+        </div>
+
+      </article>
+
+  </div>
+  
+  
+  <ul class="fx-list fx-3">
+    
+    <li id="memberships">
+      <h3>Memberships that open doors</h3>
+      <p>Connect your Ghost memberships: readers sign in with the account they already have, and their membership decides which spaces and articles they can open.</p>
+      <a href="/ghost/">How the Ghost integration works</a>
+      
+    </li>
+    
+    <li id="federated-comments">
+      <h3>Federated comments</h3>
+      <p>Embed the Telling on any static site: readers reply from Bonfire, Mastodon, or any ActivityPub account.</p>
+      <a href="/telling">How the Telling works</a>
+      
+    </li>
+    
+    <li id="widgets">
+      <h3>Website widgets</h3>
+      <p>Show your upcoming events, team, groups or pinned posts on your own website, with one script tag.</p>
+      <a href="/widgets/">See the widgets</a>
+      
+    </li>
+    
+  </ul>
+  
+  
+  
+  <div class="parts fx-shot" id="notifications">
+    <img src="/img/bonfire-1.1-notifications-red.webp" alt="" width="1920" height="1080" loading="lazy">
+    <div>
+      <h3>Notifications on your terms</h3>
+      <p>Choose who can reach you, about what, and how: in the app, as a push notification, by email right away, or in a daily, weekly or monthly digest.</p>
+      
+      
     </div>
-    <nav class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm" aria-label="Legal and contact">
-      <a class="font-smono text-[.75rem] text-ink-3 hover:text-spark" href="/contact/">Contact</a>
-      <a class="font-smono text-[.75rem] text-ink-3 hover:text-spark" href="/press-kit/">Press kit</a>
-      <a class="font-smono text-[.75rem] text-ink-3 hover:text-spark" href="/conduct">Code of conduct</a>
-      <a class="font-smono text-[.75rem] text-ink-3 hover:text-spark" href="/privacy">Privacy</a>
-      <a class="font-smono text-[.75rem] text-ink-3 hover:text-spark" href="/">Bonfire Networks 2026</a>
+  </div>
+  
+  
+</section>
+
+
+
+<section class="s fx fx-safety" id="safety">
+  
+  <header>
+    <p class="fx-name">Safety &amp; moderation</p>
+    <h2>Hold the line, together</h2>
+    <p>Moderation burns people out when it lands on one pair of shoulders. These are tools for sharing the load, and for refusing the designs that make a place hostile in the first place.</p>
+    <a class="link" href="/moderation-toolkit">Read about the federated moderation toolkit project</a>
+  </header>
+  
+  
+  
+  <ul class="fx-list fx-3">
+    
+    <li id="flagging">
+      <h3>Flag &amp; review</h3>
+      <p>Anyone can flag; moderators see a queue and can remove what doesn’t belong.</p>
+      
+      
+    </li>
+    
+    <li id="shared-blocklists">
+      <h3>Shared blocklists</h3>
+      <p>Lean on the work other communities have already done, rather than each of you meeting the same bad actor alone.</p>
+      
+      
+    </li>
+    
+    <li id="governance">
+      <h3>Govern, your way</h3>
+      <p>Custom roles, shared profiles, and consent-based tools, so power is distributed the way your community actually decides things.</p>
+      
+      
+    </li>
+    
+  </ul>
+  
+  
+  
+  
+  <div class="fx-art" role="img" aria-label="Three people sharing the work: Amara welcomed Clara, Tomás handled a report, Mei imported a blocklist.">
+    <p><img class="face" src="/img/home/person-amara.webp" width="192" height="192" alt="" loading="lazy"><span><b>Amara</b> welcomed Clara</span></p>
+    <p><img class="face" src="/img/home/person-tomas.webp" width="192" height="192" alt="" loading="lazy"><span><b>Tomás</b> handled a report</span></p>
+    <p><img class="face" src="/img/home/person-mei.webp" width="192" height="192" alt="" loading="lazy"><span><b>Mei</b> imported a blocklist</span></p>
+  </div>
+  
+
+  
+  
+</section>
+
+
+
+<section class="s fx fx-connect" id="connect">
+  
+  <header>
+    <p class="fx-name">Federation &amp; reach</p>
+    <h2>Open to the world, as far as you like</h2>
+    <p>Your space is yours to open wide or keep closed. You decide who’s invited through the door.</p>
+    
+  </header>
+  
+  
+  <div class="tiles">
+    
+      <article class="tile network" id="federation">
+        <div>
+        
+        <h3>Fully federated</h3>
+        <p>Join a network of millions. People on Mastodon, PeerTube, Mobilizon, other fediverse apps and every other Bonfire can follow and reply without a new account, and you can follow them. A bridge reaches Bluesky and the ATmosphere too. It’s all extra reach, on top of the community you host.</p>
+        </div>
+        
+        <ul class="jobs" aria-hidden="true">
+          <li><img class="face" src="/img/home/person-rosa.webp" width="192" height="192" alt="" loading="lazy"><span><b>Rosa</b>Follows you from Mastodon</span></li>
+          <li><img class="face" src="/img/home/person-tomas.webp" width="192" height="192" alt="" loading="lazy"><span><b>Tomas</b>Replies from another Bonfire community</span></li>
+          <li><img class="face" src="/img/home/person-mei.webp" width="192" height="192" alt="" loading="lazy"><span><b>Mei</b>Reads you on Bluesky, through a bridge</span></li>
+        </ul>
+
+      </article>
+
+  </div>
+  
+  
+  <ul class="fx-list fx-3">
+    
+    <li id="invite-only">
+      <h3>Local &amp; invite-only</h3>
+      <p>Quiet and warm, a space just for your people. Nobody joins your bonfire unless you say so.</p>
+      
+      
+    </li>
+    
+    <li id="archipelago">
+      <h3>Archipelago mode</h3>
+      <p>Federate only with allies and communities you trust, and form a private interconnected network together.</p>
+      <a href="/posts/bonfire-social-1-0-5-archipelago/">About archipelago mode</a>
+      <span class="fx-status">Beta</span>
+    </li>
+    
+    <li id="bridges">
+      <h3>Bridges beyond</h3>
+      <p>Protocol bridges reach Bluesky and the wider ATmosphere, so nobody is left out.</p>
+      <a href="/vs-atmosphere/#bridge">How the bridge works</a>
+      
+    </li>
+    
+  </ul>
+  
+  
+  
+  
+  
+  <div class="fx-art" aria-hidden="true">
+    
+    <div>
+      <svg viewBox="0 0 240 180" aria-hidden="true">
+        <circle class="ring" cx="120" cy="90" r="44"/><circle cx="104" cy="78" r="5"/><circle cx="134" cy="74" r="5"/><circle cx="120" cy="98" r="5"/><circle cx="98" cy="104" r="5"/><circle cx="142" cy="104" r="5"/>
+        
+      </svg>
+      <b>Local &amp; invite-only</b>
+    </div>
+    
+    <div>
+      <svg viewBox="0 0 240 180" aria-hidden="true">
+        <path d="M84 62 156 62M76 84 108 122M164 84 132 122"/><circle class="ring" cx="66" cy="60" r="26"/><circle class="ring" cx="174" cy="60" r="26"/><circle class="ring" cx="120" cy="136" r="26"/><circle cx="58" cy="54" r="5"/><circle cx="74" cy="66" r="5"/><circle cx="166" cy="66" r="5"/><circle cx="182" cy="54" r="5"/><circle cx="112" cy="132" r="5"/><circle cx="128" cy="142" r="5"/>
+        
+      </svg>
+      <b>Archipelago mode</b>
+    </div>
+    
+    <div>
+      <svg viewBox="0 0 240 180" aria-hidden="true">
+        <path d="M58 44 134 32M134 32 198 72M198 72 172 142M172 142 96 146M96 146 32 108M32 108 58 44M58 44 198 72M58 44 172 142M134 32 96 146M134 32 32 108M198 72 96 146M172 142 32 108M58 44 18 8M134 32 158 0M198 72 240 52M172 142 212 176M96 146 76 180M32 108 0 122"/><circle class="ring" cx="58" cy="44" r="17"/><circle class="ring" cx="134" cy="32" r="14"/><circle class="ring" cx="198" cy="72" r="17"/><circle class="ring" cx="172" cy="142" r="14"/><circle class="ring" cx="96" cy="146" r="17"/><circle class="ring" cx="32" cy="108" r="14"/><circle cx="52" cy="40" r="4"/><circle cx="64" cy="48" r="4"/><circle cx="134" cy="32" r="4"/><circle cx="192" cy="76" r="4"/><circle cx="204" cy="68" r="4"/><circle cx="172" cy="142" r="4"/><circle cx="90" cy="142" r="4"/><circle cx="102" cy="150" r="4"/><circle cx="32" cy="108" r="4"/>
+        
+      </svg>
+      <b>Fully federated</b>
+    </div>
+    
+    <div>
+      <svg viewBox="0 0 240 180" aria-hidden="true">
+        <path d="M86 106C104 70 136 70 154 106M103 85V106M120 79V106M137 85V106M86 106H154"/><circle class="ring" cx="50" cy="106" r="36"/><rect class="ring" x="154" y="70" width="72" height="72" rx="10"/><circle cx="38" cy="96" r="5"/><circle cx="62" cy="98" r="5"/><circle cx="48" cy="120" r="5"/><ellipse cx="190" cy="91" rx="4.5" ry="10"/><ellipse cx="173" cy="121" rx="9" ry="4.5"/><ellipse cx="207" cy="121" rx="9" ry="4.5"/>
+      </svg>
+      <b>Bridges beyond</b>
+    </div>
+    
+  </div>
+  
+
+  
+  
+</section>
+
+
+<p class="s fx-links"><a class="link" href="/features/">See all features</a> <a class="link" href="/app/social/">Also has everything in Bonfire Social</a> <a class="link" href="/posts/for-the-things-we-can-only-do-together/">Read about the 1.1 release</a> <a class="link" href="https://docs.bonfirenetworks.org/groups.html">Guide to groups</a></p>
+
+
+
+
+
+
+
+
+
+<section class="end" id="contact">
+  <img src="/img/home/detail-far.webp" width="680" height="340" alt="Detail of the engraving: a ram and a boar at a distant fire of their own" loading="lazy">
+  <h2>Is this the one for you?</h2>
+  <p>Tell us how your community works, and we’ll help you find where to start.</p>
+  <div class="actions">
+    <a class="btn" href="/contact/">Get in touch</a>
+    <a class="link" href="/apps/">See the other flavours</a>
+    
+  </div>
+</section>
+
+
+</main>
+
+<footer class="foot">
+  
+  
+  <div class="news">
+    <div>
+      <h2>News from Bonfire</h2>
+      <p>Occasional updates about releases, community stories, and ways to take part.</p>
+    </div>
+    <div class="actions">
+      <a class="btn" href="/subscribe">Get Bonfire updates</a>
+      <a class="link" href="https://bonfire.cafe/@bonfire" rel="me">Follow @bonfire@bonfire.cafe</a>
+    </div>
+  </div>
+  
+  <div class="foot-grid">
+    
+    
+    
+    <nav aria-label="Who it’s for">
+      <h2>Who it’s for</h2>
+      <a href="/app/social/">For individuals</a>
+      <a href="/app/community/">For communities</a>
+      <a href="/publishers/">For publishers</a>
+      <a href="/science">For scholars</a>
+      <a href="/local/">For neighbours</a>
+      <a href="/archives/">For archives</a>
+      <a href="/gaia/">For Gaia</a>
+      <a href="/apps">All flavours</a>
+      <a href="/case-studies">Case studies</a>
+      
+    </nav>
+    
+    <nav aria-label="Toolkit">
+      <h2>Toolkit</h2>
+      <a href="/features">Features</a>
+      <a href="/integrations/">App integrations</a>
+      <a href="/widgets/">Widgets</a>
+      <a href="/compare">How it compares</a>
+      <a href="https://campground.bonfire.cafe">Try the demo</a>
+      
+    </nav>
+    
+    <nav aria-label="Community">
+      <h2>Community</h2>
+      <a href="/community">Get involved</a>
+      <a href="/roadmap/">Roadmap</a>
+      <a href="https://docs.bonfirenetworks.org">Documentation</a>
+      <a href="/faq">FAQs</a>
+      <a href="https://github.com/bonfire-networks">Source code</a>
+      <a href="/shop/bonfire-poster/">Merch</a>
+      
+    </nav>
+    
+    <nav aria-label="About">
+      <h2>About</h2>
+      <a href="/about">About Bonfire</a>
+      <a href="/blog">Blog</a>
+      <a href="/press/">Press</a>
+      <a href="/press-kit/">Press kit</a>
+      
+    </nav>
+    
+    <nav aria-label="Get started">
+      <h2>Get started</h2>
+      <a href="/self-hosting">Run it yourself</a>
+      <a href="/hosting">Host it with a co-op</a>
+      <a href="/mosaic">Build it with us</a>
+      <a href="/start">Compare all three</a>
     </nav>
   </div>
-</div>
-
-<script>
-
-  document.addEventListener('DOMContentLoaded', function() {
-  const lightImg = document.querySelector('.light-img');
-  const darkImg = document.querySelector('.dark-img');
-
-  function updateImage() {
-    const theme = document.body.getAttribute('data-theme');
-    if (theme === 'light') {
-      lightImg.classList.remove('hidden');
-      darkImg.classList.add('hidden');
-    } else {
-      lightImg.classList.add('hidden');
-      darkImg.classList.remove('hidden');
-    }
-  }
-
-  // Initial call
-  updateImage();
-
-  // Set up a MutationObserver to watch for changes to the data-theme attribute
-  const observer = new MutationObserver(updateImage);
-  observer.observe(document.body, { attributes: true, attributeFilter: ['data-theme'] });
-});
-
-</script>
-
+  <section class="backers" aria-labelledby="backers">
+    <h2 id="backers">Supported by organisations who believe in community-owned digital infrastructure</h2>
+    <div>
+      <a class="sponsor" href="https://croeso.toot.wales" rel="sponsored"><img src="/img/sponsors/toot-wales.webp" alt="" width="512" height="512" loading="lazy"><span>Tŵt Cymru / Toot Wales<small>Commons Sponsor</small></span></a>
+      <a href="https://nlnet.nl"><img src="/img/w-nlnet.png" alt="NLnet" width="140" loading="lazy"></a>
     </div>
+  </section>
+  <div class="foot-end">
+    <p><a href="https://opencollective.com/bonfire-networks">Open Collective</a> <a href="https://github.com/bonfire-networks/bonfire-app">Star us on GitHub</a></p>
+    <p><a href="/contact/">Contact</a> <a href="/conduct">Code&nbsp;of&nbsp;conduct</a> <a href="/privacy">Privacy</a></p>
   </div>
-  </body>
+</footer>
+
+
+</body>
 </html>

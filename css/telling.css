@@ -1,0 +1,68 @@
+/* The Telling (telling.njk), on top of home.css and pages.css. Its own classes start with tl-. */
+.home p.tl-eyebrow, .home .hero-copy p.tl-eyebrow, .home .s header p.tl-eyebrow, .home .end p.tl-eyebrow { margin: 0 0 .75rem; color: #ffb39e; font-size: var(--t1); letter-spacing: 0; font-weight: 500; line-height: 1.4; }
+.home .tl-eyebrow b { font-weight: 600; }
+.home .tl-eyebrow span { display: block; color: var(--soft); font-weight: 400; }
+.home .end p.tl-eyebrow { margin: 0; }
+
+/* The headline is a thread: three bubbles, each replying to the one above. */
+.home .tl-bubbles { display: grid; gap: .16em; width: fit-content; margin-top: .75rem; font-size: clamp(3.25rem, 9.5vw, 7.5rem); line-height: .9; }
+.home .tl-bubbles span { position: relative; width: fit-content; padding: .16em .34em .24em; border-radius: .22em; background: var(--c); color: #000; white-space: nowrap; }
+.home .tl-bubbles span::after { content: ""; position: absolute; top: calc(100% - 1px); left: .45em; width: .3em; height: .2em; background: inherit; clip-path: polygon(0 0, 100% 0, 0 100%); }
+.home .tl-bubbles span:nth-child(1) { --c: #ffb39e; }
+.home .tl-bubbles span:nth-child(2) { --c: var(--sky); margin-left: .85em; }
+.home .tl-bubbles span:nth-child(3) { --c: var(--ember); margin-left: 2.6em; }
+.home .tl-bubbles span:nth-child(3)::after { left: auto; right: .45em; clip-path: polygon(0 0, 100% 0, 100% 100%); }
+@media (max-width: 760px) {
+  .home .tl-bubbles { font-size: min(16vw, 5rem); }
+  .home .tl-bubbles span:nth-child(2) { margin-left: .4em; }
+  .home .tl-bubbles span:nth-child(3) { margin-left: 1.9em; }
+}
+.home .tl-hero > p:not(.tl-eyebrow, .tl-try) { margin-top: clamp(3rem, 5.5vw, 4.5rem); }
+.home .hero-copy p.tl-try { margin-bottom: 0; color: var(--soft); font-size: var(--t2); letter-spacing: 0; }
+.home .tl-try a { color: #fff; }
+.home .tl-song { width: var(--wide); margin: var(--mid) auto 0; padding-top: var(--mid); border-top: 1px solid var(--rule); text-align: center; }
+.home .tl-song blockquote { font: var(--quote-s); letter-spacing: -.01em; text-wrap: balance; }
+.home .tl-song figcaption { margin-top: .5rem; color: var(--soft); font-size: var(--t2); }
+
+/* How it works: replies, nested. */
+.home .tl-thread { display: grid; gap: .875rem; max-width: 58rem; margin: 0 auto; padding: 0; list-style: none; }
+.home .tl-thread li { --in: clamp(1rem, 7vw, 6rem); position: relative; display: grid; grid-template-columns: auto 1fr; gap: 0 clamp(1rem, 2.4vw, 1.75rem); padding: clamp(1.25rem, 2.6vw, 2rem); border-radius: 12px; background: var(--c); color: #000; }
+.home .tl-thread li:nth-child(1) { --c: #ffb39e; margin-right: calc(var(--in) * 2); }
+.home .tl-thread li:nth-child(2) { --c: var(--sky); margin-inline: var(--in); }
+.home .tl-thread li:nth-child(3) { --c: var(--ember); margin-left: calc(var(--in) * 2); }
+.home .tl-thread li + li::before { content: ""; position: absolute; top: -.875rem; right: 100%; width: calc(var(--in) / 2); height: calc(50% + .875rem); border: solid #6a6f80; border-width: 0 0 2px 2px; border-radius: 0 0 0 12px; }
+.home .tl-thread span { font: 700 condensed var(--t6)/.85 var(--display); font-variation-settings: "opsz" 96; }
+.home .tl-thread h3 { font: var(--h4); letter-spacing: -.01em; }
+.home .tl-thread p { margin-top: .5rem; line-height: 1.5; }
+@media (max-width: 760px) { .home .tl-thread li { --in: 1.25rem; } .home .tl-thread li:nth-child(1) { margin-right: 0; } .home .tl-thread li:nth-child(2) { margin-right: 0; } }
+
+/* The embed code */
+.home .tl-code { position: relative; border-radius: 12px; background: var(--night); }
+.home .tl-code pre { margin: 0; padding: clamp(1.5rem, 4vw, 3rem); overflow-x: auto; border-radius: inherit; font: clamp(.9375rem, 1.5vw, 1.1875rem)/1.75 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.home .tl-code code { font: inherit; }
+.home .tl-code :is(i, b, u, s) { font: inherit; text-decoration: none; }
+.home .tl-code i { color: #b4b8c6; }
+.home .tl-code b { color: var(--ember); }
+.home .tl-code u { color: var(--sky); }
+.home .tl-code s { color: #ffb39e; }
+.home .tl-code button { position: absolute; z-index: 1; top: 1rem; right: 1rem; min-width: 5.5rem; padding: .625rem 1rem; border: 0; border-radius: 6px; background: #fff; color: #000; font: 500 var(--t1)/1.3 var(--text); cursor: pointer; }
+@media (hover: hover) { .home .tl-code button:hover { background: var(--ember); } }
+@media (max-width: 760px) { .home .tl-code pre { padding-top: 4.5rem; } }
+.home .tl-note { max-width: 38rem; margin: 1.75rem auto 0; color: var(--read); text-align: center; text-wrap: pretty; }
+.home .tl-note b { color: #fff; font-weight: 600; }
+.home .tl-note span { display: block; }
+
+/* The platforms */
+.home .tl-stack { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: .875rem; }
+.home .tl-stack li { display: grid; grid-template-rows: 1fr auto auto; min-height: 9.5rem; padding: 1.25rem; border-radius: 12px; background: var(--paper); color: #000; }
+.home .tl-stack svg { width: 2.25rem; height: 2.25rem; }
+.home .tl-stack b { font: 600 var(--t2)/1.3 var(--display); }
+.home .tl-stack span { color: #555; font-size: var(--t1); }
+@media (min-width: 1001px) { .home .tl-stack { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+
+/* Philosophy */
+.home .tl-guin { margin: 0; padding: clamp(1.75rem, 5vw, 4.5rem); border-radius: 12px; background: #ffb39e; color: #000; }
+.home .tl-guin blockquote { font: var(--quote); letter-spacing: -.015em; text-wrap: pretty; }
+.home .tl-guin figcaption { margin-top: 1.75rem; font-size: var(--t2); font-weight: 500; }
+@media (min-width: 901px) { .home .tl-beliefs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.home .end .tl-last { max-width: 12em; font-size: var(--t7); }

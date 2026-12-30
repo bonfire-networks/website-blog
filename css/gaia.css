@@ -1,0 +1,40 @@
+/* The Gaia page (gaia.njk), on top of home.css and the drawings in barrio.css. */
+/* Lichen. barrio.css says where a flavour's colour goes. */
+.home[data-flavour="gaia"] { --key: #cfe07a; --tint: #eff5d2; }
+.home .hero-copy .status { margin: 0 0 1.25rem; padding: .5rem 1rem; border-radius: 99px; background: var(--night); font-size: var(--t1); font-weight: 500; line-height: 1.2; letter-spacing: 0; }
+
+/* Opening: three places, each with its own post. */
+.home .places { order: 2; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .875rem; width: var(--wide); margin: var(--mid) auto 0; }
+.home .places > div { position: relative; height: 32rem; border-radius: 12px; overflow: hidden; }
+.home .places > div > img { width: 100%; height: 100%; object-fit: cover; }
+.home .places .note { position: absolute; inset: auto 1rem 1rem; text-wrap: balance; }
+
+/* Readings. */
+.home .air { background: var(--tint); }
+.home .air li { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) 3rem; }
+.home .air li i { height: .75rem; border-radius: 99px; background: linear-gradient(90deg, var(--tone) calc(var(--n) * 10%), rgb(0 0 0 / .1) 0); }
+.home .air li span { text-align: right; }
+.home .air .good { --tone: #4fae6d; } .home .air .fair { --tone: #e0a526; } .home .air .high { --tone: #d2493a; }
+.home .hours { display: grid; grid-template-columns: repeat(5, 1fr); gap: .5rem; margin: auto 0 0; padding: 0 0 1.5rem; list-style: none; text-align: center; }
+.home .hours li { display: grid; justify-items: center; gap: .375rem; }
+.home .hours span { color: var(--read); font-size: var(--t1); }
+.home .hours b { font: 600 var(--t4)/1.2 var(--display); }
+/* How likely it is to rain: a glass filling up. */
+.home .hours i { width: 100%; height: 5rem; border-radius: 8px; background: linear-gradient(0deg, var(--key) calc(var(--n) * 1%), rgb(255 255 255 / .12) 0); }
+.home .tile.carbon { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 1.5rem 3.75rem; padding-bottom: 1.75rem; background: var(--key); }
+.home .carbon > div:first-child p { max-width: 27rem; margin-top: .625rem; line-height: 1.5; text-wrap: pretty; }
+.home .curve svg { width: 100%; }
+.home .curve p { display: flex; justify-content: space-between; font-size: var(--t1); }
+
+.home .dream { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: var(--mid) var(--gut); }
+.home .dream img { width: 100%; border-radius: 12px; }
+.home .dream h2 { font-size: var(--t6); }
+.home .dream p { max-width: 33rem; margin-top: 1.25rem; color: var(--read); font-size: var(--t3); }
+
+@media (max-width: 1000px) {
+  .home .places { grid-template-columns: minmax(0, 1fr); }
+  .home .places > div { height: 20rem; }
+}
+@media (max-width: 760px) {
+  .home .tile.carbon, .home .dream { grid-template-columns: minmax(0, 1fr); }
+}

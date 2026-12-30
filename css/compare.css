@@ -1,0 +1,74 @@
+/* /compare/: one table on a white sheet, showing one kind of tool at a time. The rest comes from home.css. */
+.home .versus { width: var(--wide); margin: var(--mid) auto 0; }
+.home .versus h2 { text-align: center; font: var(--h4); letter-spacing: -.01em; word-spacing: 0; }
+.home .kinds { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin: 1.25rem 0 2rem; }
+.home .kinds[hidden] { display: none; }
+.home .kinds :is(button, a) { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .5rem 1.125rem; border: 0; border-radius: 99px; background: var(--night); color: #fff; font-weight: 500; text-decoration: none; cursor: pointer; }
+.home .kinds a { gap: .5rem; }
+.home .kinds button[aria-pressed="true"] { background: var(--ember); color: #000; }
+@media (hover: hover) { .home .kinds :is(button[aria-pressed="false"], a):hover { background: #3d414e; } }
+
+.home .chart { --label: 10rem; --n: 28; position: relative; overflow-x: auto; border-radius: 12px; background: #fff; color: #000; }
+/* --n counts the tools on show, Bonfire included: equal columns that never get narrower than 6.3rem, which fits "Nonprofit". */
+.home .chart table { width: 100%; min-width: calc(var(--label) + var(--n) * 6.3rem); table-layout: fixed; border-collapse: separate; border-spacing: 0; font-size: var(--t1); line-height: 1.3; }
+.home .chart :is(th, td) { padding: .75rem .5rem .75rem .75rem; border-top: 1px solid #dedfe0; text-align: left; vertical-align: top; font-weight: 400; }
+.home .chart [hidden] { display: none; }
+.home .chart thead :is(th, td) { padding-block: 1.25rem 1rem; border: 0; font-size: .8125rem; font-weight: 600; }
+.home .chart thead th { padding-right: 0; }
+.home .chart thead img { width: 2.25rem; height: 2.25rem; margin-bottom: .625rem; border-radius: 6px; object-fit: contain; }
+/* The feature names and Bonfire stay put while the others scroll by. */
+.home .chart tr > :first-child { position: sticky; left: 0; z-index: 1; width: var(--label); padding-left: 1.25rem; background: #fff; font-weight: 600; }
+.home .chart .us { position: sticky; left: var(--label); z-index: 1; border-color: rgb(0 0 0 / .16); background: var(--ember); }
+/* A group starts with a grey strip across the whole table; its name may run past the first column. */
+.home .chart tr.band > * { background: #f1f1f2; }
+.home .chart tr.band > th { z-index: 2; font: 600 var(--t2)/1.3 var(--display); letter-spacing: 0; white-space: nowrap; }
+.home .chart .model td { font-variant-numeric: tabular-nums; font-size: .8125rem; }
+.home .chart small { display: block; margin-top: .125rem; color: #55585f; font-size: .8125rem; line-height: 1.3; }
+.home .chart .us small { color: #000; }
+
+/* A full, half, empty or dashed circle, so the answer never depends on colour. */
+.home .chart td { padding-right: .125rem; }
+.home .chart td > small { padding-right: .375rem; }
+.home .chart td > span { display: flex; align-items: flex-start; gap: .3125rem; font-weight: 500; }
+.home .chart td > span::before { content: ""; flex: none; box-sizing: border-box; margin-top: .125rem; width: .875rem; height: .875rem; border: 2px solid #000; border-radius: 50%; }
+.home .chart td > .yes { color: #1f5c3a; }
+.home .chart .yes::before { border-color: #2f7d4f; background: #2f7d4f; }
+.home .chart .partial::before { background: linear-gradient(90deg, #000 50%, transparent 50%); }
+.home .chart .soon::before { border-style: dashed; }
+.home .chart td > .no { color: #8f322d; }
+.home .chart .no::before { border-color: #b8524c; }
+.home .chart td > .unknown { color: #6a6d74; font-weight: 400; }
+.home .chart .unknown::before { border-color: #a5a8ae; }
+
+/* The fediverse comparison has a page of its own. */
+.home .fedi { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem var(--gut); margin-top: .875rem; padding: clamp(1.5rem, 3vw, 2.5rem); border-radius: 12px; background: var(--sky); color: #000; }
+.home .fedi h3 { font: var(--h4); letter-spacing: -.01em; word-spacing: 0; }
+.home .fedi p { max-width: 36rem; margin-top: .5rem; color: #000; }
+.home .fedi-links { display: flex; flex: none; flex-wrap: wrap; gap: .75rem; }
+.home .fedi .btn { flex: none; background: #000; color: #fff; }
+
+/* Links to each tool's own page. */
+.home .chart thead a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.home .versus-links { margin-top: 1.5rem; font-size: var(--t1); line-height: 1.9; }
+.home .versus-links p { color: var(--soft); }
+.home .versus-links b { margin-right: .5rem; color: #fff; font-weight: 600; }
+.home .versus-links a { display: inline-block; margin-right: .875rem; color: var(--soft); text-decoration-thickness: 1px; text-underline-offset: .25em; }
+.home .versus-links a:hover { color: #fff; }
+
+.home .versus .fine { max-width: 34rem; margin: 1.5rem auto 0; color: var(--soft); font-size: var(--t1); text-align: center; }
+.home .versus .fine a { color: #fff; text-decoration-thickness: 1px; text-underline-offset: .25em; }
+
+/* Room for most labels and notes to fit on one line. */
+@media (min-width: 1200px) { .home .chart { --label: 12.5rem; --w: min(84rem, 100vw - 4rem); width: var(--w); margin-inline: calc((100% - var(--w)) / 2); } }
+@media (max-width: 760px) {
+  .home .kinds { flex-wrap: nowrap; justify-content: flex-start; margin-inline: calc(-1 * var(--gut)); padding-inline: var(--gut); overflow-x: auto; scrollbar-width: none; }
+  .home .kinds :is(button, a) { flex: none; }
+  .home .fedi { display: block; }
+  .home .fedi-links { margin-top: 1.25rem; }
+  .home .chart { --label: 6.75rem; margin-inline: calc(-1 * var(--gut) + .5rem); }
+  .home .chart tr > :first-child { padding-left: .875rem; font-size: .8125rem; }
+}
+
+/* Only one tool to compare with, so no buttons above: a narrower table. */
+.home .versus h2 + .chart { margin-top: 1.5rem; }
+@media (min-width: 761px) { .home .versus h2 + .chart[data-first] { width: 100%; max-width: 52rem; margin-inline: auto; } }

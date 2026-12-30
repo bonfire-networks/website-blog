@@ -1,0 +1,121 @@
+/* Case studies (case-studies/index.njk), on top of home.css and pages.css.
+   One colour per community, the same as its flavour's page where it has one. */
+.home .cs-jacobin { --c: #ffb39e; }
+.home .cs-mentaal { --c: var(--sky); }
+.home .cs-totnes { --c: var(--ember); }
+.home .cs-science { --c: #b8adff; }
+.home p.cs-eyebrow, .home .hero-copy p.cs-eyebrow, .home .s header p.cs-eyebrow { margin: 0 0 .75rem; color: var(--ember); font-size: var(--t1); letter-spacing: 0; font-weight: 500; line-height: 1.4; }
+
+/* The quotes, all in view: the communities speak first. */
+.home .cs-goals { width: var(--wide); margin: var(--mid) auto 0; }
+.home .cs-goals h2 { margin-bottom: 1.25rem; font: var(--h4); letter-spacing: -.01em; word-spacing: 0; text-align: center; }
+.home .cs-goals ul { display: grid; gap: .875rem; }
+.home .cs-goals li { border-radius: 12px; background: var(--c); color: #000; }
+.home .cs-goals figure { display: grid; align-content: space-between; gap: 2rem; height: 100%; margin: 0; padding: clamp(1.5rem, 3vw, 2.5rem); }
+.home .cs-goals :is(blockquote, p) { font: var(--quote); letter-spacing: -.015em; text-wrap: balance; }
+/* A quote we are still waiting for. */
+.home .cs-goals .cs-soon { border: 2px dashed var(--c); background: none; color: var(--c); }
+.home .cs-goals figcaption { font-size: var(--t2); }
+.home .cs-goals :is(a, b) { color: inherit; font-weight: 600; }
+@media (min-width: 761px) {
+  .home .cs-goals ul { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .home .cs-goals li { grid-column: span 7; min-height: 19rem; }
+  .home .cs-goals li:nth-child(4n + 2), .home .cs-goals li:nth-child(4n + 3) { grid-column: span 5; }
+}
+
+/* A community's story, on a sheet of its colour. */
+.home .cs-full > .cs-eyebrow { margin-bottom: 1.25rem; text-align: center; }
+.home .cs-sheet { --btn-bg: #000; --btn-fg: #fff; --btn-bg-hover: #333; border-radius: 12px; overflow: hidden; background: var(--c); color: #000; scroll-margin-top: 5rem; }
+.home .cs-sheet a:not(.btn) { color: inherit; }
+.home .cs-pic, .home .cs-pic img { display: block; width: 100%; }
+.home .cs-pic img { height: auto; }
+.home .cs-text { display: grid; align-content: start; justify-items: start; gap: 1rem; padding: clamp(1.5rem, 3.4vw, 3rem); }
+.home .cs-what { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; font-size: var(--t2); font-weight: 600; }
+.home .cs-what span { padding: .125rem .625rem; border: 1px solid; border-radius: 6px; font-size: var(--t1); font-weight: 500; }
+.home .cs-sheet :is(h2, .cs-text > h3) { font: 700 condensed var(--t6)/.96 var(--display); word-spacing: .03em; font-variation-settings: "opsz" 96; text-align: left; text-wrap: balance; }
+.home .cs-sheet h2 a { text-decoration: none; }
+@media (hover: hover) { .home .cs-sheet h2 a:hover { text-decoration: underline; text-decoration-thickness: .04em; text-underline-offset: .08em; } }
+.home .cs-after h3 { margin-bottom: .25rem; font-size: var(--t1); font-weight: 500; }
+.home .cs-after p, .home .cs-text .cs-goal { font: var(--h4); letter-spacing: -.01em; text-wrap: pretty; }
+.home .cs-text .actions { justify-content: flex-start; margin-top: .5rem; }
+.home .cs-facts { display: grid; align-content: start; gap: 1.25rem; margin: 0; padding: clamp(1.5rem, 3.4vw, 3rem); padding-top: 0; }
+.home .cs-facts > div { padding-top: .75rem; border-top: 1px solid rgb(0 0 0 / .25); }
+.home .cs-facts dt { font-size: var(--t1); }
+.home .cs-facts dd { margin: .125rem 0 0; font-weight: 500; }
+.home .cs-facts li::first-letter { text-transform: uppercase; }
+.home .cs-foot { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; width: 100%; margin-top: auto; padding-top: 1rem; border-top: 1px solid rgb(0 0 0 / .25); }
+.home .cs-foot span { font-weight: 600; }
+@media (min-width: 761px) {
+  .home .cs-full .cs-pic img { height: clamp(20rem, 42vw, 34rem); object-fit: contain; background: #ff0000; }
+  .home .cs-full .cs-sheet { display: grid; grid-template-columns: 1.7fr 1fr; }
+  .home .cs-full .cs-pic { grid-column: 1 / -1; }
+  .home .cs-full .cs-facts { padding-top: clamp(1.5rem, 3.4vw, 3rem); padding-left: 0; }
+}
+.home .cs-more { display: grid; gap: .875rem; }
+@media (min-width: 761px) {
+  .home .cs-more { grid-template-columns: 1fr 1fr; }
+  .home .cs-more .cs-sheet { display: grid; grid-template-rows: auto 1fr; }
+  .home .cs-more .cs-text { grid-template-rows: auto auto auto 1fr auto; }
+}
+
+/* Jacobin's full story (case-studies/jacobin.njk), in the red of their own screens. The Ghost page shares the pieces below. */
+.home :is(.cj-hero, .cj-why) { --btn-bg: #000; --btn-fg: #fff; --btn-bg-hover: #333; display: grid; gap: 2rem var(--gut); border-radius: 12px; overflow: hidden; background: #ff3b30; color: #000; }
+.home .cj-hero { width: var(--wide); margin: 1rem auto 0; padding: clamp(1.5rem, 5vw, 4rem); }
+.home .cj-hero p { max-width: 30rem; margin: 1.5rem 0 1.75rem; font-size: var(--t4); line-height: 1.45; }
+.home .cj-hero p.cj-kicker { margin: 0 0 1rem; font-size: var(--t2); font-weight: 600; }
+.home .cj-hero h1 { max-width: 6em; }
+.home .cj-hero > img { width: auto; max-height: 34rem; margin-inline: auto; }
+.home .cj-why { padding: clamp(1.5rem, 5vw, 4rem); }
+.home .cj-why > img { width: auto; max-height: 36rem; margin-inline: auto; }
+.home .cj-why > div { display: grid; justify-items: start; gap: 1.25rem; line-height: 1.55; }
+.home .cj-why h2 { margin-bottom: .5rem; }
+.home .cj-why p { max-width: 38rem; }
+@media (min-width: 761px) {
+  .home .cj-hero { grid-template-columns: 1.4fr 1fr; align-items: center; }
+  .home .cj-why { grid-template-columns: 1fr 2fr; align-items: center; }
+}
+@media (max-width: 760px) { .home :is(.cj-hero, .cj-why) > img { max-height: 20rem; } }
+.home .cj-quote { max-width: 56rem; text-align: center; }
+.home .cj-quote blockquote { margin: 0; font: var(--quote); letter-spacing: -.015em; text-wrap: balance; }
+.home .cj-quote figcaption { margin-top: var(--near); color: var(--soft); }
+.home .cj-quote b { color: #fff; font-weight: 600; }
+.home .cj-wide { width: 100%; border-radius: 12px; }
+.home .cj-shots { display: grid; gap: 2.5rem .875rem; }
+.home .cj-shots figure { margin: 0; }
+.home .cj-shots img { width: 100%; aspect-ratio: 3 / 2; border-radius: 12px; object-fit: cover; object-position: top; }
+.home .cj-shots figcaption { max-width: 33rem; margin-top: 1rem; color: var(--read); }
+.home .cj-shots b { color: #fff; font-weight: 600; }
+.home .cj-squares { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .875rem; margin-top: .875rem; }
+.home .cj-squares img { width: 100%; border-radius: 12px; }
+@media (min-width: 761px) {
+  .home .cj-shots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home .wide-first li:first-child { grid-column: 1 / -1; }
+  .home .wide-first li:first-child img { aspect-ratio: auto; }
+}
+.home .cj-aside { margin-top: var(--mid); padding: clamp(1.5rem, 3vw, 2.25rem); border-radius: 12px; background: var(--night); }
+.home .cj-aside h3 { font: var(--h3); letter-spacing: -.015em; }
+.home .cj-aside p { max-width: 46rem; margin: .75rem 0; color: var(--read); }
+
+/* The Ghost integration (ghost.njk). Cards and space keep things apart here, no rules. */
+.home .cj-steps li { font: var(--h4); letter-spacing: -.01em; text-wrap: balance; }
+.home #wild .cs-facts > div { padding-top: 0; border: 0; }
+.home .gh-pair { display: grid; gap: .875rem; }
+.home .gh-pair > li { --btn-bg: #fff; --btn-fg: #000; display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; padding: clamp(1.5rem, 3vw, 2.25rem); border-radius: 12px; background: var(--night); }
+.home .gh-pair > li.ours { --btn-bg: #000; --btn-fg: #fff; --btn-bg-hover: #333; background: #ffb39e; color: #000; }
+.home .gh-pair h3 { font: var(--h3); letter-spacing: -.015em; }
+.home .gh-list { display: grid; gap: .5rem; padding-left: 1.125rem; list-style: disc; }
+.home .gh-pair .actions { margin-top: auto; padding-top: .5rem; }
+.home .gh-pair .ours .link { color: inherit; }
+@media (min-width: 761px) { .home .gh-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } .home .cj-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.home .gh-areas { display: grid; gap: .875rem; }
+.home .gh-areas details { border-radius: 12px; background: var(--night); }
+.home .gh-areas summary { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.25rem clamp(1.5rem, 3vw, 2.25rem); border-radius: 12px; list-style: none; cursor: pointer; }
+.home .gh-areas summary::-webkit-details-marker { display: none; }
+.home .gh-areas summary::after { content: ""; flex: none; width: .625rem; height: .625rem; border: solid; border-width: 0 2px 2px 0; rotate: 45deg; translate: 0 -.1875rem; transition: rotate .16s var(--ease); }
+.home .gh-areas [open] > summary::after { rotate: 225deg; translate: 0 .1875rem; }
+.home .gh-areas h3 { font: var(--h4); letter-spacing: -.01em; }
+@media (hover: hover) { .home .gh-areas summary:hover h3 { text-decoration: underline 1px; text-underline-offset: .2em; } }
+.home .gh-rows { display: grid; gap: 1.5rem var(--gap); padding: .5rem clamp(1.5rem, 3vw, 2.25rem) 2rem; }
+.home .gh-rows dt { font-weight: 600; }
+.home .gh-rows dd { margin: .25rem 0 0; color: var(--read); }
+@media (min-width: 761px) { .home .gh-rows { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

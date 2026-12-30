@@ -1,0 +1,98 @@
+/* The publishers page (publishers.njk), on top of home.css and the drawings in barrio.css. */
+/* Newspaper pink. barrio.css says where a flavour's colour goes. */
+.home[data-flavour="publishers"] { --key: #ffb39e; --tint: #ffe1d8; }
+
+/* Why now: the story reads down the left, its one number stands on the right. */
+.home #why { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; gap: var(--mid) clamp(2.5rem, 7vw, 6.5rem); }
+.home #why h2 { max-width: 9em; margin-bottom: 2rem; line-height: .98; }
+.home .why-copy p { max-width: 33rem; font-size: var(--t3); line-height: 1.6; letter-spacing: -.011em; color: var(--read); }
+.home .why-copy .turn { margin-top: 1.25rem; color: #fff; }
+.home .toll { margin: 0; }
+.home .toll b { display: block; color: var(--key); font: 800 condensed clamp(7rem, 17vw, 14rem)/.8 var(--display); font-variation-settings: "opsz" 96; letter-spacing: -.02em; }
+.home .toll figcaption { max-width: 24rem; margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid rgb(255 255 255 / .3); line-height: 1.5; color: var(--read); text-wrap: pretty; }
+.home .toll a { white-space: nowrap; }
+.home #why + .seen { margin-top: var(--far); }
+
+
+
+
+/* The Jacobin case study, on a panel in this page's pale pink. Their red stays in the drawing and in their own screens. */
+.home #jacobin { --pad: clamp(1.25rem, 4.5vw, 3.5rem); --read: #40312d; --btn-bg: #000; --btn-fg: #fff; --btn-bg-hover: #333; box-sizing: border-box; padding: var(--pad); border-radius: 12px; overflow: hidden; background: var(--tint); color: #000; }
+.home #jacobin .link { color: inherit; }
+.home .lede { display: grid; grid-template-columns: minmax(0, 1fr) clamp(16rem, 30vw, 24rem); gap: clamp(2rem, 6vw, 6rem); }
+.home .lede h2 { max-width: 8em; font-size: clamp(2.75rem, 6.2vw, 5.5rem); line-height: .92; }
+.home .lede p { max-width: 33rem; margin-top: 1.75rem; font-size: var(--t3); line-height: 1.5; letter-spacing: -.011em; color: var(--read); text-wrap: pretty; }
+.home .lede .actions { justify-content: start; margin: 2rem 0 3.5rem; }
+/* The drawing stands on the top edge of the front page. */
+.home .lede > img { display: block; align-self: end; width: 100%; height: auto; }
+.home .paper { border-radius: 12px; overflow: hidden; }
+.home .paper img { display: block; width: 100%; height: auto; aspect-ratio: 1580 / 772; object-fit: cover; object-position: top; }
+.home .built { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem 1.75rem; margin-top: 1.75rem; }
+/* Three pieces of Jacobin.social in one frame: same size, same white, nothing cut off. */
+.home .shot { box-sizing: border-box; height: 18rem; margin: 0; border-radius: 8px; overflow: hidden; background: #fff; }
+.home .shot img { display: block; }
+.home .shot b { font-weight: 600; }
+.home .built .shot p { max-width: none; margin: 0; color: #000; line-height: 1.35; }
+.home .cover { display: flex; flex-direction: column; }
+.home .cover img { flex: 1; width: 100%; height: 0; min-height: 0; object-fit: cover; }
+.home .built .cover p { padding: 1rem 1.25rem 1.125rem; font-size: var(--t1); }
+.home .cover b { display: block; font-size: var(--t4); letter-spacing: -.02em; line-height: 1.2; }
+.home .entry { display: grid; align-content: center; justify-items: center; gap: .75rem; padding: 1.25rem 1.5rem; text-align: center; }
+.home .entry img { width: 5rem; height: 5rem; }
+.home .built .entry .field { box-sizing: border-box; width: 100%; max-width: 17rem; padding: .625rem 1.125rem; border: 1px solid #ffb3b3; border-radius: 99px; color: #6b6b6b; font-size: var(--t1); text-align: left; }
+.home .built .entry .go { padding: .5rem 1.5rem; border-radius: 99px; background: #f00; color: #fff; font-weight: 600; }
+.home .rooms-list { display: grid; grid-template-rows: repeat(4, minmax(0, 1fr)); padding: .375rem 1.25rem; }
+.home .rooms-list li { display: flex; align-items: center; gap: 1.125rem; font-size: var(--t2); }
+.home .rooms-list li + li { border-top: 1px solid #ffd0d0; }
+.home .rooms-list img { width: 3rem; height: 3rem; }
+.home .built h3 { margin-top: 1.25rem; font: var(--h3); letter-spacing: -.015em; text-wrap: balance; }
+.home .built p { max-width: 26rem; margin-top: .625rem; line-height: 1.5; color: var(--read); text-wrap: pretty; }
+.home .next { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 3rem; margin-top: var(--mid); padding-top: 2rem; border-top: 1px solid rgb(0 0 0 / .3); }
+.home .next p { max-width: 24em; font: var(--h3); letter-spacing: -.015em; text-wrap: balance; }
+
+/* What we build: the offer on the left, its four parts set large on the right. */
+.home .offer { --btn-bg: #000; --btn-fg: #fff; --btn-bg-hover: #333; display: grid; grid-template: auto 1fr / minmax(0, 1fr) minmax(0, 1fr); gap: 2rem clamp(2rem, 6vw, 6rem); padding: clamp(2rem, 4vw, 3.5rem); border-radius: 12px; background: var(--key); color: #000; }
+.home .offer h2 { max-width: 8em; font-size: var(--t7); }
+.home .offer header p { max-width: 27rem; color: inherit; }
+.home .offer dl { grid-area: 1 / 2 / span 2; }
+.home .offer dl > div { padding: 1.5rem 0; border-top: 1px solid rgb(0 0 0 / .3); }
+.home .offer dl > div:first-child { padding-top: 0; border: 0; }
+.home .offer dl > div:last-child { padding-bottom: 0; }
+.home .offer dt { font: 700 condensed var(--t6)/1 var(--display); word-spacing: .03em; }
+.home .offer dd { margin-top: .5rem; line-height: 1.5; text-wrap: balance; }
+.home .terms { align-self: end; }
+.home .terms p { max-width: 24rem; margin-top: 1rem; font-size: var(--t1); line-height: 1.5; }
+
+@media (max-width: 1000px) {
+  .home .rooms-list { padding-inline: 1rem; }
+  .home .rooms-list li { gap: .75rem; }
+  /* Too narrow for two drawings side by side. */
+  .home .tile:is(.reach, .members) { grid-column: 1 / -1; }
+}
+
+@media (max-width: 760px) {
+  /* One column: the number comes between the problem and the answer. */
+  .home #why { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .home .why-copy { display: contents; }
+  .home #why h2 { margin: 0; }
+  .home .toll { margin: 1rem 0; }
+  .home .why-copy .turn { order: 1; margin: 0; }
+  /* This phone screen is shorter than Barrio's, so the stage ends where it does. */
+  [data-flavour="publishers"] .square { height: auto; }
+  .home .lede { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .home .lede .actions { margin-bottom: 2rem; }
+  .home .lede > img { width: 13rem; justify-self: center; }
+  /* Kept large enough to read, so it runs off the right edge. */
+  .home .paper { margin-right: calc(-1 * var(--pad)); border-radius: 10px 0 0 10px; }
+  .home .paper img { width: 40rem; max-width: none; }
+  .home .built { grid-template-columns: minmax(0, 1fr); }
+  .home .offer { grid-template: none / minmax(0, 1fr); padding: 1.75rem 1.25rem 1.5rem; }
+  .home .offer dl { grid-area: auto; }
+  .home .offer dl > div:first-child { padding-top: 1.5rem; border-top: 1px solid rgb(0 0 0 / .3); }
+  .home .terms .btn { display: block; text-align: center; }
+}
+
+/* The last place among the partners is open: a plus where the logo would be, and a button. */
+.home .peers .yours .logo { background: var(--key); color: #000; }
+.home .peers .yours svg { width: 50%; }
+.home .peers .yours p:last-child { margin-top: 1.25rem; }

@@ -1,1479 +1,330 @@
 <!doctype html>
-<html data-theme="dark" class="bg-base-100 w-full antialiased" lang="en">
-  <head>
-    <meta charset="utf-8">
-    <link rel="alternate" href="/feed/feed.xml" type="application/atom+xml" title="Bonfire">
-    
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Telling — Federated Comments for the Open Web</title>
-    <meta name="description" content="Embed federated comment threads on any static site. Readers reply from Bonfire, Mastodon, or any ActivityPub account. No walled gardens, no surveillance.">
-    
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet">
-
-
-    <link rel="icon" type="image/x-icon" href="/img/favicon.ico">
-
-    <!-- OpenGraph meta tags for social sharing -->
-    <meta property="og:title" content="The Telling — Federated Comments for the Open Web">
-    <meta property="og:description" content="Embed federated comment threads on any static site. Readers reply from Bonfire, Mastodon, or any ActivityPub account. No walled gardens, no surveillance.">
-    <meta property="og:type" content="article">
-    <meta property="og:url" content="https://bonfirenetworks.org//telling/">
-    
-    <!-- Twitter card tags -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="The Telling — Federated Comments for the Open Web">
-    <meta name="twitter:description" content="Embed federated comment threads on any static site. Readers reply from Bonfire, Mastodon, or any ActivityPub account. No walled gardens, no surveillance.">
-    
-    
-    
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&amp;family=Inter:wght@400;700&amp;display=swap" rel="stylesheet">
-    <link
-    rel="stylesheet" href="/css/style_v2.css?v3.6">
-    <script async defer src="https://buttons.github.io/buttons.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/intersect@3.x.x/dist/cdn.min.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/focus@3.x.x/dist/cdn.min.js"></script>
-    <script nomodule src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
-    
-    <script src="//unpkg.com/alpinejs" defer></script>
-    <link href="https://unpkg.com/prismjs@1.20.0/themes/prism-okaidia.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/duotone/style.css">
-    <script defer data-domain="bonfirenetworks.org" src="https://plausible.bonfire.cafe/js/script.js"></script>
-  </head>
-  <body data-theme="dark" class="body-theme w-full bg-base-100 antialiased">
-  <a class="skip-link" href="#content">Skip to content</a>
-  <div class="drawer">
-    <input id="my-drawer-2" type="checkbox" class="drawer-toggle" />
-    <div class="drawer-content flex flex-col">
-      <!-- Navbar -->
-      
-
-
-
-
-
-
-
-
-
-
-
-
-
-<nav class="sticky top-0 z-[70] bg-night/80 backdrop-blur-md border-b border-ink/[0.07] font-body" aria-label="Main">
-<div class="max-w-[1140px] mx-auto px-7 flex items-center h-16 gap-1.5">
-  <a class="flex items-center gap-2.5 flex-none text-ink" href="/" aria-label="Bonfire Networks home">
-    <div class="bg-center bg-no-repeat bg-cover w-[30px] h-10" style="background-image:url(/img/bonfire.png)"></div>
-    
-  </a>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   
-  <div class="hidden lg:flex items-center gap-0.5 ml-auto self-stretch">
-    
-    <div class="dropdown place-content-center dropdown-hover ">
-      <div tabindex="0" role="button" class="px-[13px] py-2 rounded-md text-[.92rem] text-ink-2 whitespace-nowrap transition-colors duration-150 hover:text-ink hover:bg-ink/5 flex items-center gap-1.5 cursor-pointer ">Explore <svg class="size-[.7em] text-ink-3" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></div>
-      <div class="dropdown-content z-[80] pt-2">
-        <div tabindex="0" class="w-[460px] rounded-xl border border-ink/15 bg-night-2/95 p-2 backdrop-blur-md shadow-[0_22px_54px_-20px_rgba(0,0,0,.88)]">
-          <div class="p-2">
-            <p class="font-disp text-[1.08rem] font-bold leading-tight text-ink">Explore what your community could build.</p>
-          </div>
-          <ul>
-            <li>
-              <a class="group/setup flex items-start gap-4 rounded-lg p-2 text-left transition-colors hover:bg-ink/[0.055] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70 " href="/features">
-                <span class="mt-0.5 flex w-[4.75rem] flex-none justify-center rounded-md border border-flame/25 bg-flame/[0.07] px-1.5 py-1.5 font-smono text-[.6875rem] font-bold tracking-[.06em] text-spark">BUILD</span>
-                <span class="min-w-0 flex-1">
-                  <span class="font-disp text-[1.02rem] font-bold leading-tight text-ink">Features</span>
-                  <span class="block text-[.84rem] leading-[1.45] text-ink-3">Explore the building blocks your community can combine.</span>
-                </span>
-                <span class="mt-1 text-ink-3 transition-[translate,color] duration-200 ease-[cubic-bezier(.23,1,.32,1)] group-hover/setup:translate-x-1 group-hover/setup:text-spark" aria-hidden="true">→</span>
-              </a>
-            </li>
-            <li>
-              <a class="group/setup flex items-start gap-4 rounded-lg p-2 text-left transition-colors hover:bg-ink/[0.055] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70 " href="/case-studies">
-                <span class="mt-0.5 flex w-[4.75rem] flex-none justify-center rounded-md border border-leaf/25 bg-leaf/[0.07] px-1.5 py-1.5 font-smono text-[.6875rem] font-bold tracking-[.06em] text-leaf">STORIES</span>
-                <span class="min-w-0 flex-1">
-                  <span class="font-disp text-[1.02rem] font-bold leading-tight text-ink">Case studies</span>
-                  <span class="block text-[.84rem] leading-[1.45] text-ink-3">See how communities are shaping Bonfire for their needs.</span>
-                </span>
-                <span class="mt-1 text-ink-3 transition-[translate,color] duration-200 ease-[cubic-bezier(.23,1,.32,1)] group-hover/setup:translate-x-1 group-hover/setup:text-leaf" aria-hidden="true">→</span>
-              </a>
-            </li>
-            <li>
-              <a class="group/setup flex items-start gap-4 rounded-lg p-2 text-left transition-colors hover:bg-ink/[0.055] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70 " href="/compare">
-                <span class="mt-0.5 flex w-[4.75rem] flex-none justify-center rounded-md border border-corn/25 bg-corn/[0.07] px-1.5 py-1.5 font-smono text-[.6875rem] font-bold tracking-[.06em] text-corn-2">COMPARE</span>
-                <span class="min-w-0 flex-1">
-                  <span class="font-disp text-[1.02rem] font-bold leading-tight text-ink">How Bonfire is different</span>
-                  <span class="block text-[.84rem] leading-[1.45] text-ink-3">See how Bonfire compares to other community platforms.</span>
-                </span>
-                <span class="mt-1 text-ink-3 transition-[translate,color] duration-200 ease-[cubic-bezier(.23,1,.32,1)] group-hover/setup:translate-x-1 group-hover/setup:text-corn-2" aria-hidden="true">→</span>
-              </a>
-            </li>
-            <li>
-              <a class="group/setup flex items-start gap-4 rounded-lg p-2 text-left transition-colors hover:bg-ink/[0.055] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70 " href="/about">
-                <span class="mt-0.5 flex w-[4.75rem] flex-none justify-center rounded-md border border-ink/15 bg-ink/[0.04] px-1.5 py-1.5 font-smono text-[.6875rem] font-bold tracking-[.06em] text-ink-2">ABOUT</span>
-                <span class="min-w-0 flex-1">
-                  <span class="font-disp text-[1.02rem] font-bold leading-tight text-ink">About Bonfire</span>
-                  <span class="block text-[.84rem] leading-[1.45] text-ink-3">Meet the project, principles, and people behind it.</span>
-                </span>
-                <span class="mt-1 text-ink-3 transition-[translate,color] duration-200 ease-[cubic-bezier(.23,1,.32,1)] group-hover/setup:translate-x-1 group-hover/setup:text-ink" aria-hidden="true">→</span>
-              </a>
-            </li>
-          </ul>
-          <a class="mt-1 flex items-center justify-between rounded-lg border-t border-ink/[0.09] px-4 py-3 font-smono text-[.75rem] tracking-[.04em] text-spark hover:bg-ink/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70" href="https://campground.bonfire.cafe" target="_blank" rel="noopener noreferrer">
-            <span><b class="font-bold">Want to look around?</b> Try Bonfire at the campground.</span>
-            <span aria-hidden="true">↗</span>
-          </a>
-        </div>
-      </div>
-    </div>
-	    <div class="dropdown place-content-center dropdown-hover ">
-	      <div tabindex="0" role="button" class="px-[13px] py-2 rounded-md text-[.92rem] text-ink-2 whitespace-nowrap transition-colors duration-150 hover:text-ink hover:bg-ink/5 flex items-center gap-1.5 cursor-pointer ">Launch your Bonfire <svg class="size-[.7em] text-ink-3" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></div>
-	      <div class="dropdown-content z-[80] pt-2">
-	        <div tabindex="0" class="w-[460px] rounded-xl border border-ink/15 bg-night-2/95 p-2 backdrop-blur-md shadow-[0_22px_54px_-20px_rgba(0,0,0,.88)]">
-	          <div class="p-2">
-	            <p class="font-disp text-[1.08rem] font-bold leading-tight text-ink">Choose how much you want to run yourself.</p>
-	            
-	          </div>
-	          <ul>
-	            <li>
-	              <a class="group/setup flex items-start gap-4 rounded-lg p-2 text-left transition-colors hover:bg-ink/[0.055] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70 " href="/self-hosting">
-	                <span class="mt-0.5 flex w-[4.75rem] flex-none justify-center rounded-md border border-flame/25 bg-flame/[0.07] px-1.5 py-1.5 font-smono text-[.6875rem] font-bold tracking-[.06em] text-spark">DIY</span>
-	                <span class="min-w-0 flex-1">
-	                  <span class="font-disp text-[1.02rem] font-bold leading-tight text-ink">Self-host</span>
-	                  <span class="block text-[.84rem] leading-[1.45] text-ink-3">Install Bonfire on your own infrastructure.
-	                      
-	                    </span>
-		                </span>
-	                <span class="mt-1 text-ink-3 transition-[translate,color] duration-200 ease-[cubic-bezier(.23,1,.32,1)] group-hover/setup:translate-x-1 group-hover/setup:text-spark" aria-hidden="true">→</span>
-	              </a>
-	            </li>
-	            <li>
-	              <a class="group/setup flex items-start gap-4 rounded-lg p-2 text-left transition-colors hover:bg-ink/[0.055] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70 " href="/hosting">
-	                <span class="mt-0.5 flex w-[4.75rem] flex-none justify-center rounded-md border border-corn/25 bg-corn/[0.07] px-1.5 py-1.5 font-smono text-[.6875rem] font-bold tracking-[.06em] text-corn-2">HOSTED</span>
-	                <span class="min-w-0 flex-1">
-	                  <span class="font-disp text-[1.02rem] font-bold leading-tight text-ink">Cooperative hosting</span>
-	                  <span class="block text-[.84rem] leading-[1.45] text-ink-3">We handle updates, backups and infrastructure with you. 
-                      
-                    </span>
-	                </span>
-	                <span class="mt-1 text-ink-3 transition-[translate,color] duration-200 ease-[cubic-bezier(.23,1,.32,1)] group-hover/setup:translate-x-1 group-hover/setup:text-corn-2" aria-hidden="true">→</span>
-	              </a>
-	            </li>
-	            <li>
-	              <a class="group/setup flex items-start gap-4 rounded-lg p-2 text-left transition-colors hover:bg-ink/[0.055] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70 " href="/mosaic">
-	                <span class="mt-0.5 flex w-[4.75rem] flex-none justify-center rounded-md border border-leaf/25 bg-leaf/[0.07] px-1.5 py-1.5 font-smono text-[.6875rem] font-bold tracking-[.06em] text-leaf">MOSAIC</span>
-	                <span class="min-w-0 flex-1">
-	                  <span class="font-disp text-[1.02rem] font-bold leading-tight text-ink">Co-design with us</span>
-	                  <span class="block text-[.84rem] leading-[1.45] text-ink-3">Shape a tailored digital space with the Bonfire team. 
-                      
-                    </span>
-	                </span>
-	                <span class="mt-1 text-ink-3 transition-[translate,color] duration-200 ease-[cubic-bezier(.23,1,.32,1)] group-hover/setup:translate-x-1 group-hover/setup:text-leaf" aria-hidden="true">→</span>
-	              </a>
-	            </li>
-	          </ul>
-	          <a class="mt-1 flex items-center justify-between rounded-lg border-t border-ink/[0.09] px-4 py-3 font-smono text-[.75rem] tracking-[.04em] text-spark hover:bg-ink/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70" href="/start">
-	            <span><b class="font-bold">Not sure yet?</b> Compare all three routes.</span>
-	            <span aria-hidden="true">→</span>
-	          </a>
-	        </div>
-	      </div>
-	    </div>
-    <div class="dropdown dropdown-end place-content-center dropdown-hover ">
-      <div tabindex="0" role="button" class="px-[13px] py-2 rounded-md text-[.92rem] text-ink-2 whitespace-nowrap transition-colors duration-150 hover:text-ink hover:bg-ink/5 flex items-center gap-1.5 cursor-pointer ">Ecosystem <svg class="size-[.7em] text-ink-3" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></div>
-      <div class="dropdown-content z-[80] pt-2">
-        <div tabindex="0" class="w-[460px] rounded-xl border border-ink/15 bg-night-2/95 p-2 backdrop-blur-md shadow-[0_22px_54px_-20px_rgba(0,0,0,.88)]">
-          <div class="p-2">
-            <p class="font-disp text-[1.08rem] font-bold leading-tight text-ink">Find people, answers, and tools around Bonfire.</p>
-          </div>
-          <ul>
-            <li>
-              <a class="group/setup flex items-start gap-4 rounded-lg p-2 text-left transition-colors hover:bg-ink/[0.055] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70 " href="/community">
-                <span class="mt-0.5 flex w-[4.75rem] flex-none justify-center rounded-md border border-leaf/25 bg-leaf/[0.07] px-1.5 py-1.5 font-smono text-[.6875rem] font-bold tracking-[.06em] text-leaf">JOIN</span>
-                <span class="min-w-0 flex-1">
-                  <span class="font-disp text-[1.02rem] font-bold leading-tight text-ink">Participate</span>
-                  <span class="block text-[.84rem] leading-[1.45] text-ink-3">Contribute, collaborate, or help sustain the commons.</span>
-                </span>
-                <span class="mt-1 text-ink-3 transition-[translate,color] duration-200 ease-[cubic-bezier(.23,1,.32,1)] group-hover/setup:translate-x-1 group-hover/setup:text-leaf" aria-hidden="true">→</span>
-              </a>
-            </li>
-            <li>
-              <a class="group/setup flex items-start gap-4 rounded-lg p-2 text-left transition-colors hover:bg-ink/[0.055] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70 " href="/faq">
-                <span class="mt-0.5 flex w-[4.75rem] flex-none justify-center rounded-md border border-flame/25 bg-flame/[0.07] px-1.5 py-1.5 font-smono text-[.6875rem] font-bold tracking-[.06em] text-spark">ASK</span>
-                <span class="min-w-0 flex-1">
-                  <span class="font-disp text-[1.02rem] font-bold leading-tight text-ink">FAQs</span>
-                  <span class="block text-[.84rem] leading-[1.45] text-ink-3">Answers about licensing, federation, privacy, and governance.</span>
-                </span>
-                <span class="mt-1 text-ink-3 transition-[translate,color] duration-200 ease-[cubic-bezier(.23,1,.32,1)] group-hover/setup:translate-x-1 group-hover/setup:text-spark" aria-hidden="true">→</span>
-              </a>
-            </li>
-            <li>
-              <a class="group/setup flex items-start gap-4 rounded-lg p-2 text-left transition-colors hover:bg-ink/[0.055] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70" href="https://docs.bonfirenetworks.org" target="_blank" rel="noopener noreferrer">
-                <span class="mt-0.5 flex w-[4.75rem] flex-none justify-center rounded-md border border-corn/25 bg-corn/[0.07] px-1.5 py-1.5 font-smono text-[.6875rem] font-bold tracking-[.06em] text-corn-2">DOCS</span>
-                <span class="min-w-0 flex-1">
-                  <span class="font-disp text-[1.02rem] font-bold leading-tight text-ink">Documentation</span>
-                  <span class="block text-[.84rem] leading-[1.45] text-ink-3">Setup guides and technical reference for hosts and builders.</span>
-                </span>
-                <span class="mt-1 text-ink-3 transition-[translate,color] duration-200 ease-[cubic-bezier(.23,1,.32,1)] group-hover/setup:translate-x-1 group-hover/setup:text-corn-2" aria-hidden="true">↗</span>
-              </a>
-            </li>
-          </ul>
-          <a class="mt-1 flex items-center justify-between rounded-lg border-t border-ink/[0.09] px-4 py-3 font-smono text-[.75rem] tracking-[.04em] text-spark hover:bg-ink/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70" href="https://github.com/bonfire-networks" target="_blank" rel="noopener noreferrer">
-            <span><b class="font-bold">Want to build with us?</b> Browse the source code.</span>
-            <span aria-hidden="true">↗</span>
-          </a>
-        </div>
-      </div>
-    </div>
-     <a class="px-[13px] py-2 rounded-md text-[.92rem] text-ink-2 whitespace-nowrap transition-colors duration-150 hover:text-ink hover:bg-ink/5 " href="/blog">Blog</a>
-    <a class="px-[13px] py-2 rounded-md text-[.92rem] text-ink-2 whitespace-nowrap transition-colors duration-150 hover:text-ink hover:bg-ink/5 " href="/shop/">Merch</a>
-    <a class="v2-press ml-2.5 px-4 py-[9px] rounded-full font-smono text-[.8rem] font-bold tracking-[.02em] text-[#221302] bg-flame hover:bg-spark" href="/start">Get started</a>
-  </div>
-  <button type="button" class="v2-press lg:hidden ml-auto grid size-11 place-items-center rounded-md border border-ink/15 text-ink cursor-pointer" id="burger" aria-label="Menu" aria-controls="v2drawer" aria-expanded="false"><svg class="size-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
-</div></nav>
+  <title>The Telling — Federated Comments for the Open Web</title>
+  <meta name="description" content="Embed federated comment threads on any static site. Readers reply from Bonfire, Mastodon, or any ActivityPub account. No walled gardens, no surveillance.">
+  <meta name="theme-color" content="#000000">
+  
+  <meta property="og:title" content="The Telling — Federated Comments for the Open Web">
+  <meta property="og:description" content="Embed federated comment threads on any static site. Readers reply from Bonfire, Mastodon, or any ActivityPub account. No walled gardens, no surveillance.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bonfirenetworks.org/telling/">
+  
+  <meta name="twitter:card" content="summary_large_image">
+  <script defer data-domain="bonfirenetworks.org" src="https://plausible.bonfire.cafe/js/script.js"></script>
+  
+  <link rel="alternate" href="/feed/feed.xml" type="application/atom+xml" title="Bonfire">
+  
+  <link rel="icon" type="image/x-icon" href="/img/favicon.ico">
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/BricolageGrotesque-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/Inter-latin.woff2" crossorigin>
+  <link rel="stylesheet" href="/css/home.css">
+</head>
+<body class="home">
+  <a class="skip" href="#content">Skip to content</a>
+  <link rel="stylesheet" href="/css/pages.css">
 
-<div class="hidden sticky top-16 z-[69] max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain bg-night-2 border-b border-ink/15 lg:!hidden" id="v2drawer">
-  <span class="block px-7 pt-[15px] pb-1.5 border-t border-ink/[0.07] font-smono text-[.75rem] tracking-[.04em] text-ink-3">Explore</span>
-  <p class="px-7 pb-3 text-[.84rem] leading-[1.45] text-ink-3">Explore what your community could build.</p>
-  <a class="block border-t border-ink/[0.07] px-7 py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-flame/70 " href="/features">
-    <span class="flex items-center justify-between gap-3"><b class="font-disp text-[1.02rem] text-ink">Features</b><span class="font-smono text-[.75rem] tracking-[.08em] text-spark">BUILD</span></span>
-    <span class="mt-1 block text-[.84rem] leading-[1.45] text-ink-3">Building blocks your community can combine.</span>
-  </a>
-  <a class="block border-t border-ink/[0.07] px-7 py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-flame/70 " href="/compare">
-    <span class="flex items-center justify-between gap-3"><b class="font-disp text-[1.02rem] text-ink">Comparison table</b><span class="font-smono text-[.75rem] tracking-[.08em] text-corn-2">COMPARE</span></span>
-    <span class="mt-1 block text-[.84rem] leading-[1.45] text-ink-3">How Bonfire differs from other community platforms.</span>
-  </a>
-  <a class="block border-t border-ink/[0.07] px-7 py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-flame/70 " href="/case-studies">
-    <span class="flex items-center justify-between gap-3"><b class="font-disp text-[1.02rem] text-ink">Case studies</b><span class="font-smono text-[.75rem] tracking-[.08em] text-leaf">STORIES</span></span>
-    <span class="mt-1 block text-[.84rem] leading-[1.45] text-ink-3">How communities are shaping Bonfire for their needs.</span>
-  </a>
-  <a class="block border-t border-ink/[0.07] px-7 py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-flame/70 " href="/about">
-    <span class="flex items-center justify-between gap-3"><b class="font-disp text-[1.02rem] text-ink">About Bonfire</b><span class="font-smono text-[.75rem] tracking-[.08em] text-ink-2">ABOUT</span></span>
-    <span class="mt-1 block text-[.84rem] leading-[1.45] text-ink-3">The project, principles, and people behind it.</span>
-  </a>
-  <a class="block px-7 py-[15px] border-t border-ink/[0.07] text-ink-2 text-[.96rem] font-smono text-[.75rem] tracking-[.04em] !text-spark" href="https://campground.bonfire.cafe" target="_blank" rel="noopener noreferrer">Try Bonfire at the campground ↗</a>
-	  <span class="block border-t border-ink/[0.07] px-7 pb-1.5 pt-[15px] font-smono text-[.75rem] tracking-[.04em] text-ink-3">Launch your Bonfire</span>
-	  <p class="px-7 pb-3 text-[.84rem] leading-[1.45] text-ink-3">Choose how much you want to run yourself.</p>
-	  <a class="block border-t border-ink/[0.07] px-7 py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-flame/70 " href="/self-hosting">
-	    <span class="flex items-center justify-between gap-3"><b class="font-disp text-[1.02rem] text-ink">Self-host</b><span class="font-smono text-[.75rem] tracking-[.08em] text-spark">DIY</span></span>
-	    <span class="mt-1 block text-[.84rem] leading-[1.45] text-ink-3">Your infrastructure and some sysadmin comfort.</span>
-	  </a>
-	  <a class="block border-t border-ink/[0.07] px-7 py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-flame/70 " href="/hosting">
-	    <span class="flex items-center justify-between gap-3"><b class="font-disp text-[1.02rem] text-ink">Cooperative hosting</b><span class="font-smono text-[.75rem] tracking-[.08em] text-corn-2">HOST</span></span>
-	    <span class="mt-1 block text-[.84rem] leading-[1.45] text-ink-3">Your own space without a sysadmin job.</span>
-	  </a>
-	  <a class="block border-t border-ink/[0.07] px-7 py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-flame/70 " href="/mosaic">
-	    <span class="flex items-center justify-between gap-3"><b class="font-disp text-[1.02rem] text-ink">Co-design with us</b><span class="font-smono text-[.75rem] tracking-[.08em] text-leaf">WITH</span></span>
-	    <span class="mt-1 block text-[.84rem] leading-[1.45] text-ink-3">For communities, organisations and funders with specific needs.</span>
-	  </a>
-	  <a class="block px-7 py-[15px] border-t border-ink/[0.07] text-ink-2 text-[.96rem] font-smono text-[.75rem] tracking-[.04em] !text-spark" href="/start">Compare all three routes →</a>
-  <span class="block px-7 pt-[15px] pb-1.5 border-t border-ink/[0.07] font-smono text-[.75rem] tracking-[.04em] text-ink-3">Ecosystem</span>
-  <p class="px-7 pb-3 text-[.84rem] leading-[1.45] text-ink-3">Find people, answers, and tools around Bonfire.</p>
-  <a class="block border-t border-ink/[0.07] px-7 py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-flame/70 " href="/community">
-    <span class="flex items-center justify-between gap-3"><b class="font-disp text-[1.02rem] text-ink">Participate</b><span class="font-smono text-[.75rem] tracking-[.08em] text-leaf">JOIN</span></span>
-    <span class="mt-1 block text-[.84rem] leading-[1.45] text-ink-3">Contribute, collaborate, or help sustain the commons.</span>
-  </a>
-  <a class="block border-t border-ink/[0.07] px-7 py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-flame/70 " href="/faq">
-    <span class="flex items-center justify-between gap-3"><b class="font-disp text-[1.02rem] text-ink">FAQs</b><span class="font-smono text-[.75rem] tracking-[.08em] text-spark">ASK</span></span>
-    <span class="mt-1 block text-[.84rem] leading-[1.45] text-ink-3">Licensing, federation, privacy, and governance.</span>
-  </a>
-  <a class="block border-t border-ink/[0.07] px-7 py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-flame/70" href="https://docs.bonfirenetworks.org" target="_blank" rel="noopener noreferrer">
-    <span class="flex items-center justify-between gap-3"><b class="font-disp text-[1.02rem] text-ink">Documentation</b><span class="font-smono text-[.75rem] tracking-[.08em] text-corn-2">DOCS</span></span>
-    <span class="mt-1 block text-[.84rem] leading-[1.45] text-ink-3">Setup guides and technical reference for hosts and builders.</span>
-  </a>
-  <a class="block px-7 py-[15px] border-t border-ink/[0.07] text-ink-2 text-[.96rem] font-smono text-[.75rem] tracking-[.04em] !text-spark" href="https://github.com/bonfire-networks" target="_blank" rel="noopener noreferrer">Browse the source code ↗</a>
-  <a class="block px-7 py-[15px] border-t border-ink/[0.07] text-ink-2 text-[.96rem] " href="/blog">Blog</a>
-  <a class="block px-7 py-[15px] border-t border-ink/[0.07] text-ink-2 text-[.96rem] " href="/shop/">Merch</a>
-  <a class="block px-7 py-[15px] border-t border-ink/[0.07] text-ink-2 text-[.96rem] font-smono text-[.78rem] tracking-[.06em] !text-spark" href="/start">Get started</a>
+
+<div class="bar">
+  <header class="nav">
+    <a class="brand" href="/"><img src="/img/home/flame.webp" alt="" width="26" height="33"><span>Bonfire</span></a>
+    <nav class="nav-links" aria-label="Main">
+      
+      <details class="drop" name="menu">
+        <summary>Who it’s for<svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>
+        <div class="sheet">
+          <a href="/app/community/"><b>For communities</b>Organise with groups, topics and events.</a>
+          <a href="/publishers/"><b>For publishers</b>Give your readers a place to gather.</a>
+          <a href="/science"><b>For scholars</b>Open science, run by its researchers.</a>
+          <a href="/local/"><b>For neighbours</b>Barrio, a town square for neighbours.</a>
+          <p class="more"><a href="/apps">All flavours</a><a href="/case-studies">Case studies</a></p>
+        </div>
+      </details>
+      
+      <details class="drop" name="menu">
+        <summary>Toolkit<svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>
+        <div class="sheet">
+          <a href="/features"><b>Features</b>Building blocks you can combine.</a>
+          <a href="/integrations/"><b>App integrations</b>Ghost, single sign-on, calendars and more.</a>
+          <a href="/widgets/"><b>Widgets</b>Your events, groups or posts on any site.</a>
+          <a href="/telling"><b>Website comments</b>With replies from Mastodon and beyond.</a>
+          <a href="/compare"><b>How it compares</b>Next to other community platforms.</a>
+          <p class="more"><a href="https://campground.bonfire.cafe">Try the demo</a><a href="/start">Set up an instance</a></p>
+        </div>
+      </details>
+      
+      <details class="drop" name="menu">
+        <summary>Community<svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>
+        <div class="sheet">
+          <a href="/community"><b>Get involved</b>Contribute, or help sustain the commons.</a>
+          <a href="/roadmap/"><b>Roadmap</b>What we’re working on, and what’s next.</a>
+          <a href="https://docs.bonfirenetworks.org"><b>Documentation</b>Setup guides and technical reference.</a>
+          <a href="/faq"><b>FAQs</b>Licensing, federation and privacy.</a>
+          <p class="more"><a href="https://github.com/bonfire-networks">Source code</a><a href="/shop/bonfire-poster/">Merch</a></p>
+        </div>
+      </details>
+      
+      <details class="drop" name="menu">
+        <summary>About<svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>
+        <div class="sheet">
+          <a href="/about"><b>About Bonfire</b>The project, principles, and people behind it.</a>
+          <a href="/blog"><b>Blog</b>Releases, stories, and notes from the team.</a>
+          <a href="/press/"><b>Press</b>What people have written about Bonfire.</a>
+          <p class="more"><a href="/contact/">Contact</a><a href="/press-kit/">Press kit</a></p>
+        </div>
+      </details>
+      
+    </nav>
+    <a class="nav-start" href="/start">Get started</a>
+    <details class="nav-menu">
+      <summary><span>Menu</span><span>Close</span></summary>
+      <nav class="sheet" aria-label="Menu">
+        
+        <h2>Who it’s for</h2>
+        <div><a href="/app/community/">For communities</a><a href="/publishers/">For publishers</a><a href="/science">For scholars</a><a href="/local/">For neighbours</a><a href="/apps">All flavours</a><a href="/case-studies">Case studies</a></div>
+        
+        <h2>Toolkit</h2>
+        <div><a href="/features">Features</a><a href="/integrations/">App integrations</a><a href="/widgets/">Widgets</a><a href="/telling">Website comments</a><a href="/compare">How it compares</a><a href="https://campground.bonfire.cafe">Try the demo</a><a href="/start">Set up an instance</a></div>
+        
+        <h2>Community</h2>
+        <div><a href="/community">Get involved</a><a href="/roadmap/">Roadmap</a><a href="https://docs.bonfirenetworks.org">Documentation</a><a href="/faq">FAQs</a><a href="https://github.com/bonfire-networks">Source code</a><a href="/shop/bonfire-poster/">Merch</a></div>
+        
+        <h2>About</h2>
+        <div><a href="/about">About Bonfire</a><a href="/blog">Blog</a><a href="/press/">Press</a><a href="/contact/">Contact</a><a href="/press-kit/">Press kit</a></div>
+        
+      </nav>
+    </details>
+  </header>
 </div>
+<script>
+{ // A block, so the dev server can run this again when it live-updates the page.
+  // A menu closes on a link, a click elsewhere, Escape, or when the keyboard moves past it.
+  document.querySelectorAll('.bar details').forEach((d) => {
+    const shut = (e) => { if (d.open && !d.contains(e.target)) d.open = false; };
+    document.addEventListener('pointerdown', shut);
+    document.addEventListener('focusin', shut);
+    d.addEventListener('click', (e) => { if (e.target.closest('a')) d.open = false; });
+    d.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || !d.open) return;
+      d.open = false;
+      d.querySelector('summary').focus();
+    });
+  });
+}
+</script>
+
+<main id="content">
+
+
+
+
+
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/duotone/style.css">
+<link rel="stylesheet" href="/css/telling.css">
+<div class="hero">
+  <div class="hero-copy tl-hero">
+    <p class="tl-eyebrow"><b>The Telling</b> <span>Federated comments for the open web</span></p>
+    <h1 class="tl-bubbles"><span>Every site</span> <span>deserves a</span> <span>voice.</span></h1>
+    <p>The Telling adds a comment thread to anything you publish: a blog, a newsroom, a CMS or static site. Readers reply with an account they already have, on Bonfire, Mastodon, or anywhere else on the fediverse or the ATmosphere. The discussion lives on your own server, not a third party’s, and you can take it with you.</p>
+    <div class="actions">
+      <a class="btn" href="#telling-embed">Get the embed</a>
+      <a class="link" href="#telling-how">See how it works</a>
+      <a class="link" href="https://docs.bonfirenetworks.org/embedded-comments.html">Read the docs</a>
+    </div>
+    <p class="tl-try">Try it before you install it: we run the Telling on this very site. Leave a reply on <a href="/blog">any of our posts</a> and watch it federate.</p>
+  </div>
+</div>
+<figure class="tl-song">
+  <blockquote>“To learn a belief without belief is to sing a song without the tune.”</blockquote>
+  <figcaption>Ursula K. Le Guin - The Telling (2000)</figcaption>
+</figure>
+
+<section class="s" id="telling-how">
+  <header><p class="tl-eyebrow">How it works</p><h2>One script tag, comments on every&nbsp;page.</h2><p>Add the Telling to any blog, documentation site, or static page. Comments flow through the fediverse and appear as a thread under your post.</p></header>
+  
+  <ol class="tl-thread">
+    <li><span aria-hidden="true">1</span><div><h3>Embed the script</h3><p>Paste a single script tag into your page template. The Telling widget loads and renders itself, fully styled and self-contained.</p></div></li>
+    <li><span aria-hidden="true">2</span><div><h3>Readers join from anywhere</h3><p>Visitors reply using their Bonfire or Mastodon account, or any other ActivityPub-compatible platform. Readers keep the identity they already have, with no new sign-up and no lock-in.</p></div></li>
+    <li><span aria-hidden="true">3</span><div><h3>Conversations federate</h3><p>Every comment is an ActivityPub post. Replies flow back to the commenter’s timeline, their followers can engage, and the whole thread stays visible on your site.</p></div></li>
+    
+  </ol>
+</section>
+
+<section class="s" id="telling-embed">
+  <header><p class="tl-eyebrow">Get started</p><h2>One tag, and you’re&nbsp;live.</h2><p>No API keys, no tracking scripts, no account to create.</p></header>
+  <div class="tl-code">
+    <button type="button" id="tl-copy">Copy</button>
+    <pre tabindex="0" aria-label="Embed code"><code><i>&lt;!-- Add the Telling to any page --&gt;</i>
+<b>&lt;script</b>
+  <u>src</u>=<s>"https://your-instance.social/js/comments_embed.js"</s>
+  <u>data-theme</u>=<s>"dark"</s>
+  <u>data-mode</u>=<s>"nested"</s>
+  <u>async</u>
+<b>&gt;&lt;/script&gt;</b></code></pre>
+  </div>
+  <p class="tl-note">Note: Your Bonfire instance needs to list your site as allowed to show the Telling. For docs on that setting, plus all the options (theme, sorting, which thread to show…) and how to help fediverse servers find your threads, see the <a href="https://docs.bonfirenetworks.org/embedded-comments.html">Telling documentation</a>.</p>
+</section>
+
+<section class="s" id="telling-guides">
+  <header><p class="tl-eyebrow">Works everywhere</p><h2>Any stack. One&nbsp;script.</h2><p>Framework, CMS, static site generator, or plain HTML—the same embed drops into the page and gets out of your way.</p></header>
+  <ul class="tl-stack" aria-label="Compatible web platforms">
+    <li><svg aria-hidden="true"><use href="/img/telling/stack.svg#html5"/></svg><b>HTML</b><span>Web</span></li>
+    <li><svg aria-hidden="true"><use href="/img/telling/stack.svg#react"/></svg><b>React</b><span>Framework</span></li>
+    <li><svg aria-hidden="true"><use href="/img/telling/stack.svg#vuedotjs"/></svg><b>Vue</b><span>Framework</span></li>
+    <li><svg aria-hidden="true"><use href="/img/telling/stack.svg#svelte"/></svg><b>Svelte</b><span>Framework</span></li>
+    <li><svg aria-hidden="true"><use href="/img/telling/stack.svg#nextdotjs"/></svg><b>Next.js</b><span>Framework</span></li>
+    <li><svg aria-hidden="true"><use href="/img/telling/stack.svg#astro"/></svg><b>Astro</b><span>Generator</span></li>
+    <li><svg aria-hidden="true"><use href="/img/telling/stack.svg#wordpress"/></svg><b>WordPress</b><span>CMS</span></li>
+    <li><svg aria-hidden="true"><use href="/img/telling/stack.svg#ghost"/></svg><b>Ghost</b><span>CMS</span></li>
+    <li><svg aria-hidden="true"><use href="/img/telling/stack.svg#drupal"/></svg><b>Drupal</b><span>CMS</span></li>
+    <li><svg aria-hidden="true"><use href="/img/telling/stack.svg#eleventy"/></svg><b>Eleventy</b><span>Generator</span></li>
+    <li><svg aria-hidden="true"><use href="/img/telling/stack.svg#hugo"/></svg><b>Hugo</b><span>Generator</span></li>
+    <li><svg aria-hidden="true"><use href="/img/telling/stack.svg#jekyll"/></svg><b>Jekyll</b><span>Generator</span></li>
+    
+  </ul>
+  <p class="tl-note"><b>One embed</b> · no SDK · no build plugin <span>If it renders HTML, it works.</span></p>
+</section>
+
+<section class="s" id="telling-features">
+  <header><p class="tl-eyebrow">Features</p><h2>Made for&nbsp;publishers.</h2><p>The essentials for a comment section you run yourself.</p></header>
+  <ul class="bricks" style="--acc: #ffb39e">
+    <li><i class="ph-duotone ph-lock-simple" aria-hidden="true"></i><h3>Private by design</h3><p>No tracking pixels, no ad networks, no data harvesting. The Telling collects nothing about your readers.</p></li>
+    <li><i class="ph-duotone ph-pencil-simple" aria-hidden="true"></i><h3>Moderation you control</h3><p>Set your own rules, and block, mute, or defederate as you see fit. No corporate content policy imposed from above.</p></li>
+    <li><i class="ph-duotone ph-wrench" aria-hidden="true"></i><h3>Works on any site</h3><p>If it renders a web page, the Telling works: Jekyll, Hugo, Astro, 11ty, WordPress, Ghost, plain HTML, anything. One script tag, no build tooling required.</p></li>
+    <li><i class="ph-duotone ph-users" aria-hidden="true"></i><h3>Also a Bonfire thread</h3><p>Every comment thread is also a Bonfire discussion. Communities can continue the conversation in their own space, with full context preserved.</p></li>
+    <li><i class="ph-duotone ph-code" aria-hidden="true"></i><h3>Open source</h3><p>The Telling is part of the Bonfire ecosystem. AGPL-licensed, community-governed, and designed to be forked, extended, and made your own.</p></li>
+    <li><i class="ph-duotone ph-globe-simple" aria-hidden="true"></i><h3>Federated</h3><p>Replies federate as ActivityPub comments. Readers reply from Bonfire, Mastodon, Misskey, or any compatible service, and keep their own identity and home server.</p></li>
+    
+  </ul>
+</section>
+
+<section class="s" id="telling-philosophy">
+  <header><p class="tl-eyebrow">Philosophy</p><h2>Named for a practice, not a&nbsp;product</h2></header>
+  <figure class="tl-guin">
+    <blockquote>“Telling is what people do, what people always did... They tell: they share what they know, their experiences, their feelings, their ideas, in words, in signs, in stories, in songs.”</blockquote>
+    <figcaption>— Ursula K. Le Guin, The Telling (2000)</figcaption>
+  </figure>
+  <dl class="cols tl-beliefs">
+    <div><dt>Against enshittification</dt><dd>Comment platforms decayed into ad-delivery systems. The Telling has no investors to satisfy, no engagement metrics to optimise, no data to sell. It exists to serve conversation.</dd></div>
+    <div><dt>Gather around the fire</dt><dd>Part of the Bonfire ecosystem, tools for communities that want to own their digital spaces. The Telling extends that warmth to the open web.</dd></div>
+    <div><dt>Voices, not users</dt><dd>People aren’t “users” to be monetised. They’re voices in a conversation, each carrying their own identity, their own home server, their own autonomy.</dd></div>
+    
+  </dl>
+</section>
+
+<section class="end">
+  <img src="/img/home/detail-far.webp" width="680" height="340" alt="Detail of the engraving: a ram and a boar at a distant fire of their own" loading="lazy">
+  <p class="tl-eyebrow">Join the Telling</p>
+  <h2 class="tl-last">Your words, and your readers’, in one&nbsp;conversation.</h2>
+  <p>Free, open source, and ready to embed on any site you publish.</p>
+  <div class="actions">
+    <a class="btn" href="#telling-embed">Get started</a>
+    <a class="link" href="https://docs.bonfirenetworks.org/embedded-comments.html">Read the docs</a>
+    <a class="link" href="https://github.com/bonfire-networks">View on GitHub</a>
+  </div>
+</section>
 
 <script>
-(function(){
-"use strict";
-var b=document.getElementById('burger'),d=document.getElementById('v2drawer');
-if(b&&d)b.addEventListener('click',function(){var hidden=d.classList.toggle('hidden');b.setAttribute('aria-expanded',!hidden);});
+(function () {
+  var button = document.getElementById('tl-copy'), code = document.querySelector('.tl-code code'), timer;
+  function select() { var range = document.createRange(); range.selectNodeContents(code); var s = getSelection(); s.removeAllRanges(); s.addRange(range); }
+  function done() { button.textContent = 'Copied!'; clearTimeout(timer); timer = setTimeout(function () { button.textContent = 'Copy'; }, 2000); }
+  /* Without clipboard access, select the code and try the older way; it stays selected if that fails too. */
+  function fallback() { select(); if (document.execCommand('copy')) done(); }
+  button.addEventListener('click', function () {
+    if (navigator.clipboard) navigator.clipboard.writeText(code.textContent).then(done, fallback); else fallback();
+  });
 })();
 </script>
 
-      <main id="content">
+</main>
+
+<footer class="foot">
+  
+  
+  <div class="news">
+    <div>
+      <h2>News from Bonfire</h2>
+      <p>Occasional updates about releases, community stories, and ways to take part.</p>
+    </div>
+    <div class="actions">
+      <a class="btn" href="/subscribe">Get Bonfire updates</a>
+      <a class="link" href="https://bonfire.cafe/@bonfire" rel="me">Follow @bonfire@bonfire.cafe</a>
+    </div>
+  </div>
+  
+  <div class="foot-grid">
+    
+    
+    
+    <nav aria-label="Who it’s for">
+      <h2>Who it’s for</h2>
+      <a href="/app/social/">For individuals</a>
+      <a href="/app/community/">For communities</a>
+      <a href="/publishers/">For publishers</a>
+      <a href="/science">For scholars</a>
+      <a href="/local/">For neighbours</a>
+      <a href="/archives/">For archives</a>
+      <a href="/gaia/">For Gaia</a>
+      <a href="/apps">All flavours</a>
+      <a href="/case-studies">Case studies</a>
       
-<style>
-  .telling-page {
-    --telling-border: color-mix(in srgb, var(--color-ink) 11%, transparent);
-    --telling-panel: color-mix(in srgb, var(--color-ink) 3%, var(--color-night));
-    background: var(--color-night);
-    color: var(--color-ink);
-  }
-
-  .telling-page > .relative > section {
-    position: relative;
-    padding-block: clamp(4rem, 8vw, 7rem) !important;
-    padding-inline: 1.75rem !important;
-    background: transparent !important;
-    border-bottom: 1px solid var(--telling-border);
-    scroll-margin-top: 4.5rem;
-  }
-
-  .telling-page > .relative > section > div {
-    width: 100%;
-    max-width: 71.25rem !important;
-  }
-
-  .telling-page > .relative > section > div > p:first-child {
-    display: flex;
-    align-items: center;
-    gap: .65rem;
-    margin-bottom: .9rem !important;
-    color: var(--color-flame) !important;
-    font-family: var(--font-smono);
-    font-size: .72rem !important;
-    font-weight: 700;
-    letter-spacing: .14em !important;
-    text-transform: uppercase;
-  }
-
-  .telling-page > .relative > section > div > p:first-child::before {
-    width: .55rem;
-    height: .55rem;
-    flex: none;
-    background: currentColor;
-    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
-    content: "";
-  }
-
-  .telling-page h1,
-  .telling-page h2,
-  .telling-page h3,
-  .telling-page h4 {
-    color: var(--color-ink) !important;
-    font-family: var(--font-disp) !important;
-  }
-
-  .telling-page h1 {
-    max-width: 11ch;
-    font-size: clamp(3rem, 6vw, 5.75rem) !important;
-    font-weight: 620 !important;
-    line-height: .98 !important;
-    letter-spacing: -.035em !important;
-    text-wrap: balance;
-  }
-
-  .telling-page h1 em {
-    color: inherit !important;
-    font-style: normal;
-  }
-
-  .telling-page h2 {
-    max-width: 17ch;
-    margin-bottom: 1rem !important;
-    font-size: clamp(2rem, 4vw, 3.25rem) !important;
-    font-weight: 560 !important;
-    line-height: 1.04;
-    letter-spacing: -.025em !important;
-    text-wrap: balance;
-  }
-
-  .telling-page h3 { font-weight: 620 !important; }
-  .telling-page h4 { font-weight: 620 !important; }
-
-  .telling-page section p,
-  .telling-page section dd,
-  .telling-page section cite {
-    color: var(--color-ink-2) !important;
-  }
-
-  .telling-page section > div > h2 + p {
-    max-width: 64ch !important;
-    margin-bottom: clamp(2rem, 5vw, 3.75rem) !important;
-    font-size: 1.02rem !important;
-    line-height: 1.7;
-  }
-
-  .telling-page .btn {
-    min-height: 0;
-    height: auto;
-    padding: .85rem 1.4rem;
-    border-radius: 999px;
-    font-family: var(--font-smono);
-    font-size: .76rem;
-    font-weight: 700;
-    letter-spacing: .045em;
-  }
-
-  .telling-page .btn-primary {
-    border: 0;
-    color: #221302;
-    background: linear-gradient(135deg, var(--color-spark), var(--color-flame) 55%, var(--color-ember));
-    box-shadow: 0 10px 28px -14px rgba(232, 145, 43, .72);
-  }
-
-  .telling-page .btn-outline {
-    border: 1px solid color-mix(in srgb, var(--color-ink) 18%, transparent) !important;
-    color: var(--color-ink);
-    background: color-mix(in srgb, var(--color-ink) 3%, transparent);
-  }
-
-  .telling-page .btn-primary:hover { filter: brightness(1.08); }
-  .telling-page .btn-outline:hover {
-    border-color: color-mix(in srgb, var(--color-flame) 60%, transparent) !important;
-    color: var(--color-spark);
-  }
-
-  .telling-page a:focus-visible,
-  .telling-page button:focus-visible {
-    outline: 2px solid var(--color-spark);
-    outline-offset: 4px;
-  }
-
-  /* Hero */
-  .telling-page > .relative > section:first-child {
-    padding-top: clamp(2.75rem, 5vw, 4.5rem) !important;
-    padding-bottom: clamp(3.5rem, 6vw, 5.5rem) !important;
-  }
-
-  .telling-hero-shell {
-    position: relative;
-  }
-
-  .telling-conversation {
-    position: relative;
-    min-height: clamp(32rem, 49vw, 38rem);
-    overflow: hidden;
-    border-block: 1px solid var(--telling-border);
-    isolation: isolate;
-  }
-
-  .telling-hero-kicker {
-    position: absolute;
-    z-index: 4;
-    top: 1.2rem;
-    left: 0;
-    display: flex;
-    align-items: center;
-    gap: .65rem;
-    color: var(--color-flame);
-    font-family: var(--font-smono);
-    font-size: .7rem;
-    font-weight: 700;
-    letter-spacing: .13em;
-    text-transform: uppercase;
-  }
-
-  .telling-hero-kicker::before {
-    width: .55rem;
-    height: .55rem;
-    flex: none;
-    background: currentColor;
-    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
-    content: "";
-  }
-
-  .telling-hero-network-label {
-    position: absolute;
-    z-index: 4;
-    top: 1.2rem;
-    right: 0;
-    color: var(--color-ink-3);
-    font-family: var(--font-smono);
-    font-size: .67rem;
-    font-weight: 650;
-    letter-spacing: .1em;
-    text-transform: uppercase;
-  }
-
-  .telling-page .telling-conversation h1 {
-    position: absolute;
-    z-index: 3;
-    top: 25%;
-    left: 50%;
-    display: flex;
-    width: min(58rem, 78%);
-    max-width: none;
-    margin: 0;
-    flex-direction: column;
-    font-size: clamp(4.25rem, 7.8vw, 6rem) !important;
-    font-weight: 620 !important;
-    line-height: .86 !important;
-    letter-spacing: -.035em !important;
-    transform: translateX(-50%);
-    pointer-events: none;
-  }
-
-  .telling-hero-line {
-    display: block;
-    width: fit-content;
-  }
-
-  .telling-hero-line:nth-child(2) {
-    align-self: center;
-    margin-top: .08em;
-  }
-
-  .telling-hero-line:last-child {
-    align-self: flex-end;
-    margin-top: .08em;
-  }
-
-  .telling-page .telling-hero-line em {
-    position: relative;
-    color: var(--color-spark) !important;
-  }
-
-  .telling-page .telling-hero-line em::after {
-    position: absolute;
-    right: .02em;
-    bottom: -.04em;
-    left: .03em;
-    height: .09em;
-    border-radius: 999px;
-    background: var(--color-ember);
-    transform: rotate(-1.3deg);
-    content: "";
-  }
-
-  .telling-conversation-map {
-    position: absolute;
-    z-index: 0;
-    inset: 3.1rem 0 0;
-    width: 100%;
-    height: calc(100% - 3.1rem);
-    overflow: visible;
-  }
-
-  .telling-conversation-map path {
-    fill: none;
-    stroke: color-mix(in srgb, var(--color-ink) 13%, transparent);
-    stroke-width: 1;
-    vector-effect: non-scaling-stroke;
-  }
-
-  .telling-network-node {
-    fill: color-mix(in srgb, var(--color-ink) 34%, transparent);
-  }
-
-  .telling-network-node--warm {
-    fill: var(--color-flame);
-  }
-
-  .telling-network-node--leaf {
-    fill: var(--color-leaf);
-  }
-
-  .telling-network-node--live {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: telling-network-breathe 4.8s cubic-bezier(.16, 1, .3, 1) infinite;
-  }
-
-  .telling-hero-intro {
-    max-width: 70ch;
-    padding-top: clamp(2rem, 4vw, 3rem);
-  }
-
-  .telling-hero-intro > p {
-    max-width: 70ch;
-    margin: 0 !important;
-    color: var(--color-ink-2) !important;
-    font-size: clamp(1rem, 1.3vw, 1.12rem) !important;
-    line-height: 1.7;
-  }
-
-  .telling-hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .75rem;
-    margin-top: 1.5rem;
-  }
-
-  @keyframes telling-network-breathe {
-    0%, 100% { opacity: .55; transform: scale(.7); }
-    45% { opacity: 1; transform: scale(1.35); }
-  }
-
-  .telling-hero-quote {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 2rem;
-    margin-top: clamp(2.5rem, 5vw, 4rem);
-    padding: 1.15rem 0 0 !important;
-    border: 0 !important;
-    border-top: 1px solid var(--telling-border) !important;
-  }
-
-  .telling-hero-quote p {
-    margin: 0;
-    color: var(--color-ink) !important;
-    font-family: var(--font-disp);
-    font-size: 1rem !important;
-    font-style: italic;
-  }
-
-  .telling-hero-quote cite {
-    flex: none;
-    margin: 0 !important;
-    color: var(--color-ink-3) !important;
-    font-family: var(--font-smono);
-    font-size: .7rem !important;
-    letter-spacing: .06em;
-  }
-
-  /* Sequence, features, and philosophy become editorial rows rather than floating cards. */
-  #telling-how .grid,
-  #telling-features .grid {
-    gap: 0;
-    border-block: 1px solid var(--telling-border);
-  }
-
-  #telling-how .grid > div,
-  #telling-features .grid > div {
-    padding: 1.75rem !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-  }
-
-  #telling-how .grid > div {
-    border-right: 1px solid var(--telling-border);
-  }
-
-  #telling-how .grid > div:last-child { border-right: 0; }
-
-  #telling-how .grid > div > div:first-child,
-  #telling-features .grid > div > div:first-child {
-    color: var(--color-flame) !important;
-    background: color-mix(in srgb, var(--color-flame) 8%, transparent) !important;
-    border: 1px solid color-mix(in srgb, var(--color-flame) 22%, transparent);
-    font-family: var(--font-smono) !important;
-  }
-
-  #telling-how .grid > div > div:first-child {
-    border-radius: .55rem;
-  }
-
-  #telling-how .grid h3,
-  #telling-features .grid h3 {
-    margin-bottom: .55rem !important;
-    font-size: 1.12rem !important;
-  }
-
-  #telling-how .grid p,
-  #telling-features .grid p {
-    font-size: .94rem !important;
-    line-height: 1.7;
-  }
-
-  #telling-features .grid > div {
-    border-bottom: 1px solid var(--telling-border);
-  }
-
-  #telling-features .grid > div:nth-child(odd) {
-    border-right: 1px solid var(--telling-border);
-  }
-
-  #telling-features .grid > div:last-child,
-  #telling-features .grid > div:nth-last-child(2) { border-bottom: 0; }
-
-  /* Embed and install guides */
-  .telling-code {
-    color: var(--color-ink-2) !important;
-    background: var(--color-night-2);
-    white-space: nowrap;
-  }
-
-  .telling-code .tag { color: var(--color-flame); }
-  .telling-code .attr,
-  .telling-code .fn { color: var(--color-corn-2); }
-  .telling-code .val,
-  .telling-code .str { color: var(--color-leaf); }
-  .telling-code .comment,
-  .telling-code .cmt { color: var(--color-ink-3); font-style: italic; }
-  .telling-code .kw { color: #c9b8f4; }
-  .telling-code .file-label {
-    display: block;
-    margin-bottom: .4rem;
-    color: var(--color-ink-3);
-    font-size: .7rem;
-    font-style: normal;
-  }
-
-  #telling-embed .bg-base-300 {
-    max-width: none !important;
-    border: 1px solid var(--telling-border);
-    border-radius: .75rem !important;
-    background: var(--color-night-2) !important;
-    box-shadow: 0 28px 70px -48px rgba(0, 0, 0, .95) !important;
-  }
-
-  #telling-embed .mt-10 { max-width: none !important; }
-  #telling-embed dl {
-    border-color: var(--telling-border) !important;
-  }
-
-  #telling-embed dl > div {
-    padding-block: .9rem;
-    border-color: var(--telling-border) !important;
-  }
-
-  #telling-embed dt {
-    color: var(--color-flame) !important;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  }
-
-  .telling-copy-btn {
-    border-color: var(--telling-border) !important;
-    color: var(--color-ink-2) !important;
-    background: var(--color-night-3) !important;
-    font-family: var(--font-smono);
-  }
-
-  .telling-copy-btn:hover {
-    border-color: color-mix(in srgb, var(--color-flame) 45%, transparent) !important;
-    color: var(--color-spark) !important;
-  }
-
-  .telling-copy-btn.copied {
-    border-color: color-mix(in srgb, var(--color-leaf) 32%, transparent) !important;
-    color: var(--color-leaf) !important;
-    background: color-mix(in srgb, var(--color-leaf) 8%, var(--color-night-3)) !important;
-  }
-
-  .telling-code-dot { width: 8px; height: 8px; border-radius: 50%; }
-  .telling-code-dot:nth-child(1) { background: var(--color-ember); }
-  .telling-code-dot:nth-child(2) { background: var(--color-flame); }
-  .telling-code-dot:nth-child(3) { background: var(--color-leaf); }
-
-  .telling-stack-grid {
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    border-top: 1px solid var(--telling-border);
-    border-left: 1px solid var(--telling-border);
-  }
-
-  .telling-stack-item {
-    display: flex;
-    min-height: 8.75rem;
-    padding: 1.2rem;
-    flex-direction: column;
-    justify-content: space-between;
-    border-right: 1px solid var(--telling-border);
-    border-bottom: 1px solid var(--telling-border);
-    color: var(--color-ink-2);
-    background: transparent;
-  }
-
-  .telling-stack-icon {
-    width: 2rem;
-    height: 2rem;
-    color: var(--color-ink);
-  }
-
-  .telling-stack-meta {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: .6rem;
-  }
-
-  .telling-stack-name {
-    color: var(--color-ink-2);
-    font-family: var(--font-disp);
-    font-size: .9rem;
-    font-weight: 580;
-  }
-
-  .telling-stack-kind {
-    color: var(--color-ink-3);
-    font-family: var(--font-smono);
-    font-size: .56rem;
-    font-weight: 650;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-  }
-
-  .telling-stack-item:nth-child(3n + 1) .telling-stack-icon { color: var(--color-spark); }
-  .telling-stack-item:nth-child(3n + 2) .telling-stack-icon { color: var(--color-leaf); }
-
-  .telling-stack-note {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 2rem;
-    padding: 1rem 0 0;
-    color: var(--color-ink-3);
-    font-family: var(--font-smono);
-    font-size: .66rem;
-    letter-spacing: .055em;
-  }
-
-  .telling-stack-note strong {
-    color: var(--color-spark);
-    font-weight: 700;
-  }
-
-  /* Philosophy */
-  #telling-philosophy h2 {
-    max-width: 20ch;
-    margin-bottom: clamp(2.75rem, 5vw, 4.25rem) !important;
-  }
-
-  .telling-philosophy-grid {
-    grid-template-columns: minmax(0, 1.12fr) minmax(20rem, .88fr);
-    align-items: start !important;
-    gap: clamp(4rem, 7vw, 6.5rem) !important;
-  }
-
-  .telling-philosophy-quote {
-    position: relative;
-    padding-left: clamp(2.75rem, 4vw, 3.75rem);
-  }
-
-  #telling-philosophy blockquote {
-    max-width: 30ch;
-    margin-bottom: 1rem !important;
-    color: var(--color-ink) !important;
-    font-family: var(--font-disp) !important;
-    font-size: clamp(1.55rem, 2.15vw, 2.15rem) !important;
-    font-style: normal;
-    font-weight: 500;
-    line-height: 1.32 !important;
-    letter-spacing: -.02em;
-  }
-
-  #telling-philosophy blockquote span {
-    position: absolute;
-    top: -.1em;
-    left: 0;
-    color: var(--color-flame) !important;
-    font-size: clamp(3.5rem, 5vw, 5rem) !important;
-    line-height: 1;
-  }
-
-  .telling-philosophy-quote cite {
-    display: block;
-    margin-top: 1.25rem;
-    color: var(--color-ink-3) !important;
-    font-family: var(--font-smono);
-    font-size: .74rem !important;
-    letter-spacing: .035em;
-  }
-
-  .telling-philosophy-principles {
-    gap: 0 !important;
-    border-top: 0 !important;
-  }
-
-  .telling-philosophy-principles > div {
-    padding: 0 0 1.65rem !important;
-    margin-bottom: 1.65rem;
-    border: 0 !important;
-    border-bottom: 1px solid var(--telling-border) !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-  }
-
-  .telling-philosophy-principles > div:last-child {
-    margin-bottom: 0;
-  }
-
-  #telling-philosophy h4 {
-    margin-bottom: .55rem !important;
-    color: var(--color-spark) !important;
-    font-size: 1.05rem !important;
-  }
-
-  .telling-philosophy-principles p {
-    max-width: 52ch;
-    font-size: .94rem !important;
-    line-height: 1.65;
-  }
-
-  .telling-page > .relative > section:last-child {
-    border-bottom: 0;
-    background: color-mix(in srgb, var(--color-flame) 4%, var(--color-night)) !important;
-  }
-
-  @keyframes telling-pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: .45; }
-  }
-  .telling-pulse { animation: telling-pulse 2s ease-in-out infinite; }
-
-  @media (max-width: 899px) {
-    .telling-hero-intro { max-width: 44rem; }
-    .telling-stack-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  }
-
-  @media (max-width: 1149px) {
-    .telling-philosophy-grid {
-      grid-template-columns: 1fr;
-      gap: clamp(3rem, 7vw, 4.5rem) !important;
-    }
-    .telling-philosophy-quote { max-width: 48rem; }
-    .telling-philosophy-principles { max-width: 48rem; }
-  }
-
-  @media (max-width: 767px) {
-    .telling-page > .relative > section { padding-inline: 1.25rem !important; }
-    .telling-conversation {
-      min-height: 37rem;
-    }
-    .telling-hero-network-label {
-      top: 1.15rem;
-      max-width: 10rem;
-      font-size: .58rem;
-      line-height: 1.4;
-      text-align: right;
-    }
-    .telling-page .telling-conversation h1 {
-      top: 11%;
-      left: 0;
-      width: 100%;
-      font-size: clamp(3.45rem, 16vw, 4.5rem) !important;
-      line-height: .9 !important;
-      transform: none;
-    }
-    .telling-hero-line:nth-child(2) {
-      align-self: flex-start;
-      margin-top: .1em;
-      margin-left: .55em;
-    }
-    .telling-hero-line:last-child {
-      align-self: flex-end;
-      margin-top: .1em;
-    }
-    .telling-conversation-map {
-      inset: 3.1rem -1rem 0;
-      width: calc(100% + 2rem);
-      height: calc(100% - 3.1rem);
-    }
-    .telling-hero-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      width: 100%;
-    }
-    .telling-hero-actions .btn {
-      justify-content: center;
-      padding-inline: .8rem;
-    }
-    .telling-stack-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .telling-stack-item {
-      min-height: 7.5rem;
-      padding: 1rem;
-    }
-    .telling-stack-note {
-      align-items: flex-start;
-      flex-direction: column;
-      gap: .3rem;
-      line-height: 1.5;
-    }
-    #telling-how .grid > div {
-      border-right: 0;
-      border-bottom: 1px solid var(--telling-border);
-    }
-    #telling-how .grid > div:last-child { border-bottom: 0; }
-    #telling-features .grid > div { border-right: 0 !important; }
-    #telling-features .grid > div:nth-last-child(2) { border-bottom: 1px solid var(--telling-border); }
-    .telling-hero-quote {
-      display: block;
-      padding-top: 1rem !important;
-    }
-    .telling-hero-quote cite { margin-top: .45rem !important; }
-    #telling-philosophy h2 {
-      margin-bottom: 2.5rem !important;
-    }
-    .telling-philosophy-quote {
-      padding-left: 2.4rem;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .telling-pulse,
-    .telling-network-node--live { animation: none; }
-    .telling-page * { scroll-behavior: auto !important; }
-  }
-</style>
-
-<div class="telling-page relative overflow-x-clip bg-night text-ink font-body leading-[1.58] antialiased selection:bg-ember selection:text-[#160c02]">
-<div class="v2-ambient" aria-hidden="true"></div>
-<div class="relative z-[1]">
-
-<!-- ── HERO ── -->
-<section class="pt-16 pb-12 lg:pt-24 lg:pb-20 px-4 lg:px-0" aria-labelledby="telling-hero-heading">
-  <div class="telling-hero-shell max-w-screen-xl mx-auto">
-    <div class="telling-conversation">
-      <div class="telling-hero-kicker">The Telling</div>
-      <div class="telling-hero-network-label">Federated comments for the open web</div>
-
-      <svg class="telling-conversation-map" viewBox="0 0 1140 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <g>
-          <path d="M58 104 L206 68 L352 142 L512 82 L672 152 L842 74 L1064 128" />
-          <path d="M24 314 L176 252 L334 330 L502 236 L676 316 L852 230 L1114 296" />
-          <path d="M54 506 L226 438 L392 512 L556 420 L724 494 L916 414 L1090 486" />
-          <path d="M206 68 L176 252 L226 438" />
-          <path d="M352 142 L334 330 L392 512" />
-          <path d="M512 82 L502 236 L556 420" />
-          <path d="M672 152 L676 316 L724 494" />
-          <path d="M842 74 L852 230 L916 414" />
-          <path d="M1064 128 L1114 296 L1090 486" />
-          <path d="M58 104 L176 252 L54 506" />
-          <path d="M334 330 L512 82" />
-          <path d="M502 236 L724 494" />
-          <path d="M676 316 L842 74" />
-          <path d="M852 230 L1090 486" />
-        </g>
-        <g>
-          <circle class="telling-network-node" cx="58" cy="104" r="3" />
-          <circle class="telling-network-node telling-network-node--warm telling-network-node--live" cx="206" cy="68" r="5" />
-          <circle class="telling-network-node" cx="352" cy="142" r="3" />
-          <circle class="telling-network-node telling-network-node--leaf" cx="512" cy="82" r="4" />
-          <circle class="telling-network-node" cx="672" cy="152" r="3" />
-          <circle class="telling-network-node" cx="842" cy="74" r="3" />
-          <circle class="telling-network-node telling-network-node--warm" cx="1064" cy="128" r="4" />
-          <circle class="telling-network-node" cx="24" cy="314" r="3" />
-          <circle class="telling-network-node telling-network-node--leaf telling-network-node--live" cx="176" cy="252" r="4" />
-          <circle class="telling-network-node" cx="334" cy="330" r="3" />
-          <circle class="telling-network-node telling-network-node--warm" cx="502" cy="236" r="4" />
-          <circle class="telling-network-node" cx="676" cy="316" r="3" />
-          <circle class="telling-network-node telling-network-node--leaf" cx="852" cy="230" r="4" />
-          <circle class="telling-network-node" cx="1114" cy="296" r="3" />
-          <circle class="telling-network-node" cx="54" cy="506" r="3" />
-          <circle class="telling-network-node telling-network-node--warm" cx="226" cy="438" r="4" />
-          <circle class="telling-network-node" cx="392" cy="512" r="3" />
-          <circle class="telling-network-node telling-network-node--leaf" cx="556" cy="420" r="4" />
-          <circle class="telling-network-node" cx="724" cy="494" r="3" />
-          <circle class="telling-network-node telling-network-node--warm telling-network-node--live" cx="916" cy="414" r="5" />
-          <circle class="telling-network-node" cx="1090" cy="486" r="3" />
-        </g>
-      </svg>
-
-      <h1 id="telling-hero-heading">
-        <span class="telling-hero-line">Every site</span>
-        <span class="telling-hero-line">deserves a</span>
-        <span class="telling-hero-line"><em>voice.</em></span>
-      </h1>
-
-    </div>
-
-    <div class="telling-hero-intro">
-      <p>
-      The Telling adds a comment thread to anything you publish: a blog, a newsroom, a CMS or static site. Readers reply with an account they already have, on Bonfire, Mastodon, or anywhere else on the fediverse or the ATmosphere. The discussion lives on your own server, not a third party's, and you can take it with you.
-      </p>
-      <div class="telling-hero-actions">
-        <a href="#telling-embed" class="btn btn-lg btn-primary">Get the embed</a>
-        <a href="#telling-how" class="btn btn-lg btn-outline border-base-content/30">See how it works</a>
-        <a href="https://docs.bonfirenetworks.org/embedded-comments.html" class="btn btn-lg btn-ghost">Read the docs</a>
-      </div>
-      <p class="mt-5 text-sm text-base-content/60">
-        Try it before you install it: we run the Telling on this very site. Leave a reply on <a href="/blog" class="text-primary hover:underline">any of our posts</a> and watch it federate.
-      </p>
-    </div>
-
-    <div class="telling-hero-quote">
-      <p>"To learn a belief without belief is to sing a song without the tune."</p>
-      <cite class="block not-italic">Ursula K. Le Guin - The Telling (2000)</cite>
-    </div>
-  </div>
-</section>
-
-<!-- ── HOW IT WORKS ── -->
-<section class="py-12 lg:py-20 px-4 bg-base-300/30" id="telling-how" aria-labelledby="telling-how-heading">
-  <div class="max-w-screen-lg mx-auto">
-    <p class="text-xs font-bold tracking-widest text-primary mb-3">How it works</p>
-    <h2 class="text-2xl md:text-4xl font-bold tracking-tight text-base-content serif-bold mb-4" id="telling-how-heading">One script tag,<br/>comments on every page.</h2>
-    <p class="text-lg text-base-content/70 max-w-xl mb-12">
-      Add the Telling to any blog, documentation site, or static page. Comments flow through the fediverse and appear as a thread under your post.
-    </p>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <div class="bg-base-content/10 rounded-2xl p-8 hover:bg-base-content/5 transition-colors">
-        <div class="w-9 h-9 rounded-full bg-primary/10 text-primary flex items-center justify-center serif-bold text-lg mb-4">1</div>
-        <h3 class="text-xl font-bold text-base-content mb-2">Embed the script</h3>
-        <p class="text-base text-base-content/70">Paste a single script tag into your page template. The Telling widget loads and renders itself, fully styled and self-contained.</p>
-      </div>
-      <div class="bg-base-content/10 rounded-2xl p-8 hover:bg-base-content/5 transition-colors">
-        <div class="w-9 h-9 rounded-full bg-primary/10 text-primary flex items-center justify-center serif-bold text-lg mb-4">2</div>
-        <h3 class="text-xl font-bold text-base-content mb-2">Readers join from anywhere</h3>
-        <p class="text-base text-base-content/70">Visitors reply using their Bonfire or Mastodon account, or any other ActivityPub-compatible platform. Readers keep the identity they already have, with no new sign-up and no lock-in.</p>
-      </div>
-      <div class="bg-base-content/10 rounded-2xl p-8 hover:bg-base-content/5 transition-colors">
-        <div class="w-9 h-9 rounded-full bg-primary/10 text-primary flex items-center justify-center serif-bold text-lg mb-4">3</div>
-        <h3 class="text-xl font-bold text-base-content mb-2">Conversations federate</h3>
-        <p class="text-base text-base-content/70">Every comment is an ActivityPub post. Replies flow back to the commenter's timeline, their followers can engage, and the whole thread stays visible on your site.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── EMBED CODE ── -->
-<section class="py-12 lg:py-20 px-4" id="telling-embed" aria-labelledby="telling-embed-heading">
-  <div class="max-w-screen-lg mx-auto">
-    <p class="text-xs font-bold tracking-widest text-primary mb-3">Get started</p>
-    <h2 class="text-2xl md:text-4xl font-bold tracking-tight text-base-content serif-bold mb-4" id="telling-embed-heading">One tag, and you're live.</h2>
-    <p class="text-lg text-base-content/70 max-w-xl mb-12">
-      No API keys, no tracking scripts, no account to create.
-    </p>
-    <div class="bg-base-300 rounded-2xl overflow-hidden max-w-2xl shadow-xl relative">
-      <button class="telling-copy-btn absolute top-3 right-4 bg-base-content/10 border border-base-content/10 text-base-content/60 rounded-lg px-3 py-2 text-xs font-normal cursor-pointer hover:bg-base-content/20 hover:text-base-content transition-colors inline-flex items-center gap-1.5" type="button" onclick="tellingCopyEmbed(this)" aria-label="Copy embed code">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-        Copy
-      </button>
-      <div class="px-4 py-3 flex items-center gap-2 bg-base-content/5">
-        <span class="telling-code-dot"></span>
-        <span class="telling-code-dot"></span>
-        <span class="telling-code-dot"></span>
-        
-      </div>
-      <div class="telling-code p-6 font-mono text-sm leading-7 text-base-content/70 overflow-x-auto">
-        <span class="comment">&lt;!-- Add the Telling to any page --&gt;</span><br/>
-        <span class="tag">&lt;script</span><br/>
-        &nbsp;&nbsp;<span class="attr">src</span>=<span class="val">"https://your-instance.social/js/comments_embed.js"</span><br/>
-        &nbsp;&nbsp;<span class="attr">data-theme</span>=<span class="val">"dark"</span><br/>
-        &nbsp;&nbsp;<span class="attr">data-mode</span>=<span class="val">"nested"</span><br/>
-        &nbsp;&nbsp;<span class="attr">async</span><br/>
-        <span class="tag">&gt;&lt;/script&gt;</span>
-      </div>
-    </div>
-
-    <div class="mt-10 max-w-2xl">
-      <p class="text-base text-base-content/60">Note: Your Bonfire instance needs to list your site as allowed to show the Telling. For docs on that setting, plus all the options (theme, sorting, which thread to show…) and how to help fediverse servers find your threads, see the <a class="link link-primary" href="https://docs.bonfirenetworks.org/embedded-comments.html">Telling documentation</a>.</p>    </div>
-
-  </div>
-</section>
-
-<!-- ── FRAMEWORK GUIDES ── -->
-<section class="py-12 lg:py-20 px-4" id="telling-guides" aria-labelledby="telling-guides-heading">
-  <div class="max-w-screen-lg mx-auto">
-    <p class="text-xs font-bold tracking-widest text-primary mb-3">Works everywhere</p>
-    <h2 class="text-2xl md:text-4xl font-bold tracking-tight text-base-content serif-bold mb-4" id="telling-guides-heading">Any stack. One script.</h2>
-    <p class="text-lg text-base-content/70 max-w-xl mb-12">
-      Framework, CMS, static site generator, or plain HTML—the same embed drops into the page and gets out of your way.
-    </p>
-
-    <div class="telling-stack-grid" role="list" aria-label="Compatible web platforms">
-      <div class="telling-stack-item" role="listitem">
-        <span class="icon-[simple-icons--html5] telling-stack-icon" aria-hidden="true"></span>
-        <div class="telling-stack-meta"><span class="telling-stack-name">HTML</span><span class="telling-stack-kind">Web</span></div>
-      </div>
-      <div class="telling-stack-item" role="listitem">
-        <span class="icon-[simple-icons--react] telling-stack-icon" aria-hidden="true"></span>
-        <div class="telling-stack-meta"><span class="telling-stack-name">React</span><span class="telling-stack-kind">Framework</span></div>
-      </div>
-      <div class="telling-stack-item" role="listitem">
-        <span class="icon-[simple-icons--vuedotjs] telling-stack-icon" aria-hidden="true"></span>
-        <div class="telling-stack-meta"><span class="telling-stack-name">Vue</span><span class="telling-stack-kind">Framework</span></div>
-      </div>
-      <div class="telling-stack-item" role="listitem">
-        <span class="icon-[simple-icons--svelte] telling-stack-icon" aria-hidden="true"></span>
-        <div class="telling-stack-meta"><span class="telling-stack-name">Svelte</span><span class="telling-stack-kind">Framework</span></div>
-      </div>
-      <div class="telling-stack-item" role="listitem">
-        <span class="icon-[simple-icons--nextdotjs] telling-stack-icon" aria-hidden="true"></span>
-        <div class="telling-stack-meta"><span class="telling-stack-name">Next.js</span><span class="telling-stack-kind">Framework</span></div>
-      </div>
-      <div class="telling-stack-item" role="listitem">
-        <span class="icon-[simple-icons--astro] telling-stack-icon" aria-hidden="true"></span>
-        <div class="telling-stack-meta"><span class="telling-stack-name">Astro</span><span class="telling-stack-kind">Generator</span></div>
-      </div>
-      <div class="telling-stack-item" role="listitem">
-        <span class="icon-[simple-icons--wordpress] telling-stack-icon" aria-hidden="true"></span>
-        <div class="telling-stack-meta"><span class="telling-stack-name">WordPress</span><span class="telling-stack-kind">CMS</span></div>
-      </div>
-      <div class="telling-stack-item" role="listitem">
-        <span class="icon-[simple-icons--ghost] telling-stack-icon" aria-hidden="true"></span>
-        <div class="telling-stack-meta"><span class="telling-stack-name">Ghost</span><span class="telling-stack-kind">CMS</span></div>
-      </div>
-      <div class="telling-stack-item" role="listitem">
-        <span class="icon-[simple-icons--drupal] telling-stack-icon" aria-hidden="true"></span>
-        <div class="telling-stack-meta"><span class="telling-stack-name">Drupal</span><span class="telling-stack-kind">CMS</span></div>
-      </div>
-      <div class="telling-stack-item" role="listitem">
-        <span class="icon-[simple-icons--eleventy] telling-stack-icon" aria-hidden="true"></span>
-        <div class="telling-stack-meta"><span class="telling-stack-name">Eleventy</span><span class="telling-stack-kind">Generator</span></div>
-      </div>
-      <div class="telling-stack-item" role="listitem">
-        <span class="icon-[simple-icons--hugo] telling-stack-icon" aria-hidden="true"></span>
-        <div class="telling-stack-meta"><span class="telling-stack-name">Hugo</span><span class="telling-stack-kind">Generator</span></div>
-      </div>
-      <div class="telling-stack-item" role="listitem">
-        <span class="icon-[simple-icons--jekyll] telling-stack-icon" aria-hidden="true"></span>
-        <div class="telling-stack-meta"><span class="telling-stack-name">Jekyll</span><span class="telling-stack-kind">Generator</span></div>
-      </div>
-    </div>
-    <div class="telling-stack-note">
-      <span><strong>One embed</strong> · no SDK · no build plugin</span>
-      <span>If it renders HTML, it works.</span>
-    </div>
-
+    </nav>
     
-  </div>
-</section>
-
-<!-- ── FEATURES ── -->
-<section class="py-12 lg:py-20 px-4 bg-base-300/30" id="telling-features" aria-labelledby="telling-features-heading">
-  <div class="max-w-screen-lg mx-auto">
-    <p class="text-xs font-bold tracking-widest text-primary mb-3">Features</p>
-    <h2 class="text-2xl md:text-4xl font-bold tracking-tight text-base-content serif-bold mb-4" id="telling-features-heading">Made for publishers.</h2>
-    <p class="text-lg text-base-content/70 max-w-xl mb-12">
-      The essentials for a comment section you run yourself.
-    </p>
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <div class="bg-base-content/10 rounded-2xl p-8 hover:bg-base-content/5 transition-colors">
-        <div class="w-11 h-11 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-4">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-        </div>
-        <h3 class="text-xl font-bold text-base-content mb-2">Private by design</h3>
-        <p class="text-base text-base-content/70">No tracking pixels, no ad networks, no data harvesting. The Telling collects nothing about your readers.</p>
-      </div>
-      <div class="bg-base-content/10 rounded-2xl p-8 hover:bg-base-content/5 transition-colors">
-        <div class="w-11 h-11 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-4">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-        </div>
-        <h3 class="text-xl font-bold text-base-content mb-2">Moderation you control</h3>
-        <p class="text-base text-base-content/70">Set your own rules, and block, mute, or defederate as you see fit. No corporate content policy imposed from above.</p>
-      </div>
-      <div class="bg-base-content/10 rounded-2xl p-8 hover:bg-base-content/5 transition-colors">
-        <div class="w-11 h-11 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-4">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
-        </div>
-        <h3 class="text-xl font-bold text-base-content mb-2">Works on any site</h3>
-        <p class="text-base text-base-content/70">If it renders a web page, the Telling works: Jekyll, Hugo, Astro, 11ty, WordPress, Ghost, plain HTML, anything. One script tag, no build tooling required.</p>
-      </div>
-      <div class="bg-base-content/10 rounded-2xl p-8 hover:bg-base-content/5 transition-colors">
-        <div class="w-11 h-11 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-4">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-        </div>
-        <h3 class="text-xl font-bold text-base-content mb-2">Also a Bonfire thread</h3>
-        <p class="text-base text-base-content/70">Every comment thread is also a Bonfire discussion. Communities can continue the conversation in their own space, with full context preserved.</p>
-      </div>
-      <div class="bg-base-content/10 rounded-2xl p-8 hover:bg-base-content/5 transition-colors">
-        <div class="w-11 h-11 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-4">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-        </div>
-        <h3 class="text-xl font-bold text-base-content mb-2">Open source</h3>
-        <p class="text-base text-base-content/70">The Telling is part of the Bonfire ecosystem. AGPL-licensed, community-governed, and designed to be forked, extended, and made your own.</p>
-      </div>
-      <div class="bg-base-content/10 rounded-2xl p-8 hover:bg-base-content/5 transition-colors">
-        <div class="w-11 h-11 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-4">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-        </div>
-        <h3 class="text-xl font-bold text-base-content mb-2">Federated</h3>
-        <p class="text-base text-base-content/70">Replies federate as ActivityPub comments. Readers reply from Bonfire, Mastodon, Misskey, or any compatible service, and keep their own identity and home server.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── PHILOSOPHY ── -->
-<section class="py-12 lg:py-20 px-4" id="telling-philosophy" aria-labelledby="telling-philosophy-heading">
-  <div class="max-w-screen-lg mx-auto">
-    <p class="text-xs font-bold tracking-widest text-primary mb-3">Philosophy</p>
-    <h2 class="text-2xl md:text-4xl font-bold tracking-tight text-base-content serif-bold mb-10" id="telling-philosophy-heading">Named for a practice, not a product</h2>
-    <div class="telling-philosophy-grid grid grid-cols-1 lg:grid-cols-2 gap-12">
-      <div class="telling-philosophy-quote">
-        <blockquote class="serif-regular italic text-2xl lg:text-3xl leading-relaxed text-base-content/80 mb-4">
-          <span class="text-5xl leading-none text-primary block mb-2">&ldquo;</span>
-          Telling is what people do, what people always did... They tell: they share what they know, their experiences, their feelings, their ideas, in words, in signs, in stories, in songs.
-        </blockquote>
-        <cite class="text-sm not-italic text-base-content/40">— Ursula K. Le Guin, The Telling (2000)</cite>
-      </div>
-      <div class="telling-philosophy-principles flex flex-col gap-6">
-        <div class="bg-base-content/10 rounded-2xl p-6 border border-base-content/5">
-          <h4 class="text-lg font-bold text-primary mb-1">Against enshittification</h4>
-          <p class="text-base text-base-content/60">Comment platforms decayed into ad-delivery systems. The Telling has no investors to satisfy, no engagement metrics to optimise, no data to sell. It exists to serve conversation.</p>
-        </div>
-        <div class="bg-base-content/10 rounded-2xl p-6 border border-base-content/5">
-          <h4 class="text-lg font-bold text-primary mb-1">Gather around the fire</h4>
-          <p class="text-base text-base-content/60">Part of the Bonfire ecosystem, tools for communities that want to own their digital spaces. The Telling extends that warmth to the open web.</p>
-        </div>
-        <div class="bg-base-content/10 rounded-2xl p-6 border border-base-content/5">
-          <h4 class="text-lg font-bold text-primary mb-1">Voices, not users</h4>
-          <p class="text-base text-base-content/60">People aren't "users" to be monetised. They're voices in a conversation, each carrying their own identity, their own home server, their own autonomy.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── CTA ── -->
-<section class="py-12 lg:py-20 px-4 bg-base-300/30">
-  <div class="max-w-screen-lg mx-auto text-center">
-    <p class="text-xs font-bold tracking-widest text-primary mb-3 place-content-center">Join the Telling</p>
-    <h2 class="text-2xl md:text-4xl font-bold tracking-tight text-base-content serif-bold mb-4 mx-auto">Your words, and your readers',<br/>in one conversation.</h2>
-    <p class="text-lg text-base-content/70 max-w-xl mx-auto mb-8">
-      Free, open source, and ready to embed on any site you publish.
-    </p>
-    <div class="flex gap-4 justify-center flex-wrap">
-      <a href="#telling-embed" class="btn btn-lg btn-primary">Get started</a>
-      <a href="https://docs.bonfirenetworks.org/embedded-comments.html" class="btn btn-lg btn-outline border-base-content/30">Read the docs</a>
-      <a href="https://github.com/bonfire-networks" class="btn btn-lg btn-outline border-base-content/30">View on GitHub</a>
-    </div>
-  </div>
-</section>
-
-</div>
-</div>
-
-<script>
-  // Copy embed code
-  window.tellingCopyEmbed = async function(btn) {
-    const code = `<!-- Add the Telling to any page -->\n<script\n  src="https://your-instance.social/js/comments_embed.js"\n  data-theme="dark"\n  data-mode="nested"\n  async\n><\/script>`;
-    try {
-      await navigator.clipboard.writeText(code);
-      btn.classList.add('copied');
-      btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Copied!';
-      setTimeout(() => {
-        btn.classList.remove('copied');
-        btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy';
-      }, 2000);
-    } catch (_) {
-      const textarea = document.createElement('textarea');
-      textarea.value = code;
-      textarea.setAttribute('readonly', '');
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-      const copied = document.execCommand('copy');
-      textarea.remove();
-      if (copied) {
-        btn.classList.add('copied');
-        btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Copied!';
-        setTimeout(() => {
-          btn.classList.remove('copied');
-          btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy';
-        }, 2000);
-      }
-    }
-  };
-</script>
-
-      </main>
+    <nav aria-label="Toolkit">
+      <h2>Toolkit</h2>
+      <a href="/features">Features</a>
+      <a href="/integrations/">App integrations</a>
+      <a href="/widgets/">Widgets</a>
+      <a href="/compare">How it compares</a>
+      <a href="https://campground.bonfire.cafe">Try the demo</a>
       
-
-
-
-<div class="bg-night text-ink font-body border-t border-ink/[0.07]">
-  <section class="border-b border-ink/[0.07]" aria-labelledby="supporters-heading">
+    </nav>
     
-    <div class="mx-auto flex items-center justify-center px-7 py-8">
-      <div class="flex items-center gap-3">
-        <h2 id="supporters-heading" class="text-ink-3">Supported by</h2>
-        <a class="ml-4" href="https://nlnet.nl">
-          <img src="/img/b-nlnet.png" alt="NLnet" width="140" loading="lazy" class="light-img">
-          <img src="/img/w-nlnet.png" alt="NLnet" width="140" loading="lazy" class="dark-img hidden">
-        </a>
-      </div>
-    </div>
+    <nav aria-label="Community">
+      <h2>Community</h2>
+      <a href="/community">Get involved</a>
+      <a href="/roadmap/">Roadmap</a>
+      <a href="https://docs.bonfirenetworks.org">Documentation</a>
+      <a href="/faq">FAQs</a>
+      <a href="https://github.com/bonfire-networks">Source code</a>
+      <a href="/shop/bonfire-poster/">Merch</a>
+      
+    </nav>
     
-  </section>
-
-  <div class="mx-auto flex max-w-[1140px] flex-col gap-5 px-7 py-7 sm:flex-row sm:items-center sm:justify-between">
-    <a class="group flex items-center gap-3 text-ink focus-visible:rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70" href="/" aria-label="Bonfire Networks home">
-      <span class="block h-10 w-[30px] bg-cover bg-center bg-no-repeat" style="background-image: url(/img/bonfire.png)"></span>
-      <span>
-        <span class="block font-disp text-[1.05rem] font-bold">Bonfire Networks</span>
-      </span>
-    </a>
-    <div class="flex items-center gap-3">
-      <a class="github-button" href="https://github.com/bonfire-networks/bonfire-app" data-color-scheme="no-preference: dark_dimmed; light: light; dark: dark;" data-icon="octicon-star" data-size="large" data-show-count="true" aria-label="Star bonfire-networks/bonfire-app on GitHub">Star</a>
-    </div>
-  </div>
-
-  <footer class="border-t border-ink/[0.07]">
-    <div class="mx-auto grid max-w-[1140px] grid-cols-2 gap-x-7 gap-y-10 px-7 py-10 sm:grid-cols-4 lg:grid-cols-[1fr_1.15fr_1fr_1fr_1.65fr] lg:py-12">
-      <nav class="flex flex-col items-start gap-1.5" aria-labelledby="footer-explore">
-        <h2 id="footer-explore" class="mb-3 font-smono text-[.75rem] font-bold tracking-[.04em] text-ink-3">Explore</h2>
-        <a href="/features" class="text-[.92rem] leading-6 text-ink-2 transition-colors hover:text-spark focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70">Features</a>
-        <a href="/compare" class="text-[.92rem] leading-6 text-ink-2 transition-colors hover:text-spark focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70">Comparison table</a>
-        <a href="/case-studies" class="text-[.92rem] leading-6 text-ink-2 transition-colors hover:text-spark focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70">Case studies</a>
-        <a href="/about" class="text-[.92rem] leading-6 text-ink-2 transition-colors hover:text-spark focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70">About Bonfire</a>
-        <a href="/press/" class="text-[.92rem] leading-6 text-ink-2 transition-colors hover:text-spark focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70">Press</a>
-        <a href="https://campground.bonfire.cafe" target="_blank" rel="noopener noreferrer" class="text-[.92rem] leading-6 text-ink-2 transition-colors hover:text-spark focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70">Try the campground <span aria-hidden="true">↗</span></a>
-      </nav>
-
-      <nav class="flex flex-col items-start gap-1.5" aria-labelledby="footer-launch">
-        <h2 id="footer-launch" class="mb-3 font-smono text-[.75rem] font-bold tracking-[.04em] text-ink-3">Launch your Bonfire</h2>
-        <a href="/self-hosting" class="text-[.92rem] leading-6 text-ink-2 transition-colors hover:text-spark focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70">Self-host</a>
-        <a href="/hosting" class="text-[.92rem] leading-6 text-ink-2 transition-colors hover:text-spark focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70">Cooperative hosting</a>
-        <a href="/mosaic" class="text-[.92rem] leading-6 text-ink-2 transition-colors hover:text-spark focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70">Co-design with us</a>
-        <a href="/start" class="text-[.92rem] leading-6 text-ink-2 transition-colors hover:text-spark focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70">Compare all three routes</a>
-      </nav>
-
-      <nav class="flex flex-col items-start gap-1.5" aria-labelledby="footer-ecosystem">
-        <h2 id="footer-ecosystem" class="mb-3 font-smono text-[.75rem] font-bold tracking-[.04em] text-ink-3">Ecosystem</h2>
-        <a href="/community" class="text-[.92rem] leading-6 text-ink-2 transition-colors hover:text-spark focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70">Participate</a>
-        <a href="/faq" class="text-[.92rem] leading-6 text-ink-2 transition-colors hover:text-spark focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70">FAQs</a>
-        <a href="https://docs.bonfirenetworks.org/" target="_blank" rel="noopener noreferrer" class="text-[.92rem] leading-6 text-ink-2 transition-colors hover:text-spark focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70">Documentation <span aria-hidden="true">↗</span></a>
-        <a href="https://github.com/bonfire-networks" target="_blank" rel="noopener noreferrer" class="text-[.92rem] leading-6 text-ink-2 transition-colors hover:text-spark focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70">Browse the source code <span aria-hidden="true">↗</span></a>
-        <a href="/blog" class="text-[.92rem] leading-6 text-ink-2 transition-colors hover:text-spark focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70">Blog</a>
-        <a href="/shop/" class="text-[.92rem] leading-6 text-ink-2 transition-colors hover:text-spark focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70">Merch</a>
-      </nav>
-
-      <nav class="flex flex-col items-start gap-1.5" aria-labelledby="footer-integration">
-        <h2 id="footer-integration" class="mb-3 font-smono text-[.75rem] font-bold tracking-[.04em] text-ink-3">Integration</h2>
-        <a href="/widgets/" class="text-[.92rem] leading-6 text-ink-2 transition-colors hover:text-spark focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70">Widgets</a>
-        <a href="/telling" class="text-[.92rem] leading-6 text-ink-2 transition-colors hover:text-spark focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70">Telling</a>
-        <a href="/ghost" class="text-[.92rem] leading-6 text-ink-2 transition-colors hover:text-spark focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70">Ghost</a>
-        <a href="/publishers/" class="text-[.92rem] leading-6 text-ink-2 transition-colors hover:text-spark focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70">For publishers</a>
-        <a href="/museums/" class="text-[.92rem] leading-6 text-ink-2 transition-colors hover:text-spark focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70">For museums</a>
-      </nav>
-
-      <div class="col-span-2 sm:col-span-3 lg:col-span-1">
-        <h2 class="mb-3 font-smono text-[.75rem] font-bold tracking-[.04em] text-ink-3">News from Bonfire</h2>
-        <p class="mb-4 max-w-[34ch] text-[.88rem] leading-6 text-ink-2">Occasional updates about releases, community stories, and ways to take part.</p>
-        <a
-          href="/subscribe"
-          class="inline-flex items-center gap-2 border-b border-spark/35 pb-1 font-smono text-[.75rem] font-bold tracking-[.04em] text-spark transition-colors duration-150 hover:border-spark focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame/70"
-        >
-          Get Bonfire updates <span aria-hidden="true">→</span>
-        </a>
-      </div>
-    </div>
-  </footer>
-
-  <div class="mx-auto flex max-w-[1140px] flex-col items-center justify-center gap-6 px-7 py-8 sm:flex-row sm:justify-between">
-    <div class="flex items-center gap-8">
-      <a href="https://opencollective.com/bonfire-networks" target="_blank" rel="noopener noreferrer"><img src="/img/oc.svg" alt="Open Collective" width="34" height="34" loading="lazy"></a>
-      <a href="https://github.com/bonfire-networks" target="_blank" rel="noopener noreferrer"><img src="/img/opensource.svg" alt="Open source" width="89" height="34" loading="lazy"></a>
-    </div>
-    <nav class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm" aria-label="Legal and contact">
-      <a class="font-smono text-[.75rem] text-ink-3 hover:text-spark" href="/contact/">Contact</a>
-      <a class="font-smono text-[.75rem] text-ink-3 hover:text-spark" href="/press-kit/">Press kit</a>
-      <a class="font-smono text-[.75rem] text-ink-3 hover:text-spark" href="/conduct">Code of conduct</a>
-      <a class="font-smono text-[.75rem] text-ink-3 hover:text-spark" href="/privacy">Privacy</a>
-      <a class="font-smono text-[.75rem] text-ink-3 hover:text-spark" href="/">Bonfire Networks 2026</a>
+    <nav aria-label="About">
+      <h2>About</h2>
+      <a href="/about">About Bonfire</a>
+      <a href="/blog">Blog</a>
+      <a href="/press/">Press</a>
+      <a href="/press-kit/">Press kit</a>
+      
+    </nav>
+    
+    <nav aria-label="Get started">
+      <h2>Get started</h2>
+      <a href="/self-hosting">Run it yourself</a>
+      <a href="/hosting">Host it with a co-op</a>
+      <a href="/mosaic">Build it with us</a>
+      <a href="/start">Compare all three</a>
     </nav>
   </div>
-</div>
-
-<script>
-
-  document.addEventListener('DOMContentLoaded', function() {
-  const lightImg = document.querySelector('.light-img');
-  const darkImg = document.querySelector('.dark-img');
-
-  function updateImage() {
-    const theme = document.body.getAttribute('data-theme');
-    if (theme === 'light') {
-      lightImg.classList.remove('hidden');
-      darkImg.classList.add('hidden');
-    } else {
-      lightImg.classList.add('hidden');
-      darkImg.classList.remove('hidden');
-    }
-  }
-
-  // Initial call
-  updateImage();
-
-  // Set up a MutationObserver to watch for changes to the data-theme attribute
-  const observer = new MutationObserver(updateImage);
-  observer.observe(document.body, { attributes: true, attributeFilter: ['data-theme'] });
-});
-
-</script>
-
+  <section class="backers" aria-labelledby="backers">
+    <h2 id="backers">Supported by organisations who believe in community-owned digital infrastructure</h2>
+    <div>
+      <a class="sponsor" href="https://croeso.toot.wales" rel="sponsored"><img src="/img/sponsors/toot-wales.webp" alt="" width="512" height="512" loading="lazy"><span>Tŵt Cymru / Toot Wales<small>Commons Sponsor</small></span></a>
+      <a href="https://nlnet.nl"><img src="/img/w-nlnet.png" alt="NLnet" width="140" loading="lazy"></a>
     </div>
+  </section>
+  <div class="foot-end">
+    <p><a href="https://opencollective.com/bonfire-networks">Open Collective</a> <a href="https://github.com/bonfire-networks/bonfire-app">Star us on GitHub</a></p>
+    <p><a href="/contact/">Contact</a> <a href="/conduct">Code&nbsp;of&nbsp;conduct</a> <a href="/privacy">Privacy</a></p>
   </div>
-  </body>
+</footer>
+
+
+</body>
 </html>

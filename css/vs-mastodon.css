@@ -1,0 +1,21 @@
+/* The Mastodon comparison (vs-mastodon.njk), on top of features.css: the same sections and cards, plus what's the same on both sides. */
+.home .fx-index .vm-to-gaps { background: var(--paper); }
+
+/* As in features.css, no row ends on a single card: five as three and two, ten as three, three and four, two side by side. */
+@media (min-width: 1001px) {
+  .home :is(.fx-2 li, .fx-5 li:nth-child(n + 4)) { grid-column: span 6; }
+  .home .fx-10 li:nth-child(n + 7) { grid-column: span 3; }
+}
+@media (max-width: 1000px) { .home .fx-5 li:last-child { grid-column: 1 / -1; } }
+
+.home .vm-same { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: .5rem 1.5rem; margin-top: .875rem; padding: 1.5rem; border: 1px solid #3a3a3a; border-radius: 12px; line-height: 1.5; }
+.home .vm-same h3 { font: var(--h4); letter-spacing: -.01em; }
+.home .vm-same p { max-width: 44rem; color: var(--read); }
+/* A wide picture on a small screen ends where the picture does. */
+.home .vm-art { height: auto; max-height: 27rem; }
+.home :is(.fx, #gaps) code { font: .9em ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
+
+.home #gaps { scroll-margin-top: 6rem; }
+.home #gaps .vm-checked { color: var(--soft); font-size: var(--t1); letter-spacing: 0; }
+.home .vm-choice { display: inline-block; margin-left: .375rem; padding: .0625rem .75rem; border: 1px solid; border-radius: 99px; color: var(--ember); font: 400 var(--t1)/1.5 var(--text); letter-spacing: 0; white-space: nowrap; }
+@media (max-width: 760px) { .home .vm-same { grid-template-columns: minmax(0, 1fr); margin-top: .625rem; padding: 1.25rem; } .home .vm-art { max-height: 21rem; } }
