@@ -28,7 +28,7 @@ body:where(.home), div:where(.shell) { margin: 0; background: var(--bg); color: 
 :where(.home) .brand { display: flex; align-items: center; gap: .625rem; margin-right: auto; font-weight: 500; font-size: 1.0625rem; }
 :where(.home) .nav-links { display: flex; gap: 1.75rem; }
 :where(.home) .nav-links a, :where(.home) .nav-menu summary { padding: .625rem 0; }
-@media (hover: hover) { :where(.home) .nav-links a:hover, :where(.home) .foot a:hover { text-decoration: underline; text-underline-offset: .25em; } }
+@media (hover: hover) { :where(.home) .nav-links a:hover, :where(.home) .foot a:not(.btn):hover { text-decoration: underline; text-underline-offset: .25em; } }
 :where(.home) .nav-menu { display: none; position: relative; }
 :where(.home) .nav-menu summary { cursor: pointer; list-style: none; font-weight: 500; }
 :where(.home) .nav-menu summary::-webkit-details-marker { display: none; }
@@ -63,6 +63,8 @@ body:where(.home), div:where(.shell) { margin: 0; background: var(--bg); color: 
 
 /* On pages that still have their own stylesheet (layouts/base.njk), .home only wraps the menu and the footer, so nothing here reaches the page between them. */
 .shell { display: contents; }
+/* On those pages daisyUI has a .btn too: undo its size, colours, border and shadow. */
+.shell .btn { --btn-bg: inherit; --btn-fg: inherit; height: auto; border: 0; box-shadow: none; font-size: inherit; }
 
 /* F. One centred layout, repeated: headline, sentence, one picture, quiet columns under it. */
 .home {
