@@ -60,6 +60,8 @@ If you run a Bonfire instance, we recommend upgrading. Bug reports and feedback 
 
 ## What's next: the bikemap
 
+*See [the current bikemap](/roadmap/) for where things stand today.*
+
 Alongside the ongoing projects we're building with communities, and the usual stream of improvements and fixes, here's our bikemap for the next version: three chunks of work we want to focus on.
 
 > A *bikemap* rather than a *roadmap*, because roads are usually for cars, and we prefer bikes. We picked up the term from our friends at [Co-op Cloud](https://coopcloud.tech/).

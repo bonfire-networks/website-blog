@@ -1,0 +1,11 @@
+{# The closing call to action, for pages that would otherwise just stop. Set ctaTitle and ctaText first, and ctaLinks as [url, text] pairs to go beside the button. #}
+<section class="end" id="contact">
+  <img src="/img/home/detail-far.webp" width="680" height="340" alt="Detail of the engraving: a ram and a boar at a distant fire of their own" loading="lazy">
+  <h2>{{ ctaTitle }}</h2>
+  <p>{{ ctaText }}</p>
+  <div class="actions">
+    <a class="btn" href="/contact/">Get in touch</a>
+    {% for l in ctaLinks %}<a class="link" href="{{ l[0] }}">{{ l[1] }}</a>
+    {% endfor %}
+  </div>
+</section>

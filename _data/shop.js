@@ -1,5 +1,5 @@
 // Set it to "" to fall back to ordering by email.
-const checkoutUrl = "https://donate.stripe.com/fZu7sNffXdQg7TQ7PP8AE00";
+const checkoutUrl = "https://donate.stripe.com/dRm3cx4BjfYo8XUgml8AE01";
 const emailOrderUrl = [
   "mailto:team@bonfire.cafe",
   "?subject=Bonfire%20limited-edition%20screen-print%20order",
@@ -11,7 +11,8 @@ module.exports = {
     name: "The Bonfire Screen Print",
     artist: "Rocco Lombardi",
     artistUrl: "https://www.instagram.com/rocco00073/?hl=en",
-    price: "250",
+    // A suggested amount, shown as "from €150": people can change it on the Stripe page.
+    price: "150",
     currency: "EUR",
     format: "Limited-edition 1-colour screen-print",
     dimensions: "35 × 50 cm",

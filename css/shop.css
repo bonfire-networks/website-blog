@@ -1,0 +1,72 @@
+/* The shop: one print, how it was made, and the page after payment. On top of home.css and pages.css. */
+/* The print beside the sheet that sells it. */
+.home .print { display: grid; gap: .875rem; width: var(--wide); margin: var(--near) auto 0; }
+.home .print figure { display: grid; place-items: center; margin: 0; padding: clamp(1rem, 3vw, 2.5rem); border-radius: 12px; background: var(--paper); }
+.home .print img { border-radius: 2px; box-shadow: 0 1.25rem 2.5rem -1rem rgb(0 0 0 / .5); }
+.home .buy { --btn-bg: #000; --btn-fg: #fff; --btn-bg-hover: #333; display: flex; flex-direction: column; gap: 1rem; padding: clamp(1.5rem, 2.6vw, 2.25rem); border-radius: 12px; background: var(--ember); color: #000; line-height: 1.5; }
+.home .buy .buy-name { max-width: 7em; margin: 0; color: inherit; font: 800 condensed var(--t7)/.94 var(--display); font-variation-settings: "opsz" 96; }
+.home .buy-state { font-size: var(--t1); font-weight: 600; }
+.home .buy p { margin: 0; }
+.home .buy p a:not(.btn) { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .25em; }
+.home .buy-act { display: grid; gap: 1rem; margin-top: auto; padding-top: 1rem; }
+.home .buy-act .btn { text-align: center; }
+.home .buy-note { font-size: var(--t1); }
+.home .buy-act .buy-note { text-align: center; }
+.home .price { font: 800 condensed var(--t7)/1 var(--display); font-variation-settings: "opsz" 96; }
+.home .price small { display: block; margin-bottom: .375rem; font: 600 var(--t1)/1.5 var(--text); }
+@media (min-width: 1001px) { .home .print { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); } }
+
+.home .specs { margin-top: var(--mid); }
+@media (min-width: 561px) { .home .specs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1001px) { .home .specs { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.home .ship { width: var(--wide); margin: var(--mid) auto 0; padding: .25rem clamp(1.5rem, 2.6vw, 2.25rem); border-radius: 12px; background: var(--night); }
+.home .ship summary { display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 0; font: var(--h4); list-style: none; cursor: pointer; }
+.home .ship summary::-webkit-details-marker { display: none; }
+.home .ship svg { width: 1.125rem; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.home .ship[open] svg { rotate: 180deg; }
+.home .ship p { max-width: 42rem; padding-bottom: 1rem; color: var(--read); }
+
+/* How it was made: three slideshows, each with its text on a sheet of its own colour. */
+.home .making { width: auto; }
+.home .making > header { padding-inline: var(--gut); }
+.home .chapter { --sheet: var(--paper); margin-top: var(--mid); }
+.home .chapter:nth-of-type(2) { --sheet: var(--sky); }
+.home .chapter:nth-of-type(3) { --sheet: var(--ember); }
+.home .chapter li { display: grid; grid-template-rows: 1fr auto; gap: .875rem; }
+.home .chapter .tell { display: flex; flex-direction: column; justify-content: space-between; padding: clamp(1.5rem, 2.6vw, 2.25rem); border-radius: 12px; background: var(--sheet); color: #000; line-height: 1.5; }
+.home .chapter h3 { font: 800 condensed var(--t6)/.96 var(--display); font-variation-settings: "opsz" 96; text-wrap: balance; }
+.home .chapter .tell p { max-width: 30rem; margin-top: 1rem; font-size: var(--t3); }
+.home .chapter figure img { height: min(40rem, 110vw); background: var(--night); object-fit: contain; }
+.home .chapter figcaption { max-width: calc(100% - 12rem); }
+@media (min-width: 861px) {
+  .home .chapter li { grid-template: minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 2fr); }
+  /* The caption hangs below the picture, so the sheet ends where the picture does. */
+  .home .chapter .tell { height: 40rem; }
+}
+@media (max-width: 760px) { .home .chapter figcaption { max-width: none; } }
+
+.home .order p { max-width: 34rem; }
+
+.home .buy-bar { display: none; }
+@media (max-width: 760px) {
+  .home .buy-bar { position: sticky; bottom: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: var(--mid); padding: .75rem var(--gut) calc(.75rem + env(safe-area-inset-bottom)); background: var(--night); font: 700 var(--t5)/1.1 var(--display); }
+  .home .buy-bar small { display: block; margin-bottom: .125rem; color: var(--read); font: 400 .875rem/1.4 var(--text); }
+}
+
+/* In a post: the same block on a sheet of colour, wider than the text. */
+.home .prose .shop-view { --w: min(66rem, 100vw - 2 * var(--gut)); width: var(--w); margin-inline: calc(50% - var(--w) / 2); padding: clamp(.75rem, 2.6vw, 2rem); border-radius: 12px; background: var(--sky); box-sizing: border-box; }
+.home .shop-view .print { width: auto; margin: 0; }
+.home .prose .buy p a:not(.btn) { color: inherit; }
+
+/* After payment */
+.home .hero-copy .status { margin: 0 0 1.25rem; padding: .5rem 1rem; border-radius: 99px; background: var(--night); font-size: var(--t1); font-weight: 500; line-height: 1.2; letter-spacing: 0; }
+.home .receipt { grid-template-columns: minmax(0, 1fr); align-items: center; background: var(--paper); }
+.home .receipt img { border-radius: 8px; }
+.home .receipt h2 { font-size: var(--t6); }
+.home .receipt dl { display: grid; gap: .75rem; margin: 0; }
+.home .receipt dl div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 1rem; }
+.home .receipt dd { margin: 0; font-weight: 600; }
+@media (min-width: 761px) { .home .slab.receipt { grid-template-columns: 1fr 1fr; } .home .slab.receipt > div { grid-column: auto; grid-template-columns: 1fr; margin: 0; } }
+
+.home .after-steps { justify-content: center; margin-top: var(--mid); }
+.home .buy-bar .btn { font: 500 var(--t2)/1.2 var(--text); }

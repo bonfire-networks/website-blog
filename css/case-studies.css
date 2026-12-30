@@ -57,3 +57,65 @@
   .home .cs-more .cs-sheet { display: grid; grid-template-rows: auto 1fr; }
   .home .cs-more .cs-text { grid-template-rows: auto auto auto 1fr auto; }
 }
+
+/* Jacobin's full story (case-studies/jacobin.njk), in the red of their own screens. The Ghost page shares the pieces below. */
+.home :is(.cj-hero, .cj-why) { --btn-bg: #000; --btn-fg: #fff; --btn-bg-hover: #333; display: grid; gap: 2rem var(--gut); border-radius: 12px; overflow: hidden; background: #ff3b30; color: #000; }
+.home .cj-hero { width: var(--wide); margin: 1rem auto 0; padding: clamp(1.5rem, 5vw, 4rem); }
+.home .cj-hero p { max-width: 30rem; margin: 1.5rem 0 1.75rem; font-size: var(--t4); line-height: 1.45; }
+.home .cj-hero p.cj-kicker { margin: 0 0 1rem; font-size: var(--t2); font-weight: 600; }
+.home .cj-hero h1 { max-width: 6em; }
+.home .cj-hero > img { width: auto; max-height: 34rem; margin-inline: auto; }
+.home .cj-why { padding: clamp(1.5rem, 5vw, 4rem); }
+.home .cj-why > img { width: auto; max-height: 36rem; margin-inline: auto; }
+.home .cj-why > div { display: grid; justify-items: start; gap: 1.25rem; line-height: 1.55; }
+.home .cj-why h2 { margin-bottom: .5rem; }
+.home .cj-why p { max-width: 38rem; }
+@media (min-width: 761px) {
+  .home .cj-hero { grid-template-columns: 1.4fr 1fr; align-items: center; }
+  .home .cj-why { grid-template-columns: 1fr 2fr; align-items: center; }
+}
+@media (max-width: 760px) { .home :is(.cj-hero, .cj-why) > img { max-height: 20rem; } }
+.home .cj-quote { max-width: 56rem; text-align: center; }
+.home .cj-quote blockquote { margin: 0; font: var(--quote); letter-spacing: -.015em; text-wrap: balance; }
+.home .cj-quote figcaption { margin-top: var(--near); color: var(--soft); }
+.home .cj-quote b { color: #fff; font-weight: 600; }
+.home .cj-wide { width: 100%; border-radius: 12px; }
+.home .cj-shots { display: grid; gap: 2.5rem .875rem; }
+.home .cj-shots figure { margin: 0; }
+.home .cj-shots img { width: 100%; aspect-ratio: 3 / 2; border-radius: 12px; object-fit: cover; object-position: top; }
+.home .cj-shots figcaption { max-width: 33rem; margin-top: 1rem; color: var(--read); }
+.home .cj-shots b { color: #fff; font-weight: 600; }
+.home .cj-squares { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .875rem; margin-top: .875rem; }
+.home .cj-squares img { width: 100%; border-radius: 12px; }
+@media (min-width: 761px) {
+  .home .cj-shots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home .wide-first li:first-child { grid-column: 1 / -1; }
+  .home .wide-first li:first-child img { aspect-ratio: auto; }
+}
+.home .cj-aside { margin-top: var(--mid); padding: clamp(1.5rem, 3vw, 2.25rem); border-radius: 12px; background: var(--night); }
+.home .cj-aside h3 { font: var(--h3); letter-spacing: -.015em; }
+.home .cj-aside p { max-width: 46rem; margin: .75rem 0; color: var(--read); }
+
+/* The Ghost integration (ghost.njk). Cards and space keep things apart here, no rules. */
+.home .cj-steps li { font: var(--h4); letter-spacing: -.01em; text-wrap: balance; }
+.home #wild .cs-facts > div { padding-top: 0; border: 0; }
+.home .gh-pair { display: grid; gap: .875rem; }
+.home .gh-pair > li { --btn-bg: #fff; --btn-fg: #000; display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; padding: clamp(1.5rem, 3vw, 2.25rem); border-radius: 12px; background: var(--night); }
+.home .gh-pair > li.ours { --btn-bg: #000; --btn-fg: #fff; --btn-bg-hover: #333; background: #ffb39e; color: #000; }
+.home .gh-pair h3 { font: var(--h3); letter-spacing: -.015em; }
+.home .gh-list { display: grid; gap: .5rem; padding-left: 1.125rem; list-style: disc; }
+.home .gh-pair .actions { margin-top: auto; padding-top: .5rem; }
+.home .gh-pair .ours .link { color: inherit; }
+@media (min-width: 761px) { .home .gh-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } .home .cj-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.home .gh-areas { display: grid; gap: .875rem; }
+.home .gh-areas details { border-radius: 12px; background: var(--night); }
+.home .gh-areas summary { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.25rem clamp(1.5rem, 3vw, 2.25rem); border-radius: 12px; list-style: none; cursor: pointer; }
+.home .gh-areas summary::-webkit-details-marker { display: none; }
+.home .gh-areas summary::after { content: ""; flex: none; width: .625rem; height: .625rem; border: solid; border-width: 0 2px 2px 0; rotate: 45deg; translate: 0 -.1875rem; transition: rotate .16s var(--ease); }
+.home .gh-areas [open] > summary::after { rotate: 225deg; translate: 0 .1875rem; }
+.home .gh-areas h3 { font: var(--h4); letter-spacing: -.01em; }
+@media (hover: hover) { .home .gh-areas summary:hover h3 { text-decoration: underline 1px; text-underline-offset: .2em; } }
+.home .gh-rows { display: grid; gap: 1.5rem var(--gap); padding: .5rem clamp(1.5rem, 3vw, 2.25rem) 2rem; }
+.home .gh-rows dt { font-weight: 600; }
+.home .gh-rows dd { margin: .25rem 0 0; color: var(--read); }
+@media (min-width: 761px) { .home .gh-rows { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

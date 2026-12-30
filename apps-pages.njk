@@ -79,3 +79,13 @@
 </section>
 
 {% include ["_includes/flavours/", apps.flavour, ".njk"] | join %}
+
+{% if apps.status == "In development" %}
+{% set ctaTitle = "Help shape " + apps.name %}
+{% set ctaText = "It’s still being built, so tell us what your group needs from it." %}
+{% else %}
+{% set ctaTitle = "Is this the one for you?" %}
+{% set ctaText = "Tell us how your community works, and we’ll help you find where to start." %}
+{% endif %}
+{% set ctaLinks = [["/apps/", "See the other flavours"]] %}
+{% include "home/get-in-touch.njk" %}

@@ -1,0 +1,17 @@
+{#- The screen print and what it costs, for the shop page and the posts that mention it. Price, artist and checkout link are in _data/shop.js. Set printHeading to "h2" in a post.
+    No blank lines in here: inside a markdown post, one would end the HTML and turn the rest into a code block. -#}
+{%- set heading = printHeading or "h1" -%}
+<div class="print">
+  <figure><img src="{{ shop.product.image }}" width="{{ shop.product.imageWidth }}" height="{{ shop.product.imageHeight }}" alt="A bear, stag, fox, badger and other animals gathered around a campfire in a night forest, a hawk carrying a burning branch overhead, drawn in fine white lines on black" decoding="async"></figure>
+  <div class="buy">
+    <p class="buy-state">Available · edition of {{ shop.product.editionSize }}</p>
+    <{{ heading }} class="buy-name">The Bonfire Screen Print</{{ heading }}>
+    <p>A handmade, one-colour screen-print on fine 300gsm stock. Each print is signed and numbered by artist <a href="{{ shop.product.artistUrl }}" target="_blank" rel="noopener noreferrer">{{ shop.product.artist }}</a>.</p>
+    <p>Your contribution is shared between Rocco and Bonfire’s development. The print is our thank-you.</p>
+    <div class="buy-act">
+      <p class="price"><small>Suggested contribution</small>from €{{ shop.product.price }}</p>
+      <a class="btn" href="{{ shop.orderUrl }}" rel="noopener noreferrer">{{ "Get the print" if shop.stripeEnabled else "Contribute by email" }}</a>
+      <p class="buy-note">{{ "Stripe test checkout, no real charge." if shop.testMode else ("Secure checkout by Stripe." if shop.stripeEnabled else "Contribute by email.") }}</p>
+    </div>
+  </div>
+</div>

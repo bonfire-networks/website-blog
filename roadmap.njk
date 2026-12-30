@@ -1,204 +1,95 @@
 ---
-layout: /layouts/base.njk
-title: "Roadmap"
+layout: layouts/home-page.njk
+title: Bonfire's roadmap (we call it a bikemap)
+description: What the Bonfire team is working on now, what is ready to test, what comes after, and how to help decide.
 ---
+{# Sources: "now" and "ideas" come from our own posts (the bikemap in posts/bonfire-1.0.7.md, "What's next" in posts/bonfire-for-communities.md, and posts/for_the_things_we_can_only_do_together.md). "next" follows the 2027 section of wrapped-2026.njk. "Ready to test" fills itself from the statuses in _data/featureBlocks.js. When something ships, move it to "done". #}
+{% set now = [
+  { cards: [
+    { name: "Better federated events", text: "Repeating events, sub-events, events in several languages, and working with Lauti, Mobilizon, Gancio and gath.io.", link: "/posts/bonfire-for-communities/#what's-next", linktext: "What we have in mind" },
+    { name: "Settings you can find", text: "Bonfire has a lot of options, and over time they’ve ended up scattered. We’re bringing them into one clear, searchable place." }
+  ] },
+  { name: "Flavours governed by their communities", text: "A flavour is a version of Bonfire made for one kind of community. We want the people who use each one to decide how it develops.", cards: [
+    { name: "Open Science", text: "For scholars. Taking shape with Warwick, in a living lab that runs until May 2027.", link: "/science/", linktext: "Bonfire for scholars" },
+    { name: "For publishers", text: "Starting from what we built with Jacobin: comments, topics and a space for readers.", link: "/publishers/", linktext: "Bonfire for publishers" },
+    { name: "Barrio", text: "For neighbours. Local events, mutual aid and decisions, close to home.", link: "/local/", linktext: "Bonfire for neighbours" }
+  ] }
+] %}
+{% set next = [
+  { name: "Go further with groups", cards: [
+    { name: "Roles for groups", text: "Each group will define its own roles and what each one can do: who can post, invite, see flags, act on them, and review moderators’ decisions.", link: "/posts/for-the-things-we-can-only-do-together/", linktext: "How roles will work" },
+    { name: "One inbox for group moderators", text: "Requests to join, posts awaiting approval and flags in one place, for groups whose members come from across the network." },
+    { name: "Private groups across servers", text: "Public groups already work across the fediverse. Private ones need a standard the fediverse hasn’t agreed on yet, so we’re helping write it in the W3C groups task force.", link: "https://github.com/swicg/groups/issues", linktext: "Join the task force" },
+    { name: "Better moderation between servers", text: "Moderators need ways to work together when a group’s members come from many servers." },
+    { name: "Groups that can move house", text: "A way for a group to move from one server to another." },
+    { name: "Find your people", text: "A first visit that shows new members around and helps them find groups to join." }
+  ] }
+] %}
+{# Not shown for now. To bring it back, add it to the end of the list above:
+  { name: "Your own Bonfire, without a sysadmin", text: "If a community wants a home, technical skill shouldn’t be what stops it.", cards: [
+    { name: "A guided setup", text: "Answer a few questions to set up your server, or have a co-op host it for you." },
+    { name: "Updates when it suits you", text: "Install a new version yourself, without needing a sysadmin." },
+    { name: "Email, storage and spam protection", text: "Services run by co-ops, which you switch on when you need them." }
+  ] }
+#}
+{% set done = [
+  { when: "December", version: "1.1.1", name: "Mastodon apps, and your own dashboard", text: "Use Bonfire from several Mastodon apps, and arrange your dashboard the way you want it.", link: "/posts/bonfire-1-1-1-what-s-new-and-what-s-next/" },
+  { when: "November", version: "1.1", name: "Public groups across the fediverse", text: "With group decisions, rules for each group, and notifications on your terms.", link: "/posts/for-the-things-we-can-only-do-together/" },
+  { when: "November", name: "Internet Archive Europe moves in", text: "They moved to Bonfire and brought their whole post history with them.", link: "https://www.internetarchive.eu/2026/11/25/bringing-our-posts-with-us-internet-archive-europe-moves-to-bonfire/", linktext: "Read their story" },
+  { when: "August", version: "1.0.7", name: "Calmer to read, faster to load", text: "A fresh interface, long discussions that are easier to follow, and faster feeds.", link: "/posts/bonfire-1-0-7-what-s-new-and-what-s-next/" },
+  { when: "July", name: "Bonfire for communities", text: "The first beta with groups, topics, decisions, events and rules.", link: "/posts/bonfire-for-communities/" },
+  { when: "July", name: "Jacobin opens its own social network", text: "Six months of designing together, with articles and memberships coming from Ghost.", link: "/case-studies/jacobin/", linktext: "Read the case study" },
+  { when: "June", version: "1.0.5", name: "Archipelago mode", text: "Federate only with the people, groups and servers you trust. Also announcements to everyone on a server, and faster search.", link: "/posts/bonfire-social-1-0-5-archipelago/" },
+  { when: "May", version: "1.0.3", name: "Stability first", text: "Dozens of fixes, simpler boundaries, comments on any website, and publishing with Ghost.", link: "/posts/bonfire-1-0-3-stability-clarity-and-federated-publishing/" },
+  { when: "March", version: "1.0.2", name: "Shaping your space", text: "Keyword filters, one-click translation, new dashboard widgets, and a better mobile experience.", link: "/posts/bonfire-1-0-2-shaping-your-space/" }
+] %}
+{% from "home/feature-card.njk" import card %}
+{% macro cards(list) %}<ul class="bricks road">{% for c in list %}<li>{{ card(c) }}</li>{% endfor %}</ul>{% endmacro %}
+{% macro themes(list) %}{% for t in list %}
+  {% if t.name %}<h3 class="kind">{{ t.name }}</h3>{% endif %}
+  {% if t.text %}<p class="road-about">{{ t.text }}</p>{% endif %}
+  {{ cards(t.cards) }}
+  {% endfor %}{% endmacro %}
+<div class="hero"><div class="hero-copy">
+  <h1>The bikemap</h1>
+  <p>What we’re working on, and what comes after. It’s a <i>bikemap</i> rather than a roadmap, because roads are usually for cars, and we prefer bikes.</p>
+  <div class="actions"><a class="btn" href="/contact/">Tell us what you need</a><a class="link" href="/contribute/">Fund the work</a></div>
+</div></div>
 
+<section class="s" id="now">
+  <header><h2>Working on&nbsp;now</h2><p>These are plans, not finished designs, so now is the best time to shape them.</p></header>
+  {{ themes(now) }}
+</section>
 
+<section class="s" id="next">
+  <header><h2>Next, in&nbsp;2027</h2><p>In 2026 groups got a home. Next, communities take the lead.</p><a class="link" href="/wrapped-2026/">Look back at 2026</a></header>
+  {{ themes(next) }}
+</section>
 
-    <div class="max-w-screen-lg mx-4 2xl:max-w-screen-lg lg:mx-auto">
-      <div class="relative flex flex-col items-center grid-cols-1 gap-4 text-center place-content-center">
-        <h1 class="mt-20 mb-4 text-center text-3xl font-bold sm:text-4xl">Roadmap</h1>
-        <h2 class="text-2xl max-w-(--breakpoint-md) mx-auto text-center text-base-content/50">Here's a small preview of the things we're currently focusing on, as well as some of our plans for future projects. Did you spotted a bug using bonfire or you want to propose a new feature ?</h2>
-      </div>
-        <div class="flex items-center place-content-center gap-3 mt-8">
-          <a href="https://github.com/bonfire-networks/bonfire-app/milestones?direction=asc&sort=due_date&state=open" target="_blank" class="normal-case rounded-full btn btn-outline border-base-content/30!">Open an issue</a>
-          <a href="https://matrix.to/#/%23bonfire-networks:matrix.org" target="_blank" class="normal-case rounded-full btn btn-ghost">Join our Matrix chat</a>
-        </div>
-      </div>
-    </div>
-<div class="pb-40 mt-16 border-t section--bg border-base-content/10">
-  <div class="skew-y-2">
-    <div class="max-w-screen-lg mx-4 mt-16 2xl:max-w-screen-lg lg:mx-auto lg:mt-24">
+<section class="s split" id="ideas">
+  <header><h2>Ideas on the&nbsp;map</h2><p>These aren’t promises. We decide what to build next with the communities who show up to co-design it.</p></header>
+  <dl class="cols plain">
+    <div><dt>End-to-end encrypted messages</dt><dd>We’ve made a prototype using MLS, with <a href="https://socialwebfoundation.org/2025/12/19/implementing-encrypted-messaging-over-activitypub/">Emissary and the Social Web Foundation</a>.</dd></div>
+    <div><dt>Federated Moderation Toolkit</dt><dd>Moderation workflows and a dashboard shared across platforms, co-designed with practising moderators. We’re looking for funding to build <a href="/moderation-toolkit/">the toolkit</a>.</dd></div>
+    <div><dt>Moving to and from Bluesky</dt><dd>Take your identity and data with you between Bonfire and the ATmosphere.</dd></div>
+    <div><dt>Mobile apps</dt><dd>Until then, you can add Bonfire to your home screen or use a Mastodon app.</dd></div>
+    <div><dt>Community archives and Gaia</dt><dd><a href="/archives/">Archives</a> that keep grassroots histories alive, and <a href="/gaia/">environmental data</a> that reaches people as stories and alerts.</dd></div>
+  </dl>
+</section>
 
+<section class="s" id="test">
+  <header><h2>Try it, tell us what&nbsp;breaks</h2><p>You can already see or use these, but they aren’t finished. Your feedback helps us get them there.</p></header>
+  <ul class="bricks road">{% for s in featureBlocks.sections %}{% for c in s.cards %}{% if c.status and c.id != "editing" %}<li>{{ card(c) }}</li>{% endif %}{% endfor %}{% endfor %}</ul>
+  <p class="after"><a class="link" href="https://bonfire.cafe/group/Bonfire_Networks/topic/Testing_Feedback">Share what you find in Testing &amp; Feedback</a></p>
+</section>
 
-  
+<section class="s" id="done">
+  <header><h2>Done in&nbsp;2026</h2></header>
+  <ul class="bricks road">{% for d in done %}<li><p class="when">{{ d.when }}{% if d.version %} · {{ d.version }}{% endif %}</p><h3>{{ d.name }}</h3><p>{{ d.text }}</p><a href="{{ d.link }}">{{ d.linktext or "Read the announcement" }}</a></li>{% endfor %}</ul>
+  <p class="after"><a class="link" href="https://docs.bonfirenetworks.org/changelog.html">Every change, in the changelog</a></p>
+</section>
 
-  <div class="text-2xl tracking-wider flex items-center place-content-center max-w-screen-lg mx-auto font-bold mt-16 mb-8">
-    <div class="w-[42px] h-[42px] bg-linear-to-tr from-[#7B4397] to-[#DC2430] flex place-content-center items-center rounded-xl shadow-xl">
-      <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 32 32"><rect x="0" y="0" width="32" height="32" fill="none" stroke="none" /><path fill="currentColor" d="M16 2a14 14 0 1 0 14 14A14.016 14.016 0 0 0 16 2Zm0 26a12 12 0 0 1 0-24v12l8.481 8.481A11.963 11.963 0 0 1 16 28Z"/></svg>
-    </div>
-    <span class="ml-4">In progress </span>
-  </div>
-  <ul role="list" class="max-w-screen-lg px-6 mx-auto grid grid-cols-1 gap-6 mt-6 md:grid-cols-2">
-<li class="bg-base-100 rounded-md shadow flex flex-col col-span-1 p-4 ">
-      <div class="flex items-center mb-4 lg:mb-0">
-        <div class="flex-1 text-xl font-bold tracking-wide font-base-content">Bonfire Social 1.0</div>
-        
-      </div>
-      <div class="w-full mt-1 font-normal text-base-content text-opacity-80">Use the <a href="https://campground.bonfire.cafe" class="link" target="_blank">campground instance</a> to test and catch all the bugs we need to fix before calling our first Bonfire stable release.</div>
-      <a href="https://github.com/bonfire-networks/bonfire-app/issues/472" target="_blank" class="flex items-center gap-3 link link-hover mt-3 text-sm text-primary normal-case">
-        <span>Known issues</span>
-        <svg class="w-5 h-5 text-primary" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><rect x="0" y="0" width="24" height="24" fill="none" stroke="none" /><path fill="currentColor" d="m14 18l-1.4-1.45L16.15 13H4v-2h12.15L12.6 7.45L14 6l6 6Z"/></svg>
-      </a>
-    </li>
-    <li class="bg-base-100 rounded-md shadow flex flex-col col-span-1 p-4">
-      <div class="flex items-center mb-4 lg:mb-0">
-        <div class="flex-1 text-xl font-bold tracking-wide font-base-content">Federation</div>
-      </div>
-      <div class="w-full mt-1 font-normal text-base-content text-opacity-70">Implement basic federation for social activities and moderation. We are initially focusing on testing federation between different bonfire instances and between bonfire and mastodon.</div>
-      <a href="https://github.com/bonfire-networks/bonfire-app/issues/473" target="_blank" class="flex items-center gap-3 link link-hover mt-3 text-sm text-primary normal-case">
-          <span>Todo list</span>
-          <svg class="w-5 h-5 text-primary" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><rect x="0" y="0" width="24" height="24" fill="none" stroke="none" /><path fill="currentColor" d="m14 18l-1.4-1.45L16.15 13H4v-2h12.15L12.6 7.45L14 6l6 6Z"/></svg>
-      </a>
-    </li>
-    
-    <li class="bg-base-100 rounded-md shadow flex flex-col col-span-1 p-4">
-      <div class="flex items-center mb-4 lg:mb-0">
-        
-        <div class="flex-1 text-xl font-bold tracking-wide font-base-content">Circles & Boundaries</div>
-      </div>
-      <div class="w-full mt-1 font-normal text-base-content text-opacity-70">Ensure Circles & Boundaries flow works smooth and without bugs</div>
-      <a href="https://github.com/bonfire-networks/bonfire-app/issues/474" target="_blank" class="flex items-center gap-3 link link-hover mt-3 text-sm text-primary normal-case">
-        <span>Todo list</span>
-        <svg class="w-5 h-5 text-primary" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><rect x="0" y="0" width="24" height="24" fill="none" stroke="none" /><path fill="currentColor" d="m14 18l-1.4-1.45L16.15 13H4v-2h12.15L12.6 7.45L14 6l6 6Z"/></svg>
-      </a>
-    </li>
-    <li class="bg-base-100 rounded-md shadow flex flex-col col-span-1 p-4 ">
-      <div class="flex items-center">
-        <div class="mr-2 text-xl font-bold tracking-wide font-base-content">Improve Developer Experience</div>
-      </div>
-      <div class="w-full mt-1 font-normal text-base-content text-opacity-70">Ease the onboarding experience for new developers by improving docs, writing guides and drafting good first issues.</div>
-      
-    </li>
-
-  </ul>
-
-  <div class="text-2xl tracking-wider flex items-center place-content-center max-w-screen-lg mx-auto font-bold mt-16 mb-8">
-    <div class="w-[42px] h-[42px] bg-linear-to-tr from-[#7B4397] to-[#DC2430] flex place-content-center items-center rounded-xl shadow-xl">
-      <svg class="w-5 h-5"cxmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 32 32"><rect x="0" y="0" width="32" height="32" fill="none" stroke="none" /><path fill="currentColor" d="m23 27.2l-2.6-2.6L19 26l4 4l7-7l-1.4-1.4zM12 18h8v2h-8zm0-5h8v2h-8zm0-5h8v2h-8z"/><path fill="currentColor" d="M16 28H6v-4h2v-2H6v-5h2v-2H6v-5h2V8H6V4h18v16h2V4c0-1.1-.9-2-2-2H6c-1.1 0-2 .9-2 2v4H2v2h2v5H2v2h2v5H2v2h2v4c0 1.1.9 2 2 2h10v-2z"/></svg>    </div>
-    <span class="ml-4">Planned </span>
-  </div>  
-  <ul role="list" class="px-6 max-w-screen-lg mx-auto grid grid-cols-1 gap-6 mt-6 md:grid-cols-2">
-
-    <li class="bg-base-100 rounded-md shadow flex flex-col col-span-1 p-4">
-      <div class="flex items-center mb-4 lg:mb-0">
-        
-        <div class="flex-1 text-xl font-bold tracking-wide font-base-content">Groups</div>
-      </div>
-      {# <div class="w-full mt-1 font-normal text-base-content text-opacity-70">At its core, Bonfire is a set of configurations that define what extensions to use and how they play together.</div> #}
-      <a href="https://github.com/bonfire-networks/bonfire-app/milestone/33" target="_blank" class="flex items-center gap-3 link link-hover mt-3 text-sm text-primary normal-case">
-          <span>Issues</span>
-          <svg class="w-5 h-5 text-primary" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><rect x="0" y="0" width="24" height="24" fill="none" stroke="none" /><path fill="currentColor" d="m14 18l-1.4-1.45L16.15 13H4v-2h12.15L12.6 7.45L14 6l6 6Z"/></svg>
-      </a>
-    </li>
-    <li class="bg-base-100 rounded-md shadow flex flex-col col-span-1 p-4 ">
-      <div class="flex items-center">
-        <div class="flex-1 mr-4 text-xl font-bold tracking-wide font-base-content">Topics</div>
-      </div>
-      <a href="https://github.com/bonfire-networks/bonfire-app/milestone/37" target="_blank" class="flex items-center gap-3 link link-hover mt-3 text-sm text-primary normal-case">
-          <span>Issues</span>
-          <svg class="w-5 h-5 text-primary" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><rect x="0" y="0" width="24" height="24" fill="none" stroke="none" /><path fill="currentColor" d="m14 18l-1.4-1.45L16.15 13H4v-2h12.15L12.6 7.45L14 6l6 6Z"/></svg>
-      </a>
-    </li>
-    <li class="bg-base-100 rounded-md shadow flex flex-col col-span-1 p-4 ">
-      <div class="flex items-center mb-4 lg:mb-0">
-        <div class="flex-1 text-xl font-bold tracking-wide font-base-content">Federation of groups & topics</div>
-        
-      </div>
-    </li>
-    <li class="bg-base-100 rounded-md shadow flex flex-col col-span-1 p-4">
-      <div class="flex items-center mb-4 lg:mb-0">
-        
-        <div class="flex-1 text-xl font-bold tracking-wide font-base-content">Custom Roles</div>
-      </div>
-    </li>
-    
-
-  </ul>
-
-  <div class="text-2xl tracking-wider flex items-center place-content-center max-w-screen-lg mx-auto font-bold mt-16 mb-8">
-    <div class="w-[42px] h-[42px] bg-linear-to-tr from-[#7B4397] to-[#DC2430] flex place-content-center items-center rounded-xl shadow-xl">
-      <svg class="w-5 h-5"cxmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 32 32"><rect x="0" y="0" width="32" height="32" fill="none" stroke="none" /><path fill="currentColor" d="m23 27.2l-2.6-2.6L19 26l4 4l7-7l-1.4-1.4zM12 18h8v2h-8zm0-5h8v2h-8zm0-5h8v2h-8z"/><path fill="currentColor" d="M16 28H6v-4h2v-2H6v-5h2v-2H6v-5h2V8H6V4h18v16h2V4c0-1.1-.9-2-2-2H6c-1.1 0-2 .9-2 2v4H2v2h2v5H2v2h2v5H2v2h2v4c0 1.1.9 2 2 2h10v-2z"/></svg>    </div>
-    <span class="ml-4">Backlog </span>
-  </div> 
-   
-<ul role="list" class="max-w-screen-lg px-6 mx-auto grid grid-cols-1 gap-6 mt-6 md:grid-cols-2">
-
-    <li class="bg-base-100 rounded-md shadow flex flex-col col-span-1 p-4">
-      <div class="flex items-center mb-4 lg:mb-0">
-        <div class="flex-1 text-xl font-bold tracking-wide font-base-content">Feedback & Improvements</div>
-      </div>
-      <div class="flex gap-8">
-      <a href="https://github.com/bonfire-networks/bonfire-app/milestone/19" target="_blank" class="flex items-center gap-3 link link-hover mt-3 text-sm text-primary normal-case">
-          <span>Issues</span>
-          <svg class="w-5 h-5 text-primary" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><rect x="0" y="0" width="24" height="24" fill="none" stroke="none" /><path fill="currentColor" d="m14 18l-1.4-1.45L16.15 13H4v-2h12.15L12.6 7.45L14 6l6 6Z"/></svg>
-      </a>
-
-     <a href="https://github.com/bonfire-networks/bonfire-app/issues/475" target="_blank" class="flex items-center gap-3 link link-hover mt-3 text-sm text-primary normal-case">
-          <span>Todo list</span>
-          <svg class="w-5 h-5 text-primary" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><rect x="0" y="0" width="24" height="24" fill="none" stroke="none" /><path fill="currentColor" d="m14 18l-1.4-1.45L16.15 13H4v-2h12.15L12.6 7.45L14 6l6 6Z"/></svg>
-      </a>
-      </div>
-      
-    </li>
-
-    <li class="bg-base-100 rounded-md shadow flex flex-col col-span-1 p-4">
-      <div class="flex items-center mb-4 lg:mb-0">
-        <div class="flex-1 text-xl font-bold tracking-wide font-base-content">Potential new extensions/features</div>
-      </div>
-      <a href="https://github.com/bonfire-networks/bonfire-app/milestone/31" target="_blank" class="flex items-center gap-3 link link-hover mt-3 text-sm text-primary normal-case">
-          <span>Suggestions go here</span>
-          <svg class="w-5 h-5 text-primary" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><rect x="0" y="0" width="24" height="24" fill="none" stroke="none" /><path fill="currentColor" d="m14 18l-1.4-1.45L16.15 13H4v-2h12.15L12.6 7.45L14 6l6 6Z"/></svg>
-      </a>
-    </li>
-
-    <li class="bg-base-100 rounded-md shadow flex flex-col col-span-1 p-4">
-      <div class="flex items-center mb-4 lg:mb-0">
-        <div class="flex-1 text-xl font-bold tracking-wide font-base-content">Composer refactor</div>
-      </div>
-      <a href="https://github.com/bonfire-networks/bonfire-app/milestone/32" target="_blank" class="flex items-center gap-3 link link-hover mt-3 text-sm text-primary normal-case">
-          <span>Issues</span>
-          <svg class="w-5 h-5 text-primary" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><rect x="0" y="0" width="24" height="24" fill="none" stroke="none" /><path fill="currentColor" d="m14 18l-1.4-1.45L16.15 13H4v-2h12.15L12.6 7.45L14 6l6 6Z"/></svg>
-      </a>
-    </li>
-
-    <li class="bg-base-100 rounded-md shadow flex flex-col col-span-1 p-4">
-      <div class="flex items-center mb-4 lg:mb-0">
-        <div class="flex-1 text-xl font-bold tracking-wide font-base-content">Pages extension</div>
-      </div>
-      
-      <a href="https://github.com/bonfire-networks/bonfire-app/milestone/36" target="_blank" class="flex items-center gap-3 link link-hover mt-3 text-sm text-primary normal-case">
-          <span>Issues</span>
-          <svg class="w-5 h-5 text-primary" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><rect x="0" y="0" width="24" height="24" fill="none" stroke="none" /><path fill="currentColor" d="m14 18l-1.4-1.45L16.15 13H4v-2h12.15L12.6 7.45L14 6l6 6Z"/></svg>
-      </a>
-    </li>
-
-    <li class="bg-base-100 rounded-md shadow flex flex-col col-span-1 p-4">
-      <div class="flex items-center mb-4 lg:mb-0">
-        <div class="flex-1 text-xl font-bold tracking-wide font-base-content">Coordination & kanban extensions</div>
-      </div>
-      <a href="https://github.com/bonfire-networks/bonfire-app/milestone/35" target="_blank" class="flex items-center gap-3 link link-hover mt-3 text-sm text-primary normal-case">
-          <span>Issues</span>
-          <svg class="w-5 h-5 text-primary" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><rect x="0" y="0" width="24" height="24" fill="none" stroke="none" /><path fill="currentColor" d="m14 18l-1.4-1.45L16.15 13H4v-2h12.15L12.6 7.45L14 6l6 6Z"/></svg>
-      </a>
-    </li>
-
-
-
-    <li class="bg-base-100 rounded-md shadow flex flex-col col-span-1 p-4">
-      <div class="flex items-center mb-4 lg:mb-0">
-        <div class="flex-1 text-xl font-bold tracking-wide font-base-content">Breadpub extension</div>
-      </div>
-    </li>
-
-    <li class="bg-base-100 rounded-md shadow flex flex-col col-span-1 p-4">
-      <div class="flex items-center mb-4 lg:mb-0">
-        <div class="flex-1 text-xl font-bold tracking-wide font-base-content">Events extension</div>
-      </div>
-    </li>
-
-    </ul>
-
-</div> 
-</div>
-</div>
+{% set ctaTitle = "Help choose the next turn" %}
+{% set ctaText = "Tell us what your community needs, fund a feature, or build it with us." %}
+{% set ctaLinks = [["https://github.com/bonfire-networks/bonfire-app/issues", "Browse the open issues"], ["/mosaic", "Build it with us"]] %}
+{% include "home/get-in-touch.njk" %}

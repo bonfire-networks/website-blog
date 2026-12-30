@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  {% if not published %}<meta name="robots" content="noindex">{% endif %}
+  {% if robots %}<meta name="robots" content="{{ robots }}">{% elif not published %}<meta name="robots" content="noindex">{% endif %}
   <title>{{ title or metadata.title }}</title>
   <meta name="description" content="{{ description or metadata.description }}">
   <meta name="theme-color" content="{{ themeColor }}">

@@ -61,7 +61,10 @@ For this edition, Rocco’s artwork travelled from its original form into the ha
 
 ## A few signed prints left, if you'd like one too
 
-<a href="/shop"><img src="https://hackmd.io/_uploads/S1T_em08Mg.png" alt="The Bonfire shop, showing the signed silkscreen listed at 250 euros"></a>
+{% set printHeading = "h3" %}<div class="shop-view">
+<link rel="stylesheet" href="/css/shop.css">
+{% include "home/print.njk" %}
+</div>
 
 Several people have asked whether they could still get a print, now that the crowdfunding campaign has closed. So from today you can: contribute to Bonfire’s development on our website, and we’ll send you one as a thank-you, exactly as we did for our backers. There’s currently just one thank-you on offer: this artwork, in a limited number. No factory-produced t-shirts you’d wear once and forget, just a print made properly, by people we know.
 
@@ -71,9 +74,9 @@ Every contribution directly supports both the ongoing development of Bonfire and
 
 The [print page](/shop/bonfire-poster/) has more photos of the artwork from Rocco’s first pencil sketches through to the last sheet pulled at BeeInk, if you'd like the longer story.
 
-<a href="/shop" class="not-prose btn-xl btn btn-primary">Contribute and get a print</a>
+<a href="{{ shop.product.url }}" class="not-prose btn-xl btn btn-primary">Contribute and get a print</a>
 
-<a href="/shop" class="m-0 p-0"><img src="/img/on-samvie-wall.jpg" alt="A bear, stag, fox, badger and other animals gathered around a campfire in a night forest, a hawk carrying a burning branch overhead, drawn in fine white lines on black" class="m-0 p-0"></a>*The silkscreen featured on [@samvie@chaos.social](https://chaos.social/users/samvie)'s wall.*
+<a href="{{ shop.product.url }}" class="m-0 p-0"><img src="/img/on-samvie-wall.jpg" alt="A bear, stag, fox, badger and other animals gathered around a campfire in a night forest, a hawk carrying a burning branch overhead, drawn in fine white lines on black" class="m-0 p-0"></a>*The silkscreen featured on [@samvie@chaos.social](https://chaos.social/users/samvie)'s wall.*
 
 Thank you once again to everyone who backed the campaign, shared it, contributed to the artwork, helped with production, or patiently waited for this moment. We couldn’t have done it without you.
 

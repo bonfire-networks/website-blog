@@ -347,3 +347,36 @@
 .home .embeds dd { margin: .25rem 0 0; color: var(--read); }
 @media (min-width: 761px) { .home .embeds li { grid-template-columns: 2fr 3fr; } }
 @media (max-width: 860px) { .home .s.cols.three { grid-template-columns: minmax(0, 1fr); } }
+
+/* The art print: the photo and the sheet beside it make one block. */
+.home .print-promo { --btn-bg: #000; --btn-fg: #fff; --btn-bg-hover: #333; display: grid; border-radius: 12px; overflow: hidden; background: var(--ember); color: #000; }
+.home .print-promo img { width: 100%; height: 100%; max-height: 34rem; object-fit: cover; }
+.home .print-promo div { display: flex; flex-direction: column; align-items: flex-start; gap: 1.25rem; padding: clamp(1.5rem, 4vw, 3.5rem); line-height: 1.5; }
+.home .print-promo h2 { max-width: 6em; line-height: .94; }
+.home .print-promo p { max-width: 28rem; font-size: var(--t3); }
+.home .print-promo .btn { margin-top: auto; }
+@media (min-width: 861px) { .home .print-promo { grid-template-columns: 3fr 2fr; min-height: 30rem; } }
+
+/* An extension */
+.home .ext-head h1 { font-size: var(--t7); }
+.home .ext-head ~ .prose hr { display: none; }
+.home .ext-head > p:not(.meta) { max-width: 40rem; color: var(--read); font-size: var(--t3); }
+
+/* The roadmap. A card's status sits above its name. */
+.home .road li { --c: var(--ember); }
+.home .road h3 { margin-top: 0; }
+/* No card left alone on a row: two or four go two by two, eight go four by four, five go two then three. */
+@media (min-width: 761px) { .home .road:is(:has(> :nth-child(2):last-child), :has(> :nth-child(4):last-child), :has(> :nth-child(8):last-child)) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1001px) {
+  .home .road:has(> :nth-child(5):last-child) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .home .road:has(> :nth-child(5):last-child) > li { grid-column: span 2; }
+  .home .road:has(> :nth-child(5):last-child) > :nth-child(-n + 2) { grid-column: span 3; }
+}
+@media (min-width: 1001px) { .home .road:has(> :nth-child(8):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.home .road .fx-status { order: -1; margin-bottom: .75rem; padding: .0625rem .75rem; border: 1px solid; border-radius: 99px; color: var(--c); font-size: var(--t1); white-space: nowrap; }
+.home .road-about { max-width: 40rem; margin: -.5rem 0 1.5rem; color: var(--read); }
+/* A split section whose list is kept apart by space, without rules. */
+.home .split .cols.plain { gap: 2.25rem; }
+.home .split .cols.plain > div { padding: 0; border: 0; }
+.home .road .when { margin-bottom: .375rem; color: var(--ember); font-size: var(--t1); }
+.home .road .when + h3 { margin-bottom: .5rem; }
