@@ -6,7 +6,7 @@ image: /img/wrapped-2026/rocco.jpg
 ogType: article
 permalink: /wrapped-2026/
 ---
-<link rel="stylesheet" href="/css/wrapped-2026.css?v15">
+<link rel="stylesheet" href="/css/wrapped-2026.css?v16">
 <link rel="stylesheet" href="/css/ahead.css">
 <article class="wrapped">
 <h1>Bonfire Wrapped 2026</h1>
@@ -80,6 +80,8 @@ function size(){const phone=innerWidth<=600;figs.forEach(f=>{const b=f.firstElem
   /* On a tablet, draw on a smaller sheet, so its words shrink less. */
   if(!phone&&w<900){vh=vh*900/vw;vw=900}
   if(f.classList.contains('full')&&!phone&&w>900){vh=Math.min(vh*w/vw,innerHeight*.94);vw=w}
+  /* The names fill the screen. On a phone they may need more height than that. */
+  if(f.dataset.p==='sun'){const full=document.documentElement.clientHeight*vw/w;vh=phone?Math.max(vh,full):full}
   const s=w/vw;i.style.width=vw+'px';i.style.height=vh+'px';i.style.transform=`scale(${s})`;b.style.height=vh*s+'px'});
  const y=document.querySelector('.wrapped .numeral b');y.style.fontSize='100px';const all=y.parentElement.clientWidth,col=innerWidth>800?Math.min(1160,all-40):all*.92;y.style.marginLeft=(all-col)/2+'px';y.style.fontSize=100*col/y.offsetWidth+'px'}
 document.fonts.ready.then(size);addEventListener('resize',size);size();

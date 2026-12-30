@@ -48,6 +48,9 @@ svg text{font-family:inherit}
 .bill .a{color:var(--sun)}
 .bill .b{color:var(--red)}
 .foot{display:flex;justify-content:space-between;gap:24px;align-items:flex-end}
+/* fills the screen on the page, so its top leaves room for the site header */
+#sun{padding-top:84px}
+#wall{display:flex;flex-direction:column;justify-content:space-between}
 #wall .fit{letter-spacing:-.01em;line-height:.98}
 #wall .fit>span:nth-child(even){color:#fff}
 #wall .fit:first-child{color:var(--sun);line-height:.92;margin-bottom:.06em}
@@ -158,9 +161,12 @@ function draw(){
   let w=W-2*p;const av=H-2*p-(tall?120:90);if(!tall){const last=box.lastChild;last.remove();box.children[3].insertAdjacentHTML('beforeend','<span class="a">Princeton</span>')}
   const lay=w=>{[...box.children].forEach(e=>fit(e,w));return box.offsetHeight};const h=lay(w);if(h>av)lay(w*av/h)}
  // names
- {const o=[...names.keys()].sort((a,b)=>(a*17%names.length)-(b*17%names.length)).map(i=>names[i]),tot=o.join('').length,n=tall?22:10,L=Array.from({length:n},()=>[]);let c=0;o.forEach(x=>{L[Math.min(n-1,Math.floor((c+x.length/2)/tot*n))].push(x);c+=x.length});
-  const box=$('#wall');box.innerHTML=`<div class="fit">${names.length} people and groups</div>`+L.filter(l=>l.length).map(l=>`<div class="fit">${l.map(x=>`<span>${x}</span>`).join('')}</div>`).join('');
-  const lay=w=>{[...box.children].forEach(e=>fit(e,w));return box.offsetHeight},w=W-2*p,h=lay(w),av=H-2*p-14;if(h>av)lay(w*av/h)}
+ {const o=[...names.keys()].sort((a,b)=>(a*17%names.length)-(b*17%names.length)).map(i=>names[i]),tot=o.join('').length,box=$('#wall');
+  const rows=n=>{const L=Array.from({length:n},()=>[]);let c=0;o.forEach(x=>{L[Math.min(n-1,Math.floor((c+x.length/2)/tot*n))].push(x);c+=x.length});
+   box.innerHTML=`<div class="fit">${names.length} people and groups</div>`+L.filter(l=>l.length).map(l=>`<div class="fit">${l.map(x=>`<span>${x}</span>`).join('')}</div>`).join('')};
+  const lay=w=>{[...box.children].forEach(e=>fit(e,w));return box.offsetHeight},w=W-2*p,av=H-p-84;
+  // the most rows that fit at full width, then the space left over goes between them
+  box.style.height='auto';let n=26,h;do{rows(n);h=lay(w)}while(h>av&&--n>=4);if(h>av)lay(w*av/h);box.style.height=av+'px'}
  // road
  {const S=[['Brussels','31 Jan, 1 Feb','FOSDEM, two talks'],['Amsterdam','14 Feb','Ada & Zangemann reading'],['Rome','9 May','Nina Festival workshop'],['Amsterdam','4 to 6 Jun','PublicSpaces Conference'],['Luxembourg','7 Oct','Open Source Conference'],['Warwick','14 Oct','Open Science workshop']];
   const box=$('#roadg'),rw=tall?W*.15:H*.14,d=tall?`M${W*.16} ${H*.17}C${W*.02} ${H*.35} ${W*.3} ${H*.5} ${W*.15} ${H*.68}S${W*.12} ${H*.95} ${W*.2} ${H*1.05}`:`M-60 ${H*.7}C${W*.18} ${H*.4} ${W*.3} ${H*.82} ${W*.5} ${H*.6}S${W*.84} ${H*.36} ${W+60} ${H*.62}`;

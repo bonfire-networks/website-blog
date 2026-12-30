@@ -287,15 +287,15 @@ article.wrapped{padding-bottom:0!important}
 .wrapped a.cv:focus-visible,.wrapped a.ft:focus-visible{outline:4px solid #2474f2;outline-offset:-4px}
 .wrapped .newtab{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .wrapped a.cv{position:relative}
-/* One column: past a tablet, every block keeps to the width of the text and the tiles, with round corners like theirs. Still edge to edge: the print (.art), the scratches for each change, the count of servers, and the colour behind 2026 and 2027, whose numbers keep to the column (sized in wrapped-2026.njk). */
+/* One column: past a tablet, every block keeps to the width of the text and the tiles, with round corners like theirs. Still edge to edge: the print (.art), the scratches for each change, the names (a full screen), the count of servers, and the colour behind 2026 and 2027, whose numbers keep to the column (sized in wrapped-2026.njk). */
 @media(min-width:801px){
   article.wrapped{--col:min(1160px,100% - 40px);--in:clamp(28px,4.4vw,56px)}
-  article.wrapped>.full:not(#hero,.art,.numeral,[data-p="srv"],[data-p="scr"]),article.wrapped>.covers,article.wrapped>.iwe,article.wrapped>.ahead,article.wrapped>.fin{width:var(--col);margin-inline:auto}
+  article.wrapped>.full:not(#hero,.art,.numeral,[data-p="srv"],[data-p="scr"],[data-p="sun"]),article.wrapped>.covers,article.wrapped>.iwe,article.wrapped>.ahead,article.wrapped>.fin{width:var(--col);margin-inline:auto}
   /* The drawing has its own margin (--m: 60px, or 3.4% of its width when that is under 1200px), so this puts its words on the edge of the column. Same red as the drawing. */
   .wrapped #hero{--m:calc(var(--col)*.03648);background:var(--red);overflow:hidden}
   .wrapped #hero .f{width:calc(var(--col) + 2*var(--m));margin-inline:calc((100% - var(--col))/2 - var(--m))}
-  .wrapped .full:not(#hero,.art,.numeral,[data-p="srv"],[data-p="scr"]) .f,.wrapped .covers,.wrapped .iwe,.wrapped .fin{border-radius:12px;overflow:hidden}
-  article.wrapped>.full:not(#hero,.art,.numeral,[data-p="srv"],[data-p="scr"]) figcaption{margin-inline:0}
+  .wrapped .full:not(#hero,.art,.numeral,[data-p="srv"],[data-p="scr"],[data-p="sun"]) .f,.wrapped .covers,.wrapped .iwe,.wrapped .fin{border-radius:12px;overflow:hidden}
+  article.wrapped>.full:not(#hero,.art,.numeral,[data-p="srv"],[data-p="scr"],[data-p="sun"]) figcaption{margin-inline:0}
   .wrapped .covers{--u:min(1vw,11.6px)}
   .wrapped .iwe{--e:var(--in);grid-template-columns:30fr 70fr}
   .wrapped .we span{font-size:clamp(84px,15vw,200px)}
