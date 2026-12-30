@@ -149,3 +149,19 @@
           </ul>
         </div>
 {% endmacro -%}
+
+{# A profile shared by a team: how it looks to everyone, and who runs it. #}
+{%- macro team(x) %}
+        <div class="team" aria-hidden="true">
+          <img class="cover" src="{{ x.image }}" width="{{ x.width }}" height="{{ x.height }}" alt="" loading="lazy">
+          <div class="who"><i>{{ x.initials }}</i><p><b>{{ x.name }}</b>{{ x.handle }}</p><em>{{ x.label }}</em></div>
+          <div class="crew">
+            <p>Team members</p>
+            <ul>
+              {%- for m in x.members %}
+              <li>{{ face(m[0]) }}{{ m[1] }}</li>
+              {%- endfor %}
+            </ul>
+          </div>
+        </div>
+{% endmacro -%}

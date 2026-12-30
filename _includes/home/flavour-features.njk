@@ -3,7 +3,7 @@
 <link rel="stylesheet" href="/css/drawings.css">
 <link rel="stylesheet" href="/css/features.css">
 {# What it shares with another flavour, said before the blocks, because they only show what is particular to this one. #}
-{% if apps.includes %}<p class="s fx-includes">{{ apps.includes | safe }}</p>{% endif %}
+{% if apps.includes is string %}<p class="s fx-includes">{{ apps.includes | safe }}</p>{% endif %}
 {% for x in featureBlocks.flavourParts(apps.flavour) %}
 {{ section(x.section, x) }}
 {% endfor %}

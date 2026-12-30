@@ -18,7 +18,6 @@
 {% macro links(items) %}{% for item in items %}<a href="{{ item.link }}">{{ item.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}{% endmacro %}
 <div class="hero">
   <div class="hero-copy">
-    <p class="crumb"><a href="/apps">Apps</a> <span class="status">{{ apps.status }}</span></p>
     <h1>{{ apps.name }}</h1>
     <p>{{ apps.description }}</p>
     {# /features/ describes what these two include; the others are still in development. #}
@@ -50,16 +49,15 @@
 <img class="flavour-shot" src="{{ apps.screenshot }}" alt="">
 {% endif %}
 
-<div class="prose">
-  {% for para in apps.long_description.split("\n\n") %}<p>{{ para }}</p>
-  {% endfor %}
-</div>
-
 {# extension.njk makes a page for each GitHub repository with the "extension" topic (_data/repos.js). The others link to GitHub. #}
 {% set withPage = [] %}{% for repo in repos %}{% if withPage.push(repo.name) %}{% endif %}{% endfor %}
 <section class="s slab facts flavour-facts">
   <div>
     <h2>At a&nbsp;glance</h2>
+    <div class="about">
+      {% for para in apps.long_description.split("\n\n") %}<p>{{ para }}</p>
+      {% endfor %}
+    </div>
     <div class="actions">
       <a class="btn" href="{{ apps.repository }}">Participate</a>
       <a class="link" href="/contribute/">Support the project</a>

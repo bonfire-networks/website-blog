@@ -96,7 +96,8 @@ const everything = [
       { id: "interoperable-controls", name: "Interoperable controls", text: "Boundaries speak the same language as GoToSocial interaction controls and Mastodon quote authorisations, so they hold up off your instance too." },
       { id: "direct-messages", name: "Direct messages", text: "Private conversations, one to one or with a group." },
       { id: "multiple-profiles", name: "Multiple profiles", text: "Several separate profiles on one account: different personas, or your org and your project alongside you.", picture: { src: "/img/press/screenshots/multiple_profiles.png", width: 3246, height: 2318 } },
-      { id: "shared-profiles", name: "Shared profiles", text: "Give an organisation, a magazine or a working group its own profile, run by several people without sharing a password.", picture: { src: "/img/press/screenshots/multiple_profiles.png", width: 3246, height: 2318 } },
+      { id: "shared-profiles", name: "Shared profiles", text: "Give an organisation, a magazine or a working group its own profile, run by several people without sharing a password.", drawing: "team",
+        examples: { name: "Market Street Fair", handle: "@marketstreet", label: "Cooperative", initials: "MS", image: "/img/home/market-flags.webp", width: 1100, height: 550, members: [["amara", "Amara"], ["kwame", "Kwame"], ["rosa", "Rosa"]] } },
       { id: "collection-access", only: ["archives"], name: "You decide what opens, and to whom", text: "Some things belong to everyone. Others were given to you in trust. Set who can see each collection, and change it when you need to.", drawing: "access" }
     ]
   },
@@ -188,7 +189,7 @@ const everything = [
 
 // What each flavour page shows, by block id, in the sections of /features/ above.
 // `tiles` are illustrated and `cards` are not. `wide` tiles take a whole row. `also` are cards borrowed from another section.
-// `then` closes a section, with its illustration from /features/ ("art") or with a screenshot (the id of a block with a `picture`).
+// `then` closes a section, with its illustration from /features/ ("art") or with a screenshot or a drawing beside its text (the id of a block with a `picture` or a `drawing`).
 // Pick what the flavour's extensions (apps.json) provide. Rows hold three cards or two tiles, so don't leave one alone.
 const flavours = {
   community: [

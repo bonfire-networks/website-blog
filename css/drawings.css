@@ -104,6 +104,20 @@
 .home .profile li { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr) 1.5rem; align-items: center; gap: .75rem; padding: .3125rem 0; }
 .home .profile li i { width: calc(var(--n) / 14 * 100%); height: 1rem; border-radius: 2px; background: var(--key); }
 .home .profile li b { text-align: right; }
+/* A profile shared by a team: its cover and name, then the people behind it. */
+.home .team { width: min(25rem, 100%); border-radius: 12px; overflow: hidden; background: #fff; color: #000; line-height: 1.35; box-shadow: 0 1rem 3rem rgb(0 0 0 / .22); }
+.home .parts .team .cover { display: block; width: 100%; height: 8rem; margin: 0; border-radius: 0; object-fit: cover; object-position: 50% 40%; }
+.home .team .who { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .625rem 1rem; padding: 0 1.25rem 1.125rem; }
+.home .team .who i { display: grid; place-items: center; width: 4.5rem; height: 4.5rem; margin-top: -2.5rem; border: 4px solid #fff; border-radius: 50%; background: #0c6b58; color: #fff; font: 800 condensed 1.75rem/1 var(--display); }
+.home .parts .team p { max-width: none; margin: 0; color: #595959; font-size: var(--t1); }
+.home .team .who p { grid-column: 1 / -1; grid-row: 2; }
+.home .team .who b { display: block; margin-bottom: .125rem; color: #000; font: 600 var(--t5)/1.15 var(--display); letter-spacing: -.01em; }
+.home .team em { margin-top: .625rem; padding: .0625rem .75rem; border: 1px solid; border-radius: 99px; font-size: var(--t1); font-style: normal; font-weight: 500; }
+.home .team .crew { padding: 1rem 1.25rem 1.25rem; border-top: 1px solid rgb(0 0 0 / .16); }
+.home .team ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; margin-top: .75rem; }
+.home .parts .team li { display: flex; align-items: center; gap: .625rem; font-size: var(--t1); font-weight: 600; }
+.home .parts .team li .face { order: 0; width: 2.5rem; height: 2.5rem; border-radius: 50%; }
+@media (max-width: 760px) { .home .parts .team li { flex-direction: column; align-items: flex-start; gap: .375rem; } }
 /* Any other drawing given a whole row, with its text beside it. */
 .home .tile.wide { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 3.75rem; }
 .home .tile.wide p { max-width: 27rem; margin: .625rem 0 1.75rem; line-height: 1.5; }

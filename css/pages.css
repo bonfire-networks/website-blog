@@ -271,8 +271,6 @@
 @media (min-width: 761px) { .home .cols.two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* One app */
-.home .crumb .status { padding: .1875rem .75rem; border-radius: 99px; background: var(--night); color: #fff; }
-.home .crumb { display: flex; align-items: center; justify-content: center; gap: .875rem; margin: 0; font-size: var(--t1); }
 .home .flavour-shot { display: block; width: var(--wide); max-height: 36rem; margin: var(--mid) auto 0; border-radius: 12px; object-fit: cover; }
 /* Several screenshots: one at a time, swiped, scrolled or stepped through. */
 .home .slides { width: var(--wide); margin: var(--mid) auto 0; }
@@ -295,12 +293,19 @@
 .home .parts + .after { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1.75rem; }
 .home .flavour-facts > div:first-child { align-content: start; grid-column: auto; grid-template-columns: minmax(0, 1fr); margin: 0; }
 .home .flavour-facts dl { min-width: 0; overflow-wrap: anywhere; }
+/* Follows the screenshots directly, so it sits close to them. */
+.home .slab.flavour-facts { margin-top: var(--mid); }
+.home .flavour-facts .about { display: grid; gap: 1rem; max-width: 34rem; }
+.home .flavour-facts .about p { margin: 0; }
 .home .slab .link { color: inherit; }
 .home .hosts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .875rem; }
 .home .hosts a { display: grid; justify-items: center; gap: 1rem; height: 100%; padding: 1.5rem; border-radius: 12px; background: var(--paper); color: #000; font: var(--h4); letter-spacing: -.01em; text-align: center; text-decoration: none; }
 .home .hosts img { width: min(100%, 9rem); height: auto; }
 @media (hover: hover) { .home .hosts a:hover { background: #fff; text-decoration: underline 1px; text-underline-offset: .2em; } }
-@media (min-width: 861px) { .home .hosts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 860px) { .home .hosts li:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+@media (min-width: 861px) { .home .hosts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* The offer of help belongs to the ways to install, so it sits close below them, and so does the note on what else is included. */
+.home .s:has(> .hosts) + .kit, .home .kit ~ .fx-includes { margin-top: var(--mid); }
 .home .parts { display: grid; gap: var(--mid); }
 .home .parts li { display: grid; gap: 1.5rem var(--gut); align-items: center; }
 .home .parts :is(img, .import-status) { width: 100%; height: auto; border-radius: 12px; }
