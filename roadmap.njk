@@ -3,35 +3,17 @@ layout: layouts/home-page.njk
 title: Bonfire's roadmap (we call it a bikemap)
 description: What the Bonfire team is working on now, what is ready to test, what comes after, and how to help decide.
 ---
-{# Sources: "now" and "ideas" come from our own posts (the bikemap in posts/bonfire-1.0.7.md, "What's next" in posts/bonfire-for-communities.md, and posts/for_the_things_we_can_only_do_together.md). "next" follows the 2027 section of wrapped-2026.njk. "Ready to test" fills itself from the statuses in _data/featureBlocks.js. When something ships, move it to "done". #}
+{# Sources: "now" and "ideas" come from our own posts (the bikemap in posts/bonfire-1.0.7.md, "What's next" in posts/bonfire-for-communities.md, and posts/for_the_things_we_can_only_do_together.md). The illustrated blocks (groups, flavours, easy to set up) are shared with wrapped-2026.njk, in _includes/home/ahead.njk. "Ready to test" fills itself from the statuses in _data/featureBlocks.js. When something ships, move it to "done". #}
 {% set now = [
-  { cards: [
-    { name: "Better federated events", text: "Repeating events, sub-events, events in several languages, and working with Lauti, Mobilizon, Gancio and gath.io.", link: "/posts/bonfire-for-communities/#what's-next", linktext: "What we have in mind" },
-    { name: "Settings you can find", text: "Bonfire has a lot of options, and over time they’ve ended up scattered. We’re bringing them into one clear, searchable place." }
-  ] },
-  { name: "Flavours governed by their communities", text: "A flavour is a version of Bonfire made for one kind of community. We want the people who use each one to decide how it develops.", cards: [
-    { name: "Open Science", text: "For scholars. Taking shape with Warwick, in a living lab that runs until May 2027.", link: "/science/", linktext: "Bonfire for scholars" },
-    { name: "For publishers", text: "Starting from what we built with Jacobin: comments, topics and a space for readers.", link: "/publishers/", linktext: "Bonfire for publishers" },
-    { name: "Barrio", text: "For neighbours. Local events, mutual aid and decisions, close to home.", link: "/local/", linktext: "Bonfire for neighbours" }
-  ] }
+  { name: "Better federated events", text: "Repeating events, sub-events, events in several languages, and working with Lauti, Mobilizon, Gancio and gath.io.", link: "/posts/bonfire-for-communities/#what's-next", linktext: "What we have in mind" },
+  { name: "Settings you can find", text: "Bonfire has a lot of options, and over time they’ve ended up scattered. We’re bringing them into one clear, searchable place." }
 ] %}
 {% set next = [
-  { name: "Go further with groups", cards: [
-    { name: "Roles for groups", text: "Each group will define its own roles and what each one can do: who can post, invite, see flags, act on them, and review moderators’ decisions.", link: "/posts/for-the-things-we-can-only-do-together/", linktext: "How roles will work" },
-    { name: "One inbox for group moderators", text: "Requests to join, posts awaiting approval and flags in one place, for groups whose members come from across the network." },
-    { name: "Private groups across servers", text: "Public groups already work across the fediverse. Private ones need a standard the fediverse hasn’t agreed on yet, so we’re helping write it in the W3C groups task force.", link: "https://github.com/swicg/groups/issues", linktext: "Join the task force" },
-    { name: "Better moderation between servers", text: "Moderators need ways to work together when a group’s members come from many servers." },
-    { name: "Groups that can move house", text: "A way for a group to move from one server to another." },
-    { name: "Find your people", text: "A first visit that shows new members around and helps them find groups to join." }
-  ] }
+  { name: "One inbox for group moderators", text: "Requests to join, posts awaiting approval and flags in one place, for groups whose members come from across the network." },
+  { name: "Private groups across servers", text: "Public groups already work across the fediverse. Private ones need a standard the fediverse hasn’t agreed on yet, so we’re helping write it in the W3C groups task force.", link: "https://github.com/swicg/groups/issues", linktext: "Join the task force" },
+  { name: "Better moderation between servers", text: "Moderators need ways to work together when a group’s members come from many servers." },
+  { name: "Groups that can move house", text: "A way for a group to move from one server to another." }
 ] %}
-{# Not shown for now. To bring it back, add it to the end of the list above:
-  { name: "Your own Bonfire, without a sysadmin", text: "If a community wants a home, technical skill shouldn’t be what stops it.", cards: [
-    { name: "A guided setup", text: "Answer a few questions to set up your server, or have a co-op host it for you." },
-    { name: "Updates when it suits you", text: "Install a new version yourself, without needing a sysadmin." },
-    { name: "Email, storage and spam protection", text: "Services run by co-ops, which you switch on when you need them." }
-  ] }
-#}
 {% set done = [
   { when: "December", version: "1.1.1", name: "Mastodon apps, and your own dashboard", text: "Use Bonfire from several Mastodon apps, and arrange your dashboard the way you want it.", link: "/posts/bonfire-1-1-1-what-s-new-and-what-s-next/" },
   { when: "November", version: "1.1", name: "Public groups across the fediverse", text: "With group decisions, rules for each group, and notifications on your terms.", link: "/posts/for-the-things-we-can-only-do-together/" },
@@ -44,12 +26,9 @@ description: What the Bonfire team is working on now, what is ready to test, wha
   { when: "March", version: "1.0.2", name: "Shaping your space", text: "Keyword filters, one-click translation, new dashboard widgets, and a better mobile experience.", link: "/posts/bonfire-1-0-2-shaping-your-space/" }
 ] %}
 {% from "home/feature-card.njk" import card %}
-{% macro cards(list) %}<ul class="bricks road">{% for c in list %}<li>{{ card(c) }}</li>{% endfor %}</ul>{% endmacro %}
-{% macro themes(list) %}{% for t in list %}
-  {% if t.name %}<h3 class="kind">{{ t.name }}</h3>{% endif %}
-  {% if t.text %}<p class="road-about">{{ t.text }}</p>{% endif %}
-  {{ cards(t.cards) }}
-  {% endfor %}{% endmacro %}
+{% macro cards(list) %}<ul class="bricks road plans">{% for c in list %}<li>{{ card(c) }}</li>{% endfor %}</ul>{% endmacro %}
+{% import "home/ahead.njk" as ahead %}
+<link rel="stylesheet" href="/css/ahead.css">
 <div class="hero"><div class="hero-copy">
   <h1>The bikemap</h1>
   <p>What we’re working on, and what comes after. It’s a <i>bikemap</i> rather than a roadmap, because roads are usually for cars, and we prefer bikes.</p>
@@ -58,12 +37,15 @@ description: What the Bonfire team is working on now, what is ready to test, wha
 
 <section class="s" id="now">
   <header><h2>Working on&nbsp;now</h2><p>These are plans, not finished designs, so now is the best time to shape them.</p></header>
-  {{ themes(now) }}
+  {{ cards(now) }}
+  {{ ahead.flavours("h3") }}
 </section>
 
 <section class="s" id="next">
   <header><h2>Next, in&nbsp;2027</h2><p>In 2026 groups got a home. Next, communities take the lead.</p><a class="link" href="/wrapped-2026/">Look back at 2026</a></header>
-  {{ themes(next) }}
+  {{ ahead.groups("h3", true) }}
+  {{ cards(next) }}
+  {{ ahead.easy("h3") }}
 </section>
 
 <section class="s split" id="ideas">

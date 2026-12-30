@@ -65,8 +65,8 @@ svg text{font-family:inherit}
 #roadg svg{position:relative;z-index:1}
 #road .post{position:absolute;z-index:0;width:6px;background:#000;margin-left:-3px}
 #road h2{position:relative;z-index:3}
-#srv .n{position:absolute;left:calc(var(--p) - .03em);top:.02em;font-size:min(100svh,54vw);line-height:.8;color:var(--sun)}
-#srv .say{position:absolute;left:53vw;right:var(--p);top:var(--p);z-index:2}
+#srv .n{position:absolute;left:calc(var(--p) - .03em);top:calc(.02em + 8.5svh);font-size:min(92svh,54vw);line-height:.8;color:var(--sun)}
+#srv .say{position:absolute;left:53vw;right:var(--p);top:calc(var(--p) + 8.5svh);z-index:2}
 #srv .say h2{font-size:min(5.2vw,10svh);line-height:.92}
 #srv .say p{font-size:22px;margin-top:18px}
 #venn h2{position:relative;z-index:2;font-size:min(9.6vw,16svh)}
@@ -98,7 +98,7 @@ svg text{font-family:inherit}
  #srv .say{left:var(--p);top:58vw}
  #srv .say h2{font-size:11vw}
  #srv .say p{font-size:18px;margin-top:12px}
- #venn h2{font-size:15.2vw}
+ #venn h2{font-size:12.6vw}
 }
 @media(min-width:761px) and (max-width:1000px){
  #road .sign{max-width:23vw}
@@ -126,7 +126,7 @@ svg text{font-family:inherit}
 
 <section id="srv" class="k" data-n="44 servers"><div class="n big" aria-hidden="true">44</div><div class="say"><h2 class="big"><span style="position:absolute;left:-9999px">44 </span>Bonfire servers are burning bright</h2><p>Around 4,000 accounts live on them.</p></div><div class="full ridge" id="srvg"></div></section>
 
-<section id="venn" class="w" data-n="Built with others"><div class="txt"><h2 class="big">Better overlapped</h2><p class="say">Some parts of the fediverse should be built once, together.</p></div><div class="full" id="venng"></div></section>
+<section id="venn" class="w" data-n="Built with others"><div class="txt"><h2 class="big">It takes an ecosystem</h2><p class="say">Some parts of the fediverse should be built once, together.</p></div><div class="full" id="venng"></div></section>
 
 <div id="tip" role="status"></div>
 <script>
@@ -170,20 +170,20 @@ function draw(){
    if(tall){const q=at(H*(.225+i*.128));e.style.cssText=`left:${q.x+rw*.7}px;top:${q.y}px;transform:translateY(-50%)`}
    else{const up=i%2,wd=e.offsetWidth,q=at(W*(.13+i*.15)),x=Math.min(Math.max(q.x-wd/2,p),W-p-wd),gap=H*.05,top=up?q.y-rw/2-gap-e.offsetHeight:q.y+rw/2+gap;e.style.left=x+'px';e.style.top=Math.min(top,H-p-e.offsetHeight)+'px';const s=document.createElement('i');s.className='post';s.style.cssText=`left:${q.x}px;top:${up?q.y-rw/2-gap:q.y}px;height:${gap+rw/2}px`;box.append(s)}})}
  // servers
- {const pts=[[0,29],[.15,33],[.6,34],[1,39],[1.3,42],[1.9,41],[2.4,42],[3.1,43],[3.4,41],[4,40],[4.4,38],[4.8,37],[5.1,40],[5.5,42],[5.9,39],[6.1,36],[6.3,33],[6.7,30],[7.1,34],[7.5,34],[8,30],[8.4,34],[9.2,33],[9.4,36],[9.6,39],[10.2,40],[10.4,43],[10.7,41],[11,43],[11.2,41],[11.4,42],[11.67,44]],top=H*(tall?.34:.46),X=m=>m/11.67*W,Y=v=>H-v/44*top;
+ {const pts=[[0,29],[.15,33],[.6,34],[1,39],[1.3,42],[1.9,41],[2.4,42],[3.1,43],[3.4,41],[4,40],[4.4,38],[4.8,37],[5.1,40],[5.5,42],[5.9,39],[6.1,36],[6.3,33],[6.7,30],[7.1,34],[7.5,34],[8,30],[8.4,34],[9.2,33],[9.4,36],[9.6,39],[10.2,40],[10.4,43],[10.7,41],[11,43],[11.2,41],[11.4,42],[11.67,44]],top=H*(tall?.34:.3),X=m=>m/11.67*W,Y=v=>H-v/44*top;
   let g=`<path d="M0 ${H}${pts.map(([m,v])=>`L${X(m)} ${Y(v)}`).join('')}L${W} ${H}Z" fill="#e04f4b"/>`;pts.forEach(([m,v])=>g+=`<rect x="${X(m)-14}" y="${Y(v)-10}" width="28" height="${H}" fill="transparent" data-tip="About ${v} servers"/>`);
   const f=tall?22:34;g+=`<text x="${p}" y="${Y(29)+f*1.5}" font-size="${f}" ${FT}>29 in January</text><text x="${X(7.4)}" y="${Y(30)+f*1.5}" text-anchor="middle" font-size="${f}" ${FT}>30 in summer</text><text x="${W-p}" y="${Y(41)+f*(tall?6.4:2.6)}" text-anchor="end" font-size="${f}" ${FT}>44 now</text><image href="/img/wrapped-2026/fire.svg" x="${W-p-f*2.6}" y="${Y(42)-f*2.4}" width="${f*2.8}" height="${f*2.8}"/>`;
   $('#srvg').innerHTML=svg(W,H,g,'Servers went from 29 in January to 44 in December, with a dip to 30 in summer')}
  // venn
- {const P=[[['Mastodon'],['Media storage','and content','detection']],[['W3C groups','task force'],['A standard','for groups','across apps']],[['Social Web','Foundation'],['A standard','for encrypted','messages']],[['CoQuest and','Co-op Cloud'],['Hosting','run by','co-ops']]];
+ {const P=[[['Mastodon,','GoToSocial','&amp; Discourse'],['Media storage','and content','detection']],[['W3C groups','task force'],['A standard','for groups','across apps']],[['Social Web','Foundation','&amp; Emissary'],['A standard','for encrypted','messages']],[['CoQuest &amp;','Co-op Cloud'],['Hosting','run by','co-ops']]];
   const T=(x,y,ls,s,w,an)=>ls.map((l,i)=>`<text x="${x}" y="${y+i*s*1.06}" text-anchor="${an}" font-size="${s}" font-weight="${w}" style="font-stretch:${w>700?75:88}%">${l}</text>`).join('');let g='';
   if(tall){const x=W*.47,top=H*.14,r=Math.min(W*.235,(H*.7)/8.4),s=W*.057,f=W*.046;g=`<rect x="${x}" y="0" width="${W}" height="${H}" fill="#e04f4b"/>`;
    P.forEach(([n,l],i)=>{const y=top+r+i*r*2.1;g+=`<circle cx="${x}" cy="${y}" r="${r}" fill="#ffd43b"/><path d="M${x} ${y-r}a${r} ${r} 0 0 1 0 ${2*r}Z" fill="#f79a32"/>`+T(x-9,y-(n.length-1)*s*.53+s*.33,n,s,800,'end')+T(x+9,y-(l.length-1)*f*.53+f*.33,l,f,650,'start')});
    g+=`<text x="${x+9}" y="${H-p*1.2}" font-size="${W*.14}" ${FT}>Bonfire</text>`}
   else{const r=Math.min((W-2*p)/8.25,H*.262),y=H*.535,s=r*.29,f=r*.185;g=`<rect x="0" y="${y}" width="${W}" height="${H}" fill="#e04f4b"/>`;
-   P.forEach(([n,l],i)=>{const x=p+r+i*(W-2*p-2*r)/3;g+=`<circle cx="${x}" cy="${y}" r="${r}" fill="#ffd43b"/><path d="M${x-r} ${y}a${r} ${r} 0 0 0 ${2*r} 0Z" fill="#f79a32"/>`+T(x,y-r*.2-(n.length-1)*s*1.06,n,s,800,'middle')+T(x,y+r*.3,l,f,650,'middle')});
+   P.forEach(([n,l],i)=>{const x=p+r+i*(W-2*p-2*r)/3,ns=n.length>2?s*.82:s;g+=`<circle cx="${x}" cy="${y}" r="${r}" fill="#ffd43b"/><path d="M${x-r} ${y}a${r} ${r} 0 0 0 ${2*r} 0Z" fill="#f79a32"/>`+T(x,y-r*(n.length>2?.13:.2)-(n.length-1)*ns*1.06,n,ns,800,'middle')+T(x,y+r*.3,l,f,650,'middle')});
    g+=`<text x="${p}" y="${H-p}" font-size="${Math.min(W*.096,H*.16)}" ${FT}>Bonfire</text>`}
-  $('#venng').innerHTML=svg(W,H,g,'Bonfire shares media storage and content detection with Mastodon, a standard for groups with the W3C groups task force, a standard for encrypted messages with the Social Web Foundation, and co-op hosting with CoQuest and Co-op Cloud')}
+  $('#venng').innerHTML=svg(W,H,g,'Bonfire shares media storage and content detection with Mastodon, GoToSocial and Discourse, a standard for groups with the W3C groups task force, a standard for encrypted messages with the Social Web Foundation and Emissary, and co-op hosting with CoQuest and Co-op Cloud')}
 }
 const S=$$('section'),io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.2});
 addEventListener('pointermove',e=>{const t=e.target.closest?.('[data-tip]'),b=$('#tip');if(!t){b.style.display='none';return}b.textContent=t.dataset.tip;b.style.display='block';b.style.left=Math.min(e.clientX+14,innerWidth-b.offsetWidth-8)+'px';b.style.top=Math.min(e.clientY+14,innerHeight-50)+'px'});
